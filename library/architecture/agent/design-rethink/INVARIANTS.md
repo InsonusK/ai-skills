@@ -1,6 +1,6 @@
 # Feature and VP authoring redesign
 
-Review contract, 2026-11-26. Status: waves 1–2 merged; wave 3 prepared for review; wave 4 pending.
+Review contract, 2026-11-26. Status: waves 1–3 merged; wave 4 authored and validated for review.
 
 ## Outcome
 
@@ -97,3 +97,7 @@ Reviewed this revised plan against the owner's five proposals: both shared skill
 ## Current documentation review checkpoint
 
 The owner selected authoring/ and docs/{kind}/ and explicitly permitted direct changes to PR #319 after closing #321. This exception applies to this ongoing reorganization; the general worktree/review rules remain mandatory afterwards. Service is the sole declared kind. Its feature-map contains purpose/dependencies, VP mapping and per-language coverage; VP-map contains applicability and explicit spec/stack states. The ordered backlog includes contextual cards and legacy catalog audit/retirement. Actual authoring skills follow this documentation review. Spec/stack moves wait for the second kind; remove the temporary kind-create transition instruction after successful migration rather than retaining it forever.
+
+## Wave 4 authorization
+
+The owner merged PR #319 and authorized the four authoring procedures. Its reviewed procedure contracts and the shared architecture-documentation contract are the anchor for [wave-4/STATUS.md](./wave-4/STATUS.md). The direct-edit exception for PR #319 has ended; subsequent stages and review fixes follow the worktree flow above. No implementation-root move or legacy retirement is part of wave 4.
