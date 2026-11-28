@@ -163,7 +163,7 @@ For each workflow:
 - Mention the outcome and any side effects.
 
 RECOMMENDATION:
-- Prefer a bullet list of workflows, each optionally followed by its diagram (see [[library/common-workflow/mermaid-diagram.skill.md|mermaid-diagram]]).
+- Prefer a bullet list of workflows, each optionally followed by its diagram (see [[library/design/mermaid-diagram.skill.md|mermaid-diagram]]).
 ```
 ```example
 ## Request logged (component attached)
