@@ -2,7 +2,7 @@
 name: vp-http-client-in-dotnet
 description: The HTTP client variation point in dotnet — Client.Abstractions (ApiUnavailableException, ApiStatusException, ApiStatusCode) and Client.Http (HttpApiConfig, HttpApiClient.CallAsync with the timeout, JSON in and out, the call log, the request id, the mock as an HttpMessageHandler) copied from templates, one client per API in Infrastructure/Client/{Api} with its {Api}.Abstractions, its mock, and its contract scenario, the service over it in {Module}.Application/Services, and the lines of Program.cs that build them
 whenToUse: when a dotnet application built on the base plateau must call another service's HTTP API, when you call a further operation of such an API, or when you review a dotnet HTTP client
-updated: 20261119
+updated: 20261128
 adr:
   - adr/one-outcome-project-for-every-client.md
 tags:
@@ -20,21 +20,7 @@ tags:
 - **Copied once, written per operation** - `Client.Abstractions` and `Client.Http` are copied from templates and never edited; per API the application writes `{Api}.Abstractions` with its interface, `{Api}` with the client whose operations are calls of `HttpApiClient.CallAsync` and its mock, and the service over it.
 - **The service sees outcomes, never a transport** - `{Module}.Application` references `{Api}.Abstractions`, which references `Client.Abstractions`: the service catches `ApiUnavailableException` and `ApiStatusException`, the same for an HTTP and a gRPC client. Decision recorded in [one-outcome-project-for-every-client](./adr/one-outcome-project-for-every-client.md).
 
-```
-docs/integration/client/{api-name}/openapi.json        the provider's contract, copied unchanged
-src/Infrastructure/Client/                             every client of another service's API, and nothing else
-├── Core/                                              copied from templates, never edited
-│   ├── Client.Abstractions/   ApiOutcomes.cs          ApiUnavailableException, ApiStatusException, ApiStatusCode; no package
-│   ├── Client.Http/           HttpApiConfig.cs        Load(prefix): {API}_HOST, _HTTP_PORT, _TLS, _TIMEOUT; Mock
-│   │                          HttpApiClient.cs        CallAsync: timeout, JSON, X-Request-Id, call log, outcomes
-│   └── Client.Http.Tests/                             the fixed code's scenarios, with a test API of their own
-└── {Api}/                                             written per API (TodoApi)
-    ├── {Api}.Abstractions/    I{Api}.cs               the interface in the API's terms, its own item types
-    ├── {Api}/                 {Api}Client.cs          Prefix, Operations, one method per operation with its own types
-    │                          Mock/{Api}Mock.cs       an HttpMessageHandler answering every operation ({API}_HOST=mock)
-    └── {Api}.Tests/                                   each operation against a server of the scenario + the contract scenario
-src/Modules/{Module}/{Module}.Application/Services/    I{Service}.cs, {Service}Service.cs, {Service}Errors.cs: outcomes → kinds
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

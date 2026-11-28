@@ -1,0 +1,24 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/
+        Shared.Persistence/
+            INeverChanges.cs ## the mark of an entity with no row version
+        Modules/Todo/Todo.Domain/
+            Entities/Item.cs ## uint Version, ChangeUnder(version)
+            Configurations/ItemConfiguration.cs ## Version: IsRowVersion() (xmin, a system column)
+        Infrastructure/Postgres/Postgres/
+            Migrations/ ## AddItemRowVersion: no DDL in the SQL, the snapshot knows the row version
+        Infrastructure/Postgres/Postgres.Tests/
+            features/row-version.feature ## the copy of the shared scenarios, on a table of notes
+            Steps/RowVersionSteps.cs ## their steps, scoped to the feature
+        Modules/Todo/Todo.Application/
+            Specifications/ItemsOfList.cs ## ItemOfListById: read untracked
+            Commands/CompleteItemHandler.cs ## the sample

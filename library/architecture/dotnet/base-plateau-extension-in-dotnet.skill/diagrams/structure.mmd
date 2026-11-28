@@ -1,0 +1,24 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/
+        Shared/Access/ ## IRestricted, IBatch — the marks (sample VP)
+        BuildingBlocks/Pipeline/ ## AddCommandMiddleware — the registration of the list
+        Middleware/ ## one folder per command middleware - no ASP.NET
+            Logging/ ## LoggingMiddleware<,> — base plateau
+            Access/ ## AccessMiddleware<,>, settings — sample VP
+            BatchLimit/ ## BatchLimitMiddleware<,> — sample VP
+        Middleware.Tests/
+        App/App.Host/Api/Http/
+            Pipeline/ ## HttpServer: the fixed middleware around all, the list around the contract
+            Middleware/
+                RequestLog/ ## RequestLogMiddleware — fixed, outermost
+                AnswerFailures/ ## AnswerFailuresMiddleware — fixed: every exception as google.rpc.Status
+                Authentication/ ## AuthenticationMiddleware — sample VP

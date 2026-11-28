@@ -2,7 +2,7 @@
 name: vp-cli-api-in-dotnet
 description: The CLI API variation point in dotnet — Api/Cli/Pipeline copied from templates (System.CommandLine parsing the command tree with --version and help at every level, usage errors as the invalid kind, a crash of the action's glue as a failure with no kind, the generic command adapter with --output json|text, the run log), one {Resource}Handler per resource in Api/Cli/Endpoint, Commands.cs with the endpoints and the entry factory, and the startup entry replaced in Program.cs
 whenToUse: when a dotnet application built on the base plateau must be run from a command line, when you offer a new command as an action of such an application, or when you review its Api/Cli package
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -20,16 +20,7 @@ adr:
 - **Copied once, written per command** - `Pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `Endpoint/`, a flag list, a `read`, an output type with `encode`, and a `text`.
 - **MediatR is the way to the handlers** - Each endpoint's handler takes `ISender` and sends the command, so every command middleware runs; the entry itself takes no list of middleware.
 
-```
-src/App/App.Host/Api/Cli/
-├── Pipeline/             copied, never edited
-│   ├── Cli.cs            Resource, RunAsync(): the root, --version, help at every level, usage errors as invalid, a crash as a failure with no kind
-│   ├── CliCommand.cs     CliFlag, CliFlags, Command(): flags → command → handler → JSON line or text
-│   └── RunLog.cs         the run log: cli call received / cli call answered / cli action crashed
-├── Endpoint/             one file per resource: {Resource}Handler with Resource()
-│   └── ItemsHandler.cs
-└── Commands.cs           CliEndpoints, AddCliEntry(), Run() for the scenarios
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

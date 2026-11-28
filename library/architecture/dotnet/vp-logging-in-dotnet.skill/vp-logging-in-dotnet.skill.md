@@ -2,7 +2,7 @@
 name: vp-logging-in-dotnet
 description: The logging variation point in dotnet — the MaskedLogging project copied from templates (MaskedLogProvider writing the payload masked by [LogMask] / [LogOmit] marks from Shared, [JsonIgnore], proto debug_redact, and secret names, cut to LOG_PAYLOAD_MAX_BYTES, kept by LOG_PAYLOAD, with the request_id of the call, unreadable bodies written unparsed and warned once) and the provider line of Program.cs replaced
 whenToUse: when a dotnet application built on the base plateau must log the data of its calls, when you mark a property of a dotnet command, request type, or proto message as secret or not to log, or when you review such an application's log
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -21,18 +21,7 @@ adr:
 - **One provider** - Every part already logs through `ILogger` with `LogAttr.Payload(v)` ([logging](library/architecture/dotnet/base-plateau-in-dotnet.skill/glossary/logging.md)); `MaskedLogProvider` is the provider that writes that payload instead of dropping it, through the same `JsonLogLine` as the base provider.
 - **Marks without a logger** - `[LogMask]` and `[LogOmit]` live in `Shared`, which references nothing, so a module's `Commands` project marks its fields without depending on any logging package ([ADR](./adr/own-masking-not-serilog.md)).
 
-```
-src/
-├── Shared/Logging/LogMarks.cs         [LogMask], [LogOmit]
-├── MaskedLogging/                     copied from templates, never edited
-│   ├── MaskedLogConfig.cs             LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-│   ├── MaskedLogProvider.cs           payload kept, masked, cut; request_id; one warning per unparsed body
-│   ├── PayloadMask.cs                 marks, [JsonIgnore], debug_redact, secret names, JSON, Any, unparsed
-│   └── ProtoTypes.cs                  the proto messages of the process, for an Any
-└── MaskedLogging.Tests/
-    ├── features/                      the shared scenarios (conformance.copy) + payload-in-dotnet.feature
-    └── Steps/                         the dotnet step definitions
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

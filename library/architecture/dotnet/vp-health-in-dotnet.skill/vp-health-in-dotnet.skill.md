@@ -2,7 +2,7 @@
 name: vp-health-in-dotnet
 description: The health variation point in dotnet — Api/Management copied from templates (MANAGEMENT_LISTEN_PORT, /health/live, /health/ready, /health, readiness checks read from the framework's health check registry, graceful stop) on the shared web host, and one management entry added to the EntryRunner list in Program.cs
 whenToUse: when a dotnet application built on the base plateau runs as a long-running service, when a dotnet service variation point adds a readiness check, or when you review a dotnet service's health endpoints
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -19,12 +19,22 @@ adr:
 # Core Principle
 - **Copied whole, one entry in Program.cs** - `Api/Management/` is copied from templates and never edited; the application adds one `Entry`, and every dependency registers its own check.
 
-```
-src/App/App.Host/Api/
-├── Hosting/WebHost.cs          copied; the same in every web entry point (HTTP, management, gRPC)
-└── Management/                 copied from templates, never edited
-    ├── ManagementConfig.cs     MANAGEMENT_LISTEN_PORT (8081)
-    └── ManagementServer.cs     RunAsync, ReadinessCheck, /health/live /health/ready /health
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/App/App.Host/Api/
+        Hosting/WebHost.cs ## copied; the same in every web entry point (HTTP, management, gRPC)
+        Management/ ## copied from templates, never edited
+            ManagementConfig.cs ## MANAGEMENT_LISTEN_PORT (8081)
+            ManagementServer.cs ## RunAsync, ReadinessCheck, /health/live /health/ready /health
 ```
 
 # Rule
