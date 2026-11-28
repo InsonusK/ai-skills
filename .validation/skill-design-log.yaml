@@ -25,7 +25,7 @@ library/common-workflow/develop/verify-current-apis.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-ai-agents.skill/documentation-for-ai-agents.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-concept.skill/documentation-for-concept.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-human.skill/documentation-for-human.skill.md: 19700101
-library/common-workflow/mermaid-diagram.skill.md: 19700101
+library/design/mermaid-diagram.skill.md: 19700101
 library/common-workflow/work-in-git-tree.skill.md: 19700101
 library/design/skill-code-delivery.skill/skill-code-delivery.skill.md: 19700101
 library/design/skill-content.skill/skill-content.skill.md: 19700101

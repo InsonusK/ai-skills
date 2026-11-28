@@ -13,7 +13,7 @@ tags:
 - **A variation point read at a glance** - A reader sees from its diagrams how a variation point works before reading its rules: the concept in the spec skill, one real call in each stack extension, each part with the file that holds it.
 
 # Core Principle
-- **Two levels, one tool** - The spec skill shows the idea with no language in it; the stack extension shows the same idea as the example really runs it. Both are mermaid, so they read alike, diff as text, and are drawn the way [mermaid-diagram](library/common-workflow/mermaid-diagram.skill.md) says.
+- **Two levels, one tool** - The spec skill shows the idea with no language in it; the stack extension shows the same idea as the example really runs it. Both are mermaid, so they read alike, diff as text, and are drawn the way [mermaid-diagram](library/design/mermaid-diagram.skill.md) says.
 
 # Rule
 
