@@ -1,8 +1,6 @@
 # todo
 
-The base plateau in Python with the HTTP variation point attached: the HTTP API serves the
-`PlanItems` command at `POST /v1/items/plan`, publishes its OpenAPI contract and Swagger UI, and
-stops gracefully on SIGTERM.
+The base plateau in Python with the HTTP variation point attached: the HTTP API serves the `PlanItems` command at `POST /v1/items/plan`, publishes its OpenAPI contract and Swagger UI, and stops gracefully on SIGTERM.
 
 ```bash
 make init    # once: a virtual environment with the package and its dev tools

@@ -2,12 +2,7 @@
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).
 
-Arrows point from the dependent capability to its prerequisite/contract. This is
-a graph, not a tree: a node can have several parents. `requires-any` is one grouped
-OR requirement. Conditional requirements apply only to the stated mode/table;
-they are not universal build-order edges. Requiring PostgreSQL for row-version
-and requiring row-version for mutable PostgreSQL tables are contextual selection
-rules, not a circular implementation order.
+Arrows point from the dependent capability to its prerequisite/contract. This is a graph, not a tree: a node can have several parents. `requires-any` is one grouped OR requirement. Conditional requirements apply only to the stated mode/table; they are not universal build-order edges. Requiring PostgreSQL for row-version and requiring row-version for mutable PostgreSQL tables are contextual selection rules, not a circular implementation order.
 
 | Relation | Meaning |
 |---|---|
@@ -23,8 +18,7 @@ rules, not a circular implementation order.
 
 ## Planned and unresolved graph
 
-Isolated planned nodes have no confirmed prerequisite beyond the family model;
-no dependencies are invented to make the drawing connected.
+Isolated planned nodes have no confirmed prerequisite beyond the family model; no dependencies are invented to make the drawing connected.
 
 @import "./diagrams/dependencies-planned.mmd" {as="mermaid"}
 

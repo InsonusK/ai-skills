@@ -2,10 +2,7 @@
 
 [Base capabilities](../base-capabilities.md) · [Catalog](../../catalog.md)
 
-This is the full catalog placement overlay. Optional directories appear only when
-their capability is selected; repeated shared directories retain one owner.
-Fixed code comes from the owning skill's templates. Entity clients, endpoints,
-commands, domain behavior and adapting services are application-specific.
+This is the full catalog placement overlay. Optional directories appear only when their capability is selected; repeated shared directories retain one owner. Fixed code comes from the owning skill's templates. Entity clients, endpoints, commands, domain behavior and adapting services are application-specific.
 
 ```text
 cmd/{app}/main.go                         # composition and entry runner
@@ -50,8 +47,7 @@ docs/integration/{api,client}/{contract}/ # published/consumed wire contracts
 
 ## VP ownership and placement
 
-Paths below are relative to the application package/root shown above. The source
-links define behavior; the tree defines where its elements fit together.
+Paths below are relative to the application package/root shown above. The source links define behavior; the tree defines where its elements fit together.
 
 | Capability | Placement | Contracts |
 |---|---|---|
@@ -72,8 +68,7 @@ links define behavior; the tree defines where its elements fit together.
 
 ## Planned capability placement
 
-These capabilities have no current stack realization linked here. Proposed roots
-identify structural ownership, not completed code or a new selectable composition.
+These capabilities have no current stack realization linked here. Proposed roots identify structural ownership, not completed code or a new selectable composition.
 
 | Capability | Proposed owner / placement |
 |---|---|
@@ -88,13 +83,8 @@ identify structural ownership, not completed code or a new selectable compositio
 
 ## Composition and conflicts
 
-- An API entry replaces Startup; health adds its own entry. HTTP and gRPC can share
-  a logical contract through separate entries. CLI follows its application shape.
-- Own-store variants replace infrastructure implementations; they do not force
-  entity clients or API entry code into infrastructure.
-- Client DTOs and technical outcomes have one logical contract per API/resource.
-  Service alone constructs Domain Model and composes clients of its one system.
-- Consumer-owned ports keep concrete dependencies in the composition root. No
-  service calls another service; cross-system work belongs to command/domain logic.
-- Layer layouts, templates, examples and these ownership rows must change together
-  when an element is added or moved.
+- An API entry replaces Startup; health adds its own entry. HTTP and gRPC can share a logical contract through separate entries. CLI follows its application shape.
+- Own-store variants replace infrastructure implementations; they do not force entity clients or API entry code into infrastructure.
+- Client DTOs and technical outcomes have one logical contract per API/resource. Service alone constructs Domain Model and composes clients of its one system.
+- Consumer-owned ports keep concrete dependencies in the composition root. No service calls another service; cross-system work belongs to command/domain logic.
+- Layer layouts, templates, examples and these ownership rows must change together when an element is added or moved.

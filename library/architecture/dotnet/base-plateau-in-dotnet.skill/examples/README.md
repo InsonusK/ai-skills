@@ -1,7 +1,6 @@
 # todo
 
-The base plateau in dotnet: the process starts, runs its one startup command — plan a list of
-to-do items from `STARTUP_TITLES` — prints the result as JSON and exits.
+The base plateau in dotnet: the process starts, runs its one startup command — plan a list of to-do items from `STARTUP_TITLES` — prints the result as JSON and exits.
 
 ```bash
 make init    # once: the packages

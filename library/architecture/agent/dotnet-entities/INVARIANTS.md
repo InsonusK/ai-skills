@@ -81,9 +81,5 @@ The database examples of dotnet stop demonstrating through the HTTP API: their A
 
 ## 8. System.CommandLine (owner, 2026-11-14)
 
-- The CLI adapter uses the stable System.CommandLine package to parse the command
-  tree, flags and repeated values. Resource definitions, JSON/text output, help,
-  error kinds, run logs and EntryRunner exit codes keep their existing contract.
-- The copied pipeline remains identical in the CLI and three database examples;
-  each host references the centrally pinned package. Shared conformance copies
-  stay unchanged, and the four examples must pass their scenarios.
+- The CLI adapter uses the stable System.CommandLine package to parse the command tree, flags and repeated values. Resource definitions, JSON/text output, help, error kinds, run logs and EntryRunner exit codes keep their existing contract.
+- The copied pipeline remains identical in the CLI and three database examples; each host references the centrally pinned package. Shared conformance copies stay unchanged, and the four examples must pass their scenarios.

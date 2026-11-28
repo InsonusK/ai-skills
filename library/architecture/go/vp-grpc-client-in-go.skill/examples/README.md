@@ -1,10 +1,6 @@
 # todo
 
-The base plateau in Go with the gRPC client variation point attached: the startup command
-`PlanRemoteItems` plans its titles with another service's todo API (`todo.v1.ItemsService/PlanItems` of
-`docs/integration/client/todo/todo.proto`) through the service `RemotePlanner` and the client
-`internal/client/todoapi`, which calls the code generated into `gen/client/todo` over the
-fixed client code `internal/client/core/grpcclient`.
+The base plateau in Go with the gRPC client variation point attached: the startup command `PlanRemoteItems` plans its titles with another service's todo API (`todo.v1.ItemsService/PlanItems` of `docs/integration/client/todo/todo.proto`) through the service `RemotePlanner` and the client `internal/client/todoapi`, which calls the code generated into `gen/client/todo` over the fixed client code `internal/client/core/grpcclient`.
 
 ```bash
 make run                                              # against the todo API's emulator (TODO_API_HOST=mock)

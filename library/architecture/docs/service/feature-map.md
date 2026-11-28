@@ -2,32 +2,17 @@
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).
 
-This is the intended Service/Application capability model. Common includes
-DomainLogic, AppLogging and the bundled TestConformance contract. The hierarchy
-comes from the established Service reference, with CLI added as an input
-interface; it is not derived from the list of implemented VPs.
+This is the intended Service/Application capability model. Common includes DomainLogic, AppLogging and the bundled TestConformance contract. The hierarchy comes from the established Service reference, with CLI added as an input interface; it is not derived from the list of implemented VPs.
 
 ## Features and dependencies
 
 @import "./diagrams/features.mmd" {as="mermaid"}
 
-Persistent/Cache are selectable storage kinds; engine choices are alternatives.
-Criticality is per task type. Inbox requires TaskBox; Outbox requires TaskBox and
-an outbound protocol adapter. NonCritical may use Cache or Persistent; Critical
-requires Persistent. CLI normally executes an action and exits; it may enqueue
-work for a separately running worker. Interface choice does not prescribe one
-process for every capability. Health and ExternalDataCache are catalog extensions;
-Cache storage and caching external API results remain distinct concepts.
+Persistent/Cache are selectable storage kinds; engine choices are alternatives. Criticality is per task type. Inbox requires TaskBox; Outbox requires TaskBox and an outbound protocol adapter. NonCritical may use Cache or Persistent; Critical requires Persistent. CLI normally executes an action and exits; it may enqueue work for a separately running worker. Interface choice does not prescribe one process for every capability. Health and ExternalDataCache are catalog extensions; Cache storage and caching external API results remain distinct concepts.
 
 ## Reading implementation status
 
-Implemented/Partial/Planned describe coverage of the intended capability across
-this catalog's variants and policies, not whether one valid application can run.
-Not mapped means a capability has no established catalog VP delivery; it remains
-in the family. Common TestConformance is still required even where coverage,
-mutation and report delivery have not been established. Optional refinements may
-map to the same feature as a foundation. See [VP-map](vp-map.md) for the exact
-spec/language states and source contracts.
+Implemented/Partial/Planned describe coverage of the intended capability across this catalog's variants and policies, not whether one valid application can run. Not mapped means a capability has no established catalog VP delivery; it remains in the family. Common TestConformance is still required even where coverage, mutation and report delivery have not been established. Optional refinements may map to the same feature as a foundation. See [VP-map](vp-map.md) for the exact spec/language states and source contracts.
 
 Source hierarchy: [Service feature reference](../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md).
 
@@ -80,16 +65,10 @@ Source hierarchy: [Service feature reference](../../../common-workflow/architect
 
 ## Coverage boundaries
 
-- The full TestConformance pipeline is an explicit delivery gap; sample BDD files
-  alone do not prove coverage, mutation or report delivery.
-- Storage currently has PostgreSQL plus planned SQLite; Redis/InMemory cache-store
-  VP mappings are not established. An in-memory test fake is not a cache contract.
-- PostgreSQL policies for transactions, row versions, identity and timestamps are
-  refinements, not alternative engines; SQLite compatibility is not assumed.
-- Broker adapters, TaskBox, Inbox, Outbox and metrics remain planned. The Outbox
-  guarantee depends on sharing the guarded write's store.
-- ExternalDataCache composition remains unresolved under the prohibition on
-  service-to-service calls.
+- The full TestConformance pipeline is an explicit delivery gap; sample BDD files alone do not prove coverage, mutation or report delivery.
+- Storage currently has PostgreSQL plus planned SQLite; Redis/InMemory cache-store VP mappings are not established. An in-memory test fake is not a cache contract.
+- PostgreSQL policies for transactions, row versions, identity and timestamps are refinements, not alternative engines; SQLite compatibility is not assumed.
+- Broker adapters, TaskBox, Inbox, Outbox and metrics remain planned. The Outbox guarantee depends on sharing the guarded write's store.
+- ExternalDataCache composition remains unresolved under the prohibition on service-to-service calls.
 
-The [source model](catalog.json) retains detailed evidence and coverage notes.
-The [backlog queue](backlog/README.md#queue) records remaining work and its order.
+The [source model](catalog.json) retains detailed evidence and coverage notes. The [backlog queue](backlog/README.md#queue) records remaining work and its order.

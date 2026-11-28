@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in Python with the logging variation point attached: the same records as the
-base plateau's, but with the payload of every call - the command's parameters here; a
-request's query, headers, and body once an API is attached - written masked, cut to
-`LOG_PAYLOAD_MAX_BYTES`, and with the `request_id` of the call.
+The base plateau in Python with the logging variation point attached: the same records as the base plateau's, but with the payload of every call - the command's parameters here; a request's query, headers, and body once an API is attached - written masked, cut to `LOG_PAYLOAD_MAX_BYTES`, and with the `request_id` of the call.
 
 ```bash
 make run
@@ -18,13 +15,7 @@ LOG_PAYLOAD=errors make run      # payloads of failed calls only
 | `LOG_PAYLOAD_UNMASKED` | `false` | `true` writes payloads unmasked, to debug; only with `LOG_LEVEL=debug`, warned at start and once per request |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 
-A secret field is marked in its type - `pin: Annotated[str, "log:mask"]`, `avatar:
-Annotated[bytes, "log:omit"]` - in a dataclass or a pydantic model; a field named like a secret
-(`password`, `token`, ...) is masked though nobody marked it. A body the mask cannot read - not
-JSON, or a proto `Any` of an unknown type - is written as `<unparsed body, N bytes>`, and one
-`WARN` record `log payload not parsed` names where it was. The scenarios of
-`src/todo/log/masked/features/` other than `payload-in-python.feature` are copies of the shared ones
-every stack runs; they are changed at their source, not here.
+A secret field is marked in its type - `pin: Annotated[str, "log:mask"]`, `avatar: Annotated[bytes, "log:omit"]` - in a dataclass or a pydantic model; a field named like a secret (`password`, `token`, ...) is masked though nobody marked it. A body the mask cannot read - not JSON, or a proto `Any` of an unknown type - is written as `<unparsed body, N bytes>`, and one `WARN` record `log payload not parsed` names where it was. The scenarios of `src/todo/log/masked/features/` other than `payload-in-python.feature` are copies of the shared ones every stack runs; they are changed at their source, not here.
 
 ```bash
 make init    # once: a virtual environment with the package and its dev tools

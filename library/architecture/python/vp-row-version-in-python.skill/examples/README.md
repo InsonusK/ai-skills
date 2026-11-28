@@ -1,12 +1,6 @@
 # todo
 
-The base plateau in Python with the gRPC API, its HTTP form, and the PostgreSQL variation point
-attached: one proto contract (`docs/integration/api/todo/todo.proto`) served over gRPC on :9090
-and over HTTP on :8080, the lists of items kept in PostgreSQL behind one generic repository over
-SQLAlchemy and asyncpg, the schema in Alembic migrations. With the row version variation point
-attached: an item changes (it is completed), so its row declares its version, PostgreSQL's
-`xmin`, which the base repository compares on every write; every item the API answers carries
-its id and its version, and a change gives the version back. The application needs a database:
+The base plateau in Python with the gRPC API, its HTTP form, and the PostgreSQL variation point attached: one proto contract (`docs/integration/api/todo/todo.proto`) served over gRPC on :9090 and over HTTP on :8080, the lists of items kept in PostgreSQL behind one generic repository over SQLAlchemy and asyncpg, the schema in Alembic migrations. With the row version variation point attached: an item changes (it is completed), so its row declares its version, PostgreSQL's `xmin`, which the base repository compares on every write; every item the API answers carries its id and its version, and a change gives the version back. The application needs a database:
 
 | rpc | HTTP | Shows |
 |---|---|---|

@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in Python with the gRPC API, its HTTP form, and the PostgreSQL variation point
-attached: one proto contract (`docs/integration/api/todo/todo.proto`) served over gRPC on :9090
-and over HTTP on :8080, the lists of items kept in PostgreSQL behind one generic repository over
-SQLAlchemy and asyncpg, the schema in Alembic migrations. The application needs a database:
+The base plateau in Python with the gRPC API, its HTTP form, and the PostgreSQL variation point attached: one proto contract (`docs/integration/api/todo/todo.proto`) served over gRPC on :9090 and over HTTP on :8080, the lists of items kept in PostgreSQL behind one generic repository over SQLAlchemy and asyncpg, the schema in Alembic migrations. The application needs a database:
 
 | rpc | HTTP | Shows |
 |---|---|---|

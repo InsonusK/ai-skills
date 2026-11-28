@@ -9,8 +9,7 @@
 
 ## Completion on the entities base — 2026-11-14
 
-The owner confirmed integration of the entities chain and completion of row version.
-External id and subsequent VPs retain their own implementation stages.
+The owner confirmed integration of the entities chain and completion of row version. External id and subsequent VPs retain their own implementation stages.
 
 | Wave | Artifacts / classification | State |
 |---|---|---|
@@ -22,26 +21,14 @@ External id and subsequent VPs retain their own implementation stages.
 | R5 | Gherkin vocabulary, README and historical status entries, validation gate (modify/new) | audited; 1085 feature metadata checks and Go/Python baseline runtime/type checks pass; catalog sync and testing checks pass |
 | R6 | successor PR → arch-new-vp → develop → master; close superseded #292 | planned |
 
-Current dotnet row version is already delivered by #294 and is preserved;
-Go/Python keep their agreed HTTP entry points. Each wave runs the mechanical
-checks and the affected examples on PostgreSQL, receives a fresh-eyes audit and
-is committed separately. The existing INVARIANTS.md remains the row-version
-contract, with the dotnet entities form defined by dotnet-entities/INVARIANTS.md.
+Current dotnet row version is already delivered by #294 and is preserved; Go/Python keep their agreed HTTP entry points. Each wave runs the mechanical checks and the affected examples on PostgreSQL, receives a fresh-eyes audit and is committed separately. The existing INVARIANTS.md remains the row-version contract, with the dotnet entities form defined by dotnet-entities/INVARIANTS.md.
 
 ### Validation checkpoint — 2026-11-15
 
-- The owner approved separate shared HTTP/OpenAPI equality and native operation
-  pins. All nine consumers carry both checks, including CompleteItem in the new
-  Go/Python examples. The gate rejects a missing native pin.
+- The owner approved separate shared HTTP/OpenAPI equality and native operation pins. All nine consumers carry both checks, including CompleteItem in the new Go/Python examples. The gate rejects a missing native pin.
 - Full Go HTTP-proto/PostgreSQL/UoW/row-version suites and go vet pass.
-- Full Python HTTP-proto/PostgreSQL/UoW/row-version suites pass:
-  161/241/273/281 tests; mypy is clean in all four examples.
-- The dotnet HTTP-proto suite passes 160 tests. The four preserved CLI examples
-  pass 93/175/198/200 tests (666 total), without failures or skips.
-- Structural checks pass: 53 VP diagrams, 242 template pairs, 851 conformance
-  copies, 1094 feature metadata checks and nine native HTTP operation pins.
-- R3/R4 exercise successful completion, an independent raw UPDATE, and unusable
-  caller versions. Nonnumeric/negative/out-of-range values now reject the write
-  as concurrent change, matching dotnet, rather than returning a server error.
-- R5 is committed as c62e8fb2. R2/R3/R4 are validated, audited and committed;
-  integration is being completed. #292 remains open until #301 replaces it.
+- Full Python HTTP-proto/PostgreSQL/UoW/row-version suites pass: 161/241/273/281 tests; mypy is clean in all four examples.
+- The dotnet HTTP-proto suite passes 160 tests. The four preserved CLI examples pass 93/175/198/200 tests (666 total), without failures or skips.
+- Structural checks pass: 53 VP diagrams, 242 template pairs, 851 conformance copies, 1094 feature metadata checks and nine native HTTP operation pins.
+- R3/R4 exercise successful completion, an independent raw UPDATE, and unusable caller versions. Nonnumeric/negative/out-of-range values now reject the write as concurrent change, matching dotnet, rather than returning a server error.
+- R5 is committed as c62e8fb2. R2/R3/R4 are validated, audited and committed; integration is being completed. #292 remains open until #301 replaces it.

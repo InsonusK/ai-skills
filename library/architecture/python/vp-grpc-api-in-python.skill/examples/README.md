@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in Python with the gRPC variation point attached: the `PlanItems` command is
-served as `todo.v1.ItemsService/PlanItems`, with server reflection when switched on, and the
-server stops gracefully on SIGTERM. Health endpoints come from the health variation point
-(`vp-health-in-python`), not from gRPC.
+The base plateau in Python with the gRPC variation point attached: the `PlanItems` command is served as `todo.v1.ItemsService/PlanItems`, with server reflection when switched on, and the server stops gracefully on SIGTERM. Health endpoints come from the health variation point (`vp-health-in-python`), not from gRPC.
 
 ```bash
 make init       # once: a virtual environment with the package and its dev tools

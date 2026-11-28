@@ -1,10 +1,6 @@
 # todo
 
-The base plateau in dotnet with the gRPC API and its HTTP form attached: one proto contract
-(`docs/integration/api/todo/todo.proto`) served over gRPC on :9090 and over HTTP on :8080, the
-OpenAPI spec generated from the proto's `google.api.http` annotations by the same generator as the
-Go catalog (`make proto-gen`). The example keeps lists of items in memory, so it shows every case
-of the HTTP form:
+The base plateau in dotnet with the gRPC API and its HTTP form attached: one proto contract (`docs/integration/api/todo/todo.proto`) served over gRPC on :9090 and over HTTP on :8080, the OpenAPI spec generated from the proto's `google.api.http` annotations by the same generator as the Go catalog (`make proto-gen`). The example keeps lists of items in memory, so it shows every case of the HTTP form:
 
 | rpc | HTTP | Shows |
 |---|---|---|

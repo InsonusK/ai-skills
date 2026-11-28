@@ -2,14 +2,9 @@
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).
 
-This index discovers every active ADR in current spec/stack skill owners, plus
-the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay
-owned by their skills. Stack-specific choices remain stack-specific. An index
-entry means a recorded decision exists, not that an implementation was rerun.
+This index discovers every active ADR in current spec/stack skill owners, plus the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay owned by their skills. Stack-specific choices remain stack-specific. An index entry means a recorded decision exists, not that an implementation was rerun.
 
-Declared status is shown literally. `not declared` preserves older metadata; it
-is not a newly assigned accepted/rejected status. Superseded records are not
-active recommendations: reach their history through the replacing ADR.
+Declared status is shown literally. `not declared` preserves older metadata; it is not a newly assigned accepted/rejected status. Superseded records are not active recommendations: reach their history through the replacing ADR.
 
 ## Shared specifications
 

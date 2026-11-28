@@ -2,12 +2,7 @@
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).
 
-A VP records an architectural choice and its guarantees. Foundations describe
-mandatory composition structure. Planned keys are not fabricated implementation
-links. Applicability is declared separately from readiness: a planned language
-realization is still applicable. Spec and per-stack status are explicit reviewed
-records inherited from the catalog baseline; file existence only validates their
-references and never marks a new implementation complete automatically.
+A VP records an architectural choice and its guarantees. Foundations describe mandatory composition structure. Planned keys are not fabricated implementation links. Applicability is declared separately from readiness: a planned language realization is still applicable. Spec and per-stack status are explicit reviewed records inherited from the catalog baseline; file existence only validates their references and never marks a new implementation complete automatically.
 
 ## Status
 

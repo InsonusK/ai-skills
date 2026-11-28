@@ -1,8 +1,6 @@
 # Todo
 
-The HTTP example of the base plateau in dotnet (`vp-http-api-in-dotnet`) with a sample
-**access** variation point attached through the extension points of
-`base-plateau-extension-in-dotnet`:
+The HTTP example of the base plateau in dotnet (`vp-http-api-in-dotnet`) with a sample **access** variation point attached through the extension points of `base-plateau-extension-in-dotnet`:
 
 | Middleware | Kind | Where |
 |---|---|---|
@@ -10,9 +8,7 @@ The HTTP example of the base plateau in dotnet (`vp-http-api-in-dotnet`) with a 
 | `AccessMiddleware<,>` | command middleware, by the command's mark `IRestricted` | `src/Middleware/Access` |
 | `BatchLimitMiddleware<,>` | command middleware, by a value of the command (`IBatch`) | `src/Middleware/BatchLimit` |
 
-The marks live in `src/Shared/Access`; `PlanItemsCommand` carries both
-(`src/Modules/Todo/Todo.Commands/PlanItemsCommand.cs`); `Program.cs` lists the middleware.
-Nothing else of the HTTP example changed but the project of the marked command (`attach.allow`).
+The marks live in `src/Shared/Access`; `PlanItemsCommand` carries both (`src/Modules/Todo/Todo.Commands/PlanItemsCommand.cs`); `Program.cs` lists the middleware. Nothing else of the HTTP example changed but the project of the marked command (`attach.allow`).
 
 ```bash
 make init    # once: the packages of every project

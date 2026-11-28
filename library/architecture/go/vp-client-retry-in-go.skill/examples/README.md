@@ -1,11 +1,6 @@
 # todo
 
-The base plateau in Go with the HTTP client and the client retry variation points attached: the startup command
-`PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of
-`docs/integration/client/todo/openapi.json`) through the service `RemotePlanner` and the client
-`internal/client/todoapi`, built on the fixed client code `internal/client/core/httpclient`; the client middleware
-`internal/client/middleware/retry` sends a call of a retryable operation again while the API does
-not answer.
+The base plateau in Go with the HTTP client and the client retry variation points attached: the startup command `PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of `docs/integration/client/todo/openapi.json`) through the service `RemotePlanner` and the client `internal/client/todoapi`, built on the fixed client code `internal/client/core/httpclient`; the client middleware `internal/client/middleware/retry` sends a call of a retryable operation again while the API does not answer.
 
 ```bash
 make run                                              # against the todo API's emulator (TODO_API_HOST=mock)

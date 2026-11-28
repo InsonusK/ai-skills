@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in dotnet with the gRPC API variation point attached: the PlanItems command is
-served as `todo.v1.ItemsService/PlanItems` on port 9090, with server reflection when
-`GRPC_REFLECTION_ENABLED=true`. Health endpoints come from the health variation point
-(`vp-health-in-dotnet`) on a port of their own.
+The base plateau in dotnet with the gRPC API variation point attached: the PlanItems command is served as `todo.v1.ItemsService/PlanItems` on port 9090, with server reflection when `GRPC_REFLECTION_ENABLED=true`. Health endpoints come from the health variation point (`vp-health-in-dotnet`) on a port of their own.
 
 ```bash
 grpcurl -plaintext -d '{"titles":["buy milk","walk the dog"]}' localhost:9090 todo.v1.ItemsService/PlanItems

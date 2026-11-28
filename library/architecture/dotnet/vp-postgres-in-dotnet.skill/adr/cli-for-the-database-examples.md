@@ -11,9 +11,7 @@ tags:
 ---
 
 # Problem
-The database examples need a way to call their sample commands. Maintaining
-proto, swagger, both servers and their contract scenarios distracts from the
-persistence behavior; adding CompleteItem required a scoped contract override.
+The database examples need a way to call their sample commands. Maintaining proto, swagger, both servers and their contract scenarios distracts from the persistence behavior; adding CompleteItem required a scoped contract override.
 
 # Selected variant
 [[#CLI for the dotnet database chain]]
@@ -26,10 +24,7 @@ Chosen by the owner on 2026-11-12.
 **Selected.**
 
 ### Description
-PostgreSQL attaches to `vp-cli-api-in-dotnet`. Its lists resource translates
-flags to AddItem and ListItems. The unit of work example copies this base;
-the row version example adds CompleteItem as another CLI action. Shared
-persistence scenarios describe calls without naming an entry point.
+PostgreSQL attaches to `vp-cli-api-in-dotnet`. Its lists resource translates flags to AddItem and ListItems. The unit of work example copies this base; the row version example adds CompleteItem as another CLI action. Shared persistence scenarios describe calls without naming an entry point.
 
 ### Benefits
 - Every sample call runs locally with no server or generated API contract.
@@ -38,14 +33,12 @@ persistence scenarios describe calls without naming an entry point.
 
 ### Costs
 - The dotnet examples use a different entry point from Go and Python.
-- The CLI adds a dependency to the example chain, although the persistence
-  mechanism itself works with any entry point.
+- The CLI adds a dependency to the example chain, although the persistence mechanism itself works with any entry point.
 
 ## Keep the HTTP and gRPC examples
 
 ### Description
-Keep the proto example as the base, extend its contract for each database
-sample, and scope contract assertions where the sample differs.
+Keep the proto example as the base, extend its contract for each database sample, and scope contract assertions where the sample differs.
 
 ### Benefits
 - All stacks demonstrate persistence over the same API.

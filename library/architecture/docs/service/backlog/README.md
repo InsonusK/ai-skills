@@ -1,10 +1,6 @@
 # Service backlog
 
-This is the task index and recommended execution order for the current Service
-catalog. Order is a work plan, not the feature-dependency graph. A Deferred or
-Needs decision item does not block independent Ready work below it; start only
-when its condition is satisfied. Each card records origin, scope, prerequisites,
-expected result, validation and unresolved decisions.
+This is the task index and recommended execution order for the current Service catalog. Order is a work plan, not the feature-dependency graph. A Deferred or Needs decision item does not block independent Ready work below it; start only when its condition is satisfied. Each card records origin, scope, prerequisites, expected result, validation and unresolved decisions.
 
 ## Queue
 
@@ -32,6 +28,7 @@ expected result, validation and unresolved decisions.
 | [Create the four architecture authoring skills](authoring-skills.md) | Completed | high | Four procedures delivered and validated in stage 4; owner review pending |
 | [Organize kind-specific architecture documentation](catalog-documentation.md) | Completed | medium | Owner merged PR #319; maps and queue shape accepted |
 | [Qualify .NET service namespaces](dotnet-namespaces.md) | Completed | medium | Read the card outcome and owning ADR |
+| [Remove artificial Markdown prose wrapping](markdown-line-breaks.md) | Completed | low | Read the card outcome and mechanical invariant check |
 
 ## Effort
 
@@ -43,11 +40,7 @@ expected result, validation and unresolved decisions.
 
 ## Taking a task
 
-Ready means the requirements permit work. Needs decision permits investigation,
-with the named architectural fork resolved before dependent implementation.
-Deferred names its trigger. Completed preserves the accepted outcome. Check
-actual source and consumer references before changing any delivery; examples,
-templates, conformance manifests and layout ownership travel together.
+Ready means the requirements permit work. Needs decision permits investigation, with the named architectural fork resolved before dependent implementation. Deferred names its trigger. Completed preserves the accepted outcome. Check actual source and consumer references before changing any delivery; examples, templates, conformance manifests and layout ownership travel together.
 
 ```sh
 python3 test/check-architecture-backlog.py
@@ -55,7 +48,4 @@ python3 library/architecture/agent/design-rethink/check.py
 bash test/test.sh
 ```
 
-Run affected executable examples when source/templates change. Update the card
-and queue together, retain evidence and unresolved work, and ask the owner to
-review/merge the PR. Do not merge automatically. No implementation is retired
-merely because its replacement is listed as planned.
+Run affected executable examples when source/templates change. Update the card and queue together, retain evidence and unresolved work, and ask the owner to review/merge the PR. Do not merge automatically. No implementation is retired merely because its replacement is listed as planned.

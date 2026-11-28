@@ -1,11 +1,8 @@
 # todo
 
-The base plateau in dotnet with the CLI API variation point attached: the process runs one
-command per call as `todo {resource} {action} [flags]`, prints the result as one JSON line
-(`--output text` for a person), writes errors on stderr, and exits by the error kind.
+The base plateau in dotnet with the CLI API variation point attached: the process runs one command per call as `todo {resource} {action} [flags]`, prints the result as one JSON line (`--output text` for a person), writes errors on stderr, and exits by the error kind.
 
-The CLI uses System.CommandLine 2.0.14 for parsing; its copied adapter keeps the
-application's JSON/text output, error kinds, logs and exit codes.
+The CLI uses System.CommandLine 2.0.14 for parsing; its copied adapter keeps the application's JSON/text output, error kinds, logs and exit codes.
 
 ```bash
 make init    # once: the packages

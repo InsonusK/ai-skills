@@ -1,14 +1,8 @@
 # todo
 
-The base plateau with the CLI and PostgreSQL variation points: EF Core maps
-entities in their modules, and handlers use Ardalis repositories. Every action
-runs in a new process; a list outlives it. The row version variation point adds
-`lists complete`: a persistent item carries its id and opaque version in every
-answer. Give both back when completing it; a stale version exits 2 as a
-concurrent change, without overwriting the newer row.
+The base plateau with the CLI and PostgreSQL variation points: EF Core maps entities in their modules, and handlers use Ardalis repositories. Every action runs in a new process; a list outlives it. The row version variation point adds `lists complete`: a persistent item carries its id and opaque version in every answer. Give both back when completing it; a stale version exits 2 as a concurrent change, without overwriting the newer row.
 
-The CLI uses System.CommandLine 2.0.14 for parsing; its copied adapter keeps the
-application's JSON/text output, error kinds, logs and exit codes.
+The CLI uses System.CommandLine 2.0.14 for parsing; its copied adapter keeps the application's JSON/text output, error kinds, logs and exit codes.
 
 ```bash
 export DATABASE_DSN='Host=localhost;Database=todo;Username=todo;Password=todo'
@@ -23,9 +17,7 @@ make migration NAME=AddItemDueDate
 TEST_DATABASE_DSN='Host=localhost;Username=postgres' make test
 ```
 
-`--output text` prints a checklist; the default output is one JSON line. A
-successful action exits 0, a rejected request exits 2, and an unavailable
-database exits 1. Errors go to stderr, with no result on stdout.
+`--output text` prints a checklist; the default output is one JSON line. A successful action exits 0, a rejected request exits 2, and an unavailable database exits 1. Errors go to stderr, with no result on stdout.
 
 | Setting | Default | Meaning |
 |---|---|---|

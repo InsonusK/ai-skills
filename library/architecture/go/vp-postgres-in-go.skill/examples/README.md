@@ -1,8 +1,6 @@
 # todo
 
-The gRPC API and its HTTP form with the PostgreSQL variation point attached: the lists of
-items live in PostgreSQL, behind one generic repository over GORM, the schema in goose
-migrations embedded in the binary. Every rpc of the proto contract is served as before:
+The gRPC API and its HTTP form with the PostgreSQL variation point attached: the lists of items live in PostgreSQL, behind one generic repository over GORM, the schema in goose migrations embedded in the binary. Every rpc of the proto contract is served as before:
 
 | rpc | HTTP | Shows |
 |---|---|---|
