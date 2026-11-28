@@ -11,7 +11,7 @@ expected result, validation and unresolved decisions.
 | Order | Task | Status | effort | Start condition |
 |---|---|---|---|---|
 | 1 | [Remove artificial Markdown prose wrapping](markdown-line-breaks.md) | Ready | low | Follow-up cleanup; current prose is not reformatted in PR #319 |
-| 2 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Deferred | high | After the new documentation/authoring organization; inventory may begin earlier |
+| 2 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Needs decision | high | Audit prepared; resolve compatibility/ownership before migrations |
 | 3 | [Normalize accepted ADR status after the architecture transition](normalize-adr-status.md) | Deferred | low | After legacy migration finishes and only confirmed accepted ADRs remain active |
 | 4 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Ready | medium | Read the card; can start independently |
 | 5 | [Probe readiness on the published health port](deployment-health-port.md) | Ready | medium | Read the card; can start independently |
@@ -29,7 +29,7 @@ expected result, validation and unresolved decisions.
 
 | Task | Status | effort | Outcome |
 |---|---|---|---|
-| [Create the four architecture authoring skills](authoring-skills.md) | Completed | high | Four procedures delivered and validated in stage 4; owner review pending |
+| [Create the four architecture authoring skills](authoring-skills.md) | Completed | high | Owner merged PR #323; four procedures accepted |
 | [Organize kind-specific architecture documentation](catalog-documentation.md) | Completed | medium | Owner merged PR #319; maps and queue shape accepted |
 | [Qualify .NET service namespaces](dotnet-namespaces.md) | Completed | medium | Read the card outcome and owning ADR |
 

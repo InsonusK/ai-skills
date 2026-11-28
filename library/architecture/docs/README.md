@@ -19,3 +19,5 @@ are created. Current executable specs/stack skills keep their existing paths.
 Before admitting a second kind, the planned layout transition moves Service to
 `implementation/service/{spec,stack}` and updates registry links and consumers;
 see [the task card](service/backlog/second-kind-layout.md).
+
+[Legacy architecture audit](legacy-architecture.md) inventories older published families and transition blockers without declaring additional kinds.

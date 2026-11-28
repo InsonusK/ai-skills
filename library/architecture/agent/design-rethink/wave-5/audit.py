@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Inventory legacy architecture assets and tracked consumers; never move or delete them."""
+from pathlib import Path
+from collections import Counter, defaultdict
+from urllib.parse import unquote, urlsplit
+import argparse
+import hashlib
+import json
+import posixpath
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[5]
+HERE = Path(__file__).resolve().parent
+EXCLUDE = HERE.relative_to(ROOT).as_posix() + '/'
+SUMMARY = ROOT / 'library/architecture/docs/legacy-architecture.md'
+ROLES = {'retained-reference', 'procedure-to-migrate', 'implementation-to-replace', 'history-to-preserve'}
+
+
+def tracked():
+    return subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')[:-1]
+
+
+def legacy_root(path):
+    parts = Path(path).parts
+    return '/'.join(parts[:3]) if len(parts) > 3 and parts[0] == 'library' and parts[2] == 'architecture' else None
+
+
+def candidate(name):
+    matches = set()
+    for base in ('library/architecture', 'library/develop'):
+        matches.update((ROOT/base).glob(f'*/{name}.skill/{name}.skill.md'))
+        for stack_root in (ROOT/base).iterdir():
+            if stack_root.is_dir():
+                extension = stack_root/f'{name}-in-{stack_root.name}.skill'/f'{name}-in-{stack_root.name}.skill.md'
+                if extension.is_file():
+                    matches.add(extension)
+    return [p.relative_to(ROOT).as_posix() for p in sorted(matches)]
+
+
+def classify(path, name=None):
+    """A disposition is a review proposal, never proof of behavioral equivalence."""
+    root = legacy_root(path)
+    stack = root.split('/')[1]
+    if '/agent/' in path or '/adr/superseded/' in path:
+        return dict(classification='history-to-preserve', action='preserve-with-owner',
+                    destination_proposal='Keep owned audit/tooling/history assets with the surviving bundle.',
+                    reason='Execution evidence or explicitly archived decision; incoming tooling consumers still block removal.',
+                    replacement_candidates=[], gaps=['Preserve provenance and any active tooling use.'])
+    if stack in ('angular', 'ansible'):
+        return dict(classification='retained-reference', action='retain-active-contract',
+                    destination_proposal='Unchanged until family/contract ownership is decided; no Service destination assumed.',
+                    reason='Current service-only catalog has no equivalent Angular family or Ansible role contract.',
+                    replacement_candidates=[], gaps=['Family boundary and destination not admitted.', 'No equivalent delivered realization.', 'Published-path compatibility policy unresolved.'])
+    if stack == 'common-workflow':
+        if '/design/' in path:
+            if '/feature-map-create.skill/templates/web-service-common-features/' in path:
+                return dict(classification='retained-reference', action='retain-reviewed-feature-reference',
+                            destination_proposal='Preserve this reference bundle with its owning feature-map procedure during any relocation.',
+                            reason='The reviewed Service feature model and catalog generator consume this canonical reference.',
+                            replacement_candidates=[], gaps=['Relocate only with owner, references and semantic preservation checks.'])
+            return dict(classification='procedure-to-migrate', action='propose-authoring-relocation',
+                        destination_proposal='library/architecture/authoring/; preserve existing names and owned assets pending path-compatibility decision.',
+                        reason='Reusable solution/plateau authoring or VP diagram guidance still has live consumers; new kind/map/VP procedures do not replace the whole pipeline.',
+                        replacement_candidates=[], gaps=['Resolve published subpath compatibility and repair consumers.', 'Preserve old pipeline semantics and reviewed reference assets.', 'For vp-diagrams, reconcile text-tree rule with current mermaid-diagram treeView contract before relocation.'])
+        if '/workflow-consistency-design.skill/' in path:
+            return dict(classification='procedure-to-migrate', action='propose-foundational-contract-relocation',
+                        destination_proposal='Ownership decision needed between architecture/authoring and develop/core; preserve name and guarantees.',
+                        reason='Cross-store consistency design remains required by current command and unit-of-work contracts.',
+                        replacement_candidates=[], gaps=['Choose normative owner without duplicating the contract.', 'Repair existing current/legacy consumers and published selections.'])
+        if '/solution-integration-client-layering.skill/' in path:
+            return dict(classification='implementation-to-replace', action='adapt-consumers-before-retirement',
+                        destination_proposal='Use api-client and the matching stack VP only after consumer adaptation; preserve owning decision history.',
+                        reason='Legacy Integration/Client naming assigns responsibilities differently from current Client/Service.',
+                        replacement_candidates=candidate('api-client'), gaps=['Not a literal rename: adapt callers, model mapping and ownership.', 'Coordinate legacy-client-skills and develop-guidance-migration cards.', 'No consumer equivalence evidence recorded.'])
+        return dict(classification='retained-reference', action='retain-external-taskbox-contract',
+                    destination_proposal='Keep external TaskBox pointer/guarantees until the planned catalog TaskBox has an owned delivery.',
+                    reason='Current TaskBox is planned; a pointer to another implementation is not superseded by a planned row.',
+                    replacement_candidates=[], gaps=['TaskBox spec/realizations remain planned.', 'Preserve external contract and reference provenance.'])
+    if stack not in ('go', 'dotnet', 'python'):
+        raise ValueError('No reviewed disposition policy for legacy root: '+root)
+    candidates = []
+    if name:
+        mappings = {
+            'solution-go-repository-structure': ['base-plateau'],
+            'solution-sln-structure': ['base-plateau'],
+            'solution-go-app-logging': ['vp-logging'], 'solution-app-logging': ['vp-logging'],
+            'solution-go-http-api': ['vp-http-api'], 'solution-http-api-publication': ['vp-http-api'],
+            'solution-grpc-api': ['vp-grpc-api'], 'solution-grpc-integration': ['vp-grpc-api'],
+            'solution-external-integration': ['vp-grpc-client'], 'solution-grpc-client': ['vp-grpc-client'],
+            'solution-http-api-client': ['vp-http-client'],
+            'solution-persistent-db': ['vp-postgres'],
+            'solution-unit-of-work': ['vp-unit-of-work'],
+            'solution-entity-concurrency-change': ['vp-row-version'],
+            'solution-external-created-entity': ['vp-external-id'],
+            'solution-default-cli': ['vp-cli-api'],
+            'solution-cli-packaging': ['base-plateau', 'vp-cli-api'],
+        }
+        for target in mappings.get(name, []):
+            for file in candidate(target):
+                if '/spec/' in file or f'/{stack}/' in file:
+                    candidates.append(file)
+    return dict(classification='implementation-to-replace', action='compare-guarantees-before-replacement',
+                destination_proposal='Current Service delivery only after an explicit guarantee/consumer migration; otherwise retain the active legacy bundle.',
+                reason='Overlapping backend/CLI behavior does not prove equivalence of architecture, packaging or delivery guarantees.',
+                replacement_candidates=candidates,
+                gaps=['No per-consumer compatibility/conformance proof recorded.', 'Planned/missing capabilities and deliberate architecture changes must be resolved.', 'External published-path compatibility is unknown.'])
+
+
+def source_role(path):
+    if path.startswith('.validation/') or '/adr/superseded/' in path or '/agent/' in path:
+        return 'history-or-audit-tooling'
+    if path.endswith(('ai-skills.yaml', 'ai-skills.yml')):
+        return 'sync-selection'
+    if '/adr/' in path:
+        return 'active-decision'
+    if path.endswith('.skill.md'):
+        return 'skill-contract'
+    if '/examples/' in path or '/templates/' in path:
+        return 'example-or-template'
+    return 'source-or-documentation'
+
+
+def build():
+    paths = tracked()
+    legacy = sorted(p for p in paths if legacy_root(p))
+    roots = sorted({legacy_root(p) for p in legacy})
+    mains = [p for p in legacy if p.endswith('.skill.md')]
+    directory_owners = sorted((str(Path(p).parent) + '/', p) for p in mains if Path(p).parent.name.endswith('.skill'))
+    directory_owners.sort(key=lambda x: len(x[0]), reverse=True)
+    owned = {}
+    units = {}
+    for path in legacy:
+        if path in mains:
+            owner = path
+        else:
+            owner = next((main for prefix, main in directory_owners if path.startswith(prefix)), None)
+            if owner is None:
+                owner = 'bundle:' + str(Path(path).parent)
+        owned[path] = owner
+        if owner not in units:
+            source = path if owner.startswith('bundle:') else owner
+            name = None if owner.startswith('bundle:') else Path(owner).name.removesuffix('.skill.md')
+            units[owner] = dict(id=owner, root=legacy_root(path), kind='support-bundle' if name is None else 'skill',
+                                **classify(source, name), retirement_ready=False)
+    files = []
+    for path in legacy:
+        files.append(dict(path=path, owner=owned[path], sha256=hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),
+                          classification=classify(path).get('classification') if '/agent/' in path or '/adr/superseded/' in path or '/feature-map-create.skill/templates/web-service-common-features/' in path else units[owned[path]]['classification']))
+    known = set(paths)
+    names = defaultdict(list)
+    for main in mains:
+        aliases = {Path(main).name.removesuffix('.skill.md')}
+        header = (ROOT/main).read_text().split('---',2)
+        match = re.search(r'^name:\s*(.+)$', header[1] if len(header)>2 else '', re.M)
+        if match:
+            aliases.add(match.group(1).strip().strip("\"'"))
+        for alias in aliases:
+            names[alias].append(main)
+    name_prefixes = sorted({n.split('-', 1)[0] for n in names})
+    name_pattern = re.compile(r'(?<![\w-])(?:' + '|'.join(re.escape(n) for n in name_prefixes) + r')-[A-Za-z0-9-]+')
+    incoming = set()
+    root_pattern = '|'.join(re.escape(r) for r in roots)
+    raw_pattern = re.compile(r'(?:' + root_pattern + r')(?:/[^\s\x00\x22\x27<>`|\]\[()]+)?')
+
+    def reference(source, line, ref, kind):
+        ref = ref.strip().strip('<>')
+        if not ref or ref.startswith('#'):
+            return
+        try:
+            url = urlsplit(ref)
+        except ValueError:
+            return
+        if url.scheme or url.netloc:
+            return
+        raw = unquote(url.path)
+        target = posixpath.normpath(raw if raw.startswith('library/') else posixpath.join(posixpath.dirname(source), raw))
+        options = [target, target+'.md', target+'.skill.md']
+        target = next((p for p in options if p in known), target)
+        matched = target in owned or any(p.startswith(target.rstrip('/') + '/') for p in legacy)
+        if not matched:
+            return
+        incoming.add((target, source, line, kind, source_role(source)))
+
+    for source in paths:
+        if source.startswith((EXCLUDE, '.agents/', '.claude/', '.ai-worktree/')) or source == SUMMARY.relative_to(ROOT).as_posix():
+            continue
+        data = (ROOT/source).read_bytes()
+        if b'\0' in data:
+            continue
+        for number, line in enumerate(data.decode('utf-8', errors='replace').splitlines(), 1):
+            for ref in re.findall(r'\[\[([^\]|]+)(?:\|[^\]]*)?\]\]', line):
+                reference(source, number, ref.split('#', 1)[0], 'wiki-link')
+            for ref in re.findall(r'(?<!!)\[[^\]\n]*\]\(([^)]+)\)', line):
+                reference(source, number, ref.split(' "', 1)[0], 'markdown-link')
+            for ref in re.findall(r'@import\s+[\x22\x27]([^\x22\x27]+)', line):
+                reference(source, number, ref, 'import')
+            for match in raw_pattern.finditer(line):
+                raw = match.group().rstrip('.,:;')
+                reference(source, number, raw, 'path-selection' if source_role(source)=='sync-selection' else 'path-mention')
+            # Directory source selections also load descendants even without an architecture literal.
+            if source_role(source)=='sync-selection':
+                match = re.match(r'\s*-\s+(library/[\w/-]+)\s*$', line)
+                if match:
+                    selection = match.group(1).rstrip('/')
+                    for root in roots:
+                        if root == selection or root.startswith(selection+'/'):
+                            incoming.add((root, source, number, 'source-selection', source_role(source)))
+            for match in name_pattern.finditer(line):
+                for target in names.get(match.group(), []):
+                    if owned.get(source) == owned.get(target):
+                        continue
+                    incoming.add((target, source, number, 'name-mention', source_role(source)))
+    edges = defaultdict(set)
+    for t,s,n,k,r in incoming:
+        edges[(t,s,n,r)].add(k)
+    references = [dict(target=t, source=s, line=n, relations=sorted(kinds), source_role=r) for (t,s,n,r),kinds in sorted(edges.items())]
+    counts = Counter(f['owner'] for f in files)
+    target_owners = {}
+    for target in {r['target'] for r in references}:
+        target_owners[target] = {owned[target]} if target in owned else {owner for path,owner in owned.items() if path.startswith(target.rstrip('/')+'/')}
+    unit_refs = defaultdict(list)
+    for ref in references:
+        for owner in target_owners[ref['target']]:
+            unit_refs[owner].append(ref)
+    for unit in units.values():
+        unit['owned_file_count'] = counts[unit['id']]
+        applicable = unit_refs[unit['id']]
+        unit['incoming_reference_count'] = len(applicable)
+        unit['consumers'] = sorted({r['source'] for r in applicable if owned.get(r['source']) != unit['id']})
+    return dict(scope='Tracked local assets/consumers only; remote master content and external selections are unknown, not presumed absent.',
+                classifications=sorted(ROLES), roots=roots, units=sorted(units.values(), key=lambda x:x['id']), files=files, references=references)
+
+
+def validate(model):
+    expected = {p for p in tracked() if legacy_root(p)}
+    actual = [f['path'] for f in model['files']]
+    if set(actual) != expected or len(actual) != len(set(actual)):
+        raise ValueError('Legacy asset coverage mismatch or duplicate ownership')
+    units = {u['id']:u for u in model['units']}
+    for file in model['files']:
+        if file['owner'] not in units or file['classification'] not in ROLES:
+            raise ValueError(f'Unowned/unclassified asset: {file["path"]}')
+    for unit in units.values():
+        if unit['retirement_ready'] or not unit['reason'] or not unit['gaps']:
+            raise ValueError('No equivalence/consumer migration has been proved in this audit')
+        for candidate_path in unit['replacement_candidates']:
+            if not (ROOT/candidate_path).is_file():
+                raise ValueError(f'Invented replacement candidate: {candidate_path}')
+    for reference in model['references']:
+        if not (ROOT/reference['source']).is_file():
+            raise ValueError(f'Missing consumer: {reference}')
+    return model
+
+
+def serialize(model):
+    # Intern repeated paths/roles so a full audit does not duplicate megabytes of names.
+    all_paths = {f['path'] for f in model['files']}
+    for u in model['units']:
+        all_paths.add(u['id'])
+        all_paths.update(u['consumers'])
+        all_paths.update(u['replacement_candidates'])
+    for r in model['references']:
+        all_paths.update((r['source'],r['target']))
+    paths = sorted(all_paths)
+    path_ids = {p:i for i,p in enumerate(paths)}
+    unit_ids = {u['id']:i for i,u in enumerate(model['units'])}
+    kinds = sorted({k for r in model['references'] for k in r['relations']})
+    roles = sorted({r['source_role'] for r in model['references']})
+    classes = model['classifications']
+    units = []
+    for original in model['units']:
+        u = dict(original)
+        u['id'] = path_ids[u['id']]
+        u['consumers'] = [path_ids[p] for p in u['consumers']]
+        u['replacement_candidates'] = [path_ids[p] for p in u['replacement_candidates']]
+        units.append(u)
+    compact = dict(schema='legacy-audit-v1', scope=model['scope'],
+                   row_columns=dict(files=['path id','unit index','sha256','classification index'],
+                                    references=['target path id','source path id','line','relation indexes','source-role index']),
+                   paths=paths, classifications=classes, reference_kinds=kinds, source_roles=roles,
+                   roots=model['roots'], units=units,
+                   files=[[path_ids[f['path']],unit_ids[f['owner']],f['sha256'],classes.index(f['classification'])] for f in model['files']],
+                   references=[[path_ids[r['target']],path_ids[r['source']],r['line'],[kinds.index(k) for k in r['relations']],roles.index(r['source_role'])] for r in model['references']])
+    return '{\n' + ',\n'.join('  '+json.dumps(k)+': '+('[\n'+',\n'.join('    '+json.dumps(row,ensure_ascii=False,sort_keys=True) for row in v)+'\n  ]' if isinstance(v,list) else json.dumps(v,ensure_ascii=False)) for k,v in compact.items()) + '\n}\n'
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--write',action='store_true')
+    parser.add_argument('--consumers', metavar='LEGACY_PATH', help='Print resolved references to a legacy file or directory')
+    parser.add_argument('--unit', metavar='SKILL_PATH', help='Print one expanded ownership/disposition record')
+    args=parser.parse_args()
+    model=validate(build())
+    if args.consumers:
+        prefix = args.consumers.rstrip('/')
+        print(json.dumps([r for r in model['references'] if r['target']==prefix or r['target'].startswith(prefix+'/') or prefix.startswith(r['target']+'/')],indent=2))
+        return
+    if args.unit:
+        found = [u for u in model['units'] if u['id']==args.unit]
+        if not found: raise SystemExit('Unknown unit: '+args.unit)
+        print(json.dumps(found[0],indent=2))
+        return
+    snapshot=HERE/'inventory.json'
+    content=serialize(model)
+    if args.write:
+        snapshot.write_text(content)
+    elif not snapshot.is_file() or snapshot.read_text()!=content:
+        raise SystemExit('Legacy inventory stale: run wave-5/audit.py --write')
+    print(f'Legacy audit OK: {len(model["roots"])} roots, {len(model["files"])} assets, {sum(u["kind"]=="skill" for u in model["units"])} skills, {len(model["references"])} tracked references; no removal eligible.')
+
+
+if __name__=='__main__':
+    main()
