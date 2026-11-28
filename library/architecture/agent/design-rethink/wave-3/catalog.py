@@ -121,6 +121,7 @@ def adr_owners():
         owners.append((ROOT / f'library/develop/core/{name}.skill/{name}.skill.md', 'Shared layer/client contracts'))
     owners.append((ROOT / 'library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md', '.NET layer contract'))
     owners.append((ROOT / 'library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md', 'Feature-model authoring'))
+    owners.extend((path, 'Architecture authoring contracts') for path in sorted((ARCH/'authoring').glob('*/*.skill.md')))
     return owners
 
 

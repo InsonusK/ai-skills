@@ -33,6 +33,8 @@ priority, context and readiness. They are not the same graph.
 
 ## Maintenance
 
+Apply [architecture-documentation](../../authoring/architecture-documentation.skill/architecture-documentation.skill.md) as the reusable catalog documentation contract; paths, source format and validation commands below are this catalog's local binding.
+
 [catalog.json](catalog.json) records capabilities, feature relations, VP links,
 explicit readiness/applicability and evidence. Spec and stack files own their
 normative implementation contracts. A file appearing on disk never marks a VP

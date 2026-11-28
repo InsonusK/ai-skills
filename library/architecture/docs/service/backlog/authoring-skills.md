@@ -11,6 +11,7 @@ Origin: the owner requested reusable procedures to create feature-map, VP-map an
 ## Sources and scope
 
 - [Procedure scope](../../../authoring/README.md)
+- [Shared documentation contract](../../../authoring/architecture-documentation.skill/architecture-documentation.skill.md)
 - [Documentation task](catalog-documentation.md)
 - [Skill standard](../../../../design/skill-design.skill/skill-design.skill.md)
 
@@ -20,7 +21,7 @@ Start once the owner reviews the documentation shape in PR #319. Names are archi
 
 ## Expected result
 
-Create exportable skills under authoring/ with clear triggers, inputs, owned outputs and checks. Cover existing/planned features, typed groups/dependencies, bidirectional VP mapping, applicable languages, evidence-based readiness, task provenance/order and the backlog effort vocabulary (low/medium/high), layouts and update propagation. Keep application examples illustrative. Include the temporary second-kind transition in architecture-kind-create and its removal after successful migration.
+Create exportable skills under authoring/ with clear triggers, inputs, owned outputs and checks, applying architecture-documentation as the shared output contract instead of duplicating its rules. Cover existing/planned features, typed groups/dependencies, bidirectional VP mapping, applicable languages, evidence-based readiness, task provenance/order and the backlog effort vocabulary (low/medium/high), layouts and update propagation. Keep application examples illustrative. Include the temporary second-kind transition in architecture-kind-create and its removal after successful migration.
 
 ## Validation
 

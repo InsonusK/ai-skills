@@ -5,6 +5,10 @@ and reusable variation points. It is separate from [catalog state](../docs/READM
 and from the specs/stack skills that build an application. The directory name is
 `authoring`, as agreed, to avoid confusion with UI design.
 
+## Shared documentation contract
+
+[architecture-documentation](architecture-documentation.skill/architecture-documentation.skill.md) defines the reusable requirements for kind discovery, the two maps, readiness, backlog context/order/effort and consistency checks. Its ADR owns the shared approach; repository layout guidance only binds the contract to local paths. The four creation procedures below apply this contract rather than independently restating it.
+
 ## Procedure contracts
 
 The following four skills are planned; this page defines their agreed scope.

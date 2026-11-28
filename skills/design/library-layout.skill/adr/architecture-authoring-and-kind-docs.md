@@ -1,8 +1,8 @@
 ---
 name: architecture-authoring-and-kind-docs
-description: Separate architecture authoring procedures, kind documentation and VP deliveries
-problem: A single flat documentation/skill catalog mixes procedures, product capabilities, implementation status and stack realizations.
-decision: Use architecture/authoring for procedures and docs/kind for readable catalogs; retain Service implementation roots until a second kind is admitted.
+description: Bind the shared architecture documentation contract to this repository's catalog layout
+problem: This repository needs concrete locations for reusable authoring skills, kind documentation and VP deliveries without making those locations part of the shared documentation contract.
+decision: Use library/architecture as this repository's catalog root, keeping reusable authoring in authoring and kind documentation in docs/kind while retaining the current single-kind implementation roots.
 status: accepted
 tags:
   - stack
@@ -11,55 +11,48 @@ tags:
 ---
 
 # Problem
-The owner needs quick kind discovery, feature/VP maps with language readiness,
-and an ordered contextual backlog, separately from procedures and VP contracts.
+The shared architecture-documentation contract applies both here and in other repositories. This repository still needs its own binding to published library paths and local tooling. The earlier version of this ADR mixed that binding with the shared documentation semantics; those semantics now have their owning ADR in architecture-documentation, while this accepted record retains the local placement decision.
 
 # Selected variant
-[[#Authoring procedures and per-kind documentation]]
+[[#Bind the shared contract under library architecture]]
 
 # Searched variants
 
-## Authoring procedures and per-kind documentation
+## Bind the shared contract under library architecture
 
 **Selected.**
 
 ### Description
-Use authoring/ for four architecture-prefixed kind/map/VP creation procedures.
-Use docs/{kind}/ for readable maps, task queue/cards and supporting layouts. Only
-Service is declared. Keep spec/ and {stack}/ flat until the second-kind admission
-moves Service to implementation/service/{spec,stack}. Remove the temporary
-migration condition from architecture-kind-create once that transition succeeds.
-The owner explicitly chose authoring rather than design to avoid UI-design ambiguity.
-
-Kind/feature-map/VP-map/VP creation procedures are reusable library capabilities even when applied to this repository's catalog. Keep them under library/architecture/authoring and parameterize catalog-specific inputs; skills/ contains only repository-specific placement/configuration extensions, not the authoring procedures themselves.
+Use library/architecture as this repository's catalog root. Publish architecture-documentation and the reusable kind/map/VP creation procedures under authoring; keep kind documentation under docs/{kind}. Only Service is currently declared, with VP specs in spec and stack realizations in {stack}. Its future second-kind relocation remains a repository migration task rather than a requirement of the shared documentation contract. Reusable procedures stay in library even when used here; only this repository's placement/configuration extensions belong in skills. The owner selected authoring rather than design to avoid UI-design ambiguity.
 
 ### Benefits
-- Kind discovery and state are separate from normative implementation procedures.
-- Language applicability/readiness and task provenance are visible in the kind's docs.
-- No large implementation move is needed to document the first kind.
+- Repository-specific placement has an explicit local owner.
+- Other repositories receive the reusable contract without inheriting this repository's paths or transition state.
+- Current Service implementations need no unrelated relocation during documentation review.
 
 ### Costs
-- A future coordinated path/consumer migration is required before a second kind.
-- The temporary admission instruction needs explicit removal after that migration.
+- Local bindings and consumers must be updated when this catalog is reorganized.
+- The planned second-kind transition still requires coordinated path/tooling repair.
 
-## Flat maps and procedures beside all implementations
+## Put reusable authoring procedures only in local skills
 
 ### Description
-Keep all documentation/procedures flat under the catalog without kind separation.
+Keep the architecture documentation and creation procedures in this repository's own skills tree.
 
 ### Benefits
-- Fewer directories initially.
+- The local workflow can refer to this repository's paths directly.
 
 ### Costs
-- Additional families mix their models/status and reusable procedures are hard to find.
+- Other repositories cannot receive and apply the shared authoring procedures.
+- Shared rules and local configuration become coupled again.
 
-## Move all implementations immediately
+## Move all implementation roots immediately
 
 ### Description
-Introduce implementation/service now, before another kind is being admitted.
+Move Service to implementation/service during this documentation change.
 
 ### Benefits
-- The future layout is present immediately.
+- The multi-kind implementation structure is established early.
 
 ### Costs
-- Broad path changes obscure the documentation review without a second family needing them.
+- Broad path changes obscure the documentation contract review before a second family needs them.

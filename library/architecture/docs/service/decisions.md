@@ -119,6 +119,12 @@ active recommendations: reach their history through the replacing ADR.
 |---|---|---|
 | [service reference with cli](../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/adr/service-reference-with-cli.md) | [feature-map-create](../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md) | accepted |
 
+## Architecture authoring contracts
+
+| Record | Owner | Declared status |
+|---|---|---|
+| [shared documentation contract](../../authoring/architecture-documentation.skill/adr/shared-documentation-contract.md) | [architecture-documentation](../../authoring/architecture-documentation.skill/architecture-documentation.skill.md) | accepted |
+
 The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.
 
 Open queue/cache choices are not accepted ADRs; see [roadmap](vp-map.md#planned-work) and [backlog](backlog/README.md#queue).

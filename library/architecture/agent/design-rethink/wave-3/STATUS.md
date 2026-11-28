@@ -129,3 +129,5 @@ confirm that existing files do not promote planned status, missing assets cannot
 support an implemented claim, and a second kind cannot retain flat roots.
 The independent audit confirmed the registry fixes with no remaining factual/path
 findings. No executable example source/template/scenario changed in this stage.
+
+The shared architecture-documentation skill now owns the reusable documentation contract and its accepted ADR. The local library-layout ADR is narrowed to the repository binding, retaining history in git; shared rules do not inherit current paths or migration state. Authoring/Service entry points and the four-procedure backlog apply the common contract. The index now includes 74 library ADRs, inventory 79 consumers and sync 813 skills. Shared-skill structure/links/ADR checks, full repository checks and independent portability/ownership review pass. Local references remain plain skill names under the separate-source-root rule; no prohibited cross-root link was added.
