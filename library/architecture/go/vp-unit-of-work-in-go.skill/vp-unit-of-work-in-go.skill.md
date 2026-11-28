@@ -2,7 +2,7 @@
 name: vp-unit-of-work-in-go
 description: The unit of work variation point in Go — package unitofwork of internal/infrastructure/postgres, a GORM plugin added by Attach through Database.Use that opens the transaction on a begun unit's first write, behind a savepoint per write, and commandunitofwork.Middleware listed last in the command middleware, which begins the unit in the command's context and ends it; nested commands join through the context, repositories left unchanged
 whenToUse: when a Go application with vp-postgres-in-go has a command that writes in several places or runs nested commands, or when you review a Go unit of work
-updated: 20261115
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -20,15 +20,7 @@ adr:
 - **The context is the unit** - `Begin` puts the unit into the command's `context.Context`. Every nested command, service, and repository called with that context joins it.
 - **The plugin routes the statements** - GORM's callbacks put a write of a begun unit into its transaction, and a read once the transaction is open, so a repository stays unaware of it. Decision recorded in [statements-routed-by-a-gorm-plugin](./adr/statements-routed-by-a-gorm-plugin.md).
 
-```
-internal/
-├── infrastructure/postgres/unitofwork/      copied: Attach, UnitOfWork (Begin, Commit, Rollback), the plugin
-│   └── features/  test/                     the copy of the shared scenarios, the Go ones, the steps
-└── command/
-    ├── middleware/unitofwork/               copied: Middleware(units), Units
-    │   └── features/  test/                 the middleware; nested commands over the database
-    └── import_items.go                      the sample: AddItem once per title
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

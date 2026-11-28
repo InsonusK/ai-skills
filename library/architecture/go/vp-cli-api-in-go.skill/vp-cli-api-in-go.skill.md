@@ -16,18 +16,7 @@ tags:
 # Core Principle
 - **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, an action line, and its `bind`, `encode`, and `text` functions.
 
-```
-internal/api/cli/
-├── pipeline/                  copied from templates, never edited (clipipeline)
-│   ├── cli.go                 Run: the cobra root, --output, --version, usage errors → invalid
-│   ├── command.go             Command: flags → command → handler → JSON line or text
-│   ├── logging.go             the run log: received / answered
-│   └── features/  test/       the fixed code's scenarios, with a test resource of their own
-├── endpoint/                  written per application, grows with the command line
-│   ├── items.go               ItemsHandler: one file per resource, `todo items plan`
-│   └── features/  test/       one feature per resource
-└── commands.go                Endpoints, NewEndpoints, Resources, Entry, Run (cliapi)
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

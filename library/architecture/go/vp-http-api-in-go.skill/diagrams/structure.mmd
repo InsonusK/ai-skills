@@ -1,0 +1,29 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    internal/api/core/rpcstatus/ ## copied from error-kinds-in-go; the same in every network entry point
+    internal/api/http/
+        pipeline/ ## copied from templates, never edited (httppipeline)
+            config.go
+            server.go ## Middleware, the fixed middleware around all
+            endpoint.go
+            docs.go
+            proto.go ## only for a proto contract: DecodeProto, ProtoJSON, Unimplemented
+            features/ ## the fixed code's scenarios, with a test command of their own
+            test/ ## the fixed code's scenarios, with a test command of their own
+        middleware/ ## one package per middleware
+            requestlog/ ## copied, fixed, outermost: received / sent, request id
+            answerfailures/ ## copied, fixed: WriteError, WriteStatus, a panic as INTERNAL
+            {name}/ ## a variation point's, given in Entry's list
+        endpoint/ ## written per application, grows with the API
+            items.go ## ItemsHandler: one file per resource ≈ an ASP.NET controller
+            features/ ## one feature per resource + the contract scenario
+            test/ ## one feature per resource + the contract scenario
+        routes.go ## Endpoints, NewEndpoints, Routes, Entry, Middleware (httpapi)

@@ -2,7 +2,7 @@
 name: vp-row-version-in-go
 description: The row version variation point in Go — a row that changes declares postgres.Version on xmin (read-only, no migration), the base repository of vp-postgres-in-go compares it in Update, Delete, and a selector's Update and puts the new one on the row, a row that never changes is a tables.NeverChanges, the service saves under the version the caller read and turns ErrRowChanged into ErrConcurrentChange, and every item the API answers carries its id and its version as text
 whenToUse: when a Go application with vp-postgres-in-go has a table whose rows change after they are created, when you add a command that changes such a row, or when you review how a Go service saves a change
-updated: 20261115
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -18,17 +18,7 @@ tags:
 - **One field declares it** - `Version postgres.Version` on the `xmin` column makes the base repository compare the version on every write of the row; nothing else of the infrastructure changes.
 - **The caller's version is the one saved** - A command reads the row to apply its rule, then saves under the version the caller sent, never under the one it just read.
 
-```
-internal/
-├── infrastructure/postgres/tables/
-│   ├── items.go                      ItemRow declares Version; ItemOfList picks one item
-│   └── marks.go                      NeverChanges: the mark of a row that declares no version
-├── infrastructure/postgres/rowversion/
-│   └── features/  test/              the copy of the shared scenarios, on a table of notes; the steps
-├── domain/entity/kept_item.go        KeptItem: an item with its id and the version a caller read
-├── service/item_lists.go             Add, Items, Item answer versions; Save under the item's version
-└── command/complete_item.go          the sample: read, Complete, save under the caller's version
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 
