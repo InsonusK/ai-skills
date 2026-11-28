@@ -6,7 +6,7 @@ instead of one plateau per combination of features. It is built here, beside the
 which stay untouched until this one replaces them.
 
 Start with the [catalog guide](docs/catalog.md):
-[features](docs/feature-map.md), [VP choices](docs/vp-map.md),
+[features](docs/feature-map.md), [feature-to-VP coverage](docs/feature-vp-coverage.md), [VP choices](docs/vp-map.md),
 [typed dependencies](docs/dependencies.md), [roadmap and stack status](docs/roadmap.md)
 and [architecture decisions](docs/decisions.md).
 

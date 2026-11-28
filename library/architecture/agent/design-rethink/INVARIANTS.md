@@ -19,8 +19,11 @@ existing contracts from the owner's new client/service decision.
 2. A feature is an application capability; a VP records a choice and the guarantees
    of its realization. Neither a Gherkin `.feature` file nor a stack implementation
    is automatically a new catalog feature or VP.
-3. The feature map records capability, common/variable classification, application
-   types, status, source, and realizing VP(s). The VP map records question,
+3. The feature model preserves the Service reference hierarchy and dependencies,
+   including Common/TestConformance, with CLI as an InboundSync interface. Separate
+   feature-to-VP coverage records current/planned realizations and gaps; lack of
+   implementation never removes a feature or changes its family classification.
+   The VP map records application types, question,
    alternatives or optional presence, constraints, typed dependencies, spec and
    per-stack realization status. Planned rows do not require fictitious skill links.
 4. Use existing `vp-*` names as stable identifiers. Introduce no second numeric ID

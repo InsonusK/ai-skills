@@ -3,7 +3,7 @@
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](catalog.md#maintenance).
 
 This index discovers every active ADR in current spec/stack skill owners, plus
-the shared layer/client contracts and the .NET layer contract. Decisions stay
+the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay
 owned by their skills. Stack-specific choices remain stack-specific. An index
 entry means a recorded decision exists, not that an implementation was rerun.
 
@@ -112,6 +112,12 @@ active recommendations: reach their history through the replacing ADR.
 | [commands project and service interfaces](../../develop/dotnet/app-layers-in-dotnet.skill/adr/commands-project-and-service-interfaces.md) | [app-layers-in-dotnet](../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md) | not declared |
 | [external system service and api client names](../../develop/dotnet/app-layers-in-dotnet.skill/adr/external-system-service-and-api-client-names.md) | [app-layers-in-dotnet](../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md) | accepted |
 | [service qualified namespaces](../../develop/dotnet/app-layers-in-dotnet.skill/adr/service-qualified-namespaces.md) | [app-layers-in-dotnet](../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md) | not declared |
+
+## Feature-model authoring
+
+| Record | Owner | Declared status |
+|---|---|---|
+| [service reference with cli](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/adr/service-reference-with-cli.md) | [feature-map-create](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md) | accepted |
 
 The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.
 

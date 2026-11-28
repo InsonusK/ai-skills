@@ -1,76 +1,75 @@
-flowchart LR
-    family["Application family"]
-    subgraph group_0["Baseline"]
-        f_command_execution["Command execution"]
-        f_domain_model["Domain behavior"]
-        f_error_kinds["Application error kinds"]
-        f_basic_logging["Basic logging"]
-        f_entry_runner["Entry lifecycle"]
-        f_composition["Composition and extension seams"]
+graph TD
+    subgraph Common["Common features (Mandatory baseline)"]
+        direction TB
+        subgraph CommonRow1[" "]
+            direction LR
+            Svc["Service / Application<br/>(root of the family)"]
+            DL["DomainLogic"]
+            LOG["AppLogging"]
+        end
+        subgraph TC["TestConformance"]
+            direction LR
+            CUC["Cucumber Test"]
+            COV["Code Coverage Test"]
+            MUT["Mutation Test"]
+            REP["Test Reports"]
+        end
     end
-    subgraph group_1["Entries"]
-        f_http_entry["HTTP API"]
-        f_grpc_entry["gRPC API"]
-        f_cli_entry["CLI API"]
-        f_http_proto["HTTP form of proto"]
-    end
-    subgraph group_2["Operations"]
-        f_health["Management health"]
-        f_payload_logging["Masked payload logging"]
-        f_metrics["Management metrics"]
-    end
-    subgraph group_3["External calls"]
-        f_http_calls["HTTP API calls"]
-        f_grpc_calls["gRPC API calls"]
-        f_client_retry["Safe call retry"]
-        f_data_cache["External data cache"]
-    end
-    subgraph group_4["Own data"]
-        f_persistent_data["PostgreSQL persistence"]
-        f_command_transaction["Command transaction"]
-        f_row_version["Concurrent-write protection"]
-        f_external_identity["Caller-assigned identity"]
-        f_edit_timestamps["Edit timestamps"]
-        f_request_idempotency["Stored-answer idempotency"]
-        f_sqlite["SQLite persistence"]
-    end
-    subgraph group_5["Messaging and work"]
-        f_deferred_work["TaskBox"]
-        f_inbox["Inbox"]
-        f_outbox["Outbox"]
-        f_kafka_inbound["Kafka listener"]
-        f_rabbitmq_inbound["RabbitMQ listener"]
-        f_kafka_outbound["Kafka producer"]
-        f_rabbitmq_outbound["RabbitMQ producer"]
-    end
-    family -->|"mandatory"| f_command_execution
-    family -->|"mandatory"| f_domain_model
-    family -->|"mandatory"| f_error_kinds
-    family -->|"mandatory"| f_basic_logging
-    family -->|"mandatory"| f_entry_runner
-    family -->|"mandatory"| f_composition
-    family -->|"optional"| f_http_entry
-    family -->|"optional"| f_grpc_entry
-    family -->|"optional"| f_cli_entry
-    family -->|"optional"| f_health
-    family -->|"optional"| f_payload_logging
-    family -->|"optional"| f_http_calls
-    family -->|"optional"| f_grpc_calls
-    family -->|"optional"| f_client_retry
-    family -->|"optional"| f_persistent_data
-    family -->|"optional"| f_command_transaction
-    family -->|"optional"| f_row_version
-    family -->|"optional"| f_external_identity
-    f_http_entry -->|"optional"| f_http_proto
-    family -->|"optional"| f_edit_timestamps
-    family -->|"optional"| f_request_idempotency
-    family -->|"optional"| f_deferred_work
-    family -->|"optional"| f_inbox
-    family -->|"optional"| f_outbox
-    family -->|"optional"| f_sqlite
-    family -->|"optional"| f_data_cache
-    family -->|"optional"| f_kafka_inbound
-    family -->|"optional"| f_rabbitmq_inbound
-    family -->|"optional"| f_kafka_outbound
-    family -->|"optional"| f_rabbitmq_outbound
-    family -->|"optional"| f_metrics
+    style CommonRow1 fill:none,stroke:none
+
+    Common -->|Optional| In["Inbound"]
+    Common -->|Optional| Metric
+    Common -->|Optional| TaskBox
+    Common -->|Optional| Storage
+    Common -->|Optional| Out["Outbound"]
+
+    Storage -->|"At least one (kind)"| Persistent
+    Storage -->|"At least one (kind)"| Cache
+
+    Persistent -->|"Alternative (realization)"| PostgreSQL
+    Persistent -->|"Alternative (realization)"| SQLite
+
+    Cache -->|"Alternative (realization)"| Redis
+    Cache -->|"Alternative (realization)"| InMemory
+
+    In -->|"At least one (kind)"| InboundSync
+    In -->|"At least one (kind)"| InboundAsync
+
+    InboundSync -->|"At least one (interface)"| HttpApi
+    InboundSync -->|"At least one (interface)"| GrpcApi
+    InboundSync -->|"At least one (interface)"| CliApi
+
+    InboundAsync -->|Mandatory| MessageConsumer
+
+    TaskBox -. "Requires" .-> Storage
+    TaskBox -->|"At least one (criticality)"| NonCritical
+    TaskBox -->|"At least one (criticality)"| Critical
+
+    MessageConsumer -->|"At least one (protocol)"| KafkaConsumer
+    MessageConsumer -->|"At least one (protocol)"| RabbitMQConsumer
+    MessageConsumer -->|"Optional"| Inbox
+
+    Inbox -. "Requires" .-> TaskBox
+
+    Out -->|"At least one (kind)"| OutboundSync
+    Out -->|"At least one (kind)"| Outbox
+
+    OutboundSync -->|"At least one (protocol)"| HttpClient
+    OutboundSync -->|"At least one (protocol)"| GrpcClient
+    OutboundSync -->|"At least one (protocol)"| KafkaProducer
+    OutboundSync -->|"At least one (protocol)"| RabbitMQProducer
+
+    Outbox -. "Requires" .-> TaskBox
+    Outbox -. "Requires" .-> OutboundSync
+
+    Critical -. "Requires" .-> Persistent
+    NonCritical -. "Requires (any of storage)" .-> Cache
+    NonCritical -. "Requires (any of storage)" .-> Persistent
+
+    %% Catalog-specific capability extensions
+    Health["Health"]
+    ExternalDataCache["ExternalDataCache"]
+    Common -->|"Optional"| Health
+    Common -->|"Optional"| ExternalDataCache
+    ExternalDataCache -. "Requires" .-> Storage
+    ExternalDataCache -. "Requires" .-> OutboundSync

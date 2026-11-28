@@ -1,67 +1,107 @@
-# Feature map
+# Service / Application feature map
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](catalog.md#maintenance).
 
-A feature is an application capability. A VP records an architectural choice
-that realizes it; one VP may realize several features. Common means required by
-the actual startup-only base, not by every deployed web-service shape. Optional
-features may become mandatory in a context (for example probes for a long-running
-service). This classification documents current contracts, not new product policy.
+This map preserves the existing [Service feature reference](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md),
+now generalized with CLI input. It describes the intended application family and
+its capability dependencies independently of current VP packaging. Common covers
+the owner-selected DomainLogic, AppLogging and bundled TestConformance contract.
+A missing implementation does not remove a required feature or change IsCommon.
 
-## Concrete baseline
+## Baseline contract and runtime anchors
 
-Without optional VPs the application runs one startup command, reports its result
-and exits. It has command/domain code, basic logging, error kinds, the entry runner
-and the composition root; no external store, API client or listener is required.
-The exact baseline example locations used to check that claim are:
+The intended baseline includes runtime/domain behavior, logging, and Cucumber,
+coverage, mutation and report delivery. The current startup-only examples anchor
+the runtime structure below; their existence does not prove that every part of
+the Common testing contract is delivered. Those gaps belong in the separate
+[feature-to-VP coverage](feature-vp-coverage.md), not in a smaller feature model.
 
 - **go**: [cmd/todo/main.go](../go/base-plateau-in-go.skill/examples/cmd/todo/main.go), [internal/command](../go/base-plateau-in-go.skill/examples/internal/command), [internal/domain/entity](../go/base-plateau-in-go.skill/examples/internal/domain/entity), [internal/api/startup](../go/base-plateau-in-go.skill/examples/internal/api/startup), [internal/api/core/entry](../go/base-plateau-in-go.skill/examples/internal/api/core/entry).
 - **python**: [src/todo/main.py](../python/base-plateau-in-python.skill/examples/src/todo/main.py), [src/todo/command](../python/base-plateau-in-python.skill/examples/src/todo/command), [src/todo/domain/entity](../python/base-plateau-in-python.skill/examples/src/todo/domain/entity), [src/todo/api/startup](../python/base-plateau-in-python.skill/examples/src/todo/api/startup), [src/todo/api/core/entry](../python/base-plateau-in-python.skill/examples/src/todo/api/core/entry).
 - **dotnet**: [src/App/App.Host/Program.cs](../dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host/Program.cs), [src/Modules/Todo/Todo.Commands](../dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands), [src/Modules/Todo/Todo.Application](../dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application), [src/Modules/Todo/Todo.Domain](../dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain), [src/App/App.Host/Api/Startup](../dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host/Api/Startup), [src/App/App.Host/Api/Core/Entry](../dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host/Api/Core/Entry).
 
-## Capability tree
+## Capability tree and dependencies
 
-Every edge is mandatory or optional; selecting a child implies its parent.
-The diagram groups areas visually without inventing additional selectable features.
-The startup entry is replaced by a selected real entry. HTTP and gRPC can coexist;
-the tree introduces no global exclusive choice between transports.
+The root is Service / Application. Inbound is optional; selecting InboundSync
+requires at least one HTTP, gRPC or CLI interface. Persistent and Cache storage
+are independently selectable kinds; engine choices within each kind are
+alternatives. Criticality is per task type: one application can have both
+Critical and NonCritical tasks. Outbox buffers calls through TaskBox and reuses
+OutboundSync's protocol adapters. A synchronous broker publication API is not
+itself buffered delivery.
 
 @import "./diagrams/features.mmd" {as="mermaid"}
 
+Mandatory bundles are nested in Common, including all four TestConformance
+members. Every drawn edge uses the reference's typed labels. Dotted Requires
+arrows point from the dependent feature to its prerequisite; the two
+`Requires (any of storage)` arrows form one OR group. Health and ExternalDataCache
+are identified catalog extensions to the reference.
+
 ## Features
 
-| Feature | Meaning | IsCommon | Application types | Realizing choice | State | Evidence |
-|---|---|---|---|---|---|---|
-| `command-execution` — Command execution | One command contract, handlers and startup dispatch. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md) | implemented | [source](../spec/base-plateau.skill/base-plateau.skill.md#use-the-common-command-handler-contract) |
-| `domain-model` — Domain behavior | Entities and public APIs preserve application invariants. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md) | implemented | [source](../spec/base-plateau.skill/base-plateau.skill.md#build-the-base-on-app-layers) |
-| `error-kinds` — Application error kinds | Rejected input, conflict, unavailable and unexpected failure remain distinct. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md) | implemented | [source](../spec/base-plateau.skill/base-plateau.skill.md#errors-carry-a-kind-of-error-kinds) |
-| `basic-logging` — Basic logging | One logger, command records and a dropped payload in the base handler. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md) | implemented | [source](../spec/base-plateau.skill/base-plateau.skill.md#log-through-one-handler-data-only-masked) |
-| `entry-runner` — Entry lifecycle | Run the startup entry, report its result and exit; coordinate selected entries. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md) | implemented | [source](../spec/base-plateau.skill/base-plateau.skill.md#run-every-entry-point-through-one-runner) |
-| `composition` — Composition and extension seams | Construct implementations and register commands, entries and middleware in one root. | Yes | service, cli | [base-plateau](../spec/base-plateau.skill/base-plateau.skill.md), [base-plateau-extension](../spec/base-plateau-extension.skill/base-plateau-extension.skill.md) | implemented | [source](../spec/base-plateau-extension.skill/base-plateau-extension.skill.md#core-principle) |
-| `http-entry` — HTTP API | Versioned HTTP routes map transport input to commands and publish a contract. | No | service | [vp-http-api](../spec/vp-http-api.skill/vp-http-api.skill.md) | implemented | [source](../spec/vp-http-api.skill/vp-http-api.skill.md#goal) |
-| `grpc-entry` — gRPC API | Unary gRPC entry, generated contract code and normalized application outcomes. | No | service | [vp-grpc-api](../spec/vp-grpc-api.skill/vp-grpc-api.skill.md) | implemented | [source](../spec/vp-grpc-api.skill/vp-grpc-api.skill.md#goal) |
-| `cli-entry` — CLI API | Resource/action command line, one command per invocation. | No | cli | [vp-cli-api](../spec/vp-cli-api.skill/vp-cli-api.skill.md) | implemented | [source](../spec/vp-cli-api.skill/vp-cli-api.skill.md#goal) |
-| `health` — Management health | Liveness/readiness on a separate management port. | No | service | [vp-health](../spec/vp-health.skill/vp-health.skill.md) | implemented | [source](../spec/vp-health.skill/vp-health.skill.md#goal) |
-| `payload-logging` — Masked payload logging | Replace the base log handler with masked, bounded payload output. | No | service, cli | [vp-logging](../spec/vp-logging.skill/vp-logging.skill.md) | implemented | [source](../spec/vp-logging.skill/vp-logging.skill.md#goal) |
-| `http-calls` — HTTP API calls | Call selected provider operations and return logical API DTOs to an adapting service. | No | service, cli | [vp-http-client](../spec/vp-http-client.skill/vp-http-client.skill.md) | implemented | [source](../spec/vp-http-client.skill/vp-http-client.skill.md#goal) |
-| `grpc-calls` — gRPC API calls | Call selected unary provider methods over a generated stub and return logical API DTOs. | No | service, cli | [vp-grpc-client](../spec/vp-grpc-client.skill/vp-grpc-client.skill.md) | implemented | [source](../spec/vp-grpc-client.skill/vp-grpc-client.skill.md#goal) |
-| `client-retry` — Safe call retry | Repeat only safe marked calls that ended unavailable. | No | service, cli | [vp-client-retry](../spec/vp-client-retry.skill/vp-client-retry.skill.md) | implemented | [source](../spec/vp-client-retry.skill/vp-client-retry.skill.md#goal) |
-| `persistent-data` — PostgreSQL persistence | Repositories, named specifications, migrations and readiness for own data. | No | service, cli | [vp-postgres](../spec/vp-postgres.skill/vp-postgres.skill.md) | implemented | [source](../spec/vp-postgres.skill/vp-postgres.skill.md#goal) |
-| `command-transaction` — Command transaction | One local transaction for writes of the outer command and its nested work. | No | service, cli | [vp-unit-of-work](../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md) | implemented | [source](../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal) |
-| `row-version` — Concurrent-write protection | Compare an opaque engine-managed row version in the write. | No | service, cli | [vp-row-version](../spec/vp-row-version.skill/vp-row-version.skill.md) | implemented | [source](../spec/vp-row-version.skill/vp-row-version.skill.md#goal) |
-| `external-identity` — Caller-assigned identity | Use and validate the caller UUID v7 as the table primary key. | No | service | [vp-external-id](../spec/vp-external-id.skill/vp-external-id.skill.md) | spec only | [source](../spec/vp-external-id.skill/vp-external-id.skill.md#goal) |
-| `http-proto` — HTTP form of proto | Serve HTTP routes from the shared proto in the currently co-hosted HTTP/gRPC mode. | No | service | [vp-http-api](../spec/vp-http-api.skill/vp-http-api.skill.md) | implemented | [source](../spec/vp-http-api.skill/vp-http-api.skill.md#scope) |
-| `edit-timestamps` — Edit timestamps | Record edit metadata for selected tables. | No | service, cli | `vp-edit-timestamp` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `request-idempotency` — Stored-answer idempotency | Recognize a request key and return the first stored answer. | No | service | `vp-idempotency` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `deferred-work` — TaskBox | Persist and claim deferred work. | No | service | `planned-taskbox` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#library-candidates) |
-| `inbox` — Inbox | Track incoming work for reliable processing. | No | service | `planned-inbox` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `outbox` — Outbox | Persist outgoing work with application changes. | No | service | `planned-outbox` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `sqlite` — SQLite persistence | Alternative own-store infrastructure for one SQLite file. | No | service, cli | `vp-sqlite` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `data-cache` — External data cache | Cache selected external reads with a DB and client capability. | No | service, cli | `vp-cache-data` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#status) |
-| `kafka-inbound` — Kafka listener | Receive Kafka messages through an entry/listener. | No | service, cli | `planned-kafka-listener` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type) |
-| `rabbitmq-inbound` — RabbitMQ listener | Receive RabbitMQ messages through an entry/listener. | No | service, cli | `planned-rabbitmq-listener` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type) |
-| `kafka-outbound` — Kafka producer | Publish external messages through broker integration. | No | service, cli | `planned-kafka-producer` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type) |
-| `rabbitmq-outbound` — RabbitMQ producer | Publish external messages through broker integration. | No | service, cli | `planned-rabbitmq-producer` (planned) | planned | [source](../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type) |
-| `metrics` — Management metrics | Expose metrics on the management port when its VP is designed. | No | service | `planned-metrics` (planned) | planned | [source](../spec/vp-health.skill/vp-health.skill.md#scope) |
+| Feature | Meaning | IsCommon | Evidence |
+|---|---|---|---|
+| `DomainLogic` | Application/domain behavior, invariants and command execution. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `AppLogging` | Application logging, with selected payload/correlation policies. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `TestConformance` | Bundled behavior, coverage, mutation and reporting contract. | Yes | [source 1](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means), [source 2](../../testing/core/solution-conformance-testing.skill/solution-conformance-testing.skill.md#goal) |
+| `CucumberTest` | Executable behavior/conformance scenarios. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `CodeCoverageTest` | Measure code exercised by the conformance tests. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `MutationTest` | Check that tests detect behavior changes. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `TestReports` | Publish readable behavior, coverage and mutation reports. | Yes | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Inbound` | Application input interfaces. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `InboundSync` | Synchronous request/response input interfaces. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `HttpApi` | HTTP input. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `GrpcApi` | gRPC input. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `CliApi` | Command-line input. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `InboundAsync` | Asynchronous input via consumers. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `MessageConsumer` | Message-consumption capability. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `KafkaConsumer` | Kafka message input. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `RabbitMQConsumer` | RabbitMQ message input. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Inbox` | Inbox processing over the service work queue. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Storage` | Storage capability, persistent and/or cache. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Persistent` | Persistent storage. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `PostgreSQL` | PostgreSQL persistent-store realization. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `SQLite` | SQLite persistent-store realization. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Cache` | Cache storage, independently selectable with persistent storage. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Redis` | Redis cache-store realization. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `InMemory` | In-process cache-store realization. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `TaskBox` | Tasks stored now and executed later by a worker. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `NonCritical` | Task types allowed in cache or persistent storage. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Critical` | Task types requiring persistent storage. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Outbound` | External calls and buffered dispatch. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `OutboundSync` | Direct external calls, including broker publication APIs. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `HttpClient` | Direct external HTTP API calls. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `GrpcClient` | Direct external gRPC API calls. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `KafkaProducer` | Direct Kafka publication calls. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `RabbitMQProducer` | Direct RabbitMQ publication calls. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Outbox` | Outbound calls buffered as TaskBox tasks. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Metric` | Application/management metrics. | No | [source](../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means) |
+| `Health` | Liveness/readiness for a long-running execution context. | No | [source](../spec/vp-health.skill/vp-health.skill.md#goal) |
+| `ExternalDataCache` | Cache selected external API results. | No | [source](../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps) |
 
-Structural client/service foundations are documented in [base capabilities](base-capabilities.md); they are not extra selectable VPs. Gherkin files, sample access middleware and library candidates are not independent catalog features. The [dependency graph](dependencies.md) supplies cross-tree constraints; [roadmap](roadmap.md) is the single status/next-work view.
+## Interfaces and execution lifetime
+
+CLI normally parses one action and exits. HTTP/gRPC/listeners and a background
+task worker need a suitable long-running execution context. A CLI can enqueue
+TaskBox work for another process; selecting TaskBox does not silently keep CLI
+alive. A worker/startup/batch composition may have no Inbound feature selected.
+The feature map does not require every selected interface and worker to run in
+one process. Lifecycle constraints belong to the VP realization/composition.
+
+## Scope and coverage limits
+
+Commonality describes this owner-selected family contract; runtime paths are
+implementation anchors, not a proof of every baseline guarantee. TestConformance
+is a real bundled capability, not an excluded infrastructure detail. The root and
+cosmetic layout rows are not feature rows. Client/service layers and command
+registries remain structural foundations rather than new capability choices.
+Optional cross-cutting mechanisms can realize features without creating a plateau
+for each combination. Unimplemented candidates and planned guarantees remain
+visible in [coverage](feature-vp-coverage.md), [VP choices](vp-map.md) and
+[roadmap](roadmap.md). This review changes no executable implementation.
+
+The reference Cache means Redis/InMemory storage. ExternalDataCache instead
+means caching provider results, potentially in a persistent DB; it does not imply
+that the Cache branch implements vp-cache-data. Outbox atomicity requires the
+same store as the guarded write. Current cache/queue VP designs remain open.

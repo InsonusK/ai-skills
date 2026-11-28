@@ -10,7 +10,7 @@ Future review fixes use a review branch into this stage branch; the owner merges
 The reviewed parent [invariants](../INVARIANTS.md) govern this wave. Human docs
 only: no new VP implementation or legacy-catalog migration.
 
-- catalog.json: source for feature classification, VP questions/choices, planned
+- catalog.json: source for reference-derived feature classification, independent VP coverage, VP questions/choices, planned
   status, typed dependencies, evidence and open questions. Existing skills/ADRs
   remain authoritative for implementation and architecture decisions.
 - feature-map.md: common baseline grounded in real package/project paths, optional
@@ -54,14 +54,19 @@ performs the merge. Wave 4 authoring procedures remain outside this stage.
 
 ## Validation and audit
 
-- 31 feature rows cover the actual baseline plus current/planned capabilities.
+- The original 31-row VP-derived feature draft is superseded by the review
+  correction: 37 reference/catalog-extension features retain the Service model,
+  with implementation gaps in feature-vp-coverage.md; see [REVIEW.md](./REVIEW.md).
 - 26 choice records cover 14 current contracts (12 VPs and two foundations) plus
   12 planned capabilities; external ID is spec-only, not marked implemented.
-- 31 typed relations retain grouped OR and conditional table/API-mode constraints.
+- 35 VP-level typed relations retain grouped OR, conditional table/API-mode
+  constraints and the reference-level planned Inbox/Outbox/TaskBox prerequisites;
+  46 feature-level relations separately retain hierarchy, alternatives and Requires.
   39 example bases are discovered from attach*.allow, separately from product
   prerequisites. Conditional selection cycles are not build-order cycles.
 - The active decision index has 57 architecture-owned ADRs (17 spec, Go 5,
-  .NET 20, Python 15) plus 15 shared-layer/client/.NET-layer records. Undeclared
+  .NET 20, Python 15) plus 15 shared-layer/client/.NET-layer records and the feature-reference owner
+  decision (73 indexed records). Undeclared
   ADR status remains undeclared; archives are reached only through replacements.
 - catalog.py validates source coverage, actual baseline paths, applicability tags,
   graph endpoints, OR groups, unconditional cycles, evidence anchors, ADR

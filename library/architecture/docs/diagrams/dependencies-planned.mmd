@@ -10,10 +10,13 @@ flowchart LR
     planned_rabbitmq_listener["planned-rabbitmq-listener"]
     planned_rabbitmq_producer["planned-rabbitmq-producer"]
     planned_taskbox["planned-taskbox"]
+    storage_capability["Storage: persistent and/or cache"]
     transactional_storage["Transactional claim/publication contract"]
     vp_cache_data["vp-cache-data"]
     vp_edit_timestamp["vp-edit-timestamp"]
+    vp_grpc_client["vp-grpc-client"]
     vp_health["vp-health"]
+    vp_http_client["vp-http-client"]
     vp_idempotency["vp-idempotency"]
     vp_sqlite["vp-sqlite"]
     vp_cache_data -->|"requires"| database_capability
@@ -23,3 +26,10 @@ flowchart LR
     planned_inbox -.->|"unresolved"| transactional_storage
     planned_outbox -.->|"unresolved"| transactional_storage
     planned_metrics -.->|"unresolved"| vp_health
+    planned_taskbox -->|"requires"| storage_capability
+    planned_inbox -->|"requires"| planned_taskbox
+    planned_outbox -->|"requires"| planned_taskbox
+    planned_outbox -->|"requires-any (one group)"| vp_http_client
+    planned_outbox -->|"requires-any (one group)"| vp_grpc_client
+    planned_outbox -->|"requires-any (one group)"| planned_kafka_producer
+    planned_outbox -->|"requires-any (one group)"| planned_rabbitmq_producer

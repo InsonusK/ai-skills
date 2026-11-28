@@ -87,6 +87,7 @@ def adr_owners():
     for name in ('api-client', 'app-layers', 'app-api-layer', 'app-command-layer'):
         owners.append((ROOT / f'library/develop/core/{name}.skill/{name}.skill.md', 'Shared layer/client contracts'))
     owners.append((ROOT / 'library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md', '.NET layer contract'))
+    owners.append((ROOT / 'library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md', 'Feature-model authoring'))
     return owners
 
 
@@ -94,8 +95,82 @@ def records():
     return [(owner, group, adr) for owner, group in adr_owners() for adr in sorted((owner.parent / 'adr').glob('*.md'))]
 
 
+def feature_relation_label(relation):
+    return relation['kind'] + (f" ({relation['group']})" if relation['group'] else '')
+
+
+def validate_features(model):
+    """Keep the approved reference taxonomy and typed relations, regardless of VP coverage."""
+    errors = []
+    reference = model['feature_reference']
+    features = {f['id']: f for f in model['features']}
+    root = reference['root']
+    aliases = reference['aliases']
+    diagram = (DOCS / reference['diagram']).read_text()
+    if root in features:
+        errors.append('Feature root must not be a feature row')
+    nodes = set(re.findall(r'^\s*(?:subgraph\s+)?(\w+)\[', diagram, re.M))
+    # Normalize source node aliases to stable feature names.
+    required_edges = set()
+    for line in diagram.splitlines():
+        match = re.match(r'\s*(\w+)\s+-->\|([^|]+)\|\s*(\w+)', line)
+        if not match:
+            match = re.match(r'\s*(\w+)\s+-\. "([^"]+)" \.->\s*(\w+)', line)
+        if match:
+            source, label, target = match.groups()
+            nodes.update((source, target))
+            required_edges.add((aliases.get(source, source), label.strip('"'), aliases.get(target, target)))
+    ignored = {'Common', 'CommonRow1', 'Svc'}
+    expected_nodes = {aliases.get(n, n) for n in nodes - ignored}
+    if not expected_nodes <= set(features):
+        errors.append(f'Reference features missing: {expected_nodes-set(features)}')
+    common_block = diagram.split('    style CommonRow1', 1)[0]
+    common = {aliases.get(n, n) for n in re.findall(r'^\s*(?:subgraph\s+)?(\w+)\[', common_block, re.M) if n not in ignored}
+    for identifier in common:
+        if identifier not in features or not features[identifier]['is_common']:
+            errors.append(f'Reference Common feature lost: {identifier}')
+    actual = set()
+    parents = defaultdict(list)
+    groups = defaultdict(set)
+    for relation in model['feature_relations']:
+        if relation['source'] not in features and relation['source'] != root or relation['target'] not in features:
+            errors.append(f'Unknown feature relation endpoint: {relation}')
+        if relation['kind'] not in ('Mandatory','Optional','At least one','Alternative','Requires'):
+            errors.append(f'Unknown feature relation type: {relation}')
+        if relation['kind'] in ('At least one','Alternative') and not relation['group']:
+            errors.append(f'Feature choice group is unnamed: {relation}')
+        if relation['group']:
+            groups[(relation['source'], relation['kind'], relation['group'])].add(relation['target'])
+        actual.add((relation['source'], feature_relation_label(relation), relation['target']))
+        if relation['kind'] != 'Requires':
+            parents[relation['target']].append(relation['source'])
+    if not required_edges <= actual:
+        errors.append(f'Reference feature relations lost or regrouped: {required_edges-actual}')
+    for group, members in groups.items():
+        if len(members) < 2:
+            errors.append(f'Feature choice/OR group lost a member: {group}')
+    for feature in features.values():
+        expected_parent = feature['parent'] or root
+        if parents[feature['id']] != [expected_parent]:
+            errors.append(f'Feature needs one consistent decomposition parent: {feature["id"]}')
+    for child in ('DomainLogic','AppLogging','TestConformance'):
+        matches = [e for e in model['feature_relations'] if e['source']==root and e['target']==child]
+        if len(matches)!=1 or matches[0]['kind']!='Mandatory' or matches[0]['group']:
+            errors.append(f'Common root bundle lost or contradictory: {child}')
+    # Common's TestConformance is bundled, not an optional subset of test tools.
+    for child in ('CucumberTest','CodeCoverageTest','MutationTest','TestReports'):
+        if ('TestConformance','Mandatory',child) not in actual:
+            errors.append(f'TestConformance bundle lost: {child}')
+    for feature in features.values():
+        if not feature.get('coverage'):
+            errors.append(f'Missing independent coverage statement: {feature["id"]}')
+    if errors:
+        raise SystemExit('\n'.join(errors))
+
+
 def validate(model):
     errors = []
+    validate_features(model)
     vps = {v['id']: v for v in model['variation_points']}
     features = {f['id']: f for f in model['features']}
     contracts = {c['id']: c for c in model['contracts']}
@@ -183,7 +258,7 @@ def validate(model):
         if metadata(adr, 'status') == 'superseded':
             errors.append(f'Superseded ADR still in active index: {adr}')
     # Evidence links, including the frozen roadmap snapshot, must have real anchors.
-    refs = [r for group in ('features', 'variation_points', 'contracts', 'dependencies') for item in model[group] for r in item['evidence']]
+    refs = [r for group in ('features', 'feature_relations', 'variation_points', 'contracts', 'dependencies') for item in model[group] for r in item['evidence']]
     for ref in set(refs):
         path, _, anchor = ref.partition('#')
         source = DOCS / path
@@ -205,59 +280,121 @@ def render(model):
         return link(rel(spec_path(identifier)), identifier) if not v['planned'] else f'`{identifier}` (planned)'
     header = '> Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](catalog.md#maintenance).\n\n'
     views = {}
-    feature_text = '# Feature map\n\n' + header + '''A feature is an application capability. A VP records an architectural choice
-that realizes it; one VP may realize several features. Common means required by
-the actual startup-only base, not by every deployed web-service shape. Optional
-features may become mandatory in a context (for example probes for a long-running
-service). This classification documents current contracts, not new product policy.
+    feature_text = '# Service / Application feature map\n\n' + header + '''This map preserves the existing [Service feature reference](REFERENCE),
+now generalized with CLI input. It describes the intended application family and
+its capability dependencies independently of current VP packaging. Common covers
+the owner-selected DomainLogic, AppLogging and bundled TestConformance contract.
+A missing implementation does not remove a required feature or change IsCommon.
 
-## Concrete baseline
+## Baseline contract and runtime anchors
 
-Without optional VPs the application runs one startup command, reports its result
-and exits. It has command/domain code, basic logging, error kinds, the entry runner
-and the composition root; no external store, API client or listener is required.
-The exact baseline example locations used to check that claim are:
+The intended baseline includes runtime/domain behavior, logging, and Cucumber,
+coverage, mutation and report delivery. The current startup-only examples anchor
+the runtime structure below; their existence does not prove that every part of
+the Common testing contract is delivered. Those gaps belong in the separate
+[feature-to-VP coverage](feature-vp-coverage.md), not in a smaller feature model.
 
-'''
+'''.replace('REFERENCE', model['feature_reference']['path'])
     for stack, paths in model['baseline_paths'].items():
         base = stack_path('base-plateau', stack).parent / 'examples'
         feature_text += f'- **{stack}**: ' + ', '.join(link(rel(base / p), p) for p in paths) + '.\n'
     feature_text += '''
-## Capability tree
+## Capability tree and dependencies
 
-Every edge is mandatory or optional; selecting a child implies its parent.
-The diagram groups areas visually without inventing additional selectable features.
-The startup entry is replaced by a selected real entry. HTTP and gRPC can coexist;
-the tree introduces no global exclusive choice between transports.
+The root is Service / Application. Inbound is optional; selecting InboundSync
+requires at least one HTTP, gRPC or CLI interface. Persistent and Cache storage
+are independently selectable kinds; engine choices within each kind are
+alternatives. Criticality is per task type: one application can have both
+Critical and NonCritical tasks. Outbox buffers calls through TaskBox and reuses
+OutboundSync's protocol adapters. A synchronous broker publication API is not
+itself buffered delivery.
 
 @import "./diagrams/features.mmd" {as="mermaid"}
+
+Mandatory bundles are nested in Common, including all four TestConformance
+members. Every drawn edge uses the reference's typed labels. Dotted Requires
+arrows point from the dependent feature to its prerequisite; the two
+`Requires (any of storage)` arrows form one OR group. Health and ExternalDataCache
+are identified catalog extensions to the reference.
 
 ## Features
 
 '''
-    rows = []
-    for f in model['features']:
-        states = sorted({state(vps[v]) for v in f['realized_by']})
-        rows.append([f'`{f["id"]}` — {f["title"]}', f['description'], 'Yes' if f['is_common'] else 'No', ', '.join(f['application_types']), ', '.join(vp_link(v) for v in f['realized_by']), ', '.join(states), evidence(f['evidence'])])
-    feature_text += table(['Feature', 'Meaning', 'IsCommon', 'Application types', 'Realizing choice', 'State', 'Evidence'], rows)
-    feature_text += '\nStructural client/service foundations are documented in [base capabilities](base-capabilities.md); they are not extra selectable VPs. Gherkin files, sample access middleware and library candidates are not independent catalog features. The [dependency graph](dependencies.md) supplies cross-tree constraints; [roadmap](roadmap.md) is the single status/next-work view.\n'
+    rows = [[f'`{f["id"]}`', f['description'], 'Yes' if f['is_common'] else 'No', evidence(f['evidence'])] for f in model['features']]
+    feature_text += table(['Feature', 'Meaning', 'IsCommon', 'Evidence'], rows)
+    feature_text += '''
+## Interfaces and execution lifetime
+
+CLI normally parses one action and exits. HTTP/gRPC/listeners and a background
+task worker need a suitable long-running execution context. A CLI can enqueue
+TaskBox work for another process; selecting TaskBox does not silently keep CLI
+alive. A worker/startup/batch composition may have no Inbound feature selected.
+The feature map does not require every selected interface and worker to run in
+one process. Lifecycle constraints belong to the VP realization/composition.
+
+## Scope and coverage limits
+
+Commonality describes this owner-selected family contract; runtime paths are
+implementation anchors, not a proof of every baseline guarantee. TestConformance
+is a real bundled capability, not an excluded infrastructure detail. The root and
+cosmetic layout rows are not feature rows. Client/service layers and command
+registries remain structural foundations rather than new capability choices.
+Optional cross-cutting mechanisms can realize features without creating a plateau
+for each combination. Unimplemented candidates and planned guarantees remain
+visible in [coverage](feature-vp-coverage.md), [VP choices](vp-map.md) and
+[roadmap](roadmap.md). This review changes no executable implementation.
+
+The reference Cache means Redis/InMemory storage. ExternalDataCache instead
+means caching provider results, potentially in a persistent DB; it does not imply
+that the Cache branch implements vp-cache-data. Outbox atomicity requires the
+same store as the guarded write. Current cache/queue VP designs remain open.
+'''
     views['feature-map.md'] = feature_text
-    lines = ['flowchart LR', '    family["Application family"]']
-    grouped = defaultdict(list)
+    coverage_text = '# Feature-to-VP coverage\n\n' + header + '''The [feature model](feature-map.md) defines capabilities and their relationships.
+This table separately maps current/planned catalog VPs and their refinements to
+those capabilities. A mapped VP is evidence of a covered part, not proof that
+all children, policies or guarantees of a feature are implemented. Structural
+foundations and optional refinements may map to the same feature. `—` is an
+explicit admission/coverage gap, not permission to drop the feature. Current
+per-stack implementation state remains in the [roadmap](roadmap.md).
+
+'''
+    coverage_text += table(['Feature', 'Catalog VP / refinement', 'Coverage and limitations'], [[f'`{f["id"]}`', ', '.join(vp_link(v) for v in f['realized_by']) or '—', f['coverage']] for f in model['features']])
+    coverage_text += '\nThe Common testing contract is described by [solution-conformance-testing](../../testing/core/solution-conformance-testing.skill/solution-conformance-testing.skill.md). This catalog has not established delivery of the full bundle merely by shipping sample feature files. No Redis/InMemory VP is invented to fill an empty cell.\n'
+    views['feature-vp-coverage.md'] = coverage_text
+    # Preserve the canonical Common bundle/layout; derive every extra edge from data.
+    reference = (DOCS / model['feature_reference']['diagram']).read_text()
+    diagram = reference.replace('{Service / Application}', model['feature_reference']['root_label']).rstrip() + '\n'
+    aliases = model['feature_reference']['aliases']
+    reverse = {value: key for key, value in aliases.items()}
+    reverse.update(Service='Common', DomainLogic='DL', AppLogging='LOG', TestConformance='TC',
+                   CucumberTest='CUC', CodeCoverageTest='COV', MutationTest='MUT', TestReports='REP',
+                   Inbound='In', Outbound='Out')
+    reference_edges = set()
+    for line in reference.splitlines():
+        match = re.match(r'\s*(\w+)\s+-->\|([^|]+)\|\s*(\w+)', line)
+        if not match:
+            match = re.match(r'\s*(\w+)\s+-\. "([^"]+)" \.->\s*(\w+)', line)
+        if match:
+            source, label, target = match.groups()
+            reference_edges.add((aliases.get(source, source), label.strip('"'), aliases.get(target, target)))
+    diagram += '\n    %% Catalog-specific capability extensions\n'
     for feature in model['features']:
-        grouped[feature['group']].append(feature)
-    for number, (group, features) in enumerate(grouped.items()):
-        lines.append(f'    subgraph group_{number}["{group}"]')
-        for feature in features:
-            identifier = 'f_' + feature['id'].replace('-', '_')
-            lines.append(f'        {identifier}["{feature["title"]}"]')
-        lines.append('    end')
-    for feature in model['features']:
-        identifier = 'f_' + feature['id'].replace('-', '_')
-        parent = 'f_' + feature['parent'].replace('-', '_') if feature['parent'] else 'family'
-        relation = 'mandatory' if feature['is_common'] else 'optional'
-        lines.append(f'    {parent} -->|"{relation}"| {identifier}')
-    views['diagrams/features.mmd'] = '\n'.join(lines) + '\n'
+        if feature['group'] == 'Catalog extension':
+            diagram += f'    {feature["id"]}["{feature["title"]}"]\n'
+    for relation in model['feature_relations']:
+        source, target = relation['source'], relation['target']
+        label = feature_relation_label(relation)
+        if (source, label, target) in reference_edges:
+            continue
+        if relation['kind'] == 'Mandatory' and next(f for f in model['features'] if f['id']==target)['is_common']:
+            continue  # The canonical nested Common/TestConformance bundle shows it.
+        source, target = reverse.get(source, source), reverse.get(target, target)
+        if relation['kind'] == 'Requires':
+            diagram += f'    {source} -. "{label}" .-> {target}\n'
+        else:
+            diagram += f'    {source} -->|"{label}"| {target}\n'
+    views['diagrams/features.mmd'] = diagram
     text = '# Variation-point map\n\n' + header + '''A foundation is mandatory structure, not an optional product choice. Current
 specifications define the guarantees; stack links show available realizations.
 `planned-*` keys identify proposals whose stable VP names are not selected.
@@ -351,7 +488,7 @@ no dependencies are invented to make the drawing connected.
                 diagram.append(f'    {e["source"].replace("-", "_")} {arrow}|"{label}"| {target.replace("-", "_")}')
         views[f'diagrams/dependencies-{"planned" if planned else "current"}.mmd'] = '\n'.join(diagram) + '\n'
     text = '# Architecture decision index\n\n' + header + '''This index discovers every active ADR in current spec/stack skill owners, plus
-the shared layer/client contracts and the .NET layer contract. Decisions stay
+the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay
 owned by their skills. Stack-specific choices remain stack-specific. An index
 entry means a recorded decision exists, not that an implementation was rerun.
 
