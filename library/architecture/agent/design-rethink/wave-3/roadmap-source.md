@@ -2,7 +2,7 @@
 
 Snapshot of the owner-reviewed parent after PR #316, commit `a67288b52d3d34d9e6a913bd68ffc33864479541`.
 This is immutable evidence for catalog admission, not a second current roadmap.
-Current status and next decisions belong to [the generated roadmap](../../../docs/roadmap.md).
+Current status and next decisions belong to [the generated roadmap](../../../docs/service/roadmap.md).
 Do not update this snapshot when a planned VP is implemented.
 
 ## Variation points by application type

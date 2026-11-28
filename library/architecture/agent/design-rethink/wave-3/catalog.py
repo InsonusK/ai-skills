@@ -7,8 +7,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[5]
-DOCS = ROOT / 'library/architecture/docs'
-ARCH = DOCS.parent
+DOCS = ROOT / 'library/architecture/docs/service'
+ARCH = DOCS.parent.parent
 STACKS = ('go', 'dotnet', 'python')
 MODEL = DOCS / 'catalog.json'
 
@@ -39,12 +39,22 @@ def metadata(path, field):
     return match.group(1) if match else None
 
 
+def kind_registry():
+    return json.loads((DOCS.parent / 'kinds.json').read_text())['kinds']
+
+
+def implementation_path(area, kind_id='service'):
+    kind = next(kind for kind in kind_registry() if kind['id'] == kind_id)
+    relative = kind['spec'] if area == 'spec' else kind['stacks'][area]
+    return (DOCS.parent / relative).resolve()
+
+
 def spec_path(identifier):
-    return ARCH / f'spec/{identifier}.skill/{identifier}.skill.md'
+    return implementation_path('spec') / f'{identifier}.skill/{identifier}.skill.md'
 
 
 def stack_path(identifier, stack):
-    return ARCH / f'{stack}/{identifier}-in-{stack}.skill/{identifier}-in-{stack}.skill.md'
+    return implementation_path(stack) / f'{identifier}-in-{stack}.skill/{identifier}-in-{stack}.skill.md'
 
 
 def realization(identifier, stack):
@@ -55,11 +65,34 @@ def realization(identifier, stack):
 
 
 def state(vp):
-    if vp['planned']:
-        return 'planned'
-    if all(stack_path(vp['id'], s).exists() and (stack_path(vp['id'], s).parent / 'examples').is_dir() for s in STACKS):
+    statuses = [vp['stack_status'][stack] for stack in vp['applicable_stacks']]
+    if statuses and all(value == 'implemented' for value in statuses):
         return 'implemented'
-    return 'partial realization' if any(stack_path(vp['id'], s).exists() for s in STACKS) else 'spec only'
+    if any(value == 'implemented' for value in statuses):
+        return 'partial realization'
+    return 'spec only' if vp['spec_status'] == 'implemented' else 'planned'
+
+
+def vp_status_cell(vp, stack):
+    status = vp['stack_status'].get(stack, 'not-applicable')
+    labels = {'implemented': 'Implemented', 'planned': 'Planned', 'not-applicable': '—'}
+    path = stack_path(vp['id'], stack)
+    return link(rel(path), labels[status]) if status == 'implemented' else labels[status]
+
+
+def feature_status(feature, vps, stack):
+    policy = feature['coverage_policy']
+    if policy == 'not-mapped':
+        return 'Not mapped'
+    statuses = [vps[v]['stack_status'].get(stack, 'not-applicable') for v in feature['realized_by']]
+    statuses = [s for s in statuses if s != 'not-applicable']
+    if not statuses:
+        return '—'
+    if all(s == 'implemented' for s in statuses) and policy == 'mapped':
+        return 'Implemented'
+    if any(s == 'implemented' for s in statuses):
+        return 'Partial'
+    return 'Planned'
 
 
 def table(headers, rows):
@@ -69,7 +102,7 @@ def table(headers, rows):
 def example_lineage():
     rows = []
     for stack in STACKS:
-        for manifest in sorted((ARCH / stack).glob('*.skill/attach*.allow')):
+        for manifest in sorted(implementation_path(stack).glob('*.skill/attach*.allow')):
             for line in manifest.read_text().splitlines():
                 if not line.startswith('base '):
                     continue
@@ -81,12 +114,13 @@ def example_lineage():
 
 
 def adr_owners():
-    owners = [(p, 'Shared specifications') for p in sorted((ARCH / 'spec').glob('*/*.skill.md'))]
+    owners = [(p, 'Shared specifications') for p in sorted(implementation_path('spec').glob('*/*.skill.md'))]
     for stack in STACKS:
-        owners += [(p, f'{stack} realizations') for p in sorted((ARCH / stack).glob('*/*.skill.md'))]
+        owners += [(p, f'{stack} realizations') for p in sorted(implementation_path(stack).glob('*/*.skill.md'))]
     for name in ('api-client', 'app-layers', 'app-api-layer', 'app-command-layer'):
         owners.append((ROOT / f'library/develop/core/{name}.skill/{name}.skill.md', 'Shared layer/client contracts'))
     owners.append((ROOT / 'library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md', '.NET layer contract'))
+    owners.append((ROOT / 'library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md', 'Feature-model authoring'))
     return owners
 
 
@@ -94,8 +128,115 @@ def records():
     return [(owner, group, adr) for owner, group in adr_owners() for adr in sorted((owner.parent / 'adr').glob('*.md'))]
 
 
+def feature_relation_label(relation):
+    return relation['kind'] + (f" ({relation['group']})" if relation['group'] else '')
+
+
+def validate_features(model):
+    """Keep the approved reference taxonomy and typed relations, regardless of VP coverage."""
+    errors = []
+    reference = model['feature_reference']
+    features = {f['id']: f for f in model['features']}
+    root = reference['root']
+    aliases = reference['aliases']
+    diagram = (DOCS / reference['diagram']).read_text()
+    if root in features:
+        errors.append('Feature root must not be a feature row')
+    nodes = set(re.findall(r'^\s*(?:subgraph\s+)?(\w+)\[', diagram, re.M))
+    # Normalize source node aliases to stable feature names.
+    required_edges = set()
+    for line in diagram.splitlines():
+        match = re.match(r'\s*(\w+)\s+-->\|([^|]+)\|\s*(\w+)', line)
+        if not match:
+            match = re.match(r'\s*(\w+)\s+-\. "([^"]+)" \.->\s*(\w+)', line)
+        if match:
+            source, label, target = match.groups()
+            nodes.update((source, target))
+            required_edges.add((aliases.get(source, source), label.strip('"'), aliases.get(target, target)))
+    ignored = {'Common', 'CommonRow1', 'Svc'}
+    expected_nodes = {aliases.get(n, n) for n in nodes - ignored}
+    if not expected_nodes <= set(features):
+        errors.append(f'Reference features missing: {expected_nodes-set(features)}')
+    common_block = diagram.split('    style CommonRow1', 1)[0]
+    common = {aliases.get(n, n) for n in re.findall(r'^\s*(?:subgraph\s+)?(\w+)\[', common_block, re.M) if n not in ignored}
+    for identifier in common:
+        if identifier not in features or not features[identifier]['is_common']:
+            errors.append(f'Reference Common feature lost: {identifier}')
+    actual = set()
+    parents = defaultdict(list)
+    groups = defaultdict(set)
+    for relation in model['feature_relations']:
+        if relation['source'] not in features and relation['source'] != root or relation['target'] not in features:
+            errors.append(f'Unknown feature relation endpoint: {relation}')
+        if relation['kind'] not in ('Mandatory','Optional','At least one','Alternative','Requires'):
+            errors.append(f'Unknown feature relation type: {relation}')
+        if relation['kind'] in ('At least one','Alternative') and not relation['group']:
+            errors.append(f'Feature choice group is unnamed: {relation}')
+        if relation['group']:
+            groups[(relation['source'], relation['kind'], relation['group'])].add(relation['target'])
+        actual.add((relation['source'], feature_relation_label(relation), relation['target']))
+        if relation['kind'] != 'Requires':
+            parents[relation['target']].append(relation['source'])
+    if not required_edges <= actual:
+        errors.append(f'Reference feature relations lost or regrouped: {required_edges-actual}')
+    for group, members in groups.items():
+        if len(members) < 2:
+            errors.append(f'Feature choice/OR group lost a member: {group}')
+    for feature in features.values():
+        expected_parent = feature['parent'] or root
+        if parents[feature['id']] != [expected_parent]:
+            errors.append(f'Feature needs one consistent decomposition parent: {feature["id"]}')
+    for child in ('DomainLogic','AppLogging','TestConformance'):
+        matches = [e for e in model['feature_relations'] if e['source']==root and e['target']==child]
+        if len(matches)!=1 or matches[0]['kind']!='Mandatory' or matches[0]['group']:
+            errors.append(f'Common root bundle lost or contradictory: {child}')
+    # Common's TestConformance is bundled, not an optional subset of test tools.
+    for child in ('CucumberTest','CodeCoverageTest','MutationTest','TestReports'):
+        if ('TestConformance','Mandatory',child) not in actual:
+            errors.append(f'TestConformance bundle lost: {child}')
+    for feature in features.values():
+        if not feature.get('coverage'):
+            errors.append(f'Missing independent coverage statement: {feature["id"]}')
+    if errors:
+        raise SystemExit('\n'.join(errors))
+
+
+def validate_kinds(registry=None):
+    registry = kind_registry() if registry is None else registry
+    errors = []
+    identifiers = [kind['id'] for kind in registry]
+    if not registry or len(identifiers) != len(set(identifiers)):
+        errors.append('Kind registry is empty or contains duplicate IDs')
+    for kind in registry:
+        if not re.fullmatch(r'[a-z][a-z0-9-]*',kind['id']):
+            errors.append(f'Invalid kind identifier: {kind["id"]}')
+        page = DOCS.parent / kind['docs']
+        if not page.is_file() or page.parent.name != kind['id']:
+            errors.append(f'{kind["id"]}: missing/misplaced kind documentation')
+        if not (DOCS.parent / kind['spec']).is_dir():
+            errors.append(f'{kind["id"]}: spec location does not exist')
+        if len(registry) > 1:
+            expected = ARCH / 'implementation' / kind['id']
+            if (DOCS.parent / kind['spec']).resolve() != (expected / 'spec').resolve():
+                errors.append(f'{kind["id"]}: second-kind transition requires implementation/{kind["id"]}/spec')
+            for stack,path in kind['stacks'].items():
+                if (DOCS.parent / path).resolve() != (expected / stack).resolve():
+                    errors.append(f'{kind["id"]}: second-kind transition requires implementation/{kind["id"]}/{stack}')
+        for stack,path in kind['stacks'].items():
+            if not (DOCS.parent / path).is_dir():
+                errors.append(f'{kind["id"]}: stack location does not exist: {stack}')
+    if 'service' not in identifiers:
+        errors.append('Existing Service kind is not registered')
+    if errors:
+        raise SystemExit('\n'.join(errors))
+
+
 def validate(model):
     errors = []
+    validate_features(model)
+    validate_kinds()
+    if model['kind'] != DOCS.name:
+        raise SystemExit('Model kind does not match its documentation directory')
     vps = {v['id']: v for v in model['variation_points']}
     features = {f['id']: f for f in model['features']}
     contracts = {c['id']: c for c in model['contracts']}
@@ -104,18 +245,32 @@ def validate(model):
             errors.append(f'Duplicate {kind} ID')
     if set(vps) & set(contracts):
         errors.append('VP and contract graph IDs overlap')
-    actual = {p.name.removesuffix('.skill.md') for p in (ARCH / 'spec').glob('*/*.skill.md')}
+    actual = {p.name.removesuffix('.skill.md') for p in implementation_path('spec').glob('*/*.skill.md')}
     declared = {v['id'] for v in vps.values() if not v['planned']}
     if actual != declared:
         errors.append(f'Spec coverage differs: missing {actual-declared}; invented {declared-actual}')
     for stack in STACKS:
-        for path in (ARCH / stack).glob('*/*.skill.md'):
+        for path in implementation_path(stack).glob('*/*.skill.md'):
             identifier = path.name.removesuffix(f'-in-{stack}.skill.md')
             if identifier not in declared:
                 errors.append(f'Unmapped stack realization: {path}')
     for v in vps.values():
         if not v['evidence'] or not v['choices'] or not v['question'] or not v['constraint']:
             errors.append(f'{v["id"]}: incomplete choice/evidence')
+        if v['spec_status'] not in ('planned', 'implemented') or not v['status_evidence']:
+            errors.append(f'{v["id"]}: missing explicit spec status/evidence')
+        if v['spec_status']=='implemented' and not spec_path(v['id']).is_file():
+            errors.append(f'{v["id"]}: claimed spec implementation is absent')
+        if set(v['applicable_stacks']) - set(STACKS):
+            errors.append(f'{v["id"]}: unknown applicable stack')
+        for stack in STACKS:
+            status = v['stack_status'].get(stack)
+            if status not in ('planned','implemented','not-applicable'):
+                errors.append(f'{v["id"]}: invalid explicit stack status {stack}')
+            if (stack in v['applicable_stacks']) == (status == 'not-applicable'):
+                errors.append(f'{v["id"]}: applicability/status disagree for {stack}')
+            if status == 'implemented' and not (stack_path(v['id'],stack).is_file() and (stack_path(v['id'],stack).parent/'examples').is_dir()):
+                errors.append(f'{v["id"]}: claimed implementation assets absent for {stack}')
         if not v['planned']:
             types = re.findall(r'^  - app-type/(.+)$', spec_path(v['id']).read_text(), re.M)
             if types != v['application_types']:
@@ -124,6 +279,8 @@ def validate(model):
             errors.append(f'{v["id"]}: planned status hides a real stack skill')
     realized = set()
     for f in features.values():
+        if f['coverage_policy'] not in ('mapped','partial','not-mapped'):
+            errors.append(f'{f["id"]}: invalid coverage policy')
         if not isinstance(f['is_common'], bool) or not f['evidence']:
             errors.append(f'{f["id"]}: classification/evidence missing')
         if f['parent'] and f['parent'] not in features:
@@ -183,7 +340,8 @@ def validate(model):
         if metadata(adr, 'status') == 'superseded':
             errors.append(f'Superseded ADR still in active index: {adr}')
     # Evidence links, including the frozen roadmap snapshot, must have real anchors.
-    refs = [r for group in ('features', 'variation_points', 'contracts', 'dependencies') for item in model[group] for r in item['evidence']]
+    refs = [r for group in ('features', 'feature_relations', 'variation_points', 'contracts', 'dependencies') for item in model[group] for r in item['evidence']]
+    refs += [ref for v in model['variation_points'] for ref in v['status_evidence']]
     for ref in set(refs):
         path, _, anchor = ref.partition('#')
         source = DOCS / path
@@ -203,102 +361,41 @@ def render(model):
     def vp_link(identifier):
         v = vps[identifier]
         return link(rel(spec_path(identifier)), identifier) if not v['planned'] else f'`{identifier}` (planned)'
-    header = '> Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](catalog.md#maintenance).\n\n'
+    header = '> Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).\n\n'
     views = {}
-    feature_text = '# Feature map\n\n' + header + '''A feature is an application capability. A VP records an architectural choice
-that realizes it; one VP may realize several features. Common means required by
-the actual startup-only base, not by every deployed web-service shape. Optional
-features may become mandatory in a context (for example probes for a long-running
-service). This classification documents current contracts, not new product policy.
-
-## Concrete baseline
-
-Without optional VPs the application runs one startup command, reports its result
-and exits. It has command/domain code, basic logging, error kinds, the entry runner
-and the composition root; no external store, API client or listener is required.
-The exact baseline example locations used to check that claim are:
-
-'''
-    for stack, paths in model['baseline_paths'].items():
-        base = stack_path('base-plateau', stack).parent / 'examples'
-        feature_text += f'- **{stack}**: ' + ', '.join(link(rel(base / p), p) for p in paths) + '.\n'
-    feature_text += '''
-## Capability tree
-
-Every edge is mandatory or optional; selecting a child implies its parent.
-The diagram groups areas visually without inventing additional selectable features.
-The startup entry is replaced by a selected real entry. HTTP and gRPC can coexist;
-the tree introduces no global exclusive choice between transports.
-
-@import "./diagrams/features.mmd" {as="mermaid"}
-
-## Features
-
-'''
-    rows = []
-    for f in model['features']:
-        states = sorted({state(vps[v]) for v in f['realized_by']})
-        rows.append([f'`{f["id"]}` — {f["title"]}', f['description'], 'Yes' if f['is_common'] else 'No', ', '.join(f['application_types']), ', '.join(vp_link(v) for v in f['realized_by']), ', '.join(states), evidence(f['evidence'])])
-    feature_text += table(['Feature', 'Meaning', 'IsCommon', 'Application types', 'Realizing choice', 'State', 'Evidence'], rows)
-    feature_text += '\nStructural client/service foundations are documented in [base capabilities](base-capabilities.md); they are not extra selectable VPs. Gherkin files, sample access middleware and library candidates are not independent catalog features. The [dependency graph](dependencies.md) supplies cross-tree constraints; [roadmap](roadmap.md) is the single status/next-work view.\n'
-    views['feature-map.md'] = feature_text
-    lines = ['flowchart LR', '    family["Application family"]']
-    grouped = defaultdict(list)
+    # Preserve the canonical Common bundle/layout; derive every extra edge from data.
+    reference = (DOCS / model['feature_reference']['diagram']).read_text()
+    diagram = reference.replace('{Service / Application}', model['feature_reference']['root_label']).rstrip() + '\n'
+    aliases = model['feature_reference']['aliases']
+    reverse = {value: key for key, value in aliases.items()}
+    reverse.update(Service='Common', DomainLogic='DL', AppLogging='LOG', TestConformance='TC',
+                   CucumberTest='CUC', CodeCoverageTest='COV', MutationTest='MUT', TestReports='REP',
+                   Inbound='In', Outbound='Out')
+    reference_edges = set()
+    for line in reference.splitlines():
+        match = re.match(r'\s*(\w+)\s+-->\|([^|]+)\|\s*(\w+)', line)
+        if not match:
+            match = re.match(r'\s*(\w+)\s+-\. "([^"]+)" \.->\s*(\w+)', line)
+        if match:
+            source, label, target = match.groups()
+            reference_edges.add((aliases.get(source, source), label.strip('"'), aliases.get(target, target)))
+    diagram += '\n    %% Catalog-specific capability extensions\n'
     for feature in model['features']:
-        grouped[feature['group']].append(feature)
-    for number, (group, features) in enumerate(grouped.items()):
-        lines.append(f'    subgraph group_{number}["{group}"]')
-        for feature in features:
-            identifier = 'f_' + feature['id'].replace('-', '_')
-            lines.append(f'        {identifier}["{feature["title"]}"]')
-        lines.append('    end')
-    for feature in model['features']:
-        identifier = 'f_' + feature['id'].replace('-', '_')
-        parent = 'f_' + feature['parent'].replace('-', '_') if feature['parent'] else 'family'
-        relation = 'mandatory' if feature['is_common'] else 'optional'
-        lines.append(f'    {parent} -->|"{relation}"| {identifier}')
-    views['diagrams/features.mmd'] = '\n'.join(lines) + '\n'
-    text = '# Variation-point map\n\n' + header + '''A foundation is mandatory structure, not an optional product choice. Current
-specifications define the guarantees; stack links show available realizations.
-`planned-*` keys identify proposals whose stable VP names are not selected.
-No planned row implies that a skill or executable implementation exists.
-
-'''
-    for planned, title in ((False, 'Current contracts'), (True, 'Planned capabilities')):
-        text += '## ' + title + '\n\n'
-        rows = []
-        for v in vps.values():
-            if v['planned'] != planned:
-                continue
-            features = ', '.join(f['id'] for f in model['features'] if v['id'] in f['realized_by'])
-            rows.append([vp_link(v['id']), v['kind'], features, v['question'], '; '.join(v['choices']), v['constraint'], ', '.join(v['application_types']), evidence(v['evidence'])])
-        text += table(['Choice', 'Kind', 'Features', 'Question', 'Alternatives / presence', 'Constraint', 'Application types', 'Evidence'], rows) + '\n'
-    text += 'Realization state and remaining work live in [roadmap](roadmap.md); typed prerequisites and example lineage live in [dependencies](dependencies.md). A skill link alone is not an application prerequisite.\n'
-    views['vp-map.md'] = text
-    text = '# Roadmap and realization status\n\n' + header + '''This is the current integration catalog, not a claim that all changes are already
-published in master. Implemented means a stack skill and its runnable example
-exist; it is not a fresh runtime test report or proof of every VP combination.
-`—` means no current realization. Existing historical catalogs are not counted.
-Execution numbers from the former README were development sequence labels, not
-prerequisite edges or a promised schedule.
-
-## Current realization matrix
-
-'''
-    rows = []
-    for v in vps.values():
-        if v['planned']:
+        if feature['group'] == 'Catalog extension':
+            diagram += f'    {feature["id"]}["{feature["title"]}"]\n'
+    for relation in model['feature_relations']:
+        source, target = relation['source'], relation['target']
+        label = feature_relation_label(relation)
+        if (source, label, target) in reference_edges:
             continue
-        rows.append([vp_link(v['id']), state(v), *[realization(v['id'], s) for s in STACKS]])
-    text += table(['Contract', 'Catalog state', 'Go', '.NET', 'Python'], rows)
-    text += '\n## Planned work\n\n'
-    text += table(['Choice', 'Scope / retained constraint', 'Next decision', 'Evidence'], [[f'`{v["id"]}` — {v["title"]}', v['constraint'], '; '.join(v['open_questions']), evidence(v['evidence'])] for v in vps.values() if v['planned']])
-    text += '\n## Open questions\n\n' + ''.join('- ' + q + '\n' for q in model['questions'])
-    for v in vps.values():
-        if not v['planned']:
-            text += ''.join('- ' + v['id'] + ': ' + q + '\n' for q in v['open_questions'])
-    text += '\nImplementation/review tasks stay in the [backlog](../README.md#backlog). Architecture choices and their rejected variants stay in the [decision index](decisions.md).\n'
-    views['roadmap.md'] = text
+        if relation['kind'] == 'Mandatory' and next(f for f in model['features'] if f['id']==target)['is_common']:
+            continue  # The canonical nested Common/TestConformance bundle shows it.
+        source, target = reverse.get(source, source), reverse.get(target, target)
+        if relation['kind'] == 'Requires':
+            diagram += f'    {source} -. "{label}" .-> {target}\n'
+        else:
+            diagram += f'    {source} -->|"{label}"| {target}\n'
+    views['diagrams/features.mmd'] = diagram
     text = '# Dependencies and example lineage\n\n' + header + '''Arrows point from the dependent capability to its prerequisite/contract. This is
 a graph, not a tree: a node can have several parents. `requires-any` is one grouped
 OR requirement. Conditional requirements apply only to the stated mode/table;
@@ -351,7 +448,7 @@ no dependencies are invented to make the drawing connected.
                 diagram.append(f'    {e["source"].replace("-", "_")} {arrow}|"{label}"| {target.replace("-", "_")}')
         views[f'diagrams/dependencies-{"planned" if planned else "current"}.mmd'] = '\n'.join(diagram) + '\n'
     text = '# Architecture decision index\n\n' + header + '''This index discovers every active ADR in current spec/stack skill owners, plus
-the shared layer/client contracts and the .NET layer contract. Decisions stay
+the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay
 owned by their skills. Stack-specific choices remain stack-specific. An index
 entry means a recorded decision exists, not that an implementation was rerun.
 
@@ -365,9 +462,83 @@ active recommendations: reach their history through the replacing ADR.
         groups[group].append([link(rel(adr), adr.stem.replace('-', ' ')), link(rel(owner), owner.name.removesuffix('.skill.md')), metadata(adr, 'status') or 'not declared'])
     for group, rows in groups.items():
         text += f'## {group}\n\n' + table(['Record', 'Owner', 'Declared status'], rows) + '\n'
-    text += 'The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.\n\nOpen queue/cache choices are not accepted ADRs; see [roadmap](roadmap.md#planned-work) and [backlog](../README.md#backlog).\n'
+    text += 'The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.\n\nOpen queue/cache choices are not accepted ADRs; see [roadmap](vp-map.md#planned-work) and [backlog](backlog/README.md#queue).\n'
     views['decisions.md'] = text
+    feature = '# Service / Application feature map\n\n' + header + """This is the intended Service/Application capability model. Common includes
+DomainLogic, AppLogging and the bundled TestConformance contract. The hierarchy
+comes from the established Service reference, with CLI added as an input
+interface; it is not derived from the list of implemented VPs.
+
+## Features and dependencies
+
+@import "./diagrams/features.mmd" {as="mermaid"}
+
+Persistent/Cache are selectable storage kinds; engine choices are alternatives.
+Criticality is per task type. Inbox requires TaskBox; Outbox requires TaskBox and
+an outbound protocol adapter. NonCritical may use Cache or Persistent; Critical
+requires Persistent. CLI normally executes an action and exits; it may enqueue
+work for a separately running worker. Interface choice does not prescribe one
+process for every capability. Health and ExternalDataCache are catalog extensions;
+Cache storage and caching external API results remain distinct concepts.
+
+## Reading implementation status
+
+Implemented/Partial/Planned describe coverage of the intended capability across
+this catalog's variants and policies, not whether one valid application can run.
+Not mapped means a capability has no established catalog VP delivery; it remains
+in the family. Common TestConformance is still required even where coverage,
+mutation and report delivery have not been established. Optional refinements may
+map to the same feature as a foundation. See [VP-map](vp-map.md) for the exact
+spec/language states and source contracts.
+
+"""
+    feature += 'Source hierarchy: '+link(model['feature_reference']['path'],'Service feature reference')+'.\n\n'
+    for common,title in ((True,'Common'),(False,'Variable capabilities')):
+        feature += '## '+title+'\n\n'
+        feature += table(['Feature','Provides','VP / refinement','Go','.NET','Python'], [[
+            f'`{f["id"]}`',f['description'],', '.join(vp_link(v) for v in f['realized_by']) or 'Not mapped',
+            *[feature_status(f,vps,stack) for stack in STACKS]] for f in model['features'] if f['is_common']==common])+'\n'
+    feature += """## Coverage boundaries
+
+- The full TestConformance pipeline is an explicit delivery gap; sample BDD files
+  alone do not prove coverage, mutation or report delivery.
+- Storage currently has PostgreSQL plus planned SQLite; Redis/InMemory cache-store
+  VP mappings are not established. An in-memory test fake is not a cache contract.
+- PostgreSQL policies for transactions, row versions, identity and timestamps are
+  refinements, not alternative engines; SQLite compatibility is not assumed.
+- Broker adapters, TaskBox, Inbox, Outbox and metrics remain planned. The Outbox
+  guarantee depends on sharing the guarded write's store.
+- ExternalDataCache composition remains unresolved under the prohibition on
+  service-to-service calls.
+
+The [source model](catalog.json) retains detailed evidence and coverage notes.
+The [backlog queue](backlog/README.md#queue) records remaining work and its order.
+"""
+    views['feature-map.md'] = feature
+    vp_text = '# Service / Application VP map\n\n' + header + """A VP records an architectural choice and its guarantees. Foundations describe
+mandatory composition structure. Planned keys are not fabricated implementation
+links. Applicability is declared separately from readiness: a planned language
+realization is still applicable. Spec and per-stack status are explicit reviewed
+records inherited from the catalog baseline; file existence only validates their
+references and never marks a new implementation complete automatically.
+
+## Status
+
+"""
+    vp_text += table(['VP','Features / refinements','Applicable stacks','Spec','Go','.NET','Python'], [[
+        vp_link(v['id']),', '.join(f['id'] for f in model['features'] if v['id'] in f['realized_by']),
+        ', '.join(v['applicable_stacks']),link(rel(spec_path(v['id'])),'Implemented') if v['spec_status']=='implemented' else 'Planned',
+        *[vp_status_cell(v,stack) for stack in STACKS]] for v in vps.values()])
+    vp_text += '\n## Choice contracts\n\n'
+    vp_text += table(['VP','Question / choices','Constraint'], [[vp_link(v['id']),v['question']+' '+ '; '.join(v['choices']),v['constraint']] for v in vps.values()])
+    vp_text += '\n## Planned work\n\n'
+    vp_text += ''.join('- '+v['id']+': '+ '; '.join(v['open_questions'])+'\n' for v in vps.values() if v['planned'])
+    vp_text += '\n## Open questions\n\n'+''.join('- '+q+'\n' for q in model['questions'])
+    vp_text += ''.join('- '+v['id']+': '+q+'\n' for v in vps.values() if not v['planned'] for q in v['open_questions'])
+    vp_text += '\nRead [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.\n'
+    views['vp-map.md'] = vp_text
     return views
+
 
 
 def check_links(paths):
@@ -404,7 +575,7 @@ def main():
             path.write_text(content)
         elif not path.is_file() or path.read_text() != content:
             raise SystemExit(f'Stale view: {path.relative_to(ROOT)}; run {Path(__file__).relative_to(ROOT)} --write')
-    check_links([DOCS / name for name in views if name.endswith('.md')] + [DOCS / 'catalog.md', ARCH / 'README.md', *sorted((DOCS / 'layouts').glob('*.md'))])
+    check_links([DOCS / name for name in views if name.endswith('.md')] + [DOCS / 'README.md', DOCS.parent / 'README.md', ARCH / 'README.md', *sorted((DOCS / 'layouts').glob('*.md'))])
     print(f'Catalog OK: {len(model["features"])} features, {len(model["variation_points"])} choices, {len(model["dependencies"])} typed relations, {len(example_lineage())} example bases, {len(records())} active ADRs; views fresh and references resolve.')
 
 

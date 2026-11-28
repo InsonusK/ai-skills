@@ -3,7 +3,7 @@ graph TD
         direction TB
         subgraph CommonRow1[" "]
             direction LR
-            Svc["{Service}<br/>(root of the family)"]
+            Svc["{Service / Application}<br/>(root of the family)"]
             DL["DomainLogic"]
             LOG["AppLogging"]
         end
@@ -35,8 +35,9 @@ graph TD
     In -->|"At least one (kind)"| InboundSync
     In -->|"At least one (kind)"| InboundAsync
 
-    InboundSync -->|"At least one (protocol)"| HttpApi
-    InboundSync -->|"At least one (protocol)"| GrpcApi
+    InboundSync -->|"At least one (interface)"| HttpApi
+    InboundSync -->|"At least one (interface)"| GrpcApi
+    InboundSync -->|"At least one (interface)"| CliApi
 
     InboundAsync -->|Mandatory| MessageConsumer
 

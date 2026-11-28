@@ -34,7 +34,7 @@ def derive():
         rows.append(dict(skill=str(rel), state=state, evidence=reasons,
                          owned_file_count=len(owned),
                          example_roots=sorted({str(rel.parent / name) for name in ('examples', 'templates') if (ROOT / rel.parent / name).is_dir()})))
-    return dict(integration_surfaces=['library/architecture/README.md', 'library/architecture/docs/catalog.md', 'library/architecture/backlog/client-code-organization.md', 'test/check-vp-attach.sh', 'test/check-conformance.sh', 'test/check-templates.sh', 'test/check-vp-diagrams.sh'],
+    return dict(integration_surfaces=['library/architecture/README.md', 'library/architecture/docs/catalog.md', 'library/architecture/docs/service/backlog/client-code-organization.md', 'test/check-vp-attach.sh', 'test/check-conformance.sh', 'test/check-templates.sh', 'test/check-vp-diagrams.sh'],
                 scope='Current develop/architecture consumers migrate in wave 2; legacy catalogs are inventoried for review only.',
                 ownership='A directory skill owns its ADRs, diagrams, templates, examples, manifests and project files; child assets are covered by their owning root, not individually reviewed here.',
                 entries=rows)

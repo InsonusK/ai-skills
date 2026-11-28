@@ -10,7 +10,7 @@ Future review fixes use a review branch into this stage branch; the owner merges
 The reviewed parent [invariants](../INVARIANTS.md) govern this wave. Human docs
 only: no new VP implementation or legacy-catalog migration.
 
-- catalog.json: source for feature classification, VP questions/choices, planned
+- catalog.json: source for reference-derived feature classification, independent VP coverage, VP questions/choices, planned
   status, typed dependencies, evidence and open questions. Existing skills/ADRs
   remain authoritative for implementation and architecture decisions.
 - feature-map.md: common baseline grounded in real package/project paths, optional
@@ -54,14 +54,19 @@ performs the merge. Wave 4 authoring procedures remain outside this stage.
 
 ## Validation and audit
 
-- 31 feature rows cover the actual baseline plus current/planned capabilities.
+- The original 31-row VP-derived feature draft is superseded by the review
+  correction: 37 reference/catalog-extension features retain the Service model,
+  with implementation gaps in feature-vp-coverage.md; see [REVIEW.md](./REVIEW.md).
 - 26 choice records cover 14 current contracts (12 VPs and two foundations) plus
   12 planned capabilities; external ID is spec-only, not marked implemented.
-- 31 typed relations retain grouped OR and conditional table/API-mode constraints.
+- 35 VP-level typed relations retain grouped OR, conditional table/API-mode
+  constraints and the reference-level planned Inbox/Outbox/TaskBox prerequisites;
+  46 feature-level relations separately retain hierarchy, alternatives and Requires.
   39 example bases are discovered from attach*.allow, separately from product
   prerequisites. Conditional selection cycles are not build-order cycles.
 - The active decision index has 57 architecture-owned ADRs (17 spec, Go 5,
-  .NET 20, Python 15) plus 15 shared-layer/client/.NET-layer records. Undeclared
+  .NET 20, Python 15) plus 15 shared-layer/client/.NET-layer records and the feature-reference owner
+  decision (73 indexed records). Undeclared
   ADR status remains undeclared; archives are reached only through replacements.
 - catalog.py validates source coverage, actual baseline paths, applicability tags,
   graph endpoints, OR groups, unconditional cycles, evidence anchors, ADR
@@ -89,3 +94,38 @@ pending Go notification-dispatch decision, and unconditional HTTP/proto sharing.
 Both were corrected in the source model/evidence and regenerated views. The final
 review confirms coverage and relation semantics, with no outstanding findings.
 No unresolved queue/cache/broker/model-ownership policy was decided in this wave.
+
+## Kind-scoped organization after owner clarification
+
+The owner explicitly authorized further work directly in PR #319 and closing
+#321 unmerged. The corrected Service reference/CLI semantics are reused; #321 is
+closed. This permission supersedes a separate review branch for this change.
+
+Current organization: authoring/ owns the four agreed procedure contracts;
+docs/README.md and kinds.json declare Service as the sole kind. docs/service owns
+feature-map (including VP/language coverage), VP-map (including explicit
+applicability/spec/stack status), task queue/cards and supporting details/layouts.
+Coverage/roadmap files are compatibility redirects without independent tables.
+Implementation directories remain flat. The new cards cover documentation,
+authoring skills, legacy architecture inventory/retirement and the second-kind
+path transition. That transition removes its temporary kind-create condition
+after successful validation, as requested.
+
+This PR's review checkpoint is the readable kind documentation and task queue;
+the four actual authoring skills are a queued follow-up once that shape is
+accepted. The proposed work order is explicit and does not block independent
+Ready tasks behind Deferred items. No future agent-team kind is declared.
+
+Readiness is recorded explicitly with applicability/evidence; file presence only
+checks a recorded claim. Registry paths drive source discovery. A second-kind
+registry is rejected while implementations remain flat. The source-ref and
+Common/test/cache coverage preservation gates remain in place.
+
+Final organization checks: test/test.sh passes with 15 Service task cards,
+registry-driven model discovery, explicit readiness tests, 37 preserved features,
+26 VP/foundation/planned choice records, 35 VP relations, 39 example bases and 73
+active library decision records. All four Service diagrams parse. Negative probes
+confirm that existing files do not promote planned status, missing assets cannot
+support an implemented claim, and a second kind cannot retain flat roots.
+The independent audit confirmed the registry fixes with no remaining factual/path
+findings. No executable example source/template/scenario changed in this stage.

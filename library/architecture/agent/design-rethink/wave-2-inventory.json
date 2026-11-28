@@ -2,7 +2,7 @@
   "integration_surfaces": [
     "library/architecture/README.md",
     "library/architecture/docs/catalog.md",
-    "library/architecture/backlog/client-code-organization.md",
+    "library/architecture/docs/service/backlog/client-code-organization.md",
     "test/check-vp-attach.sh",
     "test/check-conformance.sh",
     "test/check-templates.sh",
