@@ -33,8 +33,12 @@ Out of scope (agreed):
    Continuation lines (a comment wrapped to the next line) merge into the entry's `##` comment.
 5. No `:::highlight` is added mechanically — only where the source already emphasizes an entry.
 6. Placeholders (`{contract-name}`, `{package}`, `{{ role_name }}`, `...`) are kept verbatim.
-7. Side-by-side two-column trees (base-plateau-extension ×3) become two separate diagrams, each with
-   its own heading context preserved from the source.
+7. Side-by-side two-column trees (base-plateau-extension ×3) merge into ONE treeView diagram with the
+   real common root — the columns are siblings of one application tree, not two trees: go roots at
+   `internal/` (`command/`, `api/http/`), python at `src/{package}/`, spec keeps two top-level roots
+   (`command/`, `api/{kind}/`) because the spec names no concrete root. Pseudo-code following the
+   tree (go `cmd/{app}/main.go`, python `main.py` comments) is not part of the tree and becomes its
+   own fenced code block.
 8. Every changed skill file gets `updated: 20261128` in frontmatter (files without frontmatter keep
    not having it).
 9. Prose around the converted block is unchanged; the `@import` line or inline block replaces exactly
@@ -66,7 +70,9 @@ Out of scope (agreed):
 ## Decisions log
 
 - 2026-11-28 Scope limited to active areas; old catalogs frozen per ADR (user decision).
-- 2026-11-28 Side-by-side trees → two separate treeView diagrams (user decision).
+- 2026-11-28 Side-by-side trees → два отдельных дерева (user decision), пересмотрено на ревью:
+  колонки — соседи одного дерева приложения (`internal/command` + `internal/api/http`), поэтому
+  ОДНА диаграмма с реальным общим корнем; в spec два корня верхнего уровня, т.к. конкретного корня нет.
 - 2026-11-28 Ansible playbook trees count as directory structures (user decision).
 - 2026-11-28 Ground truth via `mermaid.parse` headless (jsdom); mermaid-cli's Chromium cannot start
   in the dev container (missing libatk), so SVG rendering is not the gate — syntax parse is.
