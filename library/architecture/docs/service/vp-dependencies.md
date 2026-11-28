@@ -1,4 +1,4 @@
-# Dependencies and example lineage
+# VP dependencies and example lineage
 
 > Generated view of [catalog.json](catalog.json) and current catalog assets; edit the source model, then regenerate as described in [Catalog maintenance](README.md#maintenance).
 

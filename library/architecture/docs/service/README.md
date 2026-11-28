@@ -22,7 +22,7 @@ implementation paths remain `architecture/spec` and `architecture/{stack}` for n
 
 [Go layout](layouts/go.md), [.NET layout](layouts/dotnet.md),
 [Python layout](layouts/python.md), [base capabilities](base-capabilities.md),
-[VP dependency detail](dependencies.md), and [decision index](decisions.md).
+[VP dependency detail](vp-dependencies.md), and [decision index](decisions.md).
 These are supporting views; status and feature/VP coverage are in the two maps.
 
 ## Backlog

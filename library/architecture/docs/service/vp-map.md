@@ -97,4 +97,4 @@ references and never marks a new implementation complete automatically.
 - vp-unit-of-work: Accepted 2026-10-17: add Go in-process notifications (the MediatR counterpart) that join the command unit of work; the current Go catalog does not yet deliver notification dispatch. This is pending work within the command/transaction capability, not an invented standalone VP.
 - vp-external-id: CLI applicability is not declared in this spec although PostgreSQL table classification also covers CLI; confirm before adding CLI support.
 
-Read [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.
+Read [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](vp-dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.

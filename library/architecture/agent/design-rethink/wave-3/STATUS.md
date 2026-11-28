@@ -17,7 +17,7 @@ only: no new VP implementation or legacy-catalog migration.
   features, application types and current/planned coverage; no feature per test file.
 - vp-map.md: every current spec plus every planned capability, independent of
   whether a stack realization exists. Proposed identifiers are marked explicitly.
-- dependencies.md and Mermaid diagrams: requires, grouped requires-any,
+- vp-dependencies.md and Mermaid diagrams: requires, grouped requires-any,
   shares-contract, unresolved and separately derived example-built-on relations.
 - roadmap.md: single current/planned status view replacing the README's duplicate
   roadmap tables; links back to actual realizations and backlog decisions.
@@ -56,7 +56,7 @@ performs the merge. Wave 4 authoring procedures remain outside this stage.
 
 - The original 31-row VP-derived feature draft is superseded by the review
   correction: 37 reference/catalog-extension features retain the Service model,
-  with implementation gaps in feature-vp-coverage.md; see [REVIEW.md](./REVIEW.md).
+  with implementation gaps in feature-map.md; see [REVIEW.md](./REVIEW.md).
 - 26 choice records cover 14 current contracts (12 VPs and two foundations) plus
   12 planned capabilities; external ID is spec-only, not marked implemented.
 - 35 VP-level typed relations retain grouped OR, conditional table/API-mode
@@ -105,7 +105,7 @@ Current organization: authoring/ owns the four agreed procedure contracts;
 docs/README.md and kinds.json declare Service as the sole kind. docs/service owns
 feature-map (including VP/language coverage), VP-map (including explicit
 applicability/spec/stack status), task queue/cards and supporting details/layouts.
-Coverage/roadmap files are compatibility redirects without independent tables.
+Coverage is included directly in feature-map.md; the redundant coverage redirect was removed. The roadmap compatibility page has no independent status table.
 Implementation directories remain flat. The new cards cover documentation,
 authoring skills, legacy architecture inventory/retirement and the second-kind
 path transition. That transition removes its temporary kind-create condition

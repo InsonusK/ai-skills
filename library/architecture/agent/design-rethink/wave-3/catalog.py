@@ -396,7 +396,7 @@ def render(model):
         else:
             diagram += f'    {source} -->|"{label}"| {target}\n'
     views['diagrams/features.mmd'] = diagram
-    text = '# Dependencies and example lineage\n\n' + header + '''Arrows point from the dependent capability to its prerequisite/contract. This is
+    text = '# VP dependencies and example lineage\n\n' + header + '''Arrows point from the dependent capability to its prerequisite/contract. This is
 a graph, not a tree: a node can have several parents. `requires-any` is one grouped
 OR requirement. Conditional requirements apply only to the stated mode/table;
 they are not universal build-order edges. Requiring PostgreSQL for row-version
@@ -429,7 +429,7 @@ no dependencies are invented to make the drawing connected.
     text += '\n## Example-built-on evidence\n\nThese rows are derived from every `attach*.allow` base declaration, including proto-mode examples. They do not add dependencies to the contract graph.\n\n'
     text += table(['Stack', 'Example owner', 'Relation', 'Base example', 'Evidence'], [[s, vp_link(owner), 'example-built-on', link(rel(target), parent + '/' + target.name), link(rel(manifest), manifest.name)] for s, owner, parent, manifest, target in example_lineage()])
     text += '\nIn particular, PostgreSQL examples use HTTP proto mode in Go/Python and CLI in .NET. Retry examples use an HTTP client although the contract also allows gRPC. Shared readiness does not require both DB and health to be selected. HTTP proto mode is explicitly co-hosted with gRPC by its current Scope; shared schema alone does not create that requirement for other HTTP modes.\n'
-    views['dependencies.md'] = text
+    views['vp-dependencies.md'] = text
     for planned in (False, True):
         subset = [e for e in model['dependencies'] if (e['state'] != 'current') == planned]
         ids = {n for e in subset for n in [e['source'], *e['targets']]}
@@ -535,7 +535,7 @@ references and never marks a new implementation complete automatically.
     vp_text += ''.join('- '+v['id']+': '+ '; '.join(v['open_questions'])+'\n' for v in vps.values() if v['planned'])
     vp_text += '\n## Open questions\n\n'+''.join('- '+q+'\n' for q in model['questions'])
     vp_text += ''.join('- '+v['id']+': '+q+'\n' for v in vps.values() if not v['planned'] for q in v['open_questions'])
-    vp_text += '\nRead [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.\n'
+    vp_text += '\nRead [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](vp-dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.\n'
     views['vp-map.md'] = vp_text
     return views
 
