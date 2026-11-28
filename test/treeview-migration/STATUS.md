@@ -78,3 +78,5 @@ Out of scope (agreed):
   in the dev container (missing libatk), so SVG rendering is not the gate — syntax parse is.
 - 2026-11-28 `treeView-beta` confirmed real: mermaid 12.4.0 parses the skill's example as
   `diagramType=treeView`.
+- 2026-11-28 A merged `features/  test/` line (two folders, one shared comment) splits into two
+  lines, each carrying the original comment verbatim — no new wording invented.
