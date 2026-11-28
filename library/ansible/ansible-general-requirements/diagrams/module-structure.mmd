@@ -1,0 +1,28 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    ansible/
+        modules/
+            {{ module_name }}/
+                playbooks/
+                    {{ playbook_name }}.yaml
+                tasks/
+                    {{ task_list_name }}/
+                        README.md
+                        templates/
+                        task/ ## optional subtask decomposition
+                        main.yaml
+                        validation.yaml
+                roles/
+                    {{ role_name }}/ ## standard Ansible role structure allowed
+                        README.md
+                        tasks/
+                            main.yaml
+                            validation.yaml

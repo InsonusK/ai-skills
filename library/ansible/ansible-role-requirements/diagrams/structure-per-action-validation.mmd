@@ -1,0 +1,26 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    roles/{{ role_name }}/
+        tasks/
+            main.yaml
+            validation.yaml ## optional: common/shared validation
+            validations/
+                action1-validation.yaml
+                action2-validation.yaml
+                action3-validation.yaml
+            state/
+                install.yaml
+                configure.yaml
+            commands/
+                backup.yaml
+                restore.yaml
+                rotate.yaml
+                verify.yaml

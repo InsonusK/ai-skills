@@ -1,6 +1,7 @@
 ---
 name: ansible-general-requirements
 
+updated: 20261128
 description: Cross-cutting rules for all Ansible artifacts. Covers validation, default values handling, and directory structure standards.
 
 metadata:
@@ -98,49 +99,10 @@ There are TWO execution modes:
 
 ## 4. Directory structure standard
 
-```text
-ansible/
-  modules/
-    {{ module_name }}/
-
-      playbooks/
-        {{ playbook_name }}.yaml
-
-      tasks/
-        {{ task_list_name }}/
-          README.md
-          templates/
-          task/
-            # optional subtask decomposition
-          main.yaml
-          validation.yaml
-
-      roles/
-        {{ role_name }}/
-          README.md
-          tasks/
-            main.yaml
-            validation.yaml
-          # standard Ansible role structure allowed
-```
+@import "./diagrams/module-structure.mmd" {as="mermaid"}
 
 ---
 
 ## 5. Execution hierarchy
 
-```
-Playbook (storybook)
-  ├── validation.yaml (global scope)
-  ├── Task Lists (workflow layer)
-  │     ├── orchestration across roles
-  │     ├── multi-host coordination
-  │     └── process pipelines
-  │
-  └── Roles (capability + state layer)
-        ├── validation.yaml
-        ├── state/
-        └── commands/
-              ├── backup.yaml
-              ├── restore.yaml
-              └── etc
-```
+@import "./diagrams/execution-hierarchy.mmd" {as="mermaid"}

@@ -65,7 +65,7 @@ Out of scope (agreed):
 | 2 — architecture/spec + dotnet | 13 files | done |
 | 3 — architecture/go | 12 files | done |
 | 4 — architecture/python | 13 files | done |
-| 5 — ansible | 4 files, 6 blocks | pending |
+| 5 — ansible | 4 files, 6 blocks | done |
 
 ## Decisions log
 
