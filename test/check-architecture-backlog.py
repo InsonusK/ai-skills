@@ -11,6 +11,7 @@ CATALOG = ROOT / 'library/architecture'
 DOCS = CATALOG / 'docs'
 REQUIRED = ('Context','Sources and scope','Dependencies and start condition','Expected result','Validation','Open decisions')
 STATUSES = {'Ready','Needs decision','Deferred','Completed'}
+EFFORTS = {'low','medium','high'}
 errors = []
 count = 0
 
@@ -35,24 +36,26 @@ for kind in registry['kinds']:
     rows=[]
     orders=[]
     for line in index.read_text().splitlines():
-        match=re.fullmatch(r'\| (?:(\d+) \| )?\[[^\]]+\]\(([^/)]+\.md)\) \| ([^|]+) \| ([^|]+) \|',line)
+        match=re.fullmatch(r'\| (?:(\d+) \| )?\[[^\]]+\]\(([^/)]+\.md)\) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|',line)
         if match:
-            order,name,status,trigger=match.groups()
-            rows.append((name,status.strip(),trigger.strip()))
+            order,name,status,effort,trigger=match.groups()
+            rows.append((name,status.strip(),effort.strip(),trigger.strip()))
             if order:
                 orders.append(int(order))
             elif status.strip()!='Completed':
                 errors.append(f'{kind["id"]}: active task lacks an order: {name}')
     cards={p.name for p in backlog.glob('*.md') if p.name!='README.md'}
-    linked=[name for name,_,_ in rows]
+    linked=[name for name,_,_,_ in rows]
     if set(linked)!=cards or len(linked)!=len(set(linked)):
         errors.append(f'{kind["id"]}: task/index mismatch or duplicate: {set(linked)^cards}')
     if not rows or orders!=list(range(1,len(orders)+1)):
         errors.append(f'{kind["id"]}: queue order is missing, duplicated or not contiguous')
-    for name,status,trigger in rows:
+    for name,status,effort,trigger in rows:
         path=backlog/name
         if not path.exists():continue
         text=path.read_text()
+        if effort not in EFFORTS:
+            errors.append(f'{path}: invalid effort {effort!r}; expected low, medium or high')
         if status not in STATUSES or f'Status: {status}\n' not in text or not trigger:
             errors.append(f'{path}: missing/inconsistent task state or start condition')
         for section in REQUIRED:
@@ -66,4 +69,4 @@ for path in [CATALOG/'README.md',DOCS/'README.md',CATALOG/'agent/backlog-cards/P
     check_links(path)
 if errors:
     print('\n'.join(errors),file=sys.stderr);sys.exit(1)
-print(f'architecture backlog ok: {count} cards across {len(registry["kinds"])} kind(s), queue order, states, context and links')
+print(f'architecture backlog ok: {count} cards across {len(registry["kinds"])} kind(s), queue order, effort, states, context and links')

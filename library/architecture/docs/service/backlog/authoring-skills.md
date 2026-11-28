@@ -20,7 +20,7 @@ Start once the owner reviews the documentation shape in PR #319. Names are archi
 
 ## Expected result
 
-Create exportable skills under authoring/ with clear triggers, inputs, owned outputs and checks. Cover existing/planned features, typed groups/dependencies, bidirectional VP mapping, applicable languages, evidence-based readiness, task provenance/order, layouts and update propagation. Keep application examples illustrative. Include the temporary second-kind transition in architecture-kind-create and its removal after successful migration.
+Create exportable skills under authoring/ with clear triggers, inputs, owned outputs and checks. Cover existing/planned features, typed groups/dependencies, bidirectional VP mapping, applicable languages, evidence-based readiness, task provenance/order and the backlog effort vocabulary (low/medium/high), layouts and update propagation. Keep application examples illustrative. Include the temporary second-kind transition in architecture-kind-create and its removal after successful migration.
 
 ## Validation
 
