@@ -60,9 +60,9 @@ Place every DevOps skill under `library/devops/` — a stack-agnostic `{skill-na
 
 ### Keep the architecture catalog together
 Place every skill of the new architecture catalog under `library/architecture/` — creation procedures in `authoring/`, kind documentation in `docs/{kind}/`, a Service VP spec in `spec/` and its `{skill-name}-in-{stack}` in `{stack}/` while Service is the only kind — and never add one to the old catalogs in `library/{stack}/architecture/` or `library/common-workflow/architecture/design/`. Decisions recorded in [[./adr/architecture-catalog-in-one-directory.md|architecture-catalog-in-one-directory]] and [[./adr/architecture-authoring-and-kind-docs.md|architecture-authoring-and-kind-docs]].
-- Violation: `base-plateau-in-go` under `library/go/architecture/`, or a new variation point added to an old plateau catalog.
-- Risk: the rework mixes into the catalogs projects still use, and a half-built approach breaks them before it can replace them.
-- Fix: move the skill to `library/architecture/spec/` or `library/architecture/{stack}/`; the old catalogs change only when the new one replaces them.
+- Violation: `base-plateau-in-go` under `library/go/architecture/`, a new VP added to an old plateau catalog, or reusable kind/map/VP authoring skills moved to `skills/` merely because they operate on an architecture catalog.
+- Risk: the rework mixes into catalogs projects still use, or reusable authoring procedures stop being delivered to other repositories.
+- Fix: keep reusable kind/feature-map/VP-map/VP creation skills in `library/architecture/authoring/`, parameterizing the target catalog; place only this repository's placement/configuration extensions in `skills/`; use `spec/` and `{stack}/` for VP delivery until the kind-layout transition.
 
 ### Keep development skills together
 Place every new skill about writing application code — layers, decomposition, logging, API and client rules — under `library/develop/`: a stack-agnostic `{skill-name}` in `core/`, a stack-specific `{skill-name}-in-{stack}` in `{stack}/`. Decision recorded in [[./adr/develop-skills-in-one-directory.md|develop-skills-in-one-directory]].
@@ -81,6 +81,6 @@ Place a local skill under `skills/{topic}/` using the topic folder name its base
 - [ ] `bash test/check-link-direction.sh` exits 0 — no file under `library/` links a file under `skills/`.
 - [ ] A testing skill lives in `library/testing/core/` (stack-agnostic) or `library/testing/{stack}/` (named `{skill-name}-in-{stack}`), and links only inside `library/testing/`.
 - [ ] A DevOps skill lives in `library/devops/core/` (stack-agnostic) or `library/devops/{stack}/` (named `{skill-name}-in-{stack}`), and links outside `library/devops/` only to `library/testing/` and `library/design/`.
-- [ ] A new architecture procedure lives in `library/architecture/authoring/`; kind docs live in `docs/{kind}/`; Service VP skills retain `spec/` and `{stack}/` until the second-kind transition; no new VP was added to an old catalog.
+- [ ] Reusable architecture authoring procedures remain in `library/architecture/authoring/`, never moved to `skills/`; only repository-specific extensions are local. Kind docs live in `docs/{kind}/`; Service VP skills retain `spec/` and `{stack}/` until the second-kind transition.
 - [ ] A new skill about writing application code lives in `library/develop/core/` or `library/develop/{stack}/`.
 - [ ] `skill-design`'s `# Check list` passes for the skill.

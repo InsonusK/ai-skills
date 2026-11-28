@@ -31,6 +31,8 @@ moves Service to implementation/service/{spec,stack}. Remove the temporary
 migration condition from architecture-kind-create once that transition succeeds.
 The owner explicitly chose authoring rather than design to avoid UI-design ambiguity.
 
+Kind/feature-map/VP-map/VP creation procedures are reusable library capabilities even when applied to this repository's catalog. Keep them under library/architecture/authoring and parameterize catalog-specific inputs; skills/ contains only repository-specific placement/configuration extensions, not the authoring procedures themselves.
+
 ### Benefits
 - Kind discovery and state are separate from normative implementation procedures.
 - Language applicability/readiness and task provenance are visible in the kind's docs.
