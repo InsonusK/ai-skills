@@ -6,10 +6,10 @@ develop stack extensions; legacy catalogs remain untouched.
 
 ## Result and review anchors
 
-- Complete placement overlays: [Go](../../../docs/layouts/go.md),
-  [.NET](../../../docs/layouts/dotnet.md), [Python](../../../docs/layouts/python.md).
+- Complete placement overlays: [Go](../../../docs/service/layouts/go.md),
+  [.NET](../../../docs/service/layouts/dotnet.md), [Python](../../../docs/service/layouts/python.md).
   Each covers all 14 current specs and marks planned/unresolved placement explicitly.
-- [Base capability ownership](../../../docs/base-capabilities.md) connects each
+- [Base capability ownership](../../../docs/service/base-capabilities.md) connects each
   boundary to its authoritative contract without creating a skill per directory.
 - Client roots are siblings of infrastructure: internal/client, package/client,
   src/Client. Logical DTOs live outside concrete transport implementations.

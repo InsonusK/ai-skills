@@ -2,7 +2,7 @@
 
 Status: Deferred
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -13,10 +13,10 @@ approved package boundary or publishing plan.
 
 ## Sources and scope
 
-- [Library candidates inventory and roadmap](../README.md)
-- [Go fixed templates and consumers](../go)
-- [.NET fixed templates and consumers](../dotnet)
-- [Testing tooling contract](../../testing/core/solution-conformance-testing.skill)
+- [Library candidates inventory and roadmap](../../../README.md)
+- [Go fixed templates and consumers](../../../go)
+- [.NET fixed templates and consumers](../../../dotnet)
+- [Testing tooling contract](../../../../testing/core/solution-conformance-testing.skill)
 
 Review the complete candidate list, including fixed Go/.NET infrastructure,
 testing tooling and TaskBox. TaskBox has its own prior library decision; do not

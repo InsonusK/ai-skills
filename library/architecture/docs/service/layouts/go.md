@@ -1,6 +1,6 @@
 # Go application layout
 
-[Base capabilities](../base-capabilities.md) · [Catalog](../catalog.md)
+[Base capabilities](../base-capabilities.md) · [Catalog](../../catalog.md)
 
 This is the full catalog placement overlay. Optional directories appear only when
 their capability is selected; repeated shared directories retain one owner.
@@ -55,20 +55,20 @@ links define behavior; the tree defines where its elements fit together.
 
 | Capability | Placement | Contracts |
 |---|---|---|
-| Base entry, command/domain, settings, logger, runner and root | `api/startup, command, domain, config, logging, cmd/{app}` | [base-plateau](../../spec/base-plateau.skill/base-plateau.skill.md) · [Go](../../go/base-plateau-in-go.skill/base-plateau-in-go.skill.md) |
-| Command/API middleware contracts and registration | `command/pipeline, command/middleware, api/{transport}/middleware` | [base-plateau-extension](../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md) · [Go](../../go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md) |
-| HTTP entry, endpoints, middleware and contract/docs | `api/http` | [vp-http-api](../../spec/vp-http-api.skill/vp-http-api.skill.md) · [Go](../../go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md) |
-| gRPC entry, endpoints, interceptors and proto | `api/grpc, gen/api` | [vp-grpc-api](../../spec/vp-grpc-api.skill/vp-grpc-api.skill.md) · [Go](../../go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md) |
-| CLI entry and action registration | `api/cli` | [vp-cli-api](../../spec/vp-cli-api.skill/vp-cli-api.skill.md) · [Go](../../go/vp-cli-api-in-go.skill/vp-cli-api-in-go.skill.md) |
-| Management entry and readiness contract | `api/management` | [vp-health](../../spec/vp-health.skill/vp-health.skill.md) · [Go](../../go/vp-health-in-go.skill/vp-health-in-go.skill.md) |
-| Payload masking and request-id logging | `logging/masked` | [vp-logging](../../spec/vp-logging.skill/vp-logging.skill.md) · [Go](../../go/vp-logging-in-go.skill/vp-logging-in-go.skill.md) |
-| HTTP mechanics, entity client/DTOs, emulator, adapting service | `client/core/httpclient, client/{api}, service` | [vp-http-client](../../spec/vp-http-client.skill/vp-http-client.skill.md) · [Go](../../go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md) |
-| gRPC mechanics/generated wire code, same logical DTO/service contract | `client/core/grpcclient, client/{api}, gen/client, service` | [vp-grpc-client](../../spec/vp-grpc-client.skill/vp-grpc-client.skill.md) · [Go](../../go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md) |
-| Optional client middleware, settings and safe-operation marks | `client/middleware/retry` | [vp-client-retry](../../spec/vp-client-retry.skill/vp-client-retry.skill.md) · [Go](../../go/vp-client-retry-in-go.skill/vp-client-retry-in-go.skill.md) |
-| Own-store repository, mappings/specifications, migrations and readiness | `infrastructure/postgres, service, cmd/migrate` | [vp-postgres](../../spec/vp-postgres.skill/vp-postgres.skill.md) · [Go](../../go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md) |
-| Command transaction middleware and store interception | `command/middleware/unitofwork, infrastructure/postgres` | [vp-unit-of-work](../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md) · [Go](../../go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md) |
-| Domain/store version declaration and atomic write check | `domain/entity, infrastructure/postgres` | [vp-row-version](../../spec/vp-row-version.skill/vp-row-version.skill.md) · [Go](../../go/vp-row-version-in-go.skill/vp-row-version-in-go.skill.md) |
-| Caller identity validation and table primary-key policy | `No stack realization; entry validation and own-store table policy` | [vp-external-id](../../spec/vp-external-id.skill/vp-external-id.skill.md) |
+| Base entry, command/domain, settings, logger, runner and root | `api/startup, command, domain, config, logging, cmd/{app}` | [base-plateau](../../../spec/base-plateau.skill/base-plateau.skill.md) · [Go](../../../go/base-plateau-in-go.skill/base-plateau-in-go.skill.md) |
+| Command/API middleware contracts and registration | `command/pipeline, command/middleware, api/{transport}/middleware` | [base-plateau-extension](../../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md) · [Go](../../../go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md) |
+| HTTP entry, endpoints, middleware and contract/docs | `api/http` | [vp-http-api](../../../spec/vp-http-api.skill/vp-http-api.skill.md) · [Go](../../../go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md) |
+| gRPC entry, endpoints, interceptors and proto | `api/grpc, gen/api` | [vp-grpc-api](../../../spec/vp-grpc-api.skill/vp-grpc-api.skill.md) · [Go](../../../go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md) |
+| CLI entry and action registration | `api/cli` | [vp-cli-api](../../../spec/vp-cli-api.skill/vp-cli-api.skill.md) · [Go](../../../go/vp-cli-api-in-go.skill/vp-cli-api-in-go.skill.md) |
+| Management entry and readiness contract | `api/management` | [vp-health](../../../spec/vp-health.skill/vp-health.skill.md) · [Go](../../../go/vp-health-in-go.skill/vp-health-in-go.skill.md) |
+| Payload masking and request-id logging | `logging/masked` | [vp-logging](../../../spec/vp-logging.skill/vp-logging.skill.md) · [Go](../../../go/vp-logging-in-go.skill/vp-logging-in-go.skill.md) |
+| HTTP mechanics, entity client/DTOs, emulator, adapting service | `client/core/httpclient, client/{api}, service` | [vp-http-client](../../../spec/vp-http-client.skill/vp-http-client.skill.md) · [Go](../../../go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md) |
+| gRPC mechanics/generated wire code, same logical DTO/service contract | `client/core/grpcclient, client/{api}, gen/client, service` | [vp-grpc-client](../../../spec/vp-grpc-client.skill/vp-grpc-client.skill.md) · [Go](../../../go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md) |
+| Optional client middleware, settings and safe-operation marks | `client/middleware/retry` | [vp-client-retry](../../../spec/vp-client-retry.skill/vp-client-retry.skill.md) · [Go](../../../go/vp-client-retry-in-go.skill/vp-client-retry-in-go.skill.md) |
+| Own-store repository, mappings/specifications, migrations and readiness | `infrastructure/postgres, service, cmd/migrate` | [vp-postgres](../../../spec/vp-postgres.skill/vp-postgres.skill.md) · [Go](../../../go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md) |
+| Command transaction middleware and store interception | `command/middleware/unitofwork, infrastructure/postgres` | [vp-unit-of-work](../../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md) · [Go](../../../go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md) |
+| Domain/store version declaration and atomic write check | `domain/entity, infrastructure/postgres` | [vp-row-version](../../../spec/vp-row-version.skill/vp-row-version.skill.md) · [Go](../../../go/vp-row-version-in-go.skill/vp-row-version-in-go.skill.md) |
+| Caller identity validation and table primary-key policy | `No stack realization; entry validation and own-store table policy` | [vp-external-id](../../../spec/vp-external-id.skill/vp-external-id.skill.md) |
 
 ## Planned capability placement
 
@@ -83,6 +83,7 @@ identify structural ownership, not completed code or a new selectable compositio
 | Kafka/RabbitMQ inbound | API entry/listener under the transport's entry directory |
 | Kafka/RabbitMQ outbound | Broker infrastructure behind its providing integration service |
 | TaskBox, Inbox, Outbox | Own-store infrastructure and worker/entry registration; claim transaction contract must be settled |
+| Management metrics | Planned management entry/hosting capability on the management port; dependency on health itself remains unresolved ([roadmap](../roadmap.md#planned-work)) |
 | Data cache | Composition unresolved under the no-service-to-service constraint; no wrapper call edge is implied |
 
 ## Composition and conflicts

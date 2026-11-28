@@ -1,0 +1,15 @@
+{
+  "kinds": [
+    {
+      "id": "service",
+      "title": "Service / Application",
+      "docs": "service/README.md",
+      "spec": "../spec",
+      "stacks": {
+        "go": "../go",
+        "dotnet": "../dotnet",
+        "python": "../python"
+      }
+    }
+  ]
+}

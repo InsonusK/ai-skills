@@ -2,7 +2,7 @@
 
 Status: Completed
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -12,10 +12,10 @@ Infrastructure does not by itself decide the project's namespace.
 
 ## Sources and scope
 
-- [Current .NET catalog](../dotnet)
-- [PostgreSQL skill, examples and templates](../dotnet/vp-postgres-in-dotnet.skill)
-- [Entities decisions](../agent/dotnet-entities/DECISIONS.md)
-- [.NET layer conventions](../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md)
+- [Current .NET catalog](../../../dotnet)
+- [PostgreSQL skill, examples and templates](../../../dotnet/vp-postgres-in-dotnet.skill)
+- [Entities decisions](../../../agent/dotnet-entities/DECISIONS.md)
+- [.NET layer conventions](../../../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md)
 
 Inventory project names, AssemblyName/RootNamespace overrides, C# namespaces,
 references and template identifiers across current infrastructure VPs. Inventory
@@ -51,7 +51,7 @@ names, folders and the old catalog. Client/Service organization is the separate
 
 ## Investigation
 
-[Historical decision brief](../agent/dotnet-namespaces/REVIEW.md) compares capability names,
+[Historical decision brief](../../../agent/dotnet-namespaces/REVIEW.md) compares capability names,
 qualified namespaces alone, and qualified project/namespace identities. Its
 reproducible inventory covers 43 current infrastructure project files, fixed
 template identifiers, namespace imports, references and the old catalog's
@@ -60,14 +60,14 @@ was rejected in favor of the service-qualified rule below.
 
 ## Outcome
 
-The [owning ADR](../../develop/dotnet/app-layers-in-dotnet.skill/adr/service-qualified-namespaces.md)
+The [owning ADR](../../../../develop/dotnet/app-layers-in-dotnet.skill/adr/service-qualified-namespaces.md)
 records `{ServiceName}.{Layer}.{LogicalName}`. All 14 current .NET examples use
 `TodoExampleService`; namespace-dependent templates fill `{service-namespace}`
 for each application. PostgreSQL uses `Infrastructure.Database.Postgres`, client
 core uses `Infrastructure.Client.Core`, and modules use `Modules.{Module}` below
 the service root. Project and assembly names and all folders remain unchanged.
 
-The [migration contract and evidence](../agent/dotnet-namespaces/MIGRATION.md)
+The [migration contract and evidence](../../../agent/dotnet-namespaces/MIGRATION.md)
 cover 920 C# files, 242 template-example comparisons, all 14 builds/test suites
 (1,729 passing tests), and an additional HTTP-client fixture using
 `HttpClientExampleService`. Database suites ran on an isolated PostgreSQL 18.

@@ -2,7 +2,7 @@
 
 Status: Deferred
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -13,9 +13,9 @@ break skill selection and relative links.
 
 ## Sources and scope
 
-- [Source inventory](../../common-workflow/develop)
-- [Destination catalogs and existing contracts](../../develop)
-- [Skill structure and link conventions](../../design/skill-design.skill/skill-design.skill.md)
+- [Source inventory](../../../../common-workflow/develop)
+- [Destination catalogs and existing contracts](../../../../develop)
+- [Skill structure and link conventions](../../../../design/skill-design.skill/skill-design.skill.md)
 
 Inventory every source skill and assign a destination, merge target or
 explicit retention reason. Classify stack-neutral versus stack-specific content.

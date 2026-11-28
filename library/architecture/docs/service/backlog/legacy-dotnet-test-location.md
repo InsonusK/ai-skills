@@ -2,7 +2,7 @@
 
 Status: Deferred
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -14,9 +14,9 @@ migrate, not the preferred layout.
 
 ## Sources and scope
 
-- [Authoritative test-location decision](../../testing/dotnet/cucumber-testing-in-dotnet.skill/adr/test-location.md)
-- [Legacy plateaus, solutions and templates](../../dotnet/architecture)
-- [Current catalog as a comparison](../dotnet)
+- [Authoritative test-location decision](../../../../testing/dotnet/cucumber-testing-in-dotnet.skill/adr/test-location.md)
+- [Legacy plateaus, solutions and templates](../../../../dotnet/architecture)
+- [Current catalog as a comparison](../../../dotnet)
 
 Inventory legacy examples, *.Tests.csproj.create.md instructions, solution
 entries, relative ProjectReference paths, test commands, CI paths and docs.

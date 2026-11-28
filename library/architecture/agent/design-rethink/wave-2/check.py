@@ -34,7 +34,7 @@ for stack,relatives in contracts.items():
    if re.search(r'httpclient|grpcclient|using Grpc|from grpc|import grpc|httpx2|HttpStatus',s):errors.append(f'{example/relative}: service/DTO contract knows transport')
 # Naming is owned by the .NET layer contract, independently of consumer modules.
 naming_owner=ROOT/'library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md'
-for file in [naming_owner, ROOT/'library/architecture/docs/layouts/dotnet.md', *[
+for file in [naming_owner, ROOT/'library/architecture/docs/service/layouts/dotnet.md', *[
  ROOT/f'library/architecture/dotnet/{vp}-in-dotnet.skill/{vp}-in-dotnet.skill.md'
  for vp in ('vp-http-client','vp-grpc-client')]]:
  text=file.read_text()
@@ -43,7 +43,7 @@ for file in [naming_owner, ROOT/'library/architecture/docs/layouts/dotnet.md', *
  if '{Module}.Service' in text:errors.append(f'{file.relative_to(ROOT)}: service named after consuming module')
 # Every current spec and stack implementation is navigable from each layout page.
 for stack in contracts:
- page=ROOT/f'library/architecture/docs/layouts/{stack}.md';text=page.read_text()
+ page=ROOT/f'library/architecture/docs/service/layouts/{stack}.md';text=page.read_text()
  for spec in (ROOT/'library/architecture/spec').glob('*/*.skill.md'):
   name=spec.name.removesuffix('.skill.md')
   if f'[{name}]' not in text:errors.append(f'{page}: missing VP {name}')

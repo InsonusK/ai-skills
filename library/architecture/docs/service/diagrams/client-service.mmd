@@ -1,0 +1,7 @@
+flowchart LR
+    consumer["Command or domain consumer"] -->|"consumer-owned port"| service["Service"]
+    service -->|"logical API operations"| client["Client"]
+    client -->|"wire protocol"| provider["External system"]
+    provider -->|"wire answer"| client
+    client -->|"API DTOs and normalized outcomes"| service
+    service -->|"Domain Model and application errors"| consumer

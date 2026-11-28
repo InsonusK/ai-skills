@@ -1,12 +1,12 @@
 # Feature and VP authoring redesign
 
-Review contract, 2026-11-26. Status: waves 1–2 implemented; waves 3–4 pending.
+Review contract, 2026-11-26. Status: waves 1–2 merged; wave 3 prepared for review; wave 4 pending.
 
 ## Outcome
 
 Document the existing and planned feature/VP catalog, its dependency graph, and
-accepted decisions; provide three independently triggered agent procedures:
-adding a feature, admitting a VP, and describing a VP skill.
+accepted decisions; provide four independently triggered agent procedures:
+creating a kind, a feature-map, a VP-map and a VP delivery.
 
 The first sample is [the catalog overview](../../docs/catalog.md). It distinguishes
 existing contracts from the owner's new client/service decision.
@@ -19,8 +19,11 @@ existing contracts from the owner's new client/service decision.
 2. A feature is an application capability; a VP records a choice and the guarantees
    of its realization. Neither a Gherkin `.feature` file nor a stack implementation
    is automatically a new catalog feature or VP.
-3. The feature map records capability, common/variable classification, application
-   types, status, source, and realizing VP(s). The VP map records question,
+3. The feature model preserves the Service reference hierarchy and dependencies,
+   including Common/TestConformance, with CLI as an InboundSync interface. Separate
+   feature-to-VP coverage records current/planned realizations and gaps; lack of
+   implementation never removes a feature or changes its family classification.
+   The VP map records application types, question,
    alternatives or optional presence, constraints, typed dependencies, spec and
    per-stack realization status. Planned rows do not require fictitious skill links.
 4. Use existing `vp-*` names as stable identifiers. Introduce no second numeric ID
@@ -52,7 +55,7 @@ existing contracts from the owner's new client/service decision.
    status: current, owner-decided pending implementation, planned, or unresolved.
    Skills contain executable instructions; documentation contains catalog navigation
    and pipeline sequencing. Do not copy the roadmap into multiple mutable tables.
-10. Reusable authoring procedures belong in `library/architecture/design/`, separate
+10. Reusable authoring procedures belong in `library/architecture/authoring/`, separate
     from application specs and stack realizations; they apply skill-design/content/tags.
     No library file links repository-only skills. Update local layout guidance to
     permit this design folder before adding procedures there.
@@ -67,15 +70,16 @@ existing contracts from the owner's new client/service decision.
 
 ## Branch and review flow
 
-Implement each wave on `rethink-architecture-design-waves`, based on
-`rethink-architecture-design`, and submit its PR into `rethink-architecture-design`.
-The owner reviews and merges each wave. The agent never merges branches, enables
-auto-merge, or merges PRs. After all waves, the owner merges the existing parent
-PR from `rethink-architecture-design` into `develop`.
+Each remaining wave has a separate `rethink-architecture-design-step-{X}` branch
+and worktree from the reviewed `rethink-architecture-design` parent. Each stage
+PR targets that parent. Review fixes touching a stage PR's changed files use a
+`{stage-branch}-review` branch and PR into the stage branch; review rounds do not
+stack while a review PR is open. This follows the updated work-in-git-tree skill
+requested by the owner after merging PR #316.
 
-After each owner merge, update the wave branch from the reviewed parent before
-starting the next wave; keep each PR diff limited to its wave. The first wave-branch
-PR contains this plan refinement only, so the new scope is reviewable before implementation.
+The owner performs every merge. The agent never merges branches or PRs and never
+enables auto-merge. After all waves, the owner merges parent PR #310 into develop.
+The old waves branch records completed waves 1–2 and is not reused for wave 3.
 
 ## Waves and artifacts
 
@@ -88,9 +92,10 @@ PR contains this plan refinement only, so the new scope is reviewable before imp
 | 2 | Per-language service layout views in `docs/` and base-capability sections | New | One navigable structure per Go/.NET/Python; every element names its owner, feature and VP; alternative paths and planned elements explicit |
 | 2 | Stack layer skills, client specs, templates, scenarios and examples | Modify | Layout/DTO contract agrees with wave 1; affected executable checks pass; client backlog reflects settled responsibilities |
 | 3 | Feature and VP maps, typed dependency graph, decision index and README navigation | New / modify | All current and planned capabilities accounted for; one roadmap owner; no invented realizations |
-| 4 | `architecture-feature-add` | New | Capability, classification, evidence, VP reuse, map and layout updates, verification |
-| 4 | `architecture-vp-add` | New | Admission question, independence/alternatives, dependencies, status and realization plan |
-| 4 | `architecture-vp-describe` and template | New | Purpose, guarantees, attach contract, scenarios, diagrams, settings, errors, owned paths and stack evidence |
+| 4 | `architecture-feature-map-create` | New | Reference-derived capability model, dependencies, VP/language coverage and verification |
+| 4 | `architecture-vp-map-create` | New | Choices, covered features, applicable languages, explicit spec/stack readiness and evidence |
+| 4 | `architecture-vp-create` | New | Spec/stack guarantees, attach contract, scenarios, diagrams, settings, errors, owned paths and verified delivery |
+| 4 | `architecture-kind-create` | New | New kind admission, maps/docs/backlog/registry; temporary second-kind Service move, then removal of that condition |
 | 4 | Authoring layout ADR and local layout extension | New / modify | Exportable procedures separated from repository-specific placement rules |
 
 Each wave runs its mechanical checks, receives a separate conformance audit,
@@ -156,7 +161,7 @@ Proposed documentation contract for wave 2:
 - Derived from current catalog: keep the single base and attachable VP model.
 - Proposed: keep feature admission, VP admission and VP description as three skills;
   do not fold implementation into admission or require all stacks to exist at once.
-- Proposed: reusable authoring skills in `library/architecture/design/`; keep the old
+- Proposed: reusable authoring skills in `library/architecture/authoring/`; keep the old
   design pipeline available to its existing consumers.
 - Resolved by owner requirement, 2026-11-28: protocol replacement for an equivalent
   logical API must not change service; client-owned protocol-neutral API DTOs and
@@ -178,10 +183,13 @@ Proposed documentation contract for wave 2:
 
 ## Status
 
-The owner merged wave 1 PR #312 into the parent branch. Wave 2 propagates the
-client/service contract into stack realizations and documents complete layouts;
+The owner merged wave 1 PR #312 and wave 2 PR #316 into the parent branch. Wave 2
+propagated the client/service contract into stack realizations and complete layouts;
 see [wave-2/STATUS.md](./wave-2/STATUS.md) for scope, decisions and test evidence.
-Waves 3–4 remain pending. Parent PR #310 remains draft until all waves complete.
+Wave 3 maps and checks are prepared in its isolated stage worktree; see [wave-3/STATUS.md](./wave-3/STATUS.md).
+The owner clarified the documentation organization and authorized continued work
+directly in PR #319, closing #321 unmerged. The current kind-scoped documentation
+is the review checkpoint before the four authoring skills. Parent PR #310 remains draft.
 
 ## Separate audit pass
 
@@ -191,3 +199,15 @@ are explicit; per-language layouts distinguish alternatives and planned elements
 base capability terminology remains a visible proposal. Removed the earlier
 claim that client migration is outside this task. Runtime validation is assigned
 to the wave that changes examples.
+
+## Current documentation review checkpoint
+
+The owner selected authoring/ and docs/{kind}/ and explicitly permitted direct
+changes to PR #319 after closing #321. This exception applies to this ongoing
+reorganization; the general worktree/review rules remain mandatory afterwards.
+Service is the sole declared kind. Its feature-map contains purpose/dependencies,
+VP mapping and per-language coverage; VP-map contains applicability and explicit
+spec/stack states. The ordered backlog includes contextual cards and legacy
+catalog audit/retirement. Actual authoring skills follow this documentation review.
+Spec/stack moves wait for the second kind; remove the temporary kind-create
+transition instruction after successful migration rather than retaining it forever.

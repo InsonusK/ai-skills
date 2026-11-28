@@ -106,7 +106,7 @@ For the .NET root: “insert `UnitOfWork` inside `StoreFailures`, so commit fail
 is translated before logging; resolve both within the command scope.” These
 are proposals for review content, not a new manifest syntax.
 
-The [middleware-selection task](../../backlog/middleware-selection.md) remains
+The [middleware-selection task](../../docs/service/backlog/middleware-selection.md) remains
 separate: any future construction-time filtering must preserve these relative
 orders and nested dispatch. Do not choose its metadata API as a side effect of
 the attach rule.

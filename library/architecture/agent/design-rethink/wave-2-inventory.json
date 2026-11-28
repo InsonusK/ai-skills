@@ -2,7 +2,7 @@
   "integration_surfaces": [
     "library/architecture/README.md",
     "library/architecture/docs/catalog.md",
-    "library/architecture/backlog/client-code-organization.md",
+    "library/architecture/docs/service/backlog/client-code-organization.md",
     "test/check-vp-attach.sh",
     "test/check-conformance.sh",
     "test/check-templates.sh",
@@ -11,6 +11,15 @@
   "scope": "Current develop/architecture consumers migrate in wave 2; legacy catalogs are inventoried for review only.",
   "ownership": "A directory skill owns its ADRs, diagrams, templates, examples, manifests and project files; child assets are covered by their owning root, not individually reviewed here.",
   "entries": [
+    {
+      "skill": "library/architecture/authoring/architecture-documentation.skill/architecture-documentation.skill.md",
+      "state": "wave-2-review",
+      "evidence": [
+        "current-catalog-conformance-review"
+      ],
+      "owned_file_count": 1,
+      "example_roots": []
+    },
     {
       "skill": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/base-plateau-extension-in-dotnet.skill.md",
       "state": "wave-2-review",

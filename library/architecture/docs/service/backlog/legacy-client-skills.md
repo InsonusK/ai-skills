@@ -2,7 +2,7 @@
 
 Status: Deferred
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -14,12 +14,12 @@ applicable guidance.
 
 ## Sources and scope
 
-- [New client contract](../../develop/core/api-client.skill/api-client.skill.md)
-- [Legacy client development guidance](../../common-workflow/develop/api-client-develop.skill.md)
-- [Legacy mocking guidance](../../common-workflow/develop/client-mocking.skill.md)
-- [Current Go clients](../go)
-- [Current .NET clients](../dotnet)
-- [Current Python clients](../python)
+- [New client contract](../../../../develop/core/api-client.skill/api-client.skill.md)
+- [Legacy client development guidance](../../../../common-workflow/develop/api-client-develop.skill.md)
+- [Legacy mocking guidance](../../../../common-workflow/develop/client-mocking.skill.md)
+- [Current Go clients](../../../go)
+- [Current .NET clients](../../../dotnet)
+- [Current Python clients](../../../python)
 
 Retire the two named legacy skills and their references after their old
 consumers have a replacement. Do not replace the new client contract or broaden

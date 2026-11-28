@@ -2,7 +2,7 @@
 name: library-layout
 description: Where a skill lives in the ai-skills repository — the published catalog in library/ versus this repository's own skills in skills/, testing and DevOps skills each in one directory, and no link between the two folders
 whenToUse: when you create, move, rename, or link a skill in the ai-skills repository — under library/ or under skills/
-updated: 20261017
+updated: 20261128
 tags:
   - stack
   - concern/documentation
@@ -11,6 +11,7 @@ adr:
   - adr/testing-skills-in-one-directory.md
   - adr/devops-skills-in-one-directory.md
   - adr/architecture-catalog-in-one-directory.md
+  - adr/architecture-authoring-and-kind-docs.md
   - adr/develop-skills-in-one-directory.md
 ---
 
@@ -58,10 +59,10 @@ Place every DevOps skill under `library/devops/` — a stack-agnostic `{skill-na
 - Fix: move the skill into `library/devops/core/` or `library/devops/{stack}/`; name an outside skill as plain backticked text.
 
 ### Keep the architecture catalog together
-Place every skill of the new architecture catalog under `library/architecture/` — a stack-agnostic `{skill-name}` in `spec/`, its `{skill-name}-in-{stack}` in `{stack}/` — and never add one to the old catalogs in `library/{stack}/architecture/` or `library/common-workflow/architecture/design/`. Decision recorded in [[./adr/architecture-catalog-in-one-directory.md|architecture-catalog-in-one-directory]].
-- Violation: `base-plateau-in-go` under `library/go/architecture/`, or a new variation point added to an old plateau catalog.
-- Risk: the rework mixes into the catalogs projects still use, and a half-built approach breaks them before it can replace them.
-- Fix: move the skill to `library/architecture/spec/` or `library/architecture/{stack}/`; the old catalogs change only when the new one replaces them.
+Place every skill of the new architecture catalog under `library/architecture/` — creation procedures in `authoring/`, kind documentation in `docs/{kind}/`, a Service VP spec in `spec/` and its `{skill-name}-in-{stack}` in `{stack}/` while Service is the only kind — and never add one to the old catalogs in `library/{stack}/architecture/` or `library/common-workflow/architecture/design/`. Decisions recorded in [[./adr/architecture-catalog-in-one-directory.md|architecture-catalog-in-one-directory]] and [[./adr/architecture-authoring-and-kind-docs.md|architecture-authoring-and-kind-docs]].
+- Violation: `base-plateau-in-go` under `library/go/architecture/`, a new VP added to an old plateau catalog, or reusable kind/map/VP authoring skills moved to `skills/` merely because they operate on an architecture catalog.
+- Risk: the rework mixes into catalogs projects still use, or reusable authoring procedures stop being delivered to other repositories.
+- Fix: apply `architecture-documentation` for shared catalog documentation requirements and bind its paths here; keep that contract and reusable creation procedures in `library/architecture/authoring/`, with only repository-specific placement/configuration extensions in `skills/`; retain `spec/` and `{stack}/` for current Service VP delivery until the local transition.
 
 ### Keep development skills together
 Place every new skill about writing application code — layers, decomposition, logging, API and client rules — under `library/develop/`: a stack-agnostic `{skill-name}` in `core/`, a stack-specific `{skill-name}-in-{stack}` in `{stack}/`. Decision recorded in [[./adr/develop-skills-in-one-directory.md|develop-skills-in-one-directory]].
@@ -80,6 +81,6 @@ Place a local skill under `skills/{topic}/` using the topic folder name its base
 - [ ] `bash test/check-link-direction.sh` exits 0 — no file under `library/` links a file under `skills/`.
 - [ ] A testing skill lives in `library/testing/core/` (stack-agnostic) or `library/testing/{stack}/` (named `{skill-name}-in-{stack}`), and links only inside `library/testing/`.
 - [ ] A DevOps skill lives in `library/devops/core/` (stack-agnostic) or `library/devops/{stack}/` (named `{skill-name}-in-{stack}`), and links outside `library/devops/` only to `library/testing/` and `library/design/`.
-- [ ] A skill of the new architecture catalog lives in `library/architecture/spec/` (stack-agnostic) or `library/architecture/{stack}/` (named `{skill-name}-in-{stack}`); none was added to the old catalogs.
+- [ ] Reusable architecture authoring procedures remain in `library/architecture/authoring/`, never moved to `skills/`; only repository-specific extensions are local. Kind docs live in `docs/{kind}/`; Service VP skills retain `spec/` and `{stack}/` until the second-kind transition.
 - [ ] A new skill about writing application code lives in `library/develop/core/` or `library/develop/{stack}/`.
 - [ ] `skill-design`'s `# Check list` passes for the skill.

@@ -2,7 +2,7 @@
 
 Status: Needs decision
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -14,10 +14,10 @@ that behavior while evaluating the replacement.
 
 ## Sources and scope
 
-- [Catalog Layout and interim rule](../README.md)
-- [Extension contract and ADRs](../spec/base-plateau-extension.skill)
-- [Current attach gate](../../../test/check-vp-attach.sh)
-- [Entities integration invariants](../agent/dotnet-entities/INVARIANTS.md)
+- [Catalog Layout and interim rule](../../../README.md)
+- [Extension contract and ADRs](../../../spec/base-plateau-extension.skill)
+- [Current attach gate](../../../../../test/check-vp-attach.sh)
+- [Entities integration invariants](../../../agent/dotnet-entities/INVARIANTS.md)
 
 All three stack catalogs and their attach.allow files are in scope. Inspect
 shared-file intersections between VPs before proposing a rule. No redesign of
@@ -56,7 +56,7 @@ implementation of the replacement cannot.
 
 ## Investigation (2026-11-15)
 
-[Decision brief](../agent/attach-rule/REVIEW.md) and its reproducible inventory
+[Decision brief](../../../agent/attach-rule/REVIEW.md) and its reproducible inventory
 cover all 39 allow files across the three stacks. The recommendation is to keep
 the explicit file gate, permit natural edits and describe shared-edit semantics
 using the existing visible order/dependency mechanisms. Mandatory stage methods

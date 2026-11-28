@@ -2,7 +2,7 @@
 
 Status: Deferred
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -14,10 +14,10 @@ server-owned list or a conflicting test layout.
 
 ## Sources and scope
 
-- [Legacy Go API instructions](../../common-workflow/develop/api-develop-in-go.skill/api-develop-in-go.skill.md)
-- [Current Go routes, templates and tests](../go/vp-http-api-in-go.skill)
-- [Agreed HTTP test split](../spec/vp-http-api.skill/adr/shared-contract-and-example-operations.md)
-- [Adjacent client contract; preserve its scope](../../develop/core/api-client.skill/api-client.skill.md)
+- [Legacy Go API instructions](../../../../common-workflow/develop/api-develop-in-go.skill/api-develop-in-go.skill.md)
+- [Current Go routes, templates and tests](../../../go/vp-http-api-in-go.skill)
+- [Agreed HTTP test split](../../../spec/vp-http-api.skill/adr/shared-contract-and-example-operations.md)
+- [Adjacent client contract; preserve its scope](../../../../develop/core/api-client.skill/api-client.skill.md)
 
 Update Go API route ownership instructions, examples and checks, coordinating
 with the skill's eventual move to develop/go. Inventory old-catalog consumers

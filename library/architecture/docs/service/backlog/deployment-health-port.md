@@ -2,7 +2,7 @@
 
 Status: Ready
 
-[Backlog index](../README.md#backlog) · [Shared execution guidance](README.md)
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
 
@@ -13,9 +13,9 @@ but the operator's post-deployment verification can still target the wrong port.
 
 ## Sources and scope
 
-- [Deployment contract and port placeholders](../../devops/core/devops-service-deploy.skill/devops-service-deploy.skill.md)
-- [Deployment guide and manifest templates](../../devops/core/devops-service-deploy.skill/templates)
-- [Architecture health contract](../spec/vp-health.skill)
+- [Deployment contract and port placeholders](../../../../devops/core/devops-service-deploy.skill/devops-service-deploy.skill.md)
+- [Deployment guide and manifest templates](../../../../devops/core/devops-service-deploy.skill/templates)
+- [Architecture health contract](../../../spec/vp-health.skill)
 
 Inspect the k8s, Helm, Docker Compose and Docker Stack deployment guides under
 the template directory. Change related port publication/forwarding instructions
