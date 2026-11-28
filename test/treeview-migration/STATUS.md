@@ -61,7 +61,7 @@ Out of scope (agreed):
 | Wave | Files | Status |
 | ---- | ----- | ------ |
 | 0 — harness (this file, checks, validator) | test/treeview-migration/ | done |
-| 1 — common-workflow + develop + devops | 8 files, 10 blocks | pending |
+| 1 — common-workflow + develop + devops | 8 files, 10 blocks | done |
 | 2 — architecture/spec + dotnet | 13 files | pending |
 | 3 — architecture/go | 12 files | pending |
 | 4 — architecture/python | 13 files | pending |

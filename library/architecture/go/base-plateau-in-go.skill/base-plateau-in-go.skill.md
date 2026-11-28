@@ -2,7 +2,7 @@
 name: base-plateau-in-go
 description: The base plateau in Go — the package layout of its four layers, the generic Handler contract, the command middleware list with the typed adapter Decorate and the logging middleware in internal/command/middleware/logging, the command registry command.Handlers, the error kinds, the startup entry, the runner of the entry points with the exit codes, the composition root with its three marked sections, and the scenarios that cover each layer
 whenToUse: when you create a new Go service or Go CLI application from the architecture catalog, or when you attach a variation point to, or review, a Go application built on the base plateau
-updated: 20261104
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -15,7 +15,7 @@ tags:
 - **Same shape in every Go application** - The [handler contract](./glossary/handler-contract.md), the [command registry](./glossary/command-registry.md), the [startup entry](./glossary/startup-entry.md), and the [composition-root](./glossary/composition-root.md) sections are identical across Go applications, so a variation point's instructions name the same file and the same section everywhere — how a variation point uses them is [base-plateau-extension-in-go](library/architecture/go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md).
 
 # Core Principle
-- **Layers per app-layers-in-go** - Packages, interfaces, entities, and fakes follow [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md); this skill adds only what the base plateau itself contains.
+- **Layers per app-layers-in-go** - Packages, interfaces, entities, and fakes follow [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md); this skill adds only what the base plateau itself contains.
 - **Delivered, not retyped** - The fixed code (handler contract, logging middleware, startup entry, runner) is copied from templates; only the domain, the commands, the command registry, and the composition-root lines are written per application.
 
 # Rule
@@ -23,7 +23,7 @@ tags:
 ## MUST
 
 ### Base packages
-Create the packages [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
+Create the packages [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
 
 | Part | Package |
 |---|---|
@@ -117,7 +117,7 @@ Name a type parameter after what it stands for (`TCommand`, `TResult`, `TEntity`
 Read the base settings from environment variables in `config.Load() (Config, error)`, returning an error that names the variable it could not parse.
 
 # Check list
-- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md).
+- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md).
 - [ ] `internal/command/pipeline/{handler,middleware}.go`, `internal/command/middleware/logging/logging.go`, `internal/api/startup/startup.go`, `internal/api/core/entry/entry.go`, and `internal/logging/logging.go` are filled copies of the templates; none contains `{module-path}`.
 - [ ] Every business-rule error is an `errorkind.New` of one kind; an entry point checks kinds through `pipeline`.
 - [ ] Every command lives in its own file in `internal/command` with a handler matching `Handler[TCommand, TResult]`, and has a field and a line in `internal/command/handlers.go`.

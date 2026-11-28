@@ -2,6 +2,7 @@
 name: documentation-for-ai-agents
 description: How to document a library, CLI tool, or API so another AI agent can use it correctly
 whenToUse: when you need to create or update documentation for a library, CLI, or API that will be consumed by AI agents
+updated: 20261128
 tags:
   - skill/documentation/for-ai
   - stack
@@ -33,12 +34,23 @@ Use when the target has one coherent domain and a small-to-medium surface:
 
 **Skill structure**
 
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    docs/skills/<domain>/<library>.skill/
+        <library>.skill.md ## root skill
+        installation.md ## attached file, never its own skill
+        method-<name>.md ## one fragment per method/endpoint
 ```
-docs/skills/<domain>/<library>.skill/
-├── <library>.skill.md              # root skill
-├── installation.md                 # attached file, never its own skill
-└── method-<name>.md                # one fragment per method/endpoint
-```
+
 
 **Templates to use**
 
@@ -60,13 +72,23 @@ Use when any of these is true:
 
 **Skill structure**
 
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    docs/skills/<domain>/<library>.skill/
+        <library>.skill.md ## root/overview skill
+        installation.md ## attached file, never its own skill
+    docs/skills/<domain>/<library>-<domain>.skill.md ## one child skill per domain
 ```
-docs/skills/<domain>/<library>.skill/
-├── <library>.skill.md              # root/overview skill
-└── installation.md                 # attached file, never its own skill
 
-docs/skills/<domain>/<library>-<domain>.skill.md    # one child skill per domain
-```
 
 **Templates to use**
 

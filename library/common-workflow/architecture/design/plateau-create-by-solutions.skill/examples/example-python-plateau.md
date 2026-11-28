@@ -22,23 +22,7 @@
 
 ## Resulting plateau structure
 
-```
-plateau/default/
-├── plateau-default.skill.md
-└── structure/
-    └── {App}/
-        ├── package-app.skill.md
-        └── modules/
-            ├── module-cli.skill.md
-            ├── module-cli-init.skill.md
-            ├── module-cli-command.skill.md
-            ├── module-command-init.skill.md
-            ├── module-command-command.skill.md
-            ├── module-functions-init.skill.md
-            ├── module-functions-function.skill.md
-            ├── module-service-init.skill.md
-            └── module-service-service.skill.md
-```
+@import "./diagrams/structure-python.mmd" {as="mermaid"}
 
 ## Resulting `plateau-default.skill.md` frontmatter
 

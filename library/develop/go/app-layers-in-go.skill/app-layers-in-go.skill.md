@@ -2,7 +2,7 @@
 name: app-layers-in-go
 description: The application layers in Go — one package per layer under internal/, interfaces declared by their consumer so that only cmd/{app}/main.go imports both sides, entities with unexported fields, and hand-written fakes for the layer below
 whenToUse: when you design a Go application or feature, when you add or change a Go entry point, command, entity, domain service, service, or infrastructure adapter, or when you review such a change
-updated: 20261026
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -45,15 +45,8 @@ Place each layer of [app-layers](library/develop/core/app-layers.skill/app-layer
 ### Split each entry point into pipeline, endpoint, and registration
 Lay out every entry point `internal/api/{kind}/` (`http`, `grpc`, `cli`, later `kafka`) in three parts, and import them under these names.
 
-```
-internal/api/{kind}/
-├── pipeline/            the fixed code, copied from templates: config, server or runner,
-│   ├── ...              the generic adapter (http.Endpoint, grpc.Call, cli.Command),
-│   └── logging.go       and one file per wrapper around every call (logging.go, recover.go)
-├── endpoint/            one file per resource or service: {Resource}Handler (or listener/ for a broker)
-└── routes.go            the registration: Endpoints (one field per resource), the list, Run
-                         (services.go for gRPC, commands.go for the CLI)
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
+
 
 | Package | Imported as |
 |---|---|

@@ -2,7 +2,7 @@
 name: vp-grpc-api-in-go
 description: The gRPC API variation point in Go — internal/api/grpc/pipeline copied from templates (settings, the generic Call, the server with reflection and graceful stop, the call log, panic recovery), one {Service}Handler per proto service in internal/api/grpc/endpoint, the registration in internal/api/grpc/services.go, the proto contract with buf generation, and the startup entry replaced by grpcapi.Entry in main.go with its list of interceptors
 whenToUse: when a Go application built on the base plateau must be served over gRPC, when you serve a new command over gRPC in such an application, or when you review its internal/api/grpc package
-updated: 20261102
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -14,7 +14,7 @@ tags:
 - **Attached by the listed changes only** - Attaching it adds files and changes only the base files [attach.allow](./attach.allow) names, which the repository's attach check verifies against [base-plateau-in-go](library/architecture/go/base-plateau-in-go.skill/base-plateau-in-go.skill.md)'s example.
 
 # Core Principle
-- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its service's file of `endpoint/`, a handler field, a method, and its two mappings.
+- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its service's file of `endpoint/`, a handler field, a method, and its two mappings.
 
 ```
 docs/integration/api/todo/todo.proto   the contract, written by hand
