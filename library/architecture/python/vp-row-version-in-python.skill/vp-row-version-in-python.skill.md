@@ -2,7 +2,7 @@
 name: vp-row-version-in-python
 description: The row version variation point in Python — a row that changes declares version_column() (xmin, a system column read as text), the base repository of vp-postgres-in-python compares it in update, delete, and a selector's update and puts the new one on the row, a row that never changes derives from tables.NeverChanges, the service saves under the version the caller read and raises a concurrent change from RowChangedError, and every item the API answers carries its id and its version as text
 whenToUse: when a Python application with vp-postgres-in-python has a table whose rows change after they are created, when you add a command that changes such a row, or when you review how a Python service saves a change
-updated: 20261115
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -18,17 +18,7 @@ tags:
 - **One column declares it** - `version: Mapped[str | None] = version_column()` makes the base repository compare the version on every write of the row; nothing else of the infrastructure changes.
 - **The caller's version is the one saved** - A command reads the row to apply its rule, then saves under the version the caller sent, never under the one it just read.
 
-```
-src/{package}/
-├── infrastructure/postgres/tables/
-│   ├── items.py                      ItemRow declares version_column(); ItemOfList picks one item
-│   └── marks.py                      NeverChanges: the mark of a row that declares no version
-├── infrastructure/postgres/rowversion/
-│   └── features/  test/              the copy of the shared scenarios, on a table of notes; the steps
-├── domain/entity/kept_item.py        KeptItem: an item with its id and the version a caller read
-├── service/item_lists.py             add, items, item answer versions; save under the item's version
-└── command/complete_item.py          the sample: read, complete, save under the caller's version
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

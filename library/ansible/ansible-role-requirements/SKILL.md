@@ -1,6 +1,7 @@
 ---
 name: ansible-role-requirements
 
+updated: 20261128
 description: Architecture rules for Ansible roles. Covers purpose, validation, command execution, and structural boundaries.
 
 metadata:
@@ -59,48 +60,13 @@ Every role MUST
 
 Use when validation logic is the same across all actions:
 
-```
-roles/{{ role_name }}/
-  tasks/
-    main.yaml
-    validation.yaml
-
-    state/
-      install.yaml
-      configure.yaml
-
-    commands/
-      backup.yaml
-      restore.yaml
-      rotate.yaml
-      verify.yaml
-```
+@import "./diagrams/structure-simple-validation.mmd" {as="mermaid"}
 
 ### 2.2 Per-action validation (split validation files)
 
 Use when validation differs between commands/actions. Store split validations under `tasks/validations/`:
 
-```
-roles/{{ role_name }}/
-  tasks/
-    main.yaml
-    validation.yaml          # optional: common/shared validation
-
-    validations/
-      action1-validation.yaml
-      action2-validation.yaml
-      action3-validation.yaml
-
-    state/
-      install.yaml
-      configure.yaml
-
-    commands/
-      backup.yaml
-      restore.yaml
-      rotate.yaml
-      verify.yaml
-```
+@import "./diagrams/structure-per-action-validation.mmd" {as="mermaid"}
 
 *`tasks/validation.yaml` (example dispatcher or common validation)*
 ```yaml
@@ -182,18 +148,7 @@ Every role MUST contain an `example/` folder at the role root with working demon
 
 ### 5.1 Folder structure
 
-```
-roles/{{ role_name }}/
-  example/
-    playbook.yaml
-    inventory/
-      hosts.yaml
-    group_vars/
-      all.yaml
-    host_vars/
-      node1.yaml
-      node2.yaml
-```
+@import "./diagrams/structure-example.mmd" {as="mermaid"}
 
 ### 5.2 Example playbook requirements
 

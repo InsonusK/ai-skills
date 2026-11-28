@@ -2,7 +2,7 @@
 name: base-plateau-in-python
 description: The base plateau in Python — the package layout of its four layers under src/{package}/, the async Handler protocol, the Middleware list with decorate, the command registry build_handlers, the error kinds, the startup entry, the runner of the entry points with the exit codes, the stdlib logger writing one JSON line per record, the composition root with its three marked sections, and the pytest-bdd scenarios that cover each layer
 whenToUse: when you create a new Python service or Python CLI application from the architecture catalog, or when you attach a variation point to, or review, a Python application built on the base plateau
-updated: 20261104
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -18,32 +18,18 @@ adr:
 - **Same shape in every Python application** - The [handler contract](./glossary/handler-contract.md), the [command registry](./glossary/command-registry.md), the [runner of the entry points](./glossary/entry-runner.md), the [logging](./glossary/logging.md), and the composition-root sections are identical across Python applications, so a variation point's instructions name the same module and the same section everywhere — how a variation point uses them is [base-plateau-extension-in-python](library/architecture/python/base-plateau-extension-in-python.skill/base-plateau-extension-in-python.skill.md).
 
 # Core Principle
-- **Layers per app-layers-in-python** - Packages, protocols, entities, and fakes follow [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md); this skill adds only what the base plateau itself contains.
+- **Layers per app-layers-in-python** - Packages, protocols, entities, and fakes follow [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md); this skill adds only what the base plateau itself contains.
 - **Async from the entry to the handler** - Every handler is `async def handle`; an entry point runs as an asyncio task and stops when the event it is given is set ([ADR](./adr/async-handlers.md)).
 - **Delivered, not retyped** - The fixed code is copied from templates; only the domain, the commands, the command registry, and the composition-root lines are written per application.
 
-```
-src/{package}/
-├── main.py                        composition root: run(stdout, stderr, stopping) -> exit code
-├── __main__.py                    python -m {package}
-├── config/                        LOG_LEVEL
-├── log/                           copied: attrs(), JsonFormatter, new_logger, request id
-├── api/startup/                   copied: run(handler, command, out), env_list
-├── api/core/entry/                copied: Entry, run_all, exit_code
-├── command/                       one module per command: command, result, handler
-│   └── handlers.py                the command registry: Handlers, build_handlers
-├── command/pipeline/              copied: Handler, HandlerFunc, Middleware, decorate, the error kinds
-├── command/middleware/logging/    copied: LoggingMiddleware - one package per command middleware
-├── domain/entity, domain/service  entities and the rule errors; domain services
-└── shared/errors                  the error kinds and KindError, which every layer may import
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 
 ## MUST
 
 ### Base packages
-Create the packages [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
+Create the packages [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
 
 | Part | Package |
 |---|---|
@@ -70,7 +56,7 @@ Copy [command/pipeline/](./templates/src/{package}/command/pipeline/), [command/
 - Fix: copy the templates; after filling, searching the copied files for `{package}` returns nothing.
 
 ### One module per command
-Write a command, its result types, and its handler in `command/{operation}.py` per [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md), the handler satisfying `Handler[{Operation}Command, {Operation}Result]`, and register it with a field and a line of the [command registry](./glossary/command-registry.md).
+Write a command, its result types, and its handler in `command/{operation}.py` per [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md), the handler satisfying `Handler[{Operation}Command, {Operation}Result]`, and register it with a field and a line of the [command registry](./glossary/command-registry.md).
 - Risk: a handler whose method differs from the protocol cannot be wrapped or served without an adapter written for it alone.
 - Fix: `async def handle(self, command)`; every service the handler uses is a constructor parameter typed by a protocol.
 
@@ -130,7 +116,7 @@ Name a type parameter after what it stands for (`TCommand`, `TResult`), never by
 - Fix: rename the parameter; add a docstring naming each parameter's role with a concrete type from the application.
 
 # Check list
-- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md).
+- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md).
 - [ ] `command/pipeline`, `command/middleware/logging`, `api/startup`, `api/core/entry`, `log`, and the error-kinds modules are filled copies of the templates; none contains `{package}`.
 - [ ] Every business-rule error is a `KindError` subclass; an entry point checks kinds through `command.pipeline`.
 - [ ] Every command lives in its own module in `command` with a handler matching `Handler[TCommand, TResult]`, and has a field and a line in `command/handlers.py`.

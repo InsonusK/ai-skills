@@ -1,0 +1,29 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    docs/integration/client/{api-name}/{name}.proto ## the provider's contract, only its local C# namespace qualified
+    src/Infrastructure/Client/ ## every client of another service's API, and nothing else
+        Core/ ## copied from templates, never edited
+            Client.Abstractions/
+                ApiOutcomes.cs ## ApiUnavailableException, ApiStatusException, ApiStatusCode; no package
+            Client.Grpc/
+                GrpcApiConfig.cs ## Load(prefix): {API}_HOST, _GRPC_PORT, _TLS, _TIMEOUT; Mock
+                GrpcApiClient.cs ## a lazy GrpcChannel, or the emulator, behind CallInterceptor
+                CallInterceptor.cs ## deadline, x-request-id, two records, status → outcome
+                EmulatorCallInvoker.cs ## the mock's transport: the generated service inside the process
+            Client.Grpc.Tests/ ## the fixed code's scenarios, with an echo API of their own on Kestrel
+        {Api}/ ## written per API (TodoApi)
+            {Api}.Abstractions/
+                I{Api}.cs ## the interface in the API's terms, its own item types
+            {Api}/
+                {Api}.csproj ## <Protobuf GrpcServices="Both" Access="Internal">
+                {Api}Client.cs ## Prefix, Methods, one method per method mapping to its own types
+                Mock/{Api}Mock.cs ## the generated service base implemented ({API}_HOST=mock)
+            {Api}.Tests/ ## each method against a Kestrel server of the scenario + the contract scenario

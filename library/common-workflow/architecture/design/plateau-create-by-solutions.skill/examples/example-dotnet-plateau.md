@@ -55,54 +55,7 @@
 
 ## Resulting plateau structure
 
-```
-plateau/default/
-├── plateau-default.skill.md
-└── structure/
-    ├── sln-default.skill.md
-    ├── Shared/
-    │   ├── csproj-shared.skill.md
-    │   └── classes/
-    │       ├── class-i-command.skill.md
-    │       ├── class-i-has-versions.skill.md
-    │       ├── class-i-entity-version-resolver.skill.md
-    │       └── class-i-versioned.skill.md
-    ├── BuildingBlocks/
-    │   ├── csproj-building-blocks.skill.md
-    │   └── classes/
-    │       ├── class-concurrency-behavior.skill.md
-    │       └── class-etag-encoder.skill.md
-    ├── App.Host/
-    │   ├── csproj-app-host.skill.md
-    │   └── classes/
-    │       ├── class-entity-version-resolver-registration.skill.md
-    │       └── class-module-registration.skill.md
-    ├── App.Infrastructure/
-    │   ├── csproj-app-infrastructure.skill.md
-    │   └── classes/
-    │       └── class-entity-version-resolver-factory.skill.md
-    ├── {Module}.Api/
-    │   ├── csproj-module-api.skill.md
-    │   └── classes/
-    │       └── class-single-entity-controller.skill.md
-    ├── {Module}.Application/
-    │   ├── csproj-module-application.skill.md
-    │   └── classes/
-    │       ├── class-entity-version-resolver.skill.md
-    │       ├── class-feature-handler.skill.md
-    │       ├── class-feature-validator.skill.md
-    │       └── class-module-application-registration.skill.md
-    ├── {Module}.Domain/
-    │   ├── csproj-module-domain.skill.md
-    │   └── classes/
-    │       ├── class-entity.skill.md
-    │       └── class-entity-config.skill.md
-    └── {Module}.Interfaces/
-        ├── csproj-module-interfaces.skill.md
-        └── classes/
-            ├── class-command.skill.md
-            └── class-query.skill.md
-```
+@import "./diagrams/structure-dotnet.mmd" {as="mermaid"}
 
 ## Resulting `plateau-default.skill.md` frontmatter
 

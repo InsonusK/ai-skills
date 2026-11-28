@@ -2,7 +2,7 @@
 name: vp-row-version-in-dotnet
 description: The row version variation point in dotnet — an entity that changes has a uint Version configured IsRowVersion(), which Npgsql maps to xmin and EF Core compares in UpdateAsync, DeleteAsync, and UpdateRangeAsync and reads back, an entity that never changes is an INeverChanges of Shared.Persistence, the handler reads the entity untracked, saves it under the version the caller read, and DbUpdateConcurrencyException is the concurrent change the store failures middleware answers, and every item the API answers carries its id and its version as text
 whenToUse: when a dotnet application with vp-postgres-in-dotnet has a table whose rows change after they are created, when you add a command that changes such a row, or when you review how a dotnet handler saves a change
-updated: 20261114
+updated: 20261128
 tags:
   - stack/dotnet
   - framework/ef-core
@@ -19,22 +19,7 @@ tags:
 - **EF Core compares it** - A `uint Version` configured `IsRowVersion()` is PostgreSQL's `xmin` for Npgsql; EF Core puts it into the `WHERE` of every update and delete of the entity, reads the new one back, and throws `DbUpdateConcurrencyException`, which the store failures middleware already answers as a concurrent change.
 - **The caller's version is the one saved** - A handler reads the entity untracked, applies its rule, and saves it under the version the caller sent — `UpdateAsync` attaches it, so the caller's version is the original EF Core compares — never under the one just read.
 
-```
-src/
-├── Shared.Persistence/
-│   └── INeverChanges.cs                     the mark of an entity with no row version
-├── Modules/Todo/Todo.Domain/
-│   ├── Entities/Item.cs                     uint Version, ChangeUnder(version)
-│   └── Configurations/ItemConfiguration.cs  Version: IsRowVersion() (xmin, a system column)
-├── Infrastructure/Postgres/Postgres/
-│   └── Migrations/                          AddItemRowVersion: no DDL in the SQL, the snapshot knows the row version
-├── Infrastructure/Postgres/Postgres.Tests/
-│   ├── features/row-version.feature         the copy of the shared scenarios, on a table of notes
-│   └── Steps/RowVersionSteps.cs             their steps, scoped to the feature
-└── Modules/Todo/Todo.Application/
-    ├── Specifications/ItemsOfList.cs        ItemOfListById: read untracked
-    └── Commands/CompleteItemHandler.cs      the sample
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

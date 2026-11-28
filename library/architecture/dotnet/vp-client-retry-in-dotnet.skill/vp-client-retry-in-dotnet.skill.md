@@ -2,7 +2,7 @@
 name: vp-client-retry-in-dotnet
 description: The client retry variation point in dotnet — the Retry project in src/Infrastructure/Client/Middleware copied from templates (RetryConfig.Load reading {API}_RETRY_ATTEMPTS and {API}_RETRY_BACKOFF, RetryMiddleware repeating a retryable call on ApiUnavailableException with doubled, jittered waits that the caller's cancellation ends, and a WARN record per repeat), listed in the client middleware of an API in Program.cs
 whenToUse: when a dotnet application with a client of another service's API (vp-http-client-in-dotnet, vp-grpc-client-in-dotnet) must repeat calls the API did not answer, when you mark an operation retryable, or when you review a dotnet client retry
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -18,15 +18,7 @@ tags:
 - **An IClientMiddleware of Client.Pipeline** - `RetryMiddleware` sees the `ClientCall` (API, operation, `Retryable`) and calls `next`, the attempt, once or more; `HttpApiClient` and `CallInterceptor` run it around their attempts, so it is the same over HTTP and gRPC.
 - **The caller's cancellation ends the wait** - A `CancellationToken` carries no deadline to check before a wait, so `Task.Delay` takes the caller's token and a cancelled wait throws the `ApiUnavailableException` of the last attempt.
 
-```
-src/Infrastructure/Client/
-├── Core/Client.Pipeline/          of the clients: ClientCall, ClientAttempt, IClientMiddleware, ClientPipeline
-├── Middleware/Retry/              copied from templates, never edited
-│   ├── RetryConfig.cs             Load(prefix): {API}_RETRY_ATTEMPTS (3), {API}_RETRY_BACKOFF (100ms)
-│   └── RetryMiddleware.cs         Retryable + ApiUnavailableException → WARN, wait, attempt again
-├── Middleware/Retry.Tests/        the scenarios, with attempts that end as each scenario lists
-└── {Api}/{Api}/{Api}Client.cs     Operations / Methods: Retryable where a repeat does what one call does
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

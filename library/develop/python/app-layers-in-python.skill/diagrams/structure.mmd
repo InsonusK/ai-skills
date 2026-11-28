@@ -1,0 +1,16 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    api/{kind}/
+        pipeline/ ## the fixed code, copied from templates: settings, server or runner
+            ... ## the generic adapter
+            logging.py ## one module per wrapper around every call
+        endpoint/ ## one module per resource or service: a {Resource}Handler class
+        routes.py ## the registration: the endpoints, the list, run (services.py for gRPC, commands.py for the CLI)

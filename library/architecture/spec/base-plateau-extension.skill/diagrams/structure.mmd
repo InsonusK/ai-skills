@@ -1,0 +1,22 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    command/
+        pipeline/ ## the contract
+        middleware/
+            logging/
+            access/
+            {name}/
+    api/{kind}/
+        pipeline/ ## the server, the endpoint, the settings
+        middleware/
+            request log ## (fixed)
+            answer failures ## (fixed)
+            {name}/

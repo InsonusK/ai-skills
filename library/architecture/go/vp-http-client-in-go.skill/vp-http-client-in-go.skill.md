@@ -2,7 +2,7 @@
 name: vp-http-client-in-go
 description: The HTTP client variation point in Go — internal/infrastructure/client/core/httpclient and core/outcome copied from templates (the {API} settings, Client.Call with the timeout, JSON in and out, outcome.ErrUnavailable and outcome.StatusError, the call log, the request id, the mock against an emulator), one client per API in internal/infrastructure/client/{api} with its operations, its mock, and its contract scenario, the service over it in internal/service, and the lines of main.go that build them
 whenToUse: when a Go application built on the base plateau must call another service's HTTP API, when you call a further operation of such an API, or when you review a Go HTTP client
-updated: 20261104
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -18,23 +18,7 @@ tags:
 - **Copied once, written per operation** - `internal/infrastructure/client/core/httpclient` is copied from templates and never edited; per API the application writes a client package whose operations are calls of `httpclient.Client.Call`, the client's emulator, and the service over it.
 - **The service sees outcomes, never a transport** - The service catches `outcome.ErrUnavailable` and `*outcome.StatusError`, the same for an HTTP and a gRPC client, as dotnet's `Client.Abstractions` and Python's `outcomes.py`: the service, its interface, and its scenarios are the same over both transports.
 
-```
-docs/integration/client/{api-name}/openapi.json   the provider's contract, copied unchanged
-internal/infrastructure/
-├── client/                  every client of another service's API, and nothing else
-│   ├── core/outcome/     copied from templates, never edited: ErrUnavailable, StatusError, Code - every transport
-│   ├── core/pipeline/    copied from templates, never edited: the client middleware around the attempts of a call
-│   ├── core/httpclient/     copied from templates, never edited
-│   │   ├── config.go        LoadConfig(prefix): {API}_HOST, _HTTP_PORT, _TLS, _TIMEOUT; Mock
-│   │   ├── client.go        Client.Call: timeout, JSON, X-Request-Id, call log; returns the outcomes
-│   │   └── features/ test/  the fixed code's scenarios, with a test API of their own
-│   └── {api}/               written per API (todoapi)
-│       ├── {api}.go         Prefix, Operations, Client with one method per operation and its own types
-│       ├── mock/{api}_mock.go   mock.Emulator(): every operation answered with stable data ({API}_HOST=mock)
-│       └── features/ test/  each operation against an emulator of the scenario + the contract scenario
-└── {store}/                 a store (memory, postgres): beside client/, never in it
-internal/service/{name}.go   the service over the client: technical outcomes → the application's kinds
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

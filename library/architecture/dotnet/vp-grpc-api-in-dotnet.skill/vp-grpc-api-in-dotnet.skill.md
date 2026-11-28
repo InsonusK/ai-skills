@@ -2,7 +2,7 @@
 name: vp-grpc-api-in-dotnet
 description: The gRPC API variation point in dotnet — Api/Grpc/Pipeline copied from templates (settings, the server on its own HTTP/2 WebApplication, reflection behind a switch, the call log and the error answers as interceptors), one class per proto service in Api/Grpc/Endpoint overriding its generated base, the registration in Api/Grpc/Services.cs with AddGrpcApi and its list of interceptors, the contract compiled by Grpc.Tools at build time, and one grpc Entry in Program.cs
 whenToUse: when a dotnet application built on the base plateau must be served over gRPC, when you serve a new command over gRPC in such an application, or when you review its Api/Grpc folders
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -19,22 +19,7 @@ adr:
 - **A method is written for its success** - A method maps its request message to the command, sends it, and maps the result to the response message; every exception it lets out is answered once, by the fixed `AnswerFailuresMiddleware` interceptor, through [RpcStatus](library/develop/dotnet/error-kinds-in-dotnet.skill/error-kinds-in-dotnet.skill.md) — the same table as the HTTP variation point's.
 - **Copied once, written per command** - The entry point is split as [app-layers-in-dotnet](library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `Pipeline/` is copied from templates and never edited; per command the application writes, in its service's class of `Endpoint/`, one override.
 
-```
-docs/integration/api/{contract-name}/{file}.proto    the contract, written by hand; C# generated at build time
-src/App/App.Host/Api/
-├── Errors/RpcStatus.cs        copied from error-kinds-in-dotnet; the same in every network entry point
-├── Hosting/WebHost.cs         copied; the same in every web entry point (HTTP, management, gRPC)
-└── Grpc/
-    ├── Pipeline/              copied from templates, never edited
-    │   └── GrpcConfig.cs  GrpcServer.cs  GrpcService.cs   GrpcServer: the application's interceptors after the fixed ones
-    ├── Middleware/            one folder per middleware (gRPC interceptors)
-    │   ├── CallLog/           copied, fixed, outermost: CallLogMiddleware, request id
-    │   ├── AnswerFailures/    copied, fixed: AnswerFailuresMiddleware, every exception as its kind's status
-    │   └── {Name}/            an application's {Name}Middleware, given in AddGrpcApi's list
-    ├── Endpoint/              written per application, grows with the API
-    │   └── ItemsHandler.cs    one class per proto service ≈ a controller
-    └── Services.cs            GrpcEndpoints (one parameter per service), Services, GrpcApi.AddGrpcApi
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

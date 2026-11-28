@@ -1,0 +1,25 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    internal/
+        command/
+            pipeline/ ## Handler, Middleware, Decorate, kinds
+            middleware/
+                logging/ ## base plateau
+                access/ ## sample VP
+                batchlimit/ ## sample VP
+            handlers.go ## NewHandlers(middlewares, services...)
+        api/http/
+            pipeline/ ## Server, Endpoint, Config
+            middleware/
+                requestlog/ ## fixed, outermost
+                answerfailures/ ## fixed: kinds, panics, WriteError
+                authentication/ ## sample VP
+            routes.go ## Entry(handlers, logger, middlewares)
