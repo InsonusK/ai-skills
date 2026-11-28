@@ -18,21 +18,7 @@ tags:
 - **Copied once, generated per contract, written per method** - `infrastructure/client/core/` is copied from templates and never edited; per API the application copies its `.proto`, generates `src/{package}/gen/client/{api-name}`, and writes a client package whose methods are calls of the generated stub over `GrpcClient.channel`, its mock, and the service over it.
 - **The service is the HTTP client's** - The service catches only the outcomes of `core/outcomes.py`, the same for an HTTP and a gRPC client ([httpx2-and-one-outcome-module](library/architecture/python/vp-http-client-in-python.skill/adr/httpx2-and-one-outcome-module.md)): the service, its errors, the command, and their scenarios are those of [vp-http-client-in-python](library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md), file for file.
 
-```
-docs/integration/client/{api-name}/{name}.proto   the provider's contract, copied unchanged
-src/{package}/gen/client/{api-name}/              make proto-gen: _pb2, _pb2_grpc, and their .pyi; never edited
-src/{package}/infrastructure/client/
-├── core/                    copied from templates, never edited
-│   ├── pipeline/        the client middleware around the attempts of a call - every transport
-│   ├── outcomes.py          ApiUnavailableError, ApiStatusError, StatusCode - the HTTP client's file
-│   └── grpcclient/          config.py: load_config(prefix): {API}_HOST, _GRPC_PORT, _TLS, _TIMEOUT; MOCK
-│                            client.py: GrpcClient.open - a lazy channel, or the emulator's server; _CallInterceptor
-│                            features/ test/ - the fixed code's scenarios, with an echo API of their own
-└── {api}/                   written per API (todo_api)
-    ├── {api}.py             PREFIX, METHODS, the client with one method per method, open_api(config, logger, middlewares), new(logger, middlewares)
-    ├── mock/{api}_mock.py   emulator(server): the generated servicer implemented with stable data ({API}_HOST=mock)
-    └── features/ test/      each method against a server of the scenario + the two contract scenarios
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

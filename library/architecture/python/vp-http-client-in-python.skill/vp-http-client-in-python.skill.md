@@ -20,23 +20,7 @@ tags:
 - **Copied once, written per operation** - `infrastructure/client/core/` is copied from templates and never edited; per API the application writes a client package whose operations are calls of `HttpClient.call`, the client's emulator, and the service over it.
 - **The service sees outcomes, never a transport** - The service catches `ApiUnavailableError` and `ApiStatusError` of `core/outcomes.py`, the same for an HTTP and a gRPC client. Decision recorded in [httpx2-and-one-outcome-module](./adr/httpx2-and-one-outcome-module.md).
 
-```
-docs/integration/client/{api-name}/openapi.json   the provider's contract, copied unchanged
-src/{package}/infrastructure/
-├── client/                  every client of another service's API, and nothing else
-│   ├── core/                copied from templates, never edited
-│   │   ├── pipeline/        the client middleware around the attempts of a call - every transport
-│   ├── outcomes.py      ApiUnavailableError, ApiStatusError, StatusCode (google.rpc.Code) - every transport
-│   │   └── httpclient/      config.py: load_config(prefix): {API}_HOST, _HTTP_PORT, _TLS, _TIMEOUT; MOCK
-│   │                        client.py: HttpClient.call - timeout, JSON, X-Request-Id, call log, outcomes
-│   │                        features/ test/ - the fixed code's scenarios, with a test API of their own
-│   └── {api}/               written per API (todo_api)
-│       ├── {api}.py         PREFIX, OPERATIONS, the client with one method per operation, new(logger, middlewares)
-│       ├── mock/{api}_mock.py   emulator(request) -> response: every operation with stable data ({API}_HOST=mock)
-│       └── features/ test/  each operation against a server of the scenario + the contract scenario
-└── {store}/                 a store (memory, postgres): beside client/, never in it
-src/{package}/service/       the service over the client, its protocol, and its errors: outcomes -> kinds
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

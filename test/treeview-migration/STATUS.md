@@ -64,7 +64,7 @@ Out of scope (agreed):
 | 1 — common-workflow + develop + devops | 8 files, 10 blocks | done |
 | 2 — architecture/spec + dotnet | 13 files | done |
 | 3 — architecture/go | 12 files | done |
-| 4 — architecture/python | 13 files | pending |
+| 4 — architecture/python | 13 files | done |
 | 5 — ansible | 4 files, 6 blocks | pending |
 
 ## Decisions log
