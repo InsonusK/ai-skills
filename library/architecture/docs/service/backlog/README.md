@@ -14,17 +14,18 @@ expected result, validation and unresolved decisions.
 | 2 | [Remove artificial Markdown prose wrapping](markdown-line-breaks.md) | Ready | low | Follow-up cleanup; current prose is not reformatted in PR #319 |
 | 3 | [Create the four architecture authoring skills](authoring-skills.md) | Deferred | high | After documentation shape is accepted |
 | 4 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Deferred | high | After the new documentation/authoring organization; inventory may begin earlier |
-| 5 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Ready | medium | Read the card; can start independently |
-| 6 | [Probe readiness on the published health port](deployment-health-port.md) | Ready | medium | Read the card; can start independently |
-| 7 | [Revisit the variation-point attach rule](attach-rule.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
-| 8 | [Select applicable middleware when building the chain](middleware-selection.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
-| 9 | [Client and Service code organization](client-code-organization.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
-| 10 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Deferred | high | Read the card; satisfy its named decision/start condition |
-| 11 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
-| 12 | [Retire legacy client guidance with the old catalogs](legacy-client-skills.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
-| 13 | [Align legacy .NET test projects with the location ADR](legacy-dotnet-test-location.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
-| 14 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
-| 15 | [Move implementations before admitting the second kind](second-kind-layout.md) | Deferred | medium | Before adding a second declared kind; not during this single-kind reorganization |
+| 5 | [Normalize accepted ADR status after the architecture transition](normalize-adr-status.md) | Deferred | low | After legacy migration finishes and only confirmed accepted ADRs remain active |
+| 6 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Ready | medium | Read the card; can start independently |
+| 7 | [Probe readiness on the published health port](deployment-health-port.md) | Ready | medium | Read the card; can start independently |
+| 8 | [Revisit the variation-point attach rule](attach-rule.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
+| 9 | [Select applicable middleware when building the chain](middleware-selection.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
+| 10 | [Client and Service code organization](client-code-organization.md) | Needs decision | high | Read the card; satisfy its named decision/start condition |
+| 11 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Deferred | high | Read the card; satisfy its named decision/start condition |
+| 12 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
+| 13 | [Retire legacy client guidance with the old catalogs](legacy-client-skills.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
+| 14 | [Align legacy .NET test projects with the location ADR](legacy-dotnet-test-location.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
+| 15 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Deferred | medium | Read the card; satisfy its named decision/start condition |
+| 16 | [Move implementations before admitting the second kind](second-kind-layout.md) | Deferred | medium | Before adding a second declared kind; not during this single-kind reorganization |
 
 ## Completed
 
