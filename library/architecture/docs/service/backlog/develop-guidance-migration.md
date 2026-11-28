@@ -18,6 +18,8 @@ Inventory every source skill and assign a destination, merge target or explicit 
 
 ## Dependencies and start condition
 
+Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+
 Start when a develop-guidance migration pass is scheduled. Resolve [legacy client retirement](legacy-client-skills.md) and [Go API route guidance](go-api-route-guidance.md) per skill before moving them; these tasks need not wait for one giant migration.
 
 ## Expected result

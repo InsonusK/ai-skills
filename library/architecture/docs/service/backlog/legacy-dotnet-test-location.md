@@ -18,6 +18,8 @@ Inventory legacy examples, *.Tests.csproj.create.md instructions, solution entri
 
 ## Dependencies and start condition
 
+Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+
 Start when the owner chooses to maintain/migrate the old catalog during its replacement. If a legacy artifact will be retired, confirm that before spending work relocating it.
 
 ## Expected result

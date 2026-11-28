@@ -34,4 +34,4 @@ Directory and four procedure roles are agreed. A new kind needs its own justifie
 
 ## Outcome
 
-The four reusable procedures, their owning ADRs and worked applications are delivered in the fourth stage for owner review. The shared documentation contract remains their output owner. Structural/link/ADR/repository checks and independent forward applications pass; no real second kind or new runtime VP implementation was created. The temporary second-kind instruction remains active until its owning catalog completes the separate migration.
+The owner accepted the four reusable procedures, their owning ADRs and worked applications by merging PR #323. The shared documentation contract remains their output owner. Structural/link/ADR/repository checks and independent forward applications pass; no real second kind or new runtime VP implementation was created. The temporary second-kind instruction remains active until its owning catalog completes the separate migration.
