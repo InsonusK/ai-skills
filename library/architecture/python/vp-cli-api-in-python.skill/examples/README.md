@@ -1,8 +1,6 @@
 # todo
 
-The base plateau in Python with the CLI variation point attached: the `PlanItems` command is
-the action `todo items plan`, which prints its result as one JSON line, or as text with
-`--output text`, and exits with the code of its outcome.
+The base plateau in Python with the CLI variation point attached: the `PlanItems` command is the action `todo items plan`, which prints its result as one JSON line, or as text with `--output text`, and exits with the code of its outcome.
 
 ```bash
 make init    # once: a virtual environment with the package and its dev tools

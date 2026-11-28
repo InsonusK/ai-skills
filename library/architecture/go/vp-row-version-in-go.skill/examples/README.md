@@ -1,9 +1,6 @@
 # todo
 
-The gRPC API and its HTTP form with the PostgreSQL and the row version variation points
-attached: an item of a list changes (it is completed), so its row declares its version,
-PostgreSQL's `xmin`, which the base repository compares on every write. Every item the API
-answers carries its id and its version; a change gives the version back:
+The gRPC API and its HTTP form with the PostgreSQL and the row version variation points attached: an item of a list changes (it is completed), so its row declares its version, PostgreSQL's `xmin`, which the base repository compares on every write. Every item the API answers carries its id and its version; a change gives the version back:
 
 | rpc | HTTP | Shows |
 |---|---|---|

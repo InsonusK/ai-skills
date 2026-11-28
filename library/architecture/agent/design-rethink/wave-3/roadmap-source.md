@@ -1,9 +1,6 @@
 # Historical roadmap evidence
 
-Snapshot of the owner-reviewed parent after PR #316, commit `a67288b52d3d34d9e6a913bd68ffc33864479541`.
-This is immutable evidence for catalog admission, not a second current roadmap.
-Current status and next decisions belong to [the generated roadmap](../../../docs/service/roadmap.md).
-Do not update this snapshot when a planned VP is implemented.
+Snapshot of the owner-reviewed parent after PR #316, commit `a67288b52d3d34d9e6a913bd68ffc33864479541`. This is immutable evidence for catalog admission, not a second current roadmap. Current status and next decisions belong to [the generated roadmap](../../../docs/service/roadmap.md). Do not update this snapshot when a planned VP is implemented.
 
 ## Variation points by application type
 
@@ -19,11 +16,7 @@ Do not update this snapshot when a planned VP is implemented.
 
 ## Status
 
-The table describes the current architecture integration branch. A completed
-PR into an intermediate branch reaches users only after the integration branch
-is merged into develop and then master. Empty cells mean planned work, not a
-failing or deliberately skipped implementation. Shared specifications for row
-version and external id exist before their stack implementations.
+The table describes the current architecture integration branch. A completed PR into an intermediate branch reaches users only after the integration branch is merged into develop and then master. Empty cells mean planned work, not a failing or deliberately skipped implementation. Shared specifications for row version and external id exist before their stack implementations.
 
 | Step | Content | Go | dotnet | Python |
 |---|---|:-:|:-:|:-:|
@@ -49,9 +42,7 @@ version and external id exist before their stack implementations.
 
 ## Library candidates
 
-Code that is the same in every project and could become a library the agent only installs.
-To be reviewed with the owner before any is created — agreed to revisit the whole list once the
-variation points are formed (2026-10-18).
+Code that is the same in every project and could become a library the agent only installs. To be reviewed with the owner before any is created — agreed to revisit the whole list once the variation points are formed (2026-10-18).
 
 | Candidate | Where it lives now | Why a library |
 |---|---|---|

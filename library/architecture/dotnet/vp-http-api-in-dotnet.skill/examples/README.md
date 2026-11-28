@@ -1,8 +1,6 @@
 # todo
 
-The base plateau in dotnet with the HTTP API variation point attached: the PlanItems command is
-served as `POST /v1/items/plan`, with Swagger UI. Health endpoints come from the health
-variation point (`vp-health-in-dotnet`) on a port of their own.
+The base plateau in dotnet with the HTTP API variation point attached: the PlanItems command is served as `POST /v1/items/plan`, with Swagger UI. Health endpoints come from the health variation point (`vp-health-in-dotnet`) on a port of their own.
 
 ```bash
 curl -X POST localhost:8080/v1/items/plan -H 'Content-Type: application/json' -d '{"titles":["buy milk","walk the dog"]}'

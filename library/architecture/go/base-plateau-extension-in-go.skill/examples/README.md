@@ -1,7 +1,6 @@
 # todo
 
-The HTTP example of the base plateau in Go (`vp-http-api-in-go`) with a sample **access**
-variation point attached through the extension points of `base-plateau-extension-in-go`:
+The HTTP example of the base plateau in Go (`vp-http-api-in-go`) with a sample **access** variation point attached through the extension points of `base-plateau-extension-in-go`:
 
 | Middleware | Kind | Where |
 |---|---|---|
@@ -9,8 +8,7 @@ variation point attached through the extension points of `base-plateau-extension
 | `access.Middleware` | command middleware, by the command's mark `access.Restricted` | `internal/command/middleware/access` |
 | `batchlimit.Middleware` | command middleware, by a value of the command (`batchlimit.Batch`) | `internal/command/middleware/batchlimit` |
 
-`PlanItemsCommand` carries both marks (`internal/command/plan_items.go`); `cmd/todo/main.go`
-lists the middleware. Nothing else of the HTTP example changed (`attach.allow`).
+`PlanItemsCommand` carries both marks (`internal/command/plan_items.go`); `cmd/todo/main.go` lists the middleware. Nothing else of the HTTP example changed (`attach.allow`).
 
 ```bash
 make init    # once: module dependencies

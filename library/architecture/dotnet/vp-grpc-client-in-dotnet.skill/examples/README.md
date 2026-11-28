@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in dotnet with the gRPC client variation point attached: the startup command
-`PlanRemoteItems` plans its titles with another service's todo API (`todo.v1.ItemsService/PlanItems` of
-`docs/integration/client/todo/todo.proto`, compiled at build time by Grpc.Tools) through the service `RemotePlannerService` and the client
-`TodoClient`, built on the fixed client code `src/Client/Core`.
+The base plateau in dotnet with the gRPC client variation point attached: the startup command `PlanRemoteItems` plans its titles with another service's todo API (`todo.v1.ItemsService/PlanItems` of `docs/integration/client/todo/todo.proto`, compiled at build time by Grpc.Tools) through the service `RemotePlannerService` and the client `TodoClient`, built on the fixed client code `src/Client/Core`.
 
 ```bash
 make init                                             # once: the packages

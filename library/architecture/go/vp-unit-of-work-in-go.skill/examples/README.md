@@ -1,10 +1,6 @@
 # todo
 
-The gRPC API and its HTTP form with the PostgreSQL and unit of work variation points attached:
-the lists of items live in PostgreSQL, behind one generic repository over GORM, the schema in
-goose migrations embedded in the binary. Every command runs in a unit of work: `ImportItems`,
-which adds its titles with nested `AddItem` commands, keeps all of them or none; it has no entry
-point here, its scenarios send it. Every rpc of the proto contract is served as before:
+The gRPC API and its HTTP form with the PostgreSQL and unit of work variation points attached: the lists of items live in PostgreSQL, behind one generic repository over GORM, the schema in goose migrations embedded in the binary. Every command runs in a unit of work: `ImportItems`, which adds its titles with nested `AddItem` commands, keeps all of them or none; it has no entry point here, its scenarios send it. Every rpc of the proto contract is served as before:
 
 | rpc | HTTP | Shows |
 |---|---|---|

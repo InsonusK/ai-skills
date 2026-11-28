@@ -1,8 +1,6 @@
 # todo
 
-The HTTP example of the base plateau in Python (`vp-http-api-in-python`) with a sample
-**access** variation point attached through the extension points of
-`base-plateau-extension-in-python`:
+The HTTP example of the base plateau in Python (`vp-http-api-in-python`) with a sample **access** variation point attached through the extension points of `base-plateau-extension-in-python`:
 
 | Middleware | Kind | Where |
 |---|---|---|
@@ -10,8 +8,7 @@ The HTTP example of the base plateau in Python (`vp-http-api-in-python`) with a 
 | `AccessMiddleware` | command middleware, by the command's mark `Restricted` | `src/todo/command/middleware/access` |
 | `BatchLimitMiddleware` | command middleware, by a value of the command (`Batch`) | `src/todo/command/middleware/batch_limit` |
 
-`PlanItemsCommand` carries both marks (`src/todo/command/plan_items.py`); `src/todo/main.py`
-lists the middleware. Nothing else of the HTTP example changed (`attach.allow`).
+`PlanItemsCommand` carries both marks (`src/todo/command/plan_items.py`); `src/todo/main.py` lists the middleware. Nothing else of the HTTP example changed (`attach.allow`).
 
 ```bash
 make init    # once: a virtual environment with the package and its dev tools

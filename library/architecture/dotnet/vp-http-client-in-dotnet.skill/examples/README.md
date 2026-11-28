@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in dotnet with the HTTP client variation point attached: the startup command
-`PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of
-`docs/integration/client/todo/openapi.json`) through the service `RemotePlannerService` and the client
-`TodoClient`, built on the fixed client code `src/Client/Core`.
+The base plateau in dotnet with the HTTP client variation point attached: the startup command `PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of `docs/integration/client/todo/openapi.json`) through the service `RemotePlannerService` and the client `TodoClient`, built on the fixed client code `src/Client/Core`.
 
 ```bash
 make init                                             # once: the packages

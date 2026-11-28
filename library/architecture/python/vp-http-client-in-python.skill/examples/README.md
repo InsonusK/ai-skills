@@ -1,10 +1,6 @@
 # todo
 
-The base plateau in Python with the HTTP client variation point attached: the startup command
-`PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of
-`docs/integration/client/todo/openapi.json`) through the service `RemotePlanner` and the client
-`todo.client.todo_api`, built on the fixed client code `todo.client.core`
-(`httpclient` on httpx2).
+The base plateau in Python with the HTTP client variation point attached: the startup command `PlanRemoteItems` plans its titles with another service's todo API (`POST /v1/items/plan` of `docs/integration/client/todo/openapi.json`) through the service `RemotePlanner` and the client `todo.client.todo_api`, built on the fixed client code `todo.client.core` (`httpclient` on httpx2).
 
 ```bash
 make init                                             # once: the virtual environment

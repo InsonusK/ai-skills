@@ -1,8 +1,6 @@
 # todo
 
-The base plateau in Go with the gRPC API variation point attached: the PlanItems command is
-served as `todo.v1.ItemsService/PlanItems`, with server reflection when switched on. Health
-endpoints come from the health variation point (`vp-health-in-go`), not from gRPC.
+The base plateau in Go with the gRPC API variation point attached: the PlanItems command is served as `todo.v1.ItemsService/PlanItems`, with server reflection when switched on. Health endpoints come from the health variation point (`vp-health-in-go`), not from gRPC.
 
 ```bash
 grpcurl -plaintext -d '{"titles":["buy milk","walk the dog"]}' localhost:9090 todo.v1.ItemsService/PlanItems

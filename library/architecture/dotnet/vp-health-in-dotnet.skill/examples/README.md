@@ -1,9 +1,6 @@
 # todo
 
-The base plateau in dotnet with the health variation point attached: beside the startup command,
-the management entry point answers `/health/live`, `/health/ready`, and `/health` on port 8081.
-The startup command ends at once, and the runner stops the management server with it; with an
-API variation point attached, both serve until SIGTERM.
+The base plateau in dotnet with the health variation point attached: beside the startup command, the management entry point answers `/health/live`, `/health/ready`, and `/health` on port 8081. The startup command ends at once, and the runner stops the management server with it; with an API variation point attached, both serve until SIGTERM.
 
 ```bash
 make init    # once: the packages

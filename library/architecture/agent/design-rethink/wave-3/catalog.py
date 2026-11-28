@@ -397,12 +397,7 @@ def render(model):
         else:
             diagram += f'    {source} -->|"{label}"| {target}\n'
     views['diagrams/features.mmd'] = diagram
-    text = '# VP dependencies and example lineage\n\n' + header + '''Arrows point from the dependent capability to its prerequisite/contract. This is
-a graph, not a tree: a node can have several parents. `requires-any` is one grouped
-OR requirement. Conditional requirements apply only to the stated mode/table;
-they are not universal build-order edges. Requiring PostgreSQL for row-version
-and requiring row-version for mutable PostgreSQL tables are contextual selection
-rules, not a circular implementation order.
+    text = '# VP dependencies and example lineage\n\n' + header + '''Arrows point from the dependent capability to its prerequisite/contract. This is a graph, not a tree: a node can have several parents. `requires-any` is one grouped OR requirement. Conditional requirements apply only to the stated mode/table; they are not universal build-order edges. Requiring PostgreSQL for row-version and requiring row-version for mutable PostgreSQL tables are contextual selection rules, not a circular implementation order.
 
 | Relation | Meaning |
 |---|---|
@@ -418,8 +413,7 @@ rules, not a circular implementation order.
 
 ## Planned and unresolved graph
 
-Isolated planned nodes have no confirmed prerequisite beyond the family model;
-no dependencies are invented to make the drawing connected.
+Isolated planned nodes have no confirmed prerequisite beyond the family model; no dependencies are invented to make the drawing connected.
 
 @import "./diagrams/dependencies-planned.mmd" {as="mermaid"}
 
@@ -448,14 +442,9 @@ no dependencies are invented to make the drawing connected.
             for target in e['targets']:
                 diagram.append(f'    {e["source"].replace("-", "_")} {arrow}|"{label}"| {target.replace("-", "_")}')
         views[f'diagrams/dependencies-{"planned" if planned else "current"}.mmd'] = '\n'.join(diagram) + '\n'
-    text = '# Architecture decision index\n\n' + header + '''This index discovers every active ADR in current spec/stack skill owners, plus
-the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay
-owned by their skills. Stack-specific choices remain stack-specific. An index
-entry means a recorded decision exists, not that an implementation was rerun.
+    text = '# Architecture decision index\n\n' + header + '''This index discovers every active ADR in current spec/stack skill owners, plus the shared layer/client contracts, .NET layer contract and feature-reference owner. Decisions stay owned by their skills. Stack-specific choices remain stack-specific. An index entry means a recorded decision exists, not that an implementation was rerun.
 
-Declared status is shown literally. `not declared` preserves older metadata; it
-is not a newly assigned accepted/rejected status. Superseded records are not
-active recommendations: reach their history through the replacing ADR.
+Declared status is shown literally. `not declared` preserves older metadata; it is not a newly assigned accepted/rejected status. Superseded records are not active recommendations: reach their history through the replacing ADR.
 
 '''
     groups = defaultdict(list)
@@ -465,32 +454,17 @@ active recommendations: reach their history through the replacing ADR.
         text += f'## {group}\n\n' + table(['Record', 'Owner', 'Declared status'], rows) + '\n'
     text += 'The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.\n\nOpen queue/cache choices are not accepted ADRs; see [roadmap](vp-map.md#planned-work) and [backlog](backlog/README.md#queue).\n'
     views['decisions.md'] = text
-    feature = '# Service / Application feature map\n\n' + header + """This is the intended Service/Application capability model. Common includes
-DomainLogic, AppLogging and the bundled TestConformance contract. The hierarchy
-comes from the established Service reference, with CLI added as an input
-interface; it is not derived from the list of implemented VPs.
+    feature = '# Service / Application feature map\n\n' + header + """This is the intended Service/Application capability model. Common includes DomainLogic, AppLogging and the bundled TestConformance contract. The hierarchy comes from the established Service reference, with CLI added as an input interface; it is not derived from the list of implemented VPs.
 
 ## Features and dependencies
 
 @import "./diagrams/features.mmd" {as="mermaid"}
 
-Persistent/Cache are selectable storage kinds; engine choices are alternatives.
-Criticality is per task type. Inbox requires TaskBox; Outbox requires TaskBox and
-an outbound protocol adapter. NonCritical may use Cache or Persistent; Critical
-requires Persistent. CLI normally executes an action and exits; it may enqueue
-work for a separately running worker. Interface choice does not prescribe one
-process for every capability. Health and ExternalDataCache are catalog extensions;
-Cache storage and caching external API results remain distinct concepts.
+Persistent/Cache are selectable storage kinds; engine choices are alternatives. Criticality is per task type. Inbox requires TaskBox; Outbox requires TaskBox and an outbound protocol adapter. NonCritical may use Cache or Persistent; Critical requires Persistent. CLI normally executes an action and exits; it may enqueue work for a separately running worker. Interface choice does not prescribe one process for every capability. Health and ExternalDataCache are catalog extensions; Cache storage and caching external API results remain distinct concepts.
 
 ## Reading implementation status
 
-Implemented/Partial/Planned describe coverage of the intended capability across
-this catalog's variants and policies, not whether one valid application can run.
-Not mapped means a capability has no established catalog VP delivery; it remains
-in the family. Common TestConformance is still required even where coverage,
-mutation and report delivery have not been established. Optional refinements may
-map to the same feature as a foundation. See [VP-map](vp-map.md) for the exact
-spec/language states and source contracts.
+Implemented/Partial/Planned describe coverage of the intended capability across this catalog's variants and policies, not whether one valid application can run. Not mapped means a capability has no established catalog VP delivery; it remains in the family. Common TestConformance is still required even where coverage, mutation and report delivery have not been established. Optional refinements may map to the same feature as a foundation. See [VP-map](vp-map.md) for the exact spec/language states and source contracts.
 
 """
     feature += 'Source hierarchy: '+link(model['feature_reference']['path'],'Service feature reference')+'.\n\n'
@@ -501,27 +475,16 @@ spec/language states and source contracts.
             *[feature_status(f,vps,stack) for stack in STACKS]] for f in model['features'] if f['is_common']==common])+'\n'
     feature += """## Coverage boundaries
 
-- The full TestConformance pipeline is an explicit delivery gap; sample BDD files
-  alone do not prove coverage, mutation or report delivery.
-- Storage currently has PostgreSQL plus planned SQLite; Redis/InMemory cache-store
-  VP mappings are not established. An in-memory test fake is not a cache contract.
-- PostgreSQL policies for transactions, row versions, identity and timestamps are
-  refinements, not alternative engines; SQLite compatibility is not assumed.
-- Broker adapters, TaskBox, Inbox, Outbox and metrics remain planned. The Outbox
-  guarantee depends on sharing the guarded write's store.
-- ExternalDataCache composition remains unresolved under the prohibition on
-  service-to-service calls.
+- The full TestConformance pipeline is an explicit delivery gap; sample BDD files alone do not prove coverage, mutation or report delivery.
+- Storage currently has PostgreSQL plus planned SQLite; Redis/InMemory cache-store VP mappings are not established. An in-memory test fake is not a cache contract.
+- PostgreSQL policies for transactions, row versions, identity and timestamps are refinements, not alternative engines; SQLite compatibility is not assumed.
+- Broker adapters, TaskBox, Inbox, Outbox and metrics remain planned. The Outbox guarantee depends on sharing the guarded write's store.
+- ExternalDataCache composition remains unresolved under the prohibition on service-to-service calls.
 
-The [source model](catalog.json) retains detailed evidence and coverage notes.
-The [backlog queue](backlog/README.md#queue) records remaining work and its order.
+The [source model](catalog.json) retains detailed evidence and coverage notes. The [backlog queue](backlog/README.md#queue) records remaining work and its order.
 """
     views['feature-map.md'] = feature
-    vp_text = '# Service / Application VP map\n\n' + header + """A VP records an architectural choice and its guarantees. Foundations describe
-mandatory composition structure. Planned keys are not fabricated implementation
-links. Applicability is declared separately from readiness: a planned language
-realization is still applicable. Spec and per-stack status are explicit reviewed
-records inherited from the catalog baseline; file existence only validates their
-references and never marks a new implementation complete automatically.
+    vp_text = '# Service / Application VP map\n\n' + header + """A VP records an architectural choice and its guarantees. Foundations describe mandatory composition structure. Planned keys are not fabricated implementation links. Applicability is declared separately from readiness: a planned language realization is still applicable. Spec and per-stack status are explicit reviewed records inherited from the catalog baseline; file existence only validates their references and never marks a new implementation complete automatically.
 
 ## Status
 

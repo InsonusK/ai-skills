@@ -41,8 +41,7 @@ Attaches to `vp-postgres-in-dotnet/examples` (a sibling of `vp-unit-of-work`, as
 
 ## Verification — 2026-11-14
 
-Every example below passed `make test`. Database scenarios ran on an isolated
-PostgreSQL 18 instance; each persistence CLI action launched a separate OS process.
+Every example below passed `make test`. Database scenarios ran on an isolated PostgreSQL 18 instance; each persistence CLI action launched a separate OS process.
 
 | dotnet example | Passed | Skipped / failed |
 |---|---:|---|
@@ -53,32 +52,18 @@ PostgreSQL 18 instance; each persistence CLI action launched a separate OS proce
 | unit of work | 198 | 0 / 0 |
 | row version | 200 | 0 / 0 |
 
-Go's PostgreSQL and unit of work examples passed `make test`. Python's same
-examples passed 240 and 272 scenarios, respectively. Their entry points remain HTTP.
+Go's PostgreSQL and unit of work examples passed `make test`. Python's same examples passed 240 and 272 scenarios, respectively. Their entry points remain HTTP.
 
 Repository gates passed:
 
-- `bash library/architecture/agent/dotnet-entities/check.sh`: chain, allow lists,
-  skill links, fixed templates, conformance copies, CLI resource coverage and diagrams.
-- `bash test/test.sh`: link direction, attach checks, 51 diagrams, 240 template
-  pairs, 771 conformance copies and `aism sync` (807 skills, two targets).
+- `bash library/architecture/agent/dotnet-entities/check.sh`: chain, allow lists, skill links, fixed templates, conformance copies, CLI resource coverage and diagrams.
+- `bash test/test.sh`: link direction, attach checks, 51 diagrams, 240 template pairs, 771 conformance copies and `aism sync` (807 skills, two targets).
 - `bash library/testing/agent/check.sh`: all checks passed.
 
-Every CLI wave had a separate fresh-eyes audit. Confirmed issues fixed: output
-FormatException classification, fake-handler coverage of the lists resource,
-its CLI tag, and obsolete documentation paths. Infrastructure namespaces stay
-unchanged by the owner's decision of 2026-11-14.
+Every CLI wave had a separate fresh-eyes audit. Confirmed issues fixed: output FormatException classification, fake-handler coverage of the lists resource, its CLI tag, and obsolete documentation paths. Infrastructure namespaces stay unchanged by the owner's decision of 2026-11-14.
 
 ## CLI-6 — System.CommandLine
 
-Owner decision of 2026-11-14: the CLI and all three database examples use
-System.CommandLine 2.0.14. Templates and host package references are checked
-mechanically. Shared conformance features are unchanged; 20 dotnet-only parser
-scenarios add coverage per example. All 666 scenarios in these four examples
-passed, with no failures or skips. Base/HTTP and Go/Python results above remain
-from the preceding verification; those implementations did not change in CLI-6.
+Owner decision of 2026-11-14: the CLI and all three database examples use System.CommandLine 2.0.14. Templates and host package references are checked mechanically. Shared conformance features are unchanged; 20 dotnet-only parser scenarios add coverage per example. All 666 scenarios in these four examples passed, with no failures or skips. Base/HTTP and Go/Python results above remain from the preceding verification; those implementations did not change in CLI-6.
 
-The independent audit confirmed parsing, package propagation and documentation.
-Issues found and fixed: a missing value in a repeated flag, explicit empty values,
-and malformed bool options. `test/test.sh`, the chain checker and the testing
-catalog checker passed after the migration.
+The independent audit confirmed parsing, package propagation and documentation. Issues found and fixed: a missing value in a repeated flag, explicit empty values, and malformed bool options. `test/test.sh`, the chain checker and the testing catalog checker passed after the migration.
