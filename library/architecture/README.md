@@ -5,9 +5,10 @@ instead of one plateau per combination of features. It is built here, beside the
 (`library/{stack}/architecture/`, `library/common-workflow/architecture/design/plateau-map/`),
 which stay untouched until this one replaces them.
 
-The [feature and VP documentation sample](docs/catalog.md) and its
-[review contract](agent/design-rethink/INVARIANTS.md) propose the authoring redesign;
-the sample explicitly distinguishes current contracts from pending decisions.
+Start with the [catalog guide](docs/catalog.md):
+[features](docs/feature-map.md), [VP choices](docs/vp-map.md),
+[typed dependencies](docs/dependencies.md), [roadmap and stack status](docs/roadmap.md)
+and [architecture decisions](docs/decisions.md).
 
 ## Model
 
@@ -79,45 +80,15 @@ the `spec/` skills come along because every stack skill links its spec.
 
 ## Variation points by application type
 
-| Variation point | Service | CLI |
-|---|:-:|:-:|
-| CLI API | — | ✅ |
-| HTTP / gRPC API | ✅ | — |
-| Health (management port) | ✅ | — |
-| Logging (payload, masking, request id) | ✅ | ✅ |
-| Kafka / RabbitMQ listener, producer | ✅ | ⏳ allowed, not built |
-| DB, HTTP / gRPC client | ✅ | ✅ |
-| TaskBox, Inbox, Outbox | ✅ | — |
+Application types are recorded with each capability in the [feature map](docs/feature-map.md)
+and [VP map](docs/vp-map.md). Planned allowances are distinguished from implemented
+lifecycle contracts, including the unresolved broker/CLI scope.
 
 ## Status
 
-The table describes the current architecture integration branch. A completed
-PR into an intermediate branch reaches users only after the integration branch
-is merged into develop and then master. Empty cells mean planned work, not a
-failing or deliberately skipped implementation. Shared specifications for row
-version and external id exist before their stack implementations.
-
-| Step | Content | Go | dotnet | Python |
-|---|---|:-:|:-:|:-:|
-| 1a | base plateau (on `app-layers`) | ✅ | ✅ | ✅ |
-| 1b | API: HTTP (`vp-http-api`) | ✅ | ✅ | ✅ (FastAPI) |
-| 1c-1 | API: gRPC (`vp-grpc-api`) | ✅ | ✅ | ✅ (grpc.aio) |
-| — | error kinds (`library/develop/core/error-kinds`) | ✅ | ✅ (exceptions) | ✅ (exceptions) |
-| — | health (`vp-health`, `:8081`) + one runner for every entry point (`entry.RunAll`) | ✅ | ✅ | ✅ (asyncio, no dependency) |
-| 1c-2 | HTTP form of a gRPC contract (`vp-http-api`, proto mode) | ✅ | ✅ | ✅ |
-| 1d | API: CLI (`vp-cli-api`; Go cobra, dotnet System.CommandLine, Python click) | ✅ | ✅ | ✅ |
-| — | logging: one logger, payload attribute, base handler drops it; every entry point logs its calls; `vp-logging` masks and writes the payload | ✅ | ✅ (masked payload) | ✅ |
-| — | extension of the base (`base-plateau-extension`): command registry, middleware lists for commands and entries, one directory per middleware, sample access VP | ✅ | ✅ | ✅ |
-| 2 | clients (`develop/core/api-client`): HTTP (`vp-http-client`), gRPC (`vp-grpc-client`) | HTTP ✅, gRPC ✅ (buf managed mode, bufconn mock; one `client/core/outcome` for every transport) | HTTP ✅, gRPC ✅ (one `Client.Abstractions` for every transport; mock through a call invoker) | HTTP ✅ (httpx2, `MockTransport`; one `outcomes.py` for every transport), gRPC ✅ (`grpc.aio`, the mock on a loopback server) |
-| 2b | client retry (`vp-client-retry`): client middleware list in every client, operations marked retryable, `{API}_RETRY_ATTEMPTS`/`_BACKOFF` | ✅ | ✅ (`Client.Pipeline`; the wait ends with the caller's cancellation) | ✅ (`core/pipeline`; the cancellation passes through) |
-| 3 | PostgreSQL (`vp-postgres`): repositories and specifications, a selector in the rows form, migrations, `DATABASE_DSN`, shared scenarios at `TEST_DATABASE_DSN` | ✅ (GORM, goose SQL migrations checked against the rows, `cmd/migrate`) | ✅ (EF Core over domain entities, Ardalis repositories, `App.Migrate`, one scope per command through `ScopedSender`; CLI example) | ✅ (SQLAlchemy 2 async on asyncpg, Alembic migrations checked by `alembic check`, `todo-migrate`) |
-| 3b | unit of work (`vp-unit-of-work`): one transaction per outermost command, opened on the first write, no change to a repository | ✅ (a GORM plugin through `Database.Use`, a savepoint per write; nested commands join through the context) | ✅ (a `SaveChanges` interceptor, `WriteAsync` for statements past it; nested commands and notification handlers join through the scope) | ✅ (a router of connections through `Database.use`, the unit in a context variable, a savepoint per call) |
-| 3c | row version (`vp-row-version`): engine `xmin`, compared by the base repository; CompleteItem demonstrates an update under the caller's version | ✅ (GORM; HTTP example) | ✅ (EF Core; CLI example) | ✅ (SQLAlchemy; HTTP example) |
-| 3c-next | table classification: external identity (`vp-external-id`, caller UUID v7 as key); edit timestamps (`vp-edit-timestamp`) | external-id spec only | external-id spec only | external-id spec only |
-| 3d | a repeated request (`vp-idempotency`): header `Idempotency-Key`, a table of keys with the stored answer, in front of the command | | | |
-| 4 | TaskBox, Inbox, Outbox | | | |
-| 5 | SQLite (`vp-sqlite`): one more persistent DB of step 3, an SQLite file - the driver per stack, the file's path setting, the same migrations and stores; fits a CLI that keeps its data between runs, and an application with an API within its limits (below) | | | |
-| 6 | data cache (`vp-cache-data`): DB and client capabilities; composition unresolved because the earlier wrapper-service proposal conflicts with the service-to-service prohibition | | | |
+The [roadmap](docs/roadmap.md) is the single current/planned status view, with links
+to actual Go/.NET/Python realizations and open decisions. It replaces the former
+execution-step table. Current integration status does not imply publication in master.
 
 ## Library candidates
 
@@ -139,27 +110,20 @@ variation points are formed (2026-10-18).
 
 ## Decisions already implemented
 
-Python's asyncio/FastAPI/stdlib logging, dotnet's own payload masking
-(`own-masking-not-serilog`), and the save-at-once unit of work are implemented.
-Their owning skills and ADRs are authoritative; the historical stack execution
-order is not an outstanding task.
+The [decision index](docs/decisions.md) discovers active spec/stack ADRs and the
+shared layer/client records. Each decision stays owned by its skill; stack
+choices are not promoted into shared requirements.
 
 ## Decisions waiting for their variation point
 
-Agreed with the owner; written into the variation point's skill and ADR when it is built.
-
-| Decision | Goes to | Agreed |
-|---|---|---|
-| **In-process notifications in Go** (the counterpart of MediatR notifications), joining the command's unit of work. | DB (step 3) | 2026-10-17 |
+See [planned work](docs/roadmap.md#planned-work) for the retained constraints and
+next decisions. The old execution sequence is historical evidence, not a schedule.
 
 ## Decisions and open questions of the queued VPs
 
-| VP | Decided (2026-10-29) | Left to the VP |
-|---|---|---|
-| TaskBox, Inbox, Outbox | A worker claims rows with `FOR UPDATE SKIP LOCKED`, and the claim opens its transaction itself: a unit of work opens one on the first write, and a lock taken before it ends with its statement, so two workers take the same row (checked on PostgreSQL 17.5, 2026-11-01) | how the claim fits `vp-unit-of-work` |
-| `vp-cache-data` | Earlier proposal: a wrapper behind the client service's interface caches selected methods; this proposal requires revision under the current service-to-service prohibition | composition consistent with app-layers without service-to-service calls; cacheable-method marking and key shape |
-| `vp-cache-data` | What is cached and for how long, and whether expired data answers while the API is unavailable, depend on the business case of each method: the VP gives the mechanism, the application decides per method | the default settings, if any |
-| `vp-sqlite` | One more kind of persistent DB, not limited to CLI applications; its skill states the limits for an application that serves an API: the DB is not shared between pods and is lost when the container restarts without a volume. A VP of its own beside `vp-postgres`, replacing its infrastructure project | the driver per stack (Go `modernc.org/sqlite` without cgo, dotnet `Microsoft.Data.Sqlite`, Python `sqlite3`) |
+See [planned work](docs/roadmap.md#planned-work) and [open questions](docs/roadmap.md#open-questions).
+These include queue claim transactions, cache composition under the prohibition
+on service-to-service calls, SQLite limits, broker lifecycle and management metrics.
 
 ## Backlog
 
@@ -167,7 +131,7 @@ Open a task card for its context, source locations, scope, acceptance criteria,
 checks and owner decisions. Read [shared execution guidance](backlog/README.md)
 before taking a task. Ready tasks can be started; Needs decision tasks require
 agreement on the named choice; Deferred tasks name their start condition.
-The separate Status table above remains the roadmap for future variation points.
+The [roadmap](docs/roadmap.md) owns capability status; backlog cards own implementation/review tasks.
 
 | Task | Status | Start condition |
 |---|---|---|

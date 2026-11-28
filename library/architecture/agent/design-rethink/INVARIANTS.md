@@ -1,6 +1,6 @@
 # Feature and VP authoring redesign
 
-Review contract, 2026-11-26. Status: waves 1–2 implemented; waves 3–4 pending.
+Review contract, 2026-11-26. Status: waves 1–2 merged; wave 3 prepared for review; wave 4 pending.
 
 ## Outcome
 
@@ -67,15 +67,16 @@ existing contracts from the owner's new client/service decision.
 
 ## Branch and review flow
 
-Implement each wave on `rethink-architecture-design-waves`, based on
-`rethink-architecture-design`, and submit its PR into `rethink-architecture-design`.
-The owner reviews and merges each wave. The agent never merges branches, enables
-auto-merge, or merges PRs. After all waves, the owner merges the existing parent
-PR from `rethink-architecture-design` into `develop`.
+Each remaining wave has a separate `rethink-architecture-design-step-{X}` branch
+and worktree from the reviewed `rethink-architecture-design` parent. Each stage
+PR targets that parent. Review fixes touching a stage PR's changed files use a
+`{stage-branch}-review` branch and PR into the stage branch; review rounds do not
+stack while a review PR is open. This follows the updated work-in-git-tree skill
+requested by the owner after merging PR #316.
 
-After each owner merge, update the wave branch from the reviewed parent before
-starting the next wave; keep each PR diff limited to its wave. The first wave-branch
-PR contains this plan refinement only, so the new scope is reviewable before implementation.
+The owner performs every merge. The agent never merges branches or PRs and never
+enables auto-merge. After all waves, the owner merges parent PR #310 into develop.
+The old waves branch records completed waves 1–2 and is not reused for wave 3.
 
 ## Waves and artifacts
 
@@ -178,10 +179,11 @@ Proposed documentation contract for wave 2:
 
 ## Status
 
-The owner merged wave 1 PR #312 into the parent branch. Wave 2 propagates the
-client/service contract into stack realizations and documents complete layouts;
+The owner merged wave 1 PR #312 and wave 2 PR #316 into the parent branch. Wave 2
+propagated the client/service contract into stack realizations and complete layouts;
 see [wave-2/STATUS.md](./wave-2/STATUS.md) for scope, decisions and test evidence.
-Waves 3–4 remain pending. Parent PR #310 remains draft until all waves complete.
+Wave 3 maps and checks are prepared in its isolated stage worktree; see [wave-3/STATUS.md](./wave-3/STATUS.md).
+Wave 4 remains pending. Parent PR #310 remains draft until all waves complete.
 
 ## Separate audit pass
 

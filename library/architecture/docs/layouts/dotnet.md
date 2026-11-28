@@ -95,6 +95,7 @@ identify structural ownership, not completed code or a new selectable compositio
 | Kafka/RabbitMQ inbound | API entry/listener under the transport's entry directory |
 | Kafka/RabbitMQ outbound | Broker infrastructure behind its providing integration service |
 | TaskBox, Inbox, Outbox | Own-store infrastructure and worker/entry registration; claim transaction contract must be settled |
+| Management metrics | Planned management entry/hosting capability on the management port; dependency on health itself remains unresolved ([roadmap](../roadmap.md#planned-work)) |
 | Data cache | Composition unresolved under the no-service-to-service constraint; no wrapper call edge is implied |
 
 ## Composition and conflicts

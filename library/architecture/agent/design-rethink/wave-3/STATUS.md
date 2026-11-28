@@ -1,0 +1,91 @@
+# Wave 3: feature/VP maps and decision navigation
+
+Parent: rethink-architecture-design after owner merge of PR #316. Stage branch:
+rethink-architecture-design-step-3, PR target rethink-architecture-design. The
+updated work-in-git-tree workflow supersedes reuse of the old waves worktree.
+Future review fixes use a review branch into this stage branch; the owner merges.
+
+## Contract and artifacts
+
+The reviewed parent [invariants](../INVARIANTS.md) govern this wave. Human docs
+only: no new VP implementation or legacy-catalog migration.
+
+- catalog.json: source for feature classification, VP questions/choices, planned
+  status, typed dependencies, evidence and open questions. Existing skills/ADRs
+  remain authoritative for implementation and architecture decisions.
+- feature-map.md: common baseline grounded in real package/project paths, optional
+  features, application types and current/planned coverage; no feature per test file.
+- vp-map.md: every current spec plus every planned capability, independent of
+  whether a stack realization exists. Proposed identifiers are marked explicitly.
+- dependencies.md and Mermaid diagrams: requires, grouped requires-any,
+  shares-contract, unresolved and separately derived example-built-on relations.
+- roadmap.md: single current/planned status view replacing the README's duplicate
+  roadmap tables; links back to actual realizations and backlog decisions.
+- decisions.md: derived index of all current spec/stack ADRs and relevant shared
+  layer/client ADRs, retaining owners and declared status without promoting stack
+  choices into universal rules. Superseded ADRs are reached through replacements.
+- catalog.md / README: navigation and explanation; generation and validation tool
+  in this wave directory checks coverage, graph endpoints, evidence, references,
+  generated-view freshness and hard-dependency cycles.
+
+## Decisions log
+
+- Preserve the parent roadmap once as a frozen evidence snapshot, so source
+  anchors remain checkable in shallow clones; it is not a current status view.
+- Use a small JSON model plus deterministic generated views; there is one status
+  owner, not independently edited roadmap tables in README and the maps.
+- Baseline classification describes the actual startup-only family member;
+  health is conditional for long-running services, not mandatory for a one-shot CLI.
+- Keep existing vp-* identifiers; unnamed broker/TaskBox/Inbox/Outbox proposals
+  use descriptive planned-* keys, explicitly not newly approved VP names.
+- Do not infer dependencies from skill links, stack examples or shared readiness.
+  Record attach.allow lineage separately and keep any OR requirement grouped.
+- Current HTTP proto-mode Scope explicitly requires co-hosted gRPC. Record a
+  conditional requires edge for that mode plus separate shared-contract evidence;
+  correct the earlier sample's overbroad independence claim, without applying the
+  condition to the OpenAPI-only HTTP mode.
+- Cache composition, broker roadmap gaps, queue transaction integration and other
+  unspecified planned constraints stay open. This wave does not settle them.
+
+## Progress
+
+Maps and checks are complete and prepared for an isolated stage PR; the owner
+performs the merge. Wave 4 authoring procedures remain outside this stage.
+
+## Validation and audit
+
+- 31 feature rows cover the actual baseline plus current/planned capabilities.
+- 26 choice records cover 14 current contracts (12 VPs and two foundations) plus
+  12 planned capabilities; external ID is spec-only, not marked implemented.
+- 31 typed relations retain grouped OR and conditional table/API-mode constraints.
+  39 example bases are discovered from attach*.allow, separately from product
+  prerequisites. Conditional selection cycles are not build-order cycles.
+- The active decision index has 57 architecture-owned ADRs (17 spec, Go 5,
+  .NET 20, Python 15) plus 15 shared-layer/client/.NET-layer records. Undeclared
+  ADR status remains undeclared; archives are reached only through replacements.
+- catalog.py validates source coverage, actual baseline paths, applicability tags,
+  graph endpoints, OR groups, unconditional cycles, evidence anchors, ADR
+  registration, example bases, links and deterministic generated-view freshness.
+  It needs Python stdlib only and no remote access or historical git objects.
+- Four deliberate invalid-model probes were rejected: unknown target, broken
+  requires-any group, omitted current spec and unconditional prerequisite cycle.
+- All four new .mmd files pass Mermaid's parser (temporary Mermaid/jsdom tooling
+  under /tmp/rethink-wave3-mermaid, outside the repository).
+- Repository test/test.sh passes, including link direction, attach manifests,
+  template parity, 923 C# identities/references, conformance copies, scenario
+  vocabulary, backlog/ADR checks, the new catalog gate, and aism sync of 812 skills.
+  Runtime examples were not rerun because this stage changes no executable
+  application source, template or conformance scenario.
+
+```sh
+python3 library/architecture/agent/design-rethink/wave-3/catalog.py --write
+python3 library/architecture/agent/design-rethink/wave-3/catalog.py
+python3 library/architecture/agent/design-rethink/check.py
+bash test/test.sh
+```
+
+The independent read-only audit found two issues: omission of the accepted
+pending Go notification-dispatch decision, and unconditional HTTP/proto sharing.
+Both were corrected in the source model/evidence and regenerated views. The final
+review confirms coverage and relation semantics, with no outstanding findings.
+No unresolved queue/cache/broker/model-ownership policy was decided in this wave.

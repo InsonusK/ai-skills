@@ -1,0 +1,43 @@
+flowchart LR
+    base_plateau["base-plateau"]
+    base_plateau_extension["base-plateau-extension"]
+    database_capability["Own-store DB capability"]
+    proto_contract["Served proto contract"]
+    readiness_contract["Readiness check contract"]
+    vp_cli_api["vp-cli-api"]
+    vp_client_retry["vp-client-retry"]
+    vp_external_id["vp-external-id"]
+    vp_grpc_api["vp-grpc-api"]
+    vp_grpc_client["vp-grpc-client"]
+    vp_health["vp-health"]
+    vp_http_api["vp-http-api"]
+    vp_http_client["vp-http-client"]
+    vp_logging["vp-logging"]
+    vp_postgres["vp-postgres"]
+    vp_row_version["vp-row-version"]
+    vp_unit_of_work["vp-unit-of-work"]
+    base_plateau_extension -->|"requires"| base_plateau
+    vp_http_api -->|"requires"| base_plateau
+    vp_grpc_api -->|"requires"| base_plateau
+    vp_cli_api -->|"requires"| base_plateau
+    vp_health -->|"requires"| base_plateau
+    vp_logging -->|"requires"| base_plateau
+    vp_http_client -->|"requires"| base_plateau
+    vp_grpc_client -->|"requires"| base_plateau
+    vp_client_retry -->|"requires"| base_plateau
+    vp_postgres -->|"requires"| base_plateau
+    vp_unit_of_work -->|"requires"| base_plateau
+    vp_row_version -->|"requires"| base_plateau
+    vp_external_id -->|"requires"| base_plateau
+    vp_client_retry -->|"requires-any (one group)"| vp_http_client
+    vp_client_retry -->|"requires-any (one group)"| vp_grpc_client
+    vp_unit_of_work -->|"requires"| database_capability
+    vp_row_version -->|"requires"| vp_postgres
+    vp_external_id -->|"requires"| vp_postgres
+    vp_postgres -->|"requires: table rows change after creation"| vp_row_version
+    vp_postgres -->|"requires: row identity assigned by an external caller"| vp_external_id
+    vp_http_api -->|"requires: HTTP contract mode is proto"| vp_grpc_api
+    vp_health -.->|"shares-contract"| readiness_contract
+    vp_postgres -.->|"shares-contract"| readiness_contract
+    vp_http_api -.->|"shares-contract: HTTP contract mode is proto"| proto_contract
+    vp_grpc_api -.->|"shares-contract"| proto_contract
