@@ -1,6 +1,6 @@
 # Create the four architecture authoring skills
 
-Status: Deferred
+Status: Completed
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
@@ -10,14 +10,15 @@ Origin: the owner requested reusable procedures to create feature-map, VP-map an
 
 ## Sources and scope
 
-- [Procedure scope](../../../authoring/README.md)
+- [Procedure entry points](../../../authoring/README.md)
+- [Stage validation and independent audit](../../../agent/design-rethink/wave-4/REVIEW.md)
 - [Shared documentation contract](../../../authoring/architecture-documentation.skill/architecture-documentation.skill.md)
 - [Documentation task](catalog-documentation.md)
 - [Skill standard](../../../../design/skill-design.skill/skill-design.skill.md)
 
 ## Dependencies and start condition
 
-Start once the owner reviews the documentation shape in PR #319. Names are architecture-kind-create, architecture-feature-map-create, architecture-vp-map-create and architecture-vp-create.
+The owner accepted the documentation shape by merging PR #319 and authorized the authoring stage. Names are architecture-kind-create, architecture-feature-map-create, architecture-vp-map-create and architecture-vp-create.
 
 ## Expected result
 
@@ -30,3 +31,7 @@ Check skill structure/content/tags, ADR registration, links/sync and a worked up
 ## Open decisions
 
 Directory and four procedure roles are agreed. A new kind needs its own justified family model; no agent-team kind is declared merely to exercise the procedure.
+
+## Outcome
+
+The four reusable procedures, their owning ADRs and worked applications are delivered in the fourth stage for owner review. The shared documentation contract remains their output owner. Structural/link/ADR/repository checks and independent forward applications pass; no real second kind or new runtime VP implementation was created. The temporary second-kind instruction remains active until its owning catalog completes the separate migration.

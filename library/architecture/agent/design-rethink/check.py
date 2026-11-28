@@ -6,6 +6,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
-for script in (HERE / 'check-wave-1.py', HERE / 'wave-2/check.py', HERE / 'wave-3/catalog.py'):
+for script in (HERE / 'check-wave-1.py', HERE / 'wave-2/check.py', HERE / 'wave-3/catalog.py', HERE / 'wave-4/check.py'):
     subprocess.run([sys.executable, str(script)], cwd=ROOT, check=True)
-print('Design gates OK: shared contracts, stack boundaries and complete feature/VP maps.')
+print('Design gates OK: shared contracts, stack boundaries and complete feature/VP maps and authoring procedures.')
