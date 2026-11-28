@@ -2,7 +2,7 @@
 name: base-plateau-extension-in-go
 description: How a variation point extends the base plateau in Go — every middleware a package of its own under internal/command/middleware/ or internal/api/{kind}/middleware/ with a function Middleware, the command middleware as pipeline.Middleware in the list main.go gives command.NewHandlers, wrapped around every typed handler by pipeline.Decorate, marks as methods a command has, each API's Entry factory with its list of API middleware (httpapi.Middleware, grpcapi.Interceptor) inside the fixed requestlog and answerfailures, rejections as errors of a kind, the variation point's own settings, and attach.allow — with a sample access variation point attached to the HTTP example
 whenToUse: when you write, attach, or review a variation point of a Go application built on the base plateau, when you add a middleware around Go commands or around HTTP or gRPC requests, or when you add a command to such an application
-updated: 20261104
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -21,16 +21,9 @@ adr:
 - **Typed handlers, untyped middleware** - A Go generic function cannot stand in a slice, so a [command middleware](library/architecture/go/base-plateau-in-go.skill/glossary/command-middleware.md) sees the command as `any`, and `pipeline.Decorate` — the one place with type assertions — turns the list back into a typed `Handler[TCommand, TResult]` ([ADR](./adr/untyped-middleware-with-typed-adapter.md)).
 - **A mark is a method** - Go interfaces are implicit: a command carries a mark by having the mark's method, and the middleware asks `cmd.(Restricted)`; the command layer imports nothing of the variation point.
 
-```
-internal/command/                         internal/api/http/
-├── pipeline/       Handler, Middleware,  ├── pipeline/       Server, Endpoint, Config
-│                   Decorate, kinds       ├── middleware/
-├── middleware/                           │   ├── requestlog/      fixed, outermost
-│   ├── logging/        base plateau      │   ├── answerfailures/  fixed: kinds, panics, WriteError
-│   ├── access/         sample VP         │   └── authentication/  sample VP
-│   └── batchlimit/     sample VP         └── routes.go       Entry(handlers, logger, middlewares)
-└── handlers.go     NewHandlers(middlewares, services...)
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
+```
 cmd/{app}/main.go
   // [services]  accessCfg, err := access.LoadConfig()                the variation point's own settings
   // [handlers]  command.NewHandlers([]pipeline.Middleware{

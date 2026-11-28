@@ -2,7 +2,7 @@
 name: vp-logging-in-python
 description: The logging variation point in Python — the log/masked package copied from templates (a JsonFormatter writing the payload masked by "log:mask" / "log:omit" Annotated marks of dataclasses and pydantic models, the JSON form of a pydantic model, proto debug_redact, and secret names, cut to LOG_PAYLOAD_MAX_BYTES, kept by LOG_PAYLOAD, with the request_id of the call, a message written without its arguments) and the logger line of main.py replaced
 whenToUse: when a Python application built on the base plateau must log the data of its calls, when you mark a field of a Python command, request model, or proto message as secret or not to log, or when you review such an application's log
-updated: 20261102
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -18,14 +18,7 @@ tags:
 # Core Principle
 - **One formatter** - Every part already logs through the one `logging.Logger` with `extra=attrs(..., payload=value)` ([logging](library/architecture/python/base-plateau-in-python.skill/glossary/logging.md)); `MaskedFormatter` is the `JsonFormatter` of that logger that writes the payload instead of dropping it, and the warnings it calls for as lines of the same output.
 
-```
-src/{package}/log/masked/     copied from templates, never edited
-├── config.py                 LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-├── formatter.py              MaskedFormatter, new_masked_logger: payload kept, masked, cut; request_id
-├── mask.py                   mask, unmask: marks, pydantic JSON form, debug_redact, secret names, JSON, Any, unparsed
-├── features/                 the shared scenarios (conformance.copy) + payload-in-python.feature
-└── test/                     the Python step definitions
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

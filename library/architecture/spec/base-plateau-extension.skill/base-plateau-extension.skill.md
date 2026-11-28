@@ -2,7 +2,7 @@
 name: base-plateau-extension
 description: How a variation point extends the base plateau without editing it — the extension points of the composition root (the services, the command registry with its ordered list of command middleware, the entries with each API's ordered list of API middleware), every middleware in a directory of its own named {Name}Middleware, the fixed request log and answer-failures middleware outermost, the three kinds of command middleware (every command, by a command's mark, by a value of the command), authentication at the transport and the access check in the command layer, the variation point's own settings, and the attach list that proves no other base file changed
 whenToUse: when you write, attach, or review a variation point of the architecture catalog, when you add a middleware around commands or around the requests of an API, when you add a command to an application built on the base plateau, or when you decide where a cross-cutting step (authentication, access, a limit, a transaction, a metric, logging) goes
-updated: 20261102
+updated: 20261128
 tags:
   - stack
   - concern/architecture
@@ -24,14 +24,7 @@ adr:
 
 @import "./diagrams/concept.mmd" {as="mermaid"}
 
-```
-command/                          api/{kind}/
-├── pipeline/   the contract      ├── pipeline/   the server, the endpoint, the settings
-└── middleware/                   └── middleware/
-    ├── logging/                      ├── request log     (fixed)
-    ├── access/                       ├── answer failures (fixed)
-    └── {name}/                       └── {name}/
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 - **The registry is where commands meet middleware** - One function of the command layer builds every handler with its services and wraps each with the same list; no handler is wrapped anywhere else.
 - **The composition root reads as a list** - It shows which variation points are attached and in which order; the code of each lives in its own directories.

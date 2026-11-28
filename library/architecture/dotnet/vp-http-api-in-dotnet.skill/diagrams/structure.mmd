@@ -1,0 +1,27 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/App/App.Host/Api/
+        Errors/RpcStatus.cs ## copied from error-kinds-in-dotnet; the same in every network entry point
+        Hosting/WebHost.cs ## copied; the same in every web entry point (HTTP, management, gRPC)
+        Http/
+            Pipeline/ ## copied from templates, never edited
+                HttpConfig.cs
+                HttpServer.cs ## the fixed middleware around all, the list around the contract
+                HttpDocs.cs
+                ProtoJson.cs ## only for a proto contract: the generated messages in proto-JSON
+            Middleware/ ## one folder per middleware
+                RequestLog/ ## copied, fixed, outermost: RequestLogMiddleware, request id
+                AnswerFailures/ ## copied, fixed: AnswerFailuresMiddleware, every exception as google.rpc.Status
+                {Name}/ ## an application's {Name}Middleware, given in AddHttpApi's list
+            Endpoint/ ## written per application, grows with the API
+                ItemsHandler.cs ## one class per resource ≈ a controller
+            Routes.cs ## HttpEndpoints (one parameter per resource), Map, HttpApi.AddHttpApi
+    docs/integration/api/{contract-name}/openapi.json ## the hand-written contract, embedded into App.Host — or, for a proto contract: {file}.proto and {file}.swagger.json generated beside it (make proto-gen)

@@ -2,7 +2,7 @@
 name: vp-http-api-in-python
 description: The HTTP variation point in Python — the api/http/pipeline package copied from templates (FastAPI app with binding by pydantic models, every error answered as google.rpc.Status through exception handlers and one ASGI layer, the request log with X-Request-Id, the committed OpenAPI contract and Swagger UI served without a CDN, uvicorn on its own socket stopped by the entry's event, the application's middlewares around the contract's routes), one module per resource in api/http/endpoint, routes.py with the entry factory, the contract either hand-written in OpenAPI or, as the HTTP form of a gRPC contract, generated from the proto file's google.api.http annotations with the routes over the generated messages (proto.py), and the entry listed in main.py
 whenToUse: when a Python application built on the base plateau must be reachable over HTTP, when you serve a new command over HTTP in a Python service, or when you review a Python service's HTTP entry point
-updated: 20261115
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -25,26 +25,7 @@ adr:
 - **The contract is the committed file** - FastAPI's generated OpenAPI is off; the service serves the one spec of `docs/integration/api/{contract-name}/` as committed — `openapi.json` written by hand, or `{file}.swagger.json` generated from the proto file — and one scenario holds the routes against it ([ADR](./adr/contract-read-from-the-project-tree.md)).
 - **One contract, two forms** - With a gRPC contract, the proto file is the only contract: the routes read and write its generated messages as proto-JSON and the spec is generated from its annotations, so the HTTP and gRPC forms cannot describe different operations or shapes ([ADR](./adr/http-form-by-routes-over-generated-messages.md)).
 
-```
-src/{package}/api/
-├── core/rpcstatus/          copied (error-kinds-in-python): kind → google.rpc.Code → HTTP status
-└── http/
-    ├── pipeline/            copied, never edited
-    │   ├── config.py        HTTP_LISTEN_PORT, HTTP_BASE_PATH, HTTP_API_DOCS_ENABLED
-    │   ├── server.py        Server: the app, uvicorn on its own socket, graceful stop; run();
-    │   │                    Middleware, ContractMiddlewares: the middlewares around the contract's routes
-    │   ├── errors.py        exception handlers: KindError, binding, the framework's 404/405
-    │   ├── docs.py          /openapi.json, Swagger UI at /swagger/
-    │   └── proto.py         only for a proto contract: decode_proto, proto_json, unimplemented
-    ├── middleware/          one package per middleware
-    │   ├── request_log/     copied, fixed, outermost: RequestLogMiddleware, X-Request-Id
-    │   ├── answer_failures/ copied, fixed: AnswerFailuresMiddleware, status_response
-    │   └── {name}/          an application's {Name}Middleware, given in entry()'s list
-    ├── endpoint/            one module per resource: {Resource}Handler with router()
-    └── routes.py            Endpoints with from_handlers, routes(), entry()
-docs/integration/api/{contract-name}/openapi.json   the hand-written contract, or, for a proto contract:
-docs/integration/api/{contract-name}/{file}.proto + {file}.swagger.json   written by hand + generated
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

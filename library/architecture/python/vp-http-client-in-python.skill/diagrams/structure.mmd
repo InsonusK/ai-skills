@@ -1,0 +1,28 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    docs/integration/client/{api-name}/openapi.json ## the provider's contract, copied unchanged
+    src/{package}/infrastructure/
+        client/ ## every client of another service's API, and nothing else
+            core/ ## copied from templates, never edited
+                pipeline/ ## the client middleware around the attempts of a call - every transport
+                httpclient/
+                    config.py ## load_config(prefix): {API}_HOST, _HTTP_PORT, _TLS, _TIMEOUT; MOCK
+                    client.py ## HttpClient.call - timeout, JSON, X-Request-Id, call log, outcomes
+                    features/ ## the fixed code's scenarios, with a test API of their own
+                    test/ ## the fixed code's scenarios, with a test API of their own
+            outcomes.py ## ApiUnavailableError, ApiStatusError, StatusCode (google.rpc.Code) - every transport
+            {api}/ ## written per API (todo_api)
+                {api}.py ## PREFIX, OPERATIONS, the client with one method per operation, new(logger, middlewares)
+                mock/{api}_mock.py ## emulator(request) -> response: every operation with stable data ({API}_HOST=mock)
+                features/ ## each operation against a server of the scenario + the contract scenario
+                test/ ## each operation against a server of the scenario + the contract scenario
+        {store}/ ## a store (memory, postgres): beside client/, never in it
+    src/{package}/service/ ## the service over the client, its protocol, and its errors: outcomes -> kinds

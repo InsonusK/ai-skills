@@ -2,7 +2,7 @@
 name: vp-health-in-go
 description: The health variation point in Go — the internal/api/management package copied from templates (MANAGEMENT_LISTEN_PORT, /health/live, /health/ready, /health, readiness checks, graceful stop) and one management entry added to the entry.RunAll list in main.go
 whenToUse: when a Go application built on the base plateau runs as a long-running service, when a Go service variation point adds a readiness check, or when you review a Go service's health endpoints
-updated: 20261102
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -17,11 +17,22 @@ tags:
 # Core Principle
 - **Copied whole, one line in main.go** - `internal/api/management/` is copied from templates and never edited; the application adds one `entry.Entry` and, per dependency, one `management.Check`.
 
-```
-internal/api/management/      copied from templates, never edited
-├── config.go                 MANAGEMENT_LISTEN_PORT (8081)
-├── server.go                 Run, Check, /health/live /health/ready /health, graceful stop
-└── features/  test/          the scenarios, copied
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    internal/api/management/ ## copied from templates, never edited
+        config.go ## MANAGEMENT_LISTEN_PORT (8081)
+        server.go ## Run, Check, /health/live /health/ready /health, graceful stop
+        features/ ## the scenarios, copied
+        test/ ## the scenarios, copied
 ```
 
 # Rule

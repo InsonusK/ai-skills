@@ -2,7 +2,7 @@
 name: vp-grpc-client-in-dotnet
 description: The gRPC client variation point in dotnet — Client.Abstractions (the outcomes every client reports) and Client.Grpc (GrpcApiConfig, GrpcApiClient with a lazy GrpcChannel, CallInterceptor for the timeout, the x-request-id metadata, the call log, and the outcomes, EmulatorCallInvoker for the mock) copied from templates, the consumed proto compiled by Grpc.Tools into the client as internal types, one client per API in Infrastructure/Client/{Api} with its {Api}.Abstractions, its mock, and its contract scenario, the service over it in {Module}.Application/Services, and the lines of Program.cs that build them
 whenToUse: when a dotnet application built on the base plateau must call another service's gRPC API, when you call a further method of such an API or replace its proto, or when you review a dotnet gRPC client
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -18,23 +18,7 @@ tags:
 - **Copied once, compiled per contract, written per method** - `Client.Abstractions` and `Client.Grpc` are copied from templates and never edited; per API the application copies its `.proto`, compiles it in the client's project, and writes `{Api}.Abstractions`, the client whose methods are calls of the generated client over `GrpcApiClient.CallInvoker`, its mock, and the service over it.
 - **The service is the HTTP client's** - The service catches only the outcomes of `Client.Abstractions`, the same for an HTTP and a gRPC client ([one-outcome-project-for-every-client](library/architecture/dotnet/vp-http-client-in-dotnet.skill/adr/one-outcome-project-for-every-client.md)): the service, its interface, its errors, and its scenarios are those of [vp-http-client-in-dotnet](library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md), file for file.
 
-```
-docs/integration/client/{api-name}/{name}.proto       the provider's contract, only its local C# namespace qualified
-src/Infrastructure/Client/                             every client of another service's API, and nothing else
-├── Core/                                              copied from templates, never edited
-│   ├── Client.Abstractions/   ApiOutcomes.cs          ApiUnavailableException, ApiStatusException, ApiStatusCode; no package
-│   ├── Client.Grpc/           GrpcApiConfig.cs        Load(prefix): {API}_HOST, _GRPC_PORT, _TLS, _TIMEOUT; Mock
-│   │                          GrpcApiClient.cs        a lazy GrpcChannel, or the emulator, behind CallInterceptor
-│   │                          CallInterceptor.cs      deadline, x-request-id, two records, status → outcome
-│   │                          EmulatorCallInvoker.cs  the mock's transport: the generated service inside the process
-│   └── Client.Grpc.Tests/                             the fixed code's scenarios, with an echo API of their own on Kestrel
-└── {Api}/                                             written per API (TodoApi)
-    ├── {Api}.Abstractions/    I{Api}.cs               the interface in the API's terms, its own item types
-    ├── {Api}/                 {Api}.csproj            <Protobuf GrpcServices="Both" Access="Internal">
-    │                          {Api}Client.cs          Prefix, Methods, one method per method mapping to its own types
-    │                          Mock/{Api}Mock.cs       the generated service base implemented ({API}_HOST=mock)
-    └── {Api}.Tests/                                   each method against a Kestrel server of the scenario + the contract scenario
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

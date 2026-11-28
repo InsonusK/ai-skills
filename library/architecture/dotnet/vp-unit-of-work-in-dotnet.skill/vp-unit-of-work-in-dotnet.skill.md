@@ -2,7 +2,7 @@
 name: vp-unit-of-work-in-dotnet
 description: The unit of work variation point in dotnet — IUnitOfWork in Shared, UnitOfWorkMiddleware listed last in the command middleware, and PostgresUnitOfWork, a SaveChanges interceptor scoped with the command that opens the transaction on the first save, with nested commands and notification handlers joining through ScopedSender and repositories left unchanged
 whenToUse: when a dotnet application with vp-postgres-in-dotnet has a command that writes in several places, runs nested commands, or handles a notification that writes, or when you review a dotnet unit of work
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -20,12 +20,22 @@ adr:
 - **The scope is the unit** - `ScopedSender` gives a command, its nested commands, and its notification handlers one scope, so one `AppDbContext` and one `PostgresUnitOfWork`.
 - **The saves open the transaction** - `PostgresUnitOfWork` watches `SaveChanges`, so a repository stays unaware of it and a command that only reads holds nothing. Decision recorded in [saves-watched-by-an-interceptor](./adr/saves-watched-by-an-interceptor.md).
 
-```
-src/
-├── Shared/UnitOfWork/                       copied: IUnitOfWork, UnitOfWorkErrors
-├── Middleware/UnitOfWork/                   copied: UnitOfWorkMiddleware<,>
-└── Infrastructure/Postgres/Postgres/UnitOfWork/
-    └── PostgresUnitOfWork.cs                copied: the interceptor, AddPostgresUnitOfWork
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/
+        Shared/UnitOfWork/ ## copied: IUnitOfWork, UnitOfWorkErrors
+        Middleware/UnitOfWork/ ## copied: UnitOfWorkMiddleware<,>
+        Infrastructure/Postgres/Postgres/UnitOfWork/
+            PostgresUnitOfWork.cs ## copied: the interceptor, AddPostgresUnitOfWork
 ```
 
 # Rule

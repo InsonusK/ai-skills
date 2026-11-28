@@ -2,7 +2,7 @@
 name: vp-logging-in-go
 description: The logging variation point in Go — the internal/logging/masked package copied from templates (a slog.Handler writing the payload masked by log:"mask" / log:"omit" tags, proto debug_redact, and secret names, cut to LOG_PAYLOAD_MAX_BYTES, kept by LOG_PAYLOAD, with the request_id of the context) and the logger line of main.go replaced
 whenToUse: when a Go application built on the base plateau must log the data of its calls, when you mark a field of a Go command, request type, or proto message as secret or not to log, or when you review such an application's log
-updated: 20261102
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -18,14 +18,7 @@ tags:
 # Core Principle
 - **One slog.Handler** - Every part already logs through `*slog.Logger` with `logging.Payload(v)` ([logging](library/architecture/go/base-plateau-in-go.skill/glossary/logging.md)); `masked.Handler` is the `slog.Handler` behind it that writes that payload instead of dropping it.
 
-```
-internal/logging/masked/      copied from templates, never edited
-├── config.go                 LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-├── handler.go                Handler: payload kept, masked, cut; request_id added
-├── mask.go                   Mask: tags, debug_redact, secret names, JSON, Any, unparsed
-├── features/                 the shared scenarios (conformance.copy) + payload-in-go.feature
-└── test/                     the Go step definitions
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

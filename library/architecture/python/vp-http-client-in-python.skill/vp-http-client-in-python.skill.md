@@ -2,7 +2,7 @@
 name: vp-http-client-in-python
 description: The HTTP client variation point in Python — infrastructure/client/core copied from templates (outcomes.py with ApiUnavailableError, ApiStatusError, and StatusCode for every transport; httpclient with HttpConfig, load_config, and HttpClient.call on httpx2 with the timeout, JSON in and out, the call log, the request id, and the mock through MockTransport), one client per API in infrastructure/client/{api} with its operations, its mock, and its contract scenario, the service over it in service/, and the lines of main.py that build them
 whenToUse: when a Python application built on the base plateau must call another service's HTTP API, when you call a further operation of such an API, or when you review a Python HTTP client
-updated: 20261102
+updated: 20261128
 adr:
   - adr/httpx2-and-one-outcome-module.md
 tags:
@@ -13,30 +13,14 @@ tags:
 ---
 
 # Goal
-- **The HTTP client variation point in Python** - A Python application that keeps every property of [vp-http-client](library/architecture/spec/vp-http-client.skill/vp-http-client.skill.md) and [api-client](library/develop/core/api-client.skill/api-client.skill.md), in the packages of [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md); this skill details their implementation for Python and restates none of their rules.
+- **The HTTP client variation point in Python** - A Python application that keeps every property of [vp-http-client](library/architecture/spec/vp-http-client.skill/vp-http-client.skill.md) and [api-client](library/develop/core/api-client.skill/api-client.skill.md), in the packages of [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md); this skill details their implementation for Python and restates none of their rules.
 - **Attached by the listed changes only** - Attaching it adds packages and files and changes only the base files [attach.allow](./attach.allow) names, which the repository's attach check verifies against [base-plateau-in-python](library/architecture/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md)'s example.
 
 # Core Principle
 - **Copied once, written per operation** - `infrastructure/client/core/` is copied from templates and never edited; per API the application writes a client package whose operations are calls of `HttpClient.call`, the client's emulator, and the service over it.
 - **The service sees outcomes, never a transport** - The service catches `ApiUnavailableError` and `ApiStatusError` of `core/outcomes.py`, the same for an HTTP and a gRPC client. Decision recorded in [httpx2-and-one-outcome-module](./adr/httpx2-and-one-outcome-module.md).
 
-```
-docs/integration/client/{api-name}/openapi.json   the provider's contract, copied unchanged
-src/{package}/infrastructure/
-├── client/                  every client of another service's API, and nothing else
-│   ├── core/                copied from templates, never edited
-│   │   ├── pipeline/        the client middleware around the attempts of a call - every transport
-│   ├── outcomes.py      ApiUnavailableError, ApiStatusError, StatusCode (google.rpc.Code) - every transport
-│   │   └── httpclient/      config.py: load_config(prefix): {API}_HOST, _HTTP_PORT, _TLS, _TIMEOUT; MOCK
-│   │                        client.py: HttpClient.call - timeout, JSON, X-Request-Id, call log, outcomes
-│   │                        features/ test/ - the fixed code's scenarios, with a test API of their own
-│   └── {api}/               written per API (todo_api)
-│       ├── {api}.py         PREFIX, OPERATIONS, the client with one method per operation, new(logger, middlewares)
-│       ├── mock/{api}_mock.py   emulator(request) -> response: every operation with stable data ({API}_HOST=mock)
-│       └── features/ test/  each operation against a server of the scenario + the contract scenario
-└── {store}/                 a store (memory, postgres): beside client/, never in it
-src/{package}/service/       the service over the client, its protocol, and its errors: outcomes -> kinds
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

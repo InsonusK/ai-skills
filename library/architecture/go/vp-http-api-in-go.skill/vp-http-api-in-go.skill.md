@@ -2,7 +2,7 @@
 name: vp-http-api-in-go
 description: The HTTP API variation point in Go — internal/api/http/pipeline copied from templates (settings, the generic Endpoint, the server with graceful stop, the request log, the docs), one {Resource}Handler per resource in internal/api/http/endpoint, the registration in internal/api/http/routes.go, the contract either hand-written in OpenAPI or, as the HTTP form of a gRPC contract, generated from the proto file's google.api.http annotations with the routes over the generated messages, and one httpapi.Entry in main.go with its list of middlewares
 whenToUse: when a Go application built on the base plateau must be served over HTTP, when a Go service with a gRPC contract needs its HTTP form, when you serve a new command over HTTP in such an application, or when you review its internal/api/http packages
-updated: 20261115
+updated: 20261128
 tags:
   - stack/go
   - concern/architecture
@@ -15,24 +15,9 @@ tags:
 
 # Core Principle
 - **One contract, two forms** - With a gRPC contract, the proto file is the only contract: the routes read and write its generated messages and the spec is generated from its annotations, so the HTTP and gRPC forms cannot describe different operations or shapes.
-- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, a route line, a request and a response type, and their two mappings.
+- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, a route line, a request and a response type, and their two mappings.
 
-```
-internal/api/core/rpcstatus/          copied from error-kinds-in-go; the same in every network entry point
-internal/api/http/
-├── pipeline/                    copied from templates, never edited (httppipeline)
-│   ├── config.go  server.go  endpoint.go  docs.go      server.go: Middleware, the fixed middleware around all
-│   ├── proto.go                 only for a proto contract: DecodeProto, ProtoJSON, Unimplemented
-│   └── features/  test/         the fixed code's scenarios, with a test command of their own
-├── middleware/                  one package per middleware
-│   ├── requestlog/              copied, fixed, outermost: received / sent, request id
-│   ├── answerfailures/          copied, fixed: WriteError, WriteStatus, a panic as INTERNAL
-│   └── {name}/                  a variation point's, given in Entry's list
-├── endpoint/                    written per application, grows with the API
-│   ├── items.go                 ItemsHandler: one file per resource ≈ an ASP.NET controller
-│   └── features/  test/         one feature per resource + the contract scenario
-└── routes.go                    Endpoints, NewEndpoints, Routes, Entry, Middleware (httpapi)
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

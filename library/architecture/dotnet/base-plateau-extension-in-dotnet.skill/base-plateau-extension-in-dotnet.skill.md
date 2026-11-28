@@ -2,7 +2,7 @@
 name: base-plateau-extension-in-dotnet
 description: How a variation point extends the base plateau in dotnet — one registration method per module, API, and variation point called in order in the three sections of Program.cs (AddTodoModule, AddCommandMiddleware with the list of command middleware, AddHttpApi and AddGrpcApi with their lists of API middleware, every entry point registered as an Entry), every middleware in a folder of its own named {Name}Middleware — the command middleware as MediatR pipeline behaviors in the Middleware project, an API's in App.Host/Api/{Api}/Middleware inside its fixed RequestLogMiddleware and AnswerFailuresMiddleware — marks as interfaces of Shared a command implements, rejections as ErrorKindException, the variation point's own settings, and attach.allow, with a sample access variation point attached to the HTTP example
 whenToUse: when you write, attach, or review a variation point of a dotnet application built on the base plateau, when you add a middleware around commands or around the requests or calls of an API, or when you add a command or a module to such an application
-updated: 20261119
+updated: 20261128
 tags:
   - stack/dotnet
   - concern/architecture
@@ -22,22 +22,9 @@ adr:
 - **MediatR is the command registry** - A module's `Add{Module}Module()` lets MediatR find every handler of its assembly, so a new command adds no line anywhere; `ISender` is what an entry point takes, and every middleware of the list wraps every handler.
 - **A mark is an interface of Shared** - `Shared` references nothing, so a module's `Commands` project implements a mark (`IRestricted`) without referencing the variation point, and a middleware asks `command is IRestricted`.
 
-```
-src/
-├── Shared/Access/              IRestricted, IBatch             the marks (sample VP)
-├── BuildingBlocks/Pipeline/    AddCommandMiddleware            the registration of the list
-├── Middleware/                 one folder per command middleware - no ASP.NET
-│   ├── Logging/                LoggingMiddleware<,>            base plateau
-│   ├── Access/                 AccessMiddleware<,>, settings   sample VP
-│   └── BatchLimit/             BatchLimitMiddleware<,>         sample VP
-├── Middleware.Tests/
-└── App/App.Host/Api/Http/
-    ├── Pipeline/               HttpServer: the fixed middleware around all, the list around the contract
-    └── Middleware/
-        ├── RequestLog/         RequestLogMiddleware            fixed, outermost
-        ├── AnswerFailures/     AnswerFailuresMiddleware        fixed: every exception as google.rpc.Status
-        └── Authentication/     AuthenticationMiddleware        sample VP
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
+```
 src/App/App.Host/Program.cs
   accessConfig = AccessConfig.Load()                          the variation point's own settings (in the try of AppConfig)
   // [services]  services.AddSingleton(accessConfig)

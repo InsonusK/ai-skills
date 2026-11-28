@@ -1,0 +1,20 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    internal/
+        infrastructure/postgres/tables/
+            items.go ## ItemRow declares Version; ItemOfList picks one item
+            marks.go ## NeverChanges: the mark of a row that declares no version
+        infrastructure/postgres/rowversion/
+            features/ ## the copy of the shared scenarios, on a table of notes; the steps
+            test/ ## the copy of the shared scenarios, on a table of notes; the steps
+        domain/entity/kept_item.go ## KeptItem: an item with its id and the version a caller read
+        service/item_lists.go ## Add, Items, Item answer versions; Save under the item's version
+        command/complete_item.go ## the sample: read, Complete, save under the caller's version

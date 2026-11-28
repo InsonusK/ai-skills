@@ -2,7 +2,7 @@
 name: vp-cli-api-in-python
 description: The CLI API variation point in Python — api/cli/pipeline copied from templates (run building the click command line with --version and help at every level, usage errors as the invalid kind, a crashed action as a failure with no kind, the generic command adapter with --output json|text, the run log), one {Resource}Handler module per resource in api/cli/endpoint, commands.py with the entry factory, and the startup entry replaced by cli_api.entry in main.py
 whenToUse: when a Python application built on the base plateau must be run from a command line, when you offer a new command as an action of such an application, or when you review its api/cli package
-updated: 20261102
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -19,15 +19,7 @@ adr:
 - **Copied once, written per command** - `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's module of `endpoint/`, a handler, an action line, and its `bind`, output type with `encode`, and `text`.
 - **click parses, the loop runs** - click builds and parses the command line; each action returns a coroutine that `run()` awaits on the application's event loop, and every failure is answered by `run()` ([ADR](./adr/click-with-coroutine-actions.md)).
 
-```
-src/{package}/api/cli/
-├── pipeline/             copied, never edited
-│   ├── cli.py            Resource, run(): the click root, --version, usage errors → invalid, a crash → internal error
-│   ├── command.py        Binding, command(): flags → command → handler → JSON line or text
-│   └── run_log.py        the run log: received / answered
-├── endpoint/             one module per resource: {Resource}Handler with resource(), `todo items plan`
-└── commands.py           Endpoints with from_handlers, resources(), entry(), run()
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
 # Rule
 

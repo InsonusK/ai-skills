@@ -2,7 +2,7 @@
 name: base-plateau-extension-in-python
 description: How a variation point extends the base plateau in Python — every middleware a package of its own under command/middleware/ or api/{kind}/middleware/ with a {Name}Middleware class, the command middleware of the Middleware protocol in the list main.py gives build_handlers, wrapped around every typed handler by decorate, marks as runtime-checkable protocols a command satisfies, the HTTP entry factory http_api.entry with its list of API middleware inside the fixed RequestLogMiddleware and AnswerFailuresMiddleware, rejections as KindError, the variation point's own settings, and attach.allow — with a sample access variation point attached to the HTTP example
 whenToUse: when you write, attach, or review a variation point of a Python application built on the base plateau, when you add a middleware around Python commands or around HTTP requests, or when you add a command to such an application
-updated: 20261102
+updated: 20261128
 tags:
   - stack/python
   - concern/architecture
@@ -19,16 +19,9 @@ tags:
 - **Typed handlers, untyped middleware** - A command middleware sees the command as `object`, so middleware of different steps stand in one list; `decorate` — the one place with casts — turns the list back into a typed `Handler[TCommand, TResult]`, so `mypy --strict` still checks every entry point ([command registry](library/architecture/python/base-plateau-in-python.skill/glossary/command-registry.md)).
 - **A mark is a protocol** - A command carries a mark by having the protocol's method; the middleware asks `isinstance(command, Restricted)` of a `@runtime_checkable` protocol, and the command module imports nothing of the variation point.
 
-```
-src/{package}/command/                    src/{package}/api/http/
-├── pipeline/      Handler, Middleware,   ├── pipeline/       Server, errors, docs, config
-│                  decorate, kinds        ├── middleware/
-├── middleware/                           │   ├── request_log/     fixed, outermost
-│   ├── logging/       base plateau       │   ├── answer_failures/ fixed: status_response, failures
-│   ├── access/        sample VP          │   └── authentication/  sample VP
-│   └── batch_limit/   sample VP          └── routes.py       entry(handlers, logger, middlewares)
-└── handlers.py    build_handlers(middlewares, *, services...)
+@import "./diagrams/structure.mmd" {as="mermaid"}
 
+```
 src/{package}/main.py
   # [services]  access_settings = load_access_config()              the variation point's own settings
   # [handlers]  build_handlers([

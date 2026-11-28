@@ -1,0 +1,16 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    internal/api/{kind}/
+        pipeline/ ## the fixed code, copied from templates: config, server or runner
+            ... ## the generic adapter (http.Endpoint, grpc.Call, cli.Command)
+            logging.go ## one file per wrapper around every call (logging.go, recover.go)
+        endpoint/ ## one file per resource or service: {Resource}Handler (or listener/ for a broker)
+        routes.go ## the registration: Endpoints (one field per resource), the list, Run (services.go for gRPC, commands.go for the CLI)
