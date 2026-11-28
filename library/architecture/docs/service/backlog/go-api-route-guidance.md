@@ -19,6 +19,8 @@ Update Go API route ownership instructions, examples and checks, coordinating wi
 
 ## Dependencies and start condition
 
+Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+
 Start with the migration of this skill, or earlier when the owner schedules an independent compatibility repair. Coordinate destination ownership through [develop migration](develop-guidance-migration.md).
 
 ## Expected result

@@ -1,6 +1,6 @@
-# Client and Service code organization
+# Resolve cross-module Client/Service reuse and provider configuration
 
-Status: Needs decision
+Status: Deferred
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
@@ -23,7 +23,7 @@ Only the new architecture catalog and its develop extensions are migrated. [Lega
 
 ## Dependencies and start condition
 
-The implemented boundary can be used now. Investigate the remaining questions when a concrete second module consumes the same external data or several clients share provider endpoint settings. Agree that concrete ownership/configuration contract before introducing shared models or automatic grouping.
+The implemented boundary can be used now; this follow-up is conditional future work unless the current-catalog scope review explicitly includes a concrete reuse/configuration case. Investigate the remaining questions when a concrete second module consumes the same external data or several clients share provider endpoint settings. Agree that concrete ownership/configuration contract before introducing shared models or automatic grouping.
 
 ## Expected result
 

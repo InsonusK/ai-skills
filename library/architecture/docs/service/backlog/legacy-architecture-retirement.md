@@ -18,7 +18,9 @@ Origin: the owner expects the old common-workflow and per-stack architecture sec
 
 ## Dependencies and start condition
 
-Begin full migration after the new documentation and authoring contracts are ready; a read-only inventory can start earlier. Required consumers without replacements block removal.
+Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+
+After current-catalog acceptance, agree the retained contracts and replacement plan before migration. Required consumers without replacements block removal. The prepared audit in PR #326 is paused context, not a completed retirement or permission to resume before this gate.
 
 ## Expected result
 
