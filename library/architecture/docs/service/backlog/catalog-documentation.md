@@ -1,6 +1,6 @@
 # Organize kind-specific architecture documentation
 
-Status: Ready
+Status: Completed
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
@@ -28,4 +28,8 @@ Validate reference feature preservation, map reciprocity, explicit status/eviden
 
 ## Open decisions
 
-The owner selected authoring/ and docs/{kind}/. Further kind admission and implementation moves are separate tasks; acceptance of this documented shape is the next review checkpoint.
+The owner accepted this documentation shape by merging PR #319. Further kind admission and implementation moves remain separate tasks.
+
+## Outcome
+
+Accepted in PR #319. The four authoring procedures can now implement the reviewed documentation shape; current Service implementation roots remain unchanged.

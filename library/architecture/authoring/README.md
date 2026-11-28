@@ -1,40 +1,22 @@
 # Architecture authoring
 
-This section owns procedures for describing architectural families, capabilities
-and reusable variation points. It is separate from [catalog state](../docs/README.md)
-and from the specs/stack skills that build an application. The directory name is
-`authoring`, as agreed, to avoid confusion with UI design.
+Reusable procedures for architecture families, capabilities and variation points live here. [Catalog state](../docs/README.md) describes this library's declared families and delivery progress; specs and stack skills describe how to build applications.
 
 ## Shared documentation contract
 
-[architecture-documentation](architecture-documentation.skill/architecture-documentation.skill.md) defines the reusable requirements for kind discovery, the two maps, readiness, backlog context/order/effort and consistency checks. Its ADR owns the shared approach; repository layout guidance only binds the contract to local paths. The four creation procedures below apply this contract rather than independently restating it.
+[architecture-documentation](architecture-documentation.skill/architecture-documentation.skill.md) owns the shared output contract. Each procedure below applies it rather than duplicating map, readiness and backlog requirements.
 
-## Procedure contracts
+## Procedures
 
-The following four skills are planned; this page defines their agreed scope.
-The names use an architecture prefix to avoid collisions with old map-authoring
-skills while the legacy catalog remains supported.
-
-| Skill | Required result |
+| Skill | Trigger and required result |
 |---|---|
-| `architecture-kind-create` | A justified new kind, registry entry, kind documentation/maps/backlog, implementation locations and checks |
-| `architecture-feature-map-create` | A capability model with meaning, common/variable classification, typed dependencies, VP mapping and per-language coverage |
-| `architecture-vp-map-create` | Choice questions and alternatives, covered features, applicable languages, independent spec/stack readiness and evidence |
-| `architecture-vp-create` | A complete spec and selected stack realizations, scenarios, diagrams, settings/errors, owned paths and verified readiness |
+| [architecture-kind-create](architecture-kind-create.skill/architecture-kind-create.skill.md) | Admit a justified family with registry entry, maps, backlog and implementation locations |
+| [architecture-feature-map-create](architecture-feature-map-create.skill/architecture-feature-map-create.skill.md) | Create a feature-map or add/change a capability, retaining baseline classification, dependencies and coverage |
+| [architecture-vp-map-create](architecture-vp-map-create.skill/architecture-vp-map-create.skill.md) | Create a VP-map or admit/change a choice, including applicability and separate spec/stack readiness |
+| [architecture-vp-create](architecture-vp-create.skill/architecture-vp-create.skill.md) | Deliver a VP spec or requested stack realizations with verifiable guarantees and integration ownership |
 
-The [authoring task](../docs/service/backlog/authoring-skills.md) creates these
-skills after the linked documentation shape has been reviewed. It must reuse
-skill-design/content/tags, ADR and code-delivery standards rather than duplicate them.
+For an existing kind, start from the artifact being changed. Adding a feature does not require a new kind; recording a planned VP does not require implementing it. Kind admission uses both map procedures as sub-steps. VP delivery consumes an admitted choice and updates affected documentation from verification evidence. The procedures resolve paths and languages from their target catalog, so another repository can use them without this library's tooling or directory bindings.
 
-## Temporary second-kind transition
+## Current Service transition
 
-`architecture-kind-create` must initially include one guarded transition: before
-adding the second kind, if Service still uses flat `spec/` and `{stack}/` roots,
-move them to `implementation/service/spec/` and `implementation/service/{stack}/`,
-repair links/manifests/sync selections and validate consumers. New kinds then use
-`implementation/{kind}/`.
-
-After that transition passes validation, remove the temporary condition from the
-skill in the same migration change; future agents should load only the permanent
-kind-admission procedure. The [migration card](../docs/service/backlog/second-kind-layout.md)
-retains historical context and acceptance evidence.
+The kind-admission procedure includes the agreed [guarded second-kind transition](architecture-kind-create.skill/references/second-kind-transition.md). The [migration card](../docs/service/backlog/second-kind-layout.md) owns execution context and evidence. Remove the temporary instruction after that migration succeeds; the permanent admission procedure remains.

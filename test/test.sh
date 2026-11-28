@@ -19,6 +19,7 @@ bash ./check-conformance.sh
 python3 ./check-architecture-tags.py
 python3 ./check-architecture-backlog.py
 python3 ../library/architecture/agent/design-rethink/wave-3/catalog.py
+python3 ../library/architecture/agent/design-rethink/wave-4/check.py
 python3 ./check-adr-conformance.py
 
 aism --version

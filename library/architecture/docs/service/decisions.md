@@ -124,6 +124,10 @@ active recommendations: reach their history through the replacing ADR.
 | Record | Owner | Declared status |
 |---|---|---|
 | [shared documentation contract](../../authoring/architecture-documentation.skill/adr/shared-documentation-contract.md) | [architecture-documentation](../../authoring/architecture-documentation.skill/architecture-documentation.skill.md) | accepted |
+| [capability model before coverage](../../authoring/architecture-feature-map-create.skill/adr/capability-model-before-coverage.md) | [architecture-feature-map-create](../../authoring/architecture-feature-map-create.skill/architecture-feature-map-create.skill.md) | accepted |
+| [kind admission and layout](../../authoring/architecture-kind-create.skill/adr/kind-admission-and-layout.md) | [architecture-kind-create](../../authoring/architecture-kind-create.skill/architecture-kind-create.skill.md) | accepted |
+| [scoped verifiable delivery](../../authoring/architecture-vp-create.skill/adr/scoped-verifiable-delivery.md) | [architecture-vp-create](../../authoring/architecture-vp-create.skill/architecture-vp-create.skill.md) | accepted |
+| [choice and delivery state](../../authoring/architecture-vp-map-create.skill/adr/choice-and-delivery-state.md) | [architecture-vp-map-create](../../authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md) | accepted |
 
 The Client/Service boundary is owned by the API DTO, protocol-neutral contract, entity-client/system-service and sibling-boundary ADRs above. API, command and domain implementation rules belong to their layer contracts; no app-service-layer is introduced. .NET external-system service/client project names are local realizations of those boundaries.
 
