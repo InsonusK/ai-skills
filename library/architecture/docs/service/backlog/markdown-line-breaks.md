@@ -1,6 +1,6 @@
 # Remove artificial Markdown prose wrapping
 
-Status: Ready
+Status: Completed
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
@@ -31,3 +31,7 @@ Review a whitespace-focused diff, verify rendered paragraph/list/table structure
 ## Open decisions
 
 The owner chose semantic paragraph boundaries over source-width wrapping. Only newly discovered scope outside the architecture section or ambiguous deliberate line breaks require clarification; do not broaden this task into a general style rewrite.
+
+## Outcome
+
+Prose paragraphs and list items across the architecture catalog now occupy one physical line each; 85 Markdown files under `library/architecture` changed in whitespace only. The [mechanical unwrap and invariant check](../../../agent/markdown-line-breaks/unwrap.py) prove that non-whitespace content, frontmatter, fenced code, table rows, headings, the list-marker sequence, imports and blank-line structure are identical to the pre-cleanup state, and that the transformation is idempotent. The [catalog generator](../../../agent/design-rethink/wave-3/catalog.py) now emits the same unwrapped prose, so regeneration does not restore artificial wrapping; regenerated views matched the edited files byte-for-byte. Validation ran `python3 test/check-architecture-backlog.py`, `python3 library/architecture/agent/design-rethink/check.py` and `bash test/test.sh`; no architecture or implementation behavior changed. No ambiguous deliberate line break turned up. Prose outside `library/architecture` kept its existing wrapping; a repository-wide pass requires its own explicitly scoped task.
