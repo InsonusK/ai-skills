@@ -10,12 +10,16 @@ Complete and explicitly accept the current library/architecture before starting 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 1 | [Review the remaining current-catalog scope](current-architecture-review.md) | Identify required gaps across authoring, docs, spec and stack VP; agree what must be finished | Ready | high | Next task; use the accepted requirements and actual deliveries |
-| 2 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Review the existing investigation; decide the rule and migration scope |
-| 3 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Coordinate the shared registration contract with the attach decision |
-| 4 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Ready | medium | Can run independently within this phase |
-| 5 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Ready | medium | Can run independently within this phase |
-| 6 | [Accept the completed current architecture](current-architecture-acceptance.md) | Verify the agreed end-to-end scope and record owner acceptance before legacy migration | Deferred | high | Required fixes and decisions from the scope review are resolved |
+| 1 | [Review the remaining current-catalog scope](current-architecture-review.md) | Identify required gaps across authoring, docs, spec and stack VP; agree what must be finished | Needs decision | high | Scope report prepared; owner reviews the remaining boundary |
+| 2 | [Align current directory diagrams with Mermaid](architecture-diagram-conformance.md) | Remove conflicting text-tree guidance and preserve current layout meaning in treeView diagrams | Ready | high | Owner-selected Mermaid rule; coordinate with placement validation |
+| 3 | [Verify aggregate layout ownership and placement](layout-ownership-validation.md) | Detect incompatible path ownership while permitting shared files and alternatives | Ready | high | Recorded layout guarantee; use actual spec/stack evidence |
+| 4 | [Give planned work recoverable task context](planned-vp-task-context.md) | Assign contextual task owners and release scope to planned/spec-only and unmapped work | Ready | medium | Documentation work can start; retain unresolved semantics explicitly |
+| 5 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Review the existing investigation; decide the rule and migration scope |
+| 6 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Coordinate the shared registration contract with the attach decision |
+| 7 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Needs decision | high | Decide current versus later delivery; preserve the accepted behavior |
+| 8 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Ready | medium | Can run independently within this phase |
+| 9 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Ready | medium | Can run independently within this phase |
+| 10 | [Accept the completed current architecture](current-architecture-acceptance.md) | Verify the agreed end-to-end scope and record owner acceptance before legacy migration | Deferred | high | Required fixes and decisions from the scope review are resolved |
 
 The scope review decides which open proposals and planned VPs belong to this update. A proposal can be explicitly deferred with its rationale and task; no proposal is silently adopted, and no required capability is silently dropped. If more delivery is required, add concrete tasks to this phase before acceptance. Attach/middleware investigation can settle on keeping the current contract; their presence does not authorize a speculative redesign. A narrowly scoped repair to shared guidance required by the current catalog belongs in this phase even if its source is outside library/architecture; it does not authorize wider legacy migration.
 
@@ -25,12 +29,12 @@ This entire phase is Deferred until the owner accepts [the completed current arc
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 7 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | Current architecture accepted; resume the paused audit/transition plan |
-| 8 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | Current architecture accepted; agree inventory and per-skill destinations |
-| 9 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | Current architecture accepted; route-skill ownership and legacy consumers identified |
-| 10 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | Current architecture accepted; choose which old artifacts survive retirement |
-| 11 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | Current architecture accepted; all required old client consumers migrated |
-| 12 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | Legacy transition completed and surviving decisions confirmed accepted |
+| 11 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | Current architecture accepted; resume the paused audit/transition plan |
+| 12 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | Current architecture accepted; agree inventory and per-skill destinations |
+| 13 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | Current architecture accepted; route-skill ownership and legacy consumers identified |
+| 14 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | Current architecture accepted; choose which old artifacts survive retirement |
+| 15 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | Current architecture accepted; all required old client consumers migrated |
+| 16 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | Legacy transition completed and surviving decisions confirmed accepted |
 
 ### 3. Conditional future work
 
@@ -38,9 +42,9 @@ These tasks start on their own triggers and are not automatic prerequisites for 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 13 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | A concrete second module or multiple same-provider clients need the unresolved contract |
-| 14 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Owner confirms the relevant VP set is mature enough |
-| 15 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | A justified second kind is actually being admitted |
+| 17 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | A concrete second module or multiple same-provider clients need the unresolved contract |
+| 18 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Owner confirms the relevant VP set is mature enough |
+| 19 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | A justified second kind is actually being admitted |
 
 ## Completed
 

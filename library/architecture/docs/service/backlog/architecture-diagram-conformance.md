@@ -1,0 +1,34 @@
+# Align current architecture diagrams with the Mermaid contract
+
+Status: Ready
+
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
+
+## Context
+
+The owner supplied the updated installed mermaid-diagram contract (updated 20261128), requiring treeView-beta directory diagrams with config. This branch still contains an older published source snapshot (updated 20261011) without that rule. Current language layout pages and many VP instructions use text trees, and their consumed vp-diagrams contract explicitly requires that conflicting form.
+
+## Sources and scope
+
+- [Current language layouts](../layouts)
+- [VP diagram contract](../../../../common-workflow/architecture/design/vp-diagrams.skill.md)
+- [Published Mermaid source to reconcile](../../../../common-workflow/mermaid-diagram.skill.md)
+- [VP creation procedure](../../../authoring/architecture-vp-create.skill/architecture-vp-create.skill.md)
+
+Cover directory-structure illustrations in current architecture docs/spec/stack instructions and the narrow shared diagram rules they consume, including reconciling the published Mermaid source with the owner-supplied contract. Do not relocate or generally rewrite old catalogs. Preserve path/ownership meaning and the separate conceptual and example call-flow diagrams.
+
+## Dependencies and start condition
+
+Can start independently in the current phase; the Mermaid convention is already owner-selected. Coordinate path extraction/ownership with the layout-validation task.
+
+## Expected result
+
+Reconcile the published mermaid-diagram source and consumed vp-diagrams rule with the owner-supplied contract, inventory affected current trees, convert them to configured treeView-beta diagrams and embed large diagrams through imports. Preserve actual paths, alternatives, planned placement and ownership annotations. Update owning checklist/example references so another agent cannot recreate the obsolete format.
+
+## Validation
+
+Parse every changed diagram with a supporting Mermaid version and inspect via Markdown Preview Enhanced as the owner requires. Verify imports, diagram paths and layout semantics, and run existing VP/documentation checks. State any unavailable graphical verification instead of claiming it passed.
+
+## Open decisions
+
+The installed contract is an owner-provided input, not a file to hand-edit or an instruction to retain competing sources; update its maintained library source. The rendering convention is already owner-selected; no new architecture behavior or permission for legacy retirement is implied.

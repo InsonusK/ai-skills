@@ -11,6 +11,7 @@ Origin: the owner required the current architecture update to finish before old-
 ## Sources and scope
 
 - [Remaining-scope review](current-architecture-review.md)
+- [Requirement/evidence matrix](../current-architecture-review.md)
 - [Current catalog](../../../README.md)
 - [Authoring contract](../../../authoring/README.md)
 - [Service documentation](../README.md)

@@ -1,6 +1,6 @@
 # Review the remaining current-catalog scope
 
-Status: Ready
+Status: Needs decision
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
@@ -38,3 +38,7 @@ Every original requirement has an explicit disposition and source/check evidence
 ## Open decisions
 
 The owner must confirm the remaining delivery boundary and disposition of proposals. The governing sequence is already decided: complete and accept the current architecture, then begin legacy cleanup. This review does not reopen settled layer/client responsibilities or admit a new kind.
+
+## Review result
+
+The [requirement/evidence matrix](../current-architecture-review.md) and [scope check](../../../agent/design-rethink/wave-6/check.py) are prepared. Confirmed diagram, placement-proof and task-context gaps have new owners; existing error/health tasks remain required. Accepted Go notification work now has a task, while its release scope and the attach/middleware proposal dispositions need owner review. No current readiness or legacy source was changed.
