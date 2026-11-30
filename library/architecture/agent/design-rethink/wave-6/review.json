@@ -84,11 +84,13 @@
     },
     {
       "id": "layout-collision-proof",
-      "disposition": "required-repair",
-      "finding": "Existing gates check links/selected parity, not all placement ownership conflicts.",
+      "disposition": "delivered-evidence",
+      "finding": "Maintained placement declarations now check actual example/template paths, physical view bindings, shared fixed aliases, application contributors and inherited edit ownership; no runtime-order proof is claimed.",
       "evidence": [
-        "agent/design-rethink/INVARIANTS.md",
-        "agent/design-rethink/wave-2/check.py"
+        "agent/layout-placement/placements.json",
+        "agent/layout-placement/check.py",
+        "agent/layout-placement/test_placement.py",
+        "docs/service/layout-placement.md"
       ],
       "task": "layout-ownership-validation.md",
       "workpackage": "wp-refactoring"

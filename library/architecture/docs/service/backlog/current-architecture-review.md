@@ -1,6 +1,6 @@
 # Review the remaining current-catalog scope
 
-Status: Needs decision
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -39,8 +39,12 @@ Every original requirement has an explicit disposition and source/check evidence
 
 ## Open decisions
 
-The owner reviews the concrete refactoring boundary; unrelated proposal decisions belong to their own workpackages. The governing sequence is already decided: complete and accept the current architecture, then begin legacy cleanup. This review does not reopen settled layer/client responsibilities or admit a new kind.
+The owner accepted the review and workpackage boundaries by merging PR #328 and its workpackage correction #329; unrelated proposal decisions belong to their own workpackages. The governing sequence is already decided: complete and accept the current architecture, then begin legacy cleanup. This review does not reopen settled layer/client responsibilities or admit a new kind.
 
 ## Review result
 
 The [requirement/evidence matrix](../current-architecture-review.md) and [scope check](../../../agent/design-rethink/wave-6/check.py) are prepared. Diagram, placement-proof and task-context gaps belong to wp-refactoring. Error/health corrections, accepted Go notification delivery and attach/middleware proposal decisions have separate workpackage owners and no longer hold refactoring acceptance open. No current readiness or legacy source was changed.
+
+## Outcome
+
+The owner merged the requirement review (#328), workpackage correction (#329) and effort calibration (#330). The remaining refactoring boundary is recorded, with runtime evolution and legacy migration separately owned. This closes the scope-review task, not final workpackage acceptance; diagram conversion, planned-task context and final acceptance retain their own statuses.
