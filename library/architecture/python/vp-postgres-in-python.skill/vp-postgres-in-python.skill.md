@@ -22,23 +22,7 @@ adr:
 - **A write is saved when it returns** - Every call of a repository runs in a session and a transaction of its own, committed when it returns and rolled back when it raises.
 - **Migrations generated from the rows, checked against them** - Alembic writes a migration from the changed rows; a scenario runs `alembic check`. Decision recorded in [alembic-migrations-checked-against-the-rows](./adr/alembic-migrations-checked-against-the-rows.md).
 
-```
-alembic.ini                            the alembic command of make migration
-src/{package}/migrate.py               copied: the job todo-migrate, /app/migrate of the image
-src/{package}/infrastructure/postgres/ copied, never edited
-├── config.py                          Config: DATABASE_DSN hidden from every print, MIGRATE_ON_START
-├── database.py                        Database (no statement): session per call, use (a router), ping, engine, close
-├── repository.py                      Statements.run, Repository[TRow], Projections[TRow, TResult]
-├── selector.py                        Selector, OrderedSelector, ResultSelector, OrderedResultSelector
-├── specification.py                   Specification, Projection, Key, Columns
-├── outcomes.py                        DuplicateKeyError, MissingReferenceError, RowChangedError, UnavailableError, RefusedError
-├── version.py                         version_column (xmin): compared by update, delete, a selector's update when a row declares it
-├── migrate.py                         migrate(database, migrations.LOCATION)
-├── postgrestest/                      copied: create (a database per scenario), not_answering, Failing
-├── tables/                            per table: the row, its keys, its specifications; Row, their base
-├── migrations/                        env.py copied; versions/: per change, one file
-└── features/  test/                   the copies of the shared scenarios, the Python ones, the steps
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

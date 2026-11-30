@@ -18,20 +18,7 @@ tags:
 - **Copied once, generated per contract, written per method** - `client/core/` is copied from templates and never edited; per API the application copies its `.proto`, generates `src/{package}/gen/client/{api-name}`, and writes a client package whose methods are calls of the generated stub over `GrpcClient.channel`, its mock, and the service over it.
 - **Protocol-independent adaptation** - Service consumes logical API DTOs and normalized `core/outcomes.py` errors, preserving its implementation across equivalent HTTP/gRPC clients, as [httpx2-and-one-outcome-module](library/architecture/python/vp-http-client-in-python.skill/adr/httpx2-and-one-outcome-module.md) records.
 
-```text
-docs/integration/client/{api-name}/       provider's wire contract
-src/{package}/client/
-  core/outcomes.py                         protocol-neutral technical errors
-  core/{pipeline,grpcclient}/             fixed mechanics
-  {api}/
-    __init__.py                            DTO-only exports; no concrete transport
-    dto.py                                 logical API DTOs
-    {api}.py                               concrete protocol implementation
-    mock/                                  in-process emulator
-    features/ test/                        operation and contract scenarios
-src/{package}/service/{name}.py             Domain Model adaptation and error meanings
-src/{package}/gen/client/{api-name}/        generated wire messages and stubs
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

@@ -20,15 +20,7 @@ adr:
 - **The context is the unit** - `begin` puts the unit into a context variable of the command's task. Every nested command, service, and repository awaited there joins it, and so does a task the handler starts.
 - **The router gives the connection** - `UnitOfWork` is the database's `ConnectionRouter`. A write of a begun unit gets the unit's connection and opens its transaction; a read gets it once the transaction is open. So a repository stays unaware of it. Decision recorded in [calls-routed-by-a-context-variable](./adr/calls-routed-by-a-context-variable.md).
 
-```
-src/{package}/
-├── infrastructure/postgres/unit_of_work/   copied: attach, UnitOfWork (begin, connection_for), Unit (commit, rollback)
-│   └── features/  test/                    the copy of the shared scenarios, the Python ones, the steps
-└── command/
-    ├── middleware/unit_of_work/            copied: UnitOfWorkMiddleware(units), Units, Unit
-    │   └── features/  test/                the middleware; nested commands over the database
-    └── import_items.py                     the sample: AddItem once per title
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

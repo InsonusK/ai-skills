@@ -18,15 +18,7 @@ tags:
 - **A Middleware of core/pipeline** - `RetryMiddleware` is a `pipeline.Middleware`: it sees the `Call` (API, operation, `retryable`) and awaits `call_next`, the attempt, once or more; the client runs it around its attempts, so it is the same over `httpclient` and `grpcclient`.
 - **The caller's cancellation passes through** - asyncio carries no deadline to check before a wait, so `asyncio.sleep` ends with the caller's cancellation, and `asyncio.CancelledError` is never caught: a task or an `asyncio.timeout` that cancels must see it.
 
-```
-src/{package}/client/
-├── core/pipeline/           of the client: Call, Attempt, Middleware, run
-├── middleware/retry/        copied from templates, never edited
-│   ├── config.py            load_config(prefix): {API}_RETRY_ATTEMPTS (3), {API}_RETRY_BACKOFF (100ms)
-│   ├── middleware.py        RetryMiddleware(config, logger): retryable + ApiUnavailableError → WARN, wait, attempt again
-│   └── features/ test/      the scenarios, with attempts that end as each scenario lists
-└── {api}/{api}.py           OPERATIONS / METHODS: retryable where a repeat does what one call does
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

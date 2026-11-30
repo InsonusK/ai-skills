@@ -18,14 +18,7 @@ tags:
 # Core Principle
 - **One formatter** - Every part already logs through the one `logging.Logger` with `extra=attrs(..., payload=value)` ([logging](library/architecture/python/base-plateau-in-python.skill/glossary/logging.md)); `MaskedFormatter` is the `JsonFormatter` of that logger that writes the payload instead of dropping it, and the warnings it calls for as lines of the same output.
 
-```
-src/{package}/log/masked/     copied from templates, never edited
-├── config.py                 LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-├── formatter.py              MaskedFormatter, new_masked_logger: payload kept, masked, cut; request_id
-├── mask.py                   mask, unmask: marks, pydantic JSON form, debug_redact, secret names, JSON, Any, unparsed
-├── features/                 the shared scenarios (conformance.copy) + payload-in-python.feature
-└── test/                     the Python step definitions
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

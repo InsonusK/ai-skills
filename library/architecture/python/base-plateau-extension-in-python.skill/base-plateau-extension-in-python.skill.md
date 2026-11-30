@@ -19,16 +19,9 @@ tags:
 - **Typed handlers, untyped middleware** - A command middleware sees the command as `object`, so middleware of different steps stand in one list; `decorate` — the one place with casts — turns the list back into a typed `Handler[TCommand, TResult]`, so `mypy --strict` still checks every entry point ([command registry](library/architecture/python/base-plateau-in-python.skill/glossary/command-registry.md)).
 - **A mark is a protocol** - A command carries a mark by having the protocol's method; the middleware asks `isinstance(command, Restricted)` of a `@runtime_checkable` protocol, and the command module imports nothing of the variation point.
 
-```
-src/{package}/command/                    src/{package}/api/http/
-├── pipeline/      Handler, Middleware,   ├── pipeline/       Server, errors, docs, config
-│                  decorate, kinds        ├── middleware/
-├── middleware/                           │   ├── request_log/     fixed, outermost
-│   ├── logging/       base plateau       │   ├── answer_failures/ fixed: status_response, failures
-│   ├── access/        sample VP          │   └── authentication/  sample VP
-│   └── batch_limit/   sample VP          └── routes.py       entry(handlers, logger, middlewares)
-└── handlers.py    build_handlers(middlewares, *, services...)
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
+```
 src/{package}/main.py
   # [services]  access_settings = load_access_config()              the variation point's own settings
   # [handlers]  build_handlers([
