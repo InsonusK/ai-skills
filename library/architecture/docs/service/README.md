@@ -33,3 +33,5 @@ python3 library/architecture/agent/design-rethink/check.py
 ```
 
 Checks validate links, declared kinds, model/reference coverage, explicit status references, groups/dependencies, task cards and generated-view freshness. Runtime changes additionally require the affected examples' executable tests.
+
+[Current completion review](current-architecture-review.md) records remaining requirements, confirmed repairs and release-scope decisions before final acceptance.

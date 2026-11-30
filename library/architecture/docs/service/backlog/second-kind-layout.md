@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-second-kind-layout](README.md#wp-second-kind-layout)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context

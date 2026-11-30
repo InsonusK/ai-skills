@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context

@@ -1,6 +1,8 @@
 # Report invalid loaded data as a service failure
 
-Status: Ready
+Status: Deferred
+
+Workpackage: [wp-loaded-data-errors](README.md#wp-loaded-data-errors)
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
@@ -18,13 +20,14 @@ A domain constructor can reject data returned by a database or another service. 
 - [Upstream client outcome contract](../../../../develop/core/api-client.skill/api-client.skill.md)
 - [Existing transport failure mapping](../../../go/vp-http-api-in-go.skill/examples-proto/internal/api/core/rpcstatus)
 - [Inspect .NET conversions](../../../dotnet)
-- [Inspect Python conversions](../../../python)
+- [Confirmed Python reconstruction](../../../python/vp-postgres-in-python.skill/examples/src/todo/service/item_lists.py)
+- [Inspect Python dependent conversions](../../../python)
 
 Inventory entity reconstruction at database and HTTP/gRPC client boundaries in all three stacks. Fix confirmed paths, owning templates, inherited examples and guidance; do not assume every stack has the same defect. Direct caller input must still receive invalid-input handling.
 
 ## Dependencies and start condition
 
-Can start now. First establish the existing error/cause and transport mapping for each stack. Use existing service-failure handling rather than adding a new public error kind as part of this repair.
+Start its own workpackage after wp-refactoring merges into develop. This pre-existing corrective task does not block the refactoring package; any newly proved refactoring regression must instead be fixed with that package. First establish the existing error/cause and transport mapping for each stack. Use existing service-failure handling rather than adding a new public error kind as part of this repair.
 
 ## Expected result
 
@@ -40,3 +43,7 @@ Add boundary scenarios using corrupt stored rows and an emulator's invalid upstr
 ## Open decisions
 
 No owner decision is required for the stated behavior. If existing contracts conflict with it or implementation needs a new public error kind, present that specific conflict before changing the contract.
+
+## Scope-review evidence
+
+The current review also confirms Python PostgreSQL/UoW ItemLists.items constructs Item(row.title) directly; row-version _kept repeats the pattern. EmptyTitleError retains Kind.INVALID through cause-aware mapping. Include these confirmed paths alongside Go; .NET still requires targeted EF/materialization verification. This evidence does not assert that every upstream conversion is defective.

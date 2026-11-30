@@ -1,0 +1,142 @@
+{
+  "workpackages": [
+    {
+      "id": "wp-refactoring",
+      "title": "Complete the architecture catalog refactoring",
+      "goal": "Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities.",
+      "depends_on": [],
+      "start_condition": "Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope.",
+      "completion": "Its required task results are verified, diagrams and placement checks agree with the existing contracts, planned work has task context, and the owner accepts the refactoring result.",
+      "merge_target": "develop",
+      "tasks": [
+        "current-architecture-review.md",
+        "architecture-diagram-conformance.md",
+        "layout-ownership-validation.md",
+        "planned-vp-task-context.md",
+        "current-architecture-acceptance.md",
+        "authoring-skills.md",
+        "catalog-documentation.md",
+        "dotnet-namespaces.md",
+        "markdown-line-breaks.md"
+      ]
+    },
+    {
+      "id": "wp-loaded-data-errors",
+      "title": "Correct loaded-data error classification",
+      "goal": "Report rejected stored/upstream data as service failure while preserving caller validation semantics.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; reproduce confirmed Go/Python paths and inspect other stacks.",
+      "completion": "The scoped reconstruction paths and dependent templates/examples pass boundary and runtime checks with sanitized responses and useful diagnostics.",
+      "merge_target": "develop",
+      "tasks": [
+        "invalid-loaded-entity.md"
+      ]
+    },
+    {
+      "id": "wp-health-verification",
+      "title": "Correct deployment readiness verification",
+      "goal": "Make deployment guides reach readiness on the configured management or shared port.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; inspect the four existing deployment modes.",
+      "completion": "Separate-port and shared-port commands match published/forwarded ports and the documented validation passes.",
+      "merge_target": "develop",
+      "tasks": [
+        "deployment-health-port.md"
+      ]
+    },
+    {
+      "id": "wp-legacy-migration",
+      "title": "Migrate and retire legacy guidance",
+      "goal": "Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources.",
+      "completion": "The agreed inventory has explicit dispositions, affected consumers and deliveries are checked, required removals are justified, surviving ADR metadata is normalized, and retained external families do not require fictitious replacements.",
+      "merge_target": "develop",
+      "tasks": [
+        "legacy-architecture-retirement.md",
+        "develop-guidance-migration.md",
+        "go-api-route-guidance.md",
+        "legacy-dotnet-test-location.md",
+        "legacy-client-skills.md",
+        "normalize-adr-status.md"
+      ]
+    },
+    {
+      "id": "wp-composition",
+      "title": "Evolve VP composition and middleware selection",
+      "goal": "Settle and implement only the adopted shared-edit and applicability-selection changes.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects the bounded composition/selection change from existing proposals.",
+      "completion": "Both proposals have explicit dispositions; adopted behavior is propagated and tested, and rejected/deferred options do not leave an ambiguous active contract.",
+      "merge_target": "develop",
+      "tasks": [
+        "attach-rule.md",
+        "middleware-selection.md"
+      ]
+    },
+    {
+      "id": "wp-go-notifications",
+      "title": "Deliver Go in-process notifications",
+      "goal": "Implement the already accepted notification dispatch behavior participating in command UoW.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; schedule this accepted capability and settle its dispatch details using the active registration contract.",
+      "completion": "Notification dispatch, ordering/failure/cancellation and transaction participation are implemented and verified in the owning Go/spec/template/example scope.",
+      "merge_target": "develop",
+      "tasks": [
+        "go-notification-uow.md"
+      ]
+    },
+    {
+      "id": "wp-client-service-reuse",
+      "title": "Resolve concrete cross-module adaptation and provider settings",
+      "goal": "Define reusable adaptation/configuration for a demonstrated set of real consumers.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged and a concrete second module or multiple provider clients trigger the question.",
+      "completion": "The bounded consumer/configuration case has an accepted contract and verified examples without changing settled Client/Service responsibilities.",
+      "merge_target": "develop",
+      "tasks": [
+        "client-code-organization.md"
+      ]
+    },
+    {
+      "id": "wp-library-extraction-review",
+      "title": "Review fixed-code library boundaries",
+      "goal": "Produce a bounded accepted/rejected/deferred extraction plan for mature mechanisms.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged and the owner confirms the relevant VP set is mature enough.",
+      "completion": "Candidate decisions and consumer/build proofs required by the review are recorded; accepted implementations get separate scoped workpackages rather than implicit publication.",
+      "merge_target": "develop",
+      "tasks": [
+        "fixed-code-libraries.md"
+      ]
+    },
+    {
+      "id": "wp-second-kind-layout",
+      "title": "Prepare implementation roots for an admitted second kind",
+      "goal": "Move Service roots and integrate the justified new family without breaking current consumers.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged and a justified second kind is actually being admitted.",
+      "completion": "Implementation roots, registry and consumers pass migration checks; the temporary source instruction is retired according to ownership rules.",
+      "merge_target": "develop",
+      "tasks": [
+        "second-kind-layout.md"
+      ]
+    }
+  ]
+}

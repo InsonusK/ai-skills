@@ -1,48 +1,150 @@
 # Service backlog
 
-This is the ordered work plan for the architecture catalog. Goal states why each task exists; effort estimates complexity, while Status and Start condition determine whether work can begin. Task order is not the feature-dependency graph.
+A workpackage is a bounded result that can be reviewed, verified and merged into develop as a unit. It owns its tasks and acceptance criteria; unrelated workpackages do not have to finish first. A task PR or stage PR can still target its package branch, while the completed workpackage is reviewed against develop. The owner performs every merge.
+
+The current branch rethink-architecture-design delivers wp-refactoring. Do not add runtime evolution or legacy cleanup to it merely because those tasks also concern architecture. Future workpackages start on their own branches from develop after their declared dependencies have merged; this change does not create those branches or start their work.
+
+## Workpackages
+
+[workpackages.json](workpackages.json) owns task membership, dependencies and completion criteria. The order below is a recommended selection order, not a dependency chain. In particular, legacy migration depends on refactoring, not on finishing every future enhancement.
+
+| Workpackage | Result that can be merged | Dependencies / trigger |
+|---|---|---|
+| [wp-refactoring](#wp-refactoring) | Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities. | Current package; Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope. |
+| [wp-loaded-data-errors](#wp-loaded-data-errors) | Report rejected stored/upstream data as service failure while preserving caller validation semantics. | wp-refactoring; Refactoring merged; reproduce confirmed Go/Python paths and inspect other stacks. |
+| [wp-health-verification](#wp-health-verification) | Make deployment guides reach readiness on the configured management or shared port. | wp-refactoring; Refactoring merged; inspect the four existing deployment modes. |
+| [wp-legacy-migration](#wp-legacy-migration) | Migrate the agreed retained contracts and consumers, then retire only verified redundant sources. | wp-refactoring; Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources. |
+| [wp-composition](#wp-composition) | Settle and implement only the adopted shared-edit and applicability-selection changes. | wp-refactoring; Refactoring merged; owner selects the bounded composition/selection change from existing proposals. |
+| [wp-go-notifications](#wp-go-notifications) | Implement the already accepted notification dispatch behavior participating in command UoW. | wp-refactoring; Refactoring merged; schedule this accepted capability and settle its dispatch details using the active registration contract. |
+| [wp-client-service-reuse](#wp-client-service-reuse) | Define reusable adaptation/configuration for a demonstrated set of real consumers. | wp-refactoring; Refactoring merged and a concrete second module or multiple provider clients trigger the question. |
+| [wp-library-extraction-review](#wp-library-extraction-review) | Produce a bounded accepted/rejected/deferred extraction plan for mature mechanisms. | wp-refactoring; Refactoring merged and the owner confirms the relevant VP set is mature enough. |
+| [wp-second-kind-layout](#wp-second-kind-layout) | Move Service roots and integrate the justified new family without breaking current consumers. | wp-refactoring; Refactoring merged and a justified second kind is actually being admitted. |
 
 ## Queue
 
-### 1. Finish the current architecture catalog
+Each active task appears exactly once under its owning workpackage. Order is task-selection guidance, not proof that its start condition is satisfied. A package must meet its own completion criteria before its PR is ready for develop; an unresolved proposal in another package does not block it. A newly discovered regression caused by this refactoring belongs to wp-refactoring even if a similar pre-existing defect is scheduled elsewhere.
 
-Complete and explicitly accept the current library/architecture before starting legacy cleanup. Begin by reviewing the remaining scope against the owner's original requirements; do not infer completion from merged documentation or authoring PRs. Within this phase, an unresolved decision does not block an independent Ready repair, but it never permits jumping to the legacy phase.
+### wp-refactoring
 
-| Order | Task | Goal | Status | effort | Start condition |
-|---|---|---|---|---|---|
-| 1 | [Review the remaining current-catalog scope](current-architecture-review.md) | Identify required gaps across authoring, docs, spec and stack VP; agree what must be finished | Ready | high | Next task; use the accepted requirements and actual deliveries |
-| 2 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Review the existing investigation; decide the rule and migration scope |
-| 3 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Coordinate the shared registration contract with the attach decision |
-| 4 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Ready | medium | Can run independently within this phase |
-| 5 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Ready | medium | Can run independently within this phase |
-| 6 | [Accept the completed current architecture](current-architecture-acceptance.md) | Verify the agreed end-to-end scope and record owner acceptance before legacy migration | Deferred | high | Required fixes and decisions from the scope review are resolved |
+**Complete the architecture catalog refactoring.** Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities.
 
-The scope review decides which open proposals and planned VPs belong to this update. A proposal can be explicitly deferred with its rationale and task; no proposal is silently adopted, and no required capability is silently dropped. If more delivery is required, add concrete tasks to this phase before acceptance. Attach/middleware investigation can settle on keeping the current contract; their presence does not authorize a speculative redesign. A narrowly scoped repair to shared guidance required by the current catalog belongs in this phase even if its source is outside library/architecture; it does not authorize wider legacy migration.
+Start: Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope.
 
-### 2. Migrate and clean up legacy skills after acceptance
-
-This entire phase is Deferred until the owner accepts [the completed current architecture](current-architecture-acceptance.md). A prepared audit, an independently Ready cleanup item or a finished authoring task does not bypass that gate. The broad retirement task starts with an inventory/retention plan and spans the narrower migration tasks below; it finishes only after their relevant consumers and replacement guarantees are covered.
+Complete when: Its required task results are verified, diagrams and placement checks agree with the existing contracts, planned work has task context, and the owner accepts the refactoring result. The completed package targets develop.
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 7 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | Current architecture accepted; resume the paused audit/transition plan |
-| 8 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | Current architecture accepted; agree inventory and per-skill destinations |
-| 9 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | Current architecture accepted; route-skill ownership and legacy consumers identified |
-| 10 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | Current architecture accepted; choose which old artifacts survive retirement |
-| 11 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | Current architecture accepted; all required old client consumers migrated |
-| 12 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | Legacy transition completed and surviving decisions confirmed accepted |
+| 1 | [Review the remaining current-catalog scope](current-architecture-review.md) | Identify required gaps across authoring, docs, spec and stack VP; agree what must be finished | Needs decision | high | Review the refactoring workpackage boundary and recorded requirements |
+| 2 | [Align current directory diagrams with Mermaid](architecture-diagram-conformance.md) | Remove conflicting text-tree guidance and preserve current layout meaning in treeView diagrams | Ready | low | Reserved by the owner for another model; do not pick up here |
+| 3 | [Verify aggregate layout ownership and placement](layout-ownership-validation.md) | Detect incompatible path ownership while permitting shared files and alternatives | Ready | high | Verify the existing refactoring layout guarantee |
+| 4 | [Give planned work recoverable task context](planned-vp-task-context.md) | Assign contextual task owners and release scope to planned/spec-only and unmapped work | Ready | medium | Create contextual future workpackages/cards; do not implement them here |
+| 5 | [Accept the completed catalog refactoring](current-architecture-acceptance.md) | Verify this workpackage and authorize its PR to develop | Deferred | high | Other required wp-refactoring tasks and decisions are complete |
 
-### 3. Conditional future work
+### wp-loaded-data-errors
 
-These tasks start on their own triggers and are not automatic prerequisites for the current update or legacy cleanup. The scope review must explicitly promote any required part into phase 1; the absence of a second kind, a reuse consumer or an extraction decision cannot hold the whole catalog open indefinitely.
+**Correct loaded-data error classification.** Report rejected stored/upstream data as service failure while preserving caller validation semantics.
+
+Start: Refactoring merged; reproduce confirmed Go/Python paths and inspect other stacks.
+
+Complete when: The scoped reconstruction paths and dependent templates/examples pass boundary and runtime checks with sanitized responses and useful diagnostics. The completed package targets develop.
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 13 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | A concrete second module or multiple same-provider clients need the unresolved contract |
-| 14 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Owner confirms the relevant VP set is mature enough |
-| 15 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | A justified second kind is actually being admitted |
+| 6 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | medium | Refactoring merged; start its separate corrective workpackage |
+
+### wp-health-verification
+
+**Correct deployment readiness verification.** Make deployment guides reach readiness on the configured management or shared port.
+
+Start: Refactoring merged; inspect the four existing deployment modes.
+
+Complete when: Separate-port and shared-port commands match published/forwarded ports and the documented validation passes. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 7 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | medium | Refactoring merged; start its separate deployment-guide correction |
+
+### wp-legacy-migration
+
+**Migrate and retire legacy guidance.** Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.
+
+Start: Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources.
+
+Complete when: The agreed inventory has explicit dispositions, affected consumers and deliveries are checked, required removals are justified, surviving ADR metadata is normalized, and retained external families do not require fictitious replacements. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 8 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
+| 9 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
+| 10 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
+| 11 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
+| 12 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
+| 13 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
+
+### wp-composition
+
+**Evolve VP composition and middleware selection.** Settle and implement only the adopted shared-edit and applicability-selection changes.
+
+Start: Refactoring merged; owner selects the bounded composition/selection change from existing proposals.
+
+Complete when: Both proposals have explicit dispositions; adopted behavior is propagated and tested, and rejected/deferred options do not leave an ambiguous active contract. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 14 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Refactoring merged; agree the composition workpackage scope |
+| 15 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Within wp-composition; coordinate the active attach/registration contract |
+
+### wp-go-notifications
+
+**Deliver Go in-process notifications.** Implement the already accepted notification dispatch behavior participating in command UoW.
+
+Start: Refactoring merged; schedule this accepted capability and settle its dispatch details using the active registration contract.
+
+Complete when: Notification dispatch, ordering/failure/cancellation and transaction participation are implemented and verified in the owning Go/spec/template/example scope. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 16 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Deferred | high | Refactoring merged; schedule the accepted notification workpackage |
+
+### wp-client-service-reuse
+
+**Resolve concrete cross-module adaptation and provider settings.** Define reusable adaptation/configuration for a demonstrated set of real consumers.
+
+Start: Refactoring merged and a concrete second module or multiple provider clients trigger the question.
+
+Complete when: The bounded consumer/configuration case has an accepted contract and verified examples without changing settled Client/Service responsibilities. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 17 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | Refactoring merged and a concrete reuse/settings consumer exists |
+
+### wp-library-extraction-review
+
+**Review fixed-code library boundaries.** Produce a bounded accepted/rejected/deferred extraction plan for mature mechanisms.
+
+Start: Refactoring merged and the owner confirms the relevant VP set is mature enough.
+
+Complete when: Candidate decisions and consumer/build proofs required by the review are recorded; accepted implementations get separate scoped workpackages rather than implicit publication. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 18 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Refactoring merged; owner confirms VP maturity for this review |
+
+### wp-second-kind-layout
+
+**Prepare implementation roots for an admitted second kind.** Move Service roots and integrate the justified new family without breaking current consumers.
+
+Start: Refactoring merged and a justified second kind is actually being admitted.
+
+Complete when: Implementation roots, registry and consumers pass migration checks; the temporary source instruction is retired according to ownership rules. The completed package targets develop.
+
+| Order | Task | Goal | Status | effort | Start condition |
+|---|---|---|---|---|---|
+| 19 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | Refactoring merged and a justified second kind is being admitted |
 
 ## Completed
+
+Completed tasks retain their workpackage membership in the registry and the card link. Completing one task does not close its whole workpackage.
 
 | Task | Goal | Status | effort | Outcome |
 |---|---|---|---|---|
@@ -53,15 +155,19 @@ These tasks start on their own triggers and are not automatic prerequisites for 
 
 ## Effort
 
-`effort` estimates task complexity and the required agent capability/reasoning level. It is independent of queue priority, readiness, duration and the number of files; revise the estimate when investigation changes the known scope.
+Effort estimates complexity and required agent capability, independently of priority, assignment or file count.
 
-- `low`: simple, mechanical work suitable for a lightweight agent.
-- `medium`: work requiring a capable agent at the current assistant's level, using medium reasoning effort.
-- `high`: work requiring the same class of capable agent as `medium`, with reasoning effort raised above medium.
+- `low`: mechanical work suitable for a lightweight agent.
+- `medium`: work requiring a capable general-purpose agent at medium reasoning effort.
+- `high`: work requiring the same capable-agent class with reasoning above medium.
+
+The diagram conversion is low effort and reserved by the owner for another model. Assignment does not change the task's acceptance criteria.
 
 ## Taking a task
 
-Ready means its requirements permit work within the current phase. Needs decision permits investigation, with the named architectural fork resolved before dependent implementation. Deferred names its trigger. Completed preserves the accepted outcome. Respect the phase gate before selecting any lower Ready task; update the card and queue together. Check actual source and consumer references; examples, templates, conformance manifests and layout ownership travel together.
+Choose the workpackage first, check its dependencies and bounded scope, then select an available task. Ready means its task requirements permit work; Deferred names a trigger; Needs decision permits investigation before adopting a change; Completed preserves the result. Respect owner assignments. Do not expand a package to absorb every known defect or future VP.
+
+For future planned VPs, create bounded workpackages by deliverable capability and requested spec/stack scope; do not create an endless “all future development” package. Record actual dependency groups and move a task between packages only with an explicit scope change and one maintained owner.
 
 ```sh
 python3 test/check-architecture-backlog.py
@@ -69,4 +175,4 @@ python3 library/architecture/agent/design-rethink/check.py
 bash test/test.sh
 ```
 
-Run affected executable examples when source/templates change. Retain evidence and unresolved work, and ask the owner to review/merge the PR; do not merge automatically. No implementation is retired merely because its replacement is listed as planned.
+Run affected runtime checks for delivered code changes. Validate the package as a whole, retain explicit remaining work in its own package, and give the owner the PR into develop when that package is complete. Stage/review PRs remain isolated into their parent branches; agents never merge automatically. No legacy removal is authorized by a planned replacement or a completed refactoring task alone.

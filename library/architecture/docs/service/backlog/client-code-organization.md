@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-client-service-reuse](README.md#wp-client-service-reuse)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context

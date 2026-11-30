@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
@@ -21,7 +23,7 @@ Retire the two named legacy skills and their references after their old consumer
 
 ## Dependencies and start condition
 
-Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+Start only after [wp-refactoring](README.md#wp-refactoring) is accepted and merged into develop; respect this gate for inventory, compatibility investigation and migration as well as deletion.
 
 Start retirement when the owner confirms the old catalogs are being replaced. First inventory every reference, including source imports, YAML skill selections and template text. Coordinate with [develop migration](develop-guidance-migration.md).
 
