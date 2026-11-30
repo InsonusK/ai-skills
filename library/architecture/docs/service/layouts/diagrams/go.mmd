@@ -1,0 +1,47 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    cmd/{app}/main.go ## composition and entry runner
+    cmd/migrate/ ## PostgreSQL migration job
+    internal/
+        api/
+            core/{entry,rpcstatus}/ ## shared entry mechanics
+            startup/ ## base-only entry
+            {http,grpc,cli}/
+                pipeline/ ## fixed transport code
+                middleware/{name}/ ## fixed and application middleware
+                endpoint/ ## resource handlers
+                routes.go | services.go | commands.go
+            management/ ## health entry
+        command/
+            {operation}.go ## command, result, handler
+            handlers.go ## wrapped-handler registry
+            factory/ ## optional state-based selection
+            pipeline/ ## handler and middleware contracts
+            middleware/{logging,unitofwork,...}/
+        domain/
+            entity/ ## invariants and row-version declaration
+            service/ ## reusable domain behavior
+        service/ ## API/store adaptation; consumer-owned ports
+        client/
+            core/{outcome,pipeline,httpclient,grpcclient}/
+            middleware/retry/
+            {api}/ ## logical DTOs and protocol client
+                contract/dto.go
+                mock/
+                test/ ## emulator and contract scenarios
+        infrastructure/postgres/ ## database, repositories, rows, selector, specifications, migrations and UoW hook
+        config/
+        logging/masked/ ## masking extends the base logger
+        shared/errorkind/
+        version/
+    gen/client/{api}/ ## generated client wire types/stubs
+    gen/api/{contract}/ ## generated entry wire types/stubs
+    docs/integration/{api,client}/{contract}/ ## published/consumed wire contracts

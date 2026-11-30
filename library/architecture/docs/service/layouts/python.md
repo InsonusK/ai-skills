@@ -4,47 +4,7 @@
 
 This is the full catalog placement overlay. Optional directories appear only when their capability is selected; repeated shared directories retain one owner. Fixed code comes from the owning skill's templates. Entity clients, endpoints, commands, domain behavior and adapting services are application-specific.
 
-```text
-src/{package}/
-  main.py                                # composition and runner
-  __main__.py                            # process entry
-  api/
-    core/{entry,rpcstatus}/
-    startup/                             # base-only entry
-    {http,grpc,cli}/
-      pipeline/
-      middleware/{name}/
-      endpoint/
-      routes.py | services.py | commands.py
-    management/                          # health entry
-  command/
-    {operation}.py                       # frozen commands/results and handlers
-    handlers.py                          # wrapped-handler registry
-    factory/
-    pipeline/
-    middleware/{logging,unit_of_work,...}/
-  domain/{entity,service}/
-  service/                               # adaptation; Protocols owned by consumers
-  client/
-    core/
-      outcomes.py
-      {pipeline,httpclient,grpcclient}/
-    middleware/retry/
-    {api}/
-      dto.py                             # logical API DTOs, no protocol imports
-      {api}.py                           # protocol implementation
-      mock/
-      test/
-  infrastructure/postgres/               # rows, selectors, UoW hook
-    migrations/versions/                  # Alembic revisions
-  log/masked/
-  config/
-  shared/errors/
-  gen/{api,client}/{contract}/            # generated wire types/stubs
-  migrate.py                             # PostgreSQL migration process
-alembic.ini                              # migration configuration
-docs/integration/{api,client}/{contract}/
-```
+@import "./diagrams/python.mmd" {as="mermaid"}
 
 ## VP ownership and placement
 

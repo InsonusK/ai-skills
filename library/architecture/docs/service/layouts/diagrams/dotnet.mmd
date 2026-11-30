@@ -1,0 +1,50 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    src/
+        App/
+            App.Host/
+                Program.cs ## composition and service wiring
+                Api/
+                    Core/{Entry,Errors,Hosting}/
+                    Startup/ ## base-only entry
+                    {Http,Grpc,Cli}/
+                        Pipeline/
+                        Middleware/{Name}/
+                        Endpoint/
+                        Routes.cs | Services.cs
+                    Management/ ## health entry
+            App.Migrate/ ## own-store migration process
+        Modules/{Module}/
+            {Module}.Commands/ ## command/result contracts
+            {Module}.Application/
+                Commands/ ## handlers
+                Factories/ ## optional selection
+                Services/I{Service}.cs ## consumer-owned service ports
+                Specifications/ ## own-store queries
+            {Module}.Domain/
+                Entities/
+                Services/ ## domain behavior and its service ports
+                Configurations/ ## entity mappings owned by the module
+                Errors/
+        Service/{ApiServiceName}/{ApiServiceName}.Service/ ## concrete integration services; references consumer ports, Domain, Client abstractions, never handlers
+        Client/
+            Core/{Client.Abstractions,Client.Pipeline,Client.Http,Client.Grpc}/
+            Middleware/Retry/
+            {ApiName}/{ApiName}.Client.Abstractions/ ## logical API DTOs and client contract
+            {ApiName}/{ApiName}.Client/ ## protocol implementation and Mock/
+        Infrastructure/Postgres/Postgres/ ## own-store context, repositories, migrations, readiness and UoW hook
+        Shared.Persistence/ ## own-store repository contracts
+        Shared/{Errors,Logging,UnitOfWork}/
+        BuildingBlocks/{Pipeline,Logging}/
+        Middleware/{Logging,StoreFailures,UnitOfWork,...}/
+        MaskedLogging/
+    docs/integration/{api,client}/{contract}/ ## generated proto at build time
+    {Project}.Tests/ ## beside each subject project; service tests beside ApiServiceName.Service

@@ -4,46 +4,7 @@
 
 This is the full catalog placement overlay. Optional directories appear only when their capability is selected; repeated shared directories retain one owner. Fixed code comes from the owning skill's templates. Entity clients, endpoints, commands, domain behavior and adapting services are application-specific.
 
-```text
-cmd/{app}/main.go                         # composition and entry runner
-cmd/migrate/                             # PostgreSQL migration job
-internal/
-  api/
-    core/{entry,rpcstatus}/               # shared entry mechanics
-    startup/                             # base-only entry
-    {http,grpc,cli}/
-      pipeline/                          # fixed transport code
-      middleware/{name}/                 # fixed and application middleware
-      endpoint/                          # resource handlers
-      routes.go | services.go | commands.go
-    management/                          # health entry
-  command/
-    {operation}.go                       # command, result, handler
-    handlers.go                          # wrapped-handler registry
-    factory/                             # optional state-based selection
-    pipeline/                            # handler and middleware contracts
-    middleware/{logging,unitofwork,...}/
-  domain/
-    entity/                              # invariants and row-version declaration
-    service/                             # reusable domain behavior
-  service/                               # API/store adaptation; consumer-owned ports
-  client/
-    core/{outcome,pipeline,httpclient,grpcclient}/
-    middleware/retry/
-    {api}/                               # logical DTOs and protocol client
-      contract/dto.go
-      mock/
-      test/                              # emulator and contract scenarios
-  infrastructure/postgres/               # database, repositories, rows, selector,
-                                         # specifications, migrations and UoW hook
-  config/
-  logging/masked/                        # masking extends the base logger
-  shared/errorkind/
-  version/
-gen/client/{api}/                        # generated client wire types/stubs
-gen/api/{contract}/                      # generated entry wire types/stubs
-docs/integration/{api,client}/{contract}/ # published/consumed wire contracts
-```
+@import "./diagrams/go.mmd" {as="mermaid"}
 
 ## VP ownership and placement
 
