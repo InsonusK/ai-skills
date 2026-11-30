@@ -1,6 +1,6 @@
 # Current architecture: remaining completion scope
 
-This review compares the owner's original rework requirements with the current authoring, documentation, spec and Go/.NET/Python deliveries. The main deliverables exist, but the catalog is not ready for final acceptance: confirmed repairs, missing verification and release-scope decisions remain. This is a proposed completion scope for owner review, not an implementation-readiness authority.
+This review compares the owner's original rework requirements with the current authoring, documentation, spec and Go/.NET/Python deliveries. The backlog is now divided into bounded workpackages. The current wp-refactoring still needs its documentary/verification work, while known runtime corrections, capability evolution and legacy migration have their own releasable results. This review records facts and package ownership, not implementation-readiness promotion.
 
 ## Requirement and evidence matrix
 
@@ -22,28 +22,27 @@ This review compares the owner's original rework requirements with the current a
 
 The [machine requirement record](../../agent/design-rethink/wave-6/review.json) binds each reviewed area to sources and one task where action is needed. It checks traceability, not behavioral equivalence or acceptance.
 
-## Confirmed repairs before acceptance
+## Required results of the refactoring workpackage
 
 1. Reconcile the published Mermaid source, the consumed VP directory-diagram rule and current consumers with the owner-supplied treeView-beta/config contract, preserving path semantics. This includes only the shared input needed by the current catalog, not relocation of the old pipeline.
 2. Deliver the promised aggregate placement/ownership validation, including legal shared files and alternatives; link presence is insufficient evidence of conflict prevention.
 3. Give planned/spec-only delivery and unmapped Common/test/cache work recoverable task ownership and an explicit release-scope disposition.
-4. Repair corrupt stored/upstream data classification where confirmed. Go and Python paths are identified; do not assume the same .NET failure without evidence.
-5. Repair separate-port readiness verification in deployment guide inputs consumed by the current health capability.
+Corrupt loaded-data classification is owned by wp-loaded-data-errors; Go/Python paths are confirmed and .NET needs targeted verification. Deployment readiness guides are owned by wp-health-verification. Both remain real defects, but their correction is a separate package, not a condition for finishing catalog refactoring.
 
-The Mermaid requirement comes from the owner-updated installed skill dated 20261128; this branch's published source still has the older 20261011 contract. The narrow diagram task repairs that source/input mismatch as well as current consumers; the source link is not evidence that the updated rule was already published.
+The Mermaid requirement comes from the owner-updated installed skill dated 20261128; this branch's published source still has the older 20261011 contract. The low-effort diagram task, reserved by the owner for another model, repairs that source/input mismatch as well as current consumers; the source link is not evidence that the updated rule was already published.
 
-These tasks are now in the current phase of the [queue](backlog/README.md#queue). No runtime source or implementation contract is repaired by this review itself.
+The three refactoring obligations are in [wp-refactoring](backlog/README.md#wp-refactoring); the queue separately identifies the corrective workpackages. No runtime source or implementation contract is repaired by this review itself.
 
 ## Decisions that must remain explicit
 
-- **Go notifications:** its behavior was accepted earlier; decide whether the missing delivery is part of current completion or explicitly scheduled later. Do not silently drop or relabel it as a newly proposed VP.
-- **Attach and middleware:** review their existing concrete investigations; keeping the current interim composition or deferring the new selection mechanism is valid if explicitly accepted. No mandatory stage methods, attributes or behavior factory are inferred here.
-- **Planned deliveries and Common coverage:** the model has 12 planned choices plus spec-only external-ID stack work; TestConformance and cache-storage coverage remain unmapped. The original rework requested their planning/documentation, but current-release implementation scope is not established by a row or folder. Ask which deliveries must finish now and create their concrete cards before acceptance; neither implement-all nor defer-all is assumed.
+- **Go notifications:** accepted behavior is owned by wp-go-notifications after the refactoring baseline merges. Schedule and design that package without silently dropping the requirement or relabeling it as a newly proposed VP.
+- **Attach and middleware:** their proposal decisions and adopted implementation belong to wp-composition. The existing active contract can remain during wp-refactoring; no mandatory stage methods, attributes or factory are inferred here.
+- **Planned deliveries and Common coverage:** the model has 12 planned choices plus spec-only external-ID stack work; TestConformance and cache-storage coverage remain unmapped. The original rework requested their planning/documentation, but current-release implementation scope is not established by a row or folder. Create bounded delivery packages/cards as part of planning; their runtime implementation does not become a refactoring obligation. Each delivery package still needs its own scope and evidence.
 
 The current source contains 14 spec contracts and 13 stack realizations per language. That count establishes coverage of existing artifacts only. It does not certify the full feature family or fill its planned gaps. Historical wave-2 runtime evidence is referenced as historical evidence; no runtime suite was rerun for this read-only review.
 
 ## Recommended next sequence
 
-Accept or amend this completion scope, then handle diagram/placement/documentation repairs and the already confirmed error/health defects. Resolve attach/middleware and Go notification release scope explicitly; use those decisions before changes that depend on their registration contract. Convert any newly included delivery into current-phase tasks. Run the appropriate checks and [final acceptance](backlog/current-architecture-acceptance.md) against the actual agreed scope.
+Complete wp-refactoring: directory diagrams (low effort, reserved by the owner for another model), promised placement verification, contextual future-package planning and package acceptance. When that result passes its checks, give the owner the refactoring PR into develop; do not wait for unrelated corrective or evolution packages.
 
-Legacy inventory/retirement, common develop migration and broad old-catalog cleanup remain deferred until that acceptance. Cross-module reuse/provider config, package extraction and the second-kind move retain their independent triggers unless the owner explicitly brings a concrete part into current scope. No new kind, readiness promotion or blanket removal is authorized by this review.
+Then select a separate bounded package from [the registry](backlog/workpackages.json). Legacy migration requires the merged refactoring baseline, not completion of notifications, middleware redesign, reuse or package extraction. Use package-specific branches and stage/review PRs; the owner merges each completed package into develop. Known defects remain visible in their own packages, and any regression introduced by refactoring remains a blocker of that package itself. No new kind or readiness promotion is authorized by this review.

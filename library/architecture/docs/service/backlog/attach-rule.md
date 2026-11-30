@@ -2,6 +2,8 @@
 
 Status: Needs decision
 
+Workpackage: [wp-composition](README.md#wp-composition)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
@@ -18,6 +20,8 @@ The allow-list check makes changes to a VP's base explicit. Its earlier interpre
 All three stack catalogs and their attach.allow files are in scope. Inspect shared-file intersections between VPs before proposing a rule. No redesign of the entities model or repository contracts belongs to this task.
 
 ## Dependencies and start condition
+
+This belongs to wp-composition after the refactoring package merges to develop. Its proposal decision or implementation does not block wp-refactoring.
 
 Start with a bounded investigation before the next VP edits a shared method. Coordinate with [middleware selection](middleware-selection.md) if its proposed registration changes the same extension contract.
 

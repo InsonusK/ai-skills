@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-library-extraction-review](README.md#wp-library-extraction-review)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context

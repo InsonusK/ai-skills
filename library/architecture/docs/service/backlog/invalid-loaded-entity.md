@@ -1,6 +1,8 @@
 # Report invalid loaded data as a service failure
 
-Status: Ready
+Status: Deferred
+
+Workpackage: [wp-loaded-data-errors](README.md#wp-loaded-data-errors)
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
@@ -25,7 +27,7 @@ Inventory entity reconstruction at database and HTTP/gRPC client boundaries in a
 
 ## Dependencies and start condition
 
-Can start now. First establish the existing error/cause and transport mapping for each stack. Use existing service-failure handling rather than adding a new public error kind as part of this repair.
+Start its own workpackage after wp-refactoring merges into develop. This pre-existing corrective task does not block the refactoring package; any newly proved refactoring regression must instead be fixed with that package. First establish the existing error/cause and transport mapping for each stack. Use existing service-failure handling rather than adding a new public error kind as part of this repair.
 
 ## Expected result
 

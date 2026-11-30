@@ -19,9 +19,13 @@ def validate(review):
         raise ValueError('Missing or duplicate requirement disposition')
     allowed={'delivered-evidence','required-repair','owner-decision','accepted-pending'}
     index=(BACKLOG/'README.md').read_text()
+    packages=json.loads((BACKLOG/'workpackages.json').read_text())['workpackages']
+    owners={task:p['id'] for p in packages for task in p['tasks']}
     for row in rows:
         if row['disposition'] not in allowed or not row['finding'] or not row['evidence']:
             raise ValueError('Incomplete requirement record: '+row['id'])
+        if row.get('workpackage')!=(owners.get(row['task']) if row['task'] else 'wp-refactoring'):
+            raise ValueError('Wrong workpackage for requirement: '+row['id'])
         for path in row['evidence']:
             if not (ARCH/path).exists():
                 raise ValueError('Missing evidence: '+path)
@@ -36,6 +40,8 @@ def validate(review):
         raise ValueError('Spec-only/planned delivery planning coverage is incomplete')
     if set(planning['unmapped_features'])!={f['id'] for f in model['features'] if f.get('coverage_policy')=='not-mapped'}:
         raise ValueError('Unmapped feature coverage changed without review')
+    if planning.get('workpackage')!=owners.get(planning['task']):
+        raise ValueError('Wrong delivery-planning workpackage')
     if not (BACKLOG/planning['task']).is_file():
         raise ValueError('Missing delivery planning owner')
     return len(rows),len(expected)

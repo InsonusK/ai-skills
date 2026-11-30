@@ -1,6 +1,8 @@
 # Probe readiness on the published health port
 
-Status: Ready
+Status: Deferred
+
+Workpackage: [wp-health-verification](README.md#wp-health-verification)
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
@@ -18,7 +20,7 @@ Inspect the k8s, Helm, Docker Compose and Docker Stack deployment guides under t
 
 ## Dependencies and start condition
 
-Can start independently now. Confirm the distinction between container health port, published host port and a port-forward's local port in each guide.
+Start its own workpackage after wp-refactoring merges into develop. This pre-existing corrective task does not block the refactoring package; any newly proved refactoring regression must instead be fixed with that package. Confirm the distinction between container health port, published host port and a port-forward's local port in each guide.
 
 ## Expected result
 

@@ -9,7 +9,8 @@
         "docs/README.md",
         "docs/service/README.md"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "feature-map",
@@ -19,7 +20,8 @@
         "docs/service/feature-map.md",
         "docs/service/catalog.json"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "vp-map",
@@ -29,7 +31,8 @@
         "docs/service/vp-map.md",
         "docs/service/vp-dependencies.md"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "decision-ownership",
@@ -39,7 +42,8 @@
         "docs/service/decisions.md",
         "../design/adr-create.skill/adr-create.skill.md"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "backlog-context",
@@ -49,7 +53,8 @@
         "docs/service/backlog/README.md",
         "docs/service/vp-map.md"
       ],
-      "task": "planned-vp-task-context.md"
+      "task": "planned-vp-task-context.md",
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "layer-client-service",
@@ -61,7 +66,8 @@
         "agent/design-rethink/wave-2/check.py",
         "agent/design-rethink/wave-2/STATUS.md"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "layout-visibility",
@@ -73,7 +79,8 @@
         "docs/service/layouts/python.md",
         "docs/service/base-capabilities.md"
       ],
-      "task": "architecture-diagram-conformance.md"
+      "task": "architecture-diagram-conformance.md",
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "layout-collision-proof",
@@ -83,7 +90,8 @@
         "agent/design-rethink/INVARIANTS.md",
         "agent/design-rethink/wave-2/check.py"
       ],
-      "task": "layout-ownership-validation.md"
+      "task": "layout-ownership-validation.md",
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "portable-authoring",
@@ -94,7 +102,8 @@
         "agent/design-rethink/wave-4/REVIEW.md",
         "agent/design-rethink/wave-4/check.py"
       ],
-      "task": null
+      "task": null,
+      "workpackage": "wp-refactoring"
     },
     {
       "id": "invalid-loaded-data",
@@ -104,7 +113,8 @@
         "go/vp-postgres-in-go.skill/examples/internal/service/item_lists.go",
         "python/vp-postgres-in-python.skill/examples/src/todo/service/item_lists.py"
       ],
-      "task": "invalid-loaded-entity.md"
+      "task": "invalid-loaded-entity.md",
+      "workpackage": "wp-loaded-data-errors"
     },
     {
       "id": "health-port",
@@ -113,7 +123,8 @@
       "evidence": [
         "../devops/core/devops-service-deploy.skill/templates"
       ],
-      "task": "deployment-health-port.md"
+      "task": "deployment-health-port.md",
+      "workpackage": "wp-health-verification"
     },
     {
       "id": "go-notification",
@@ -123,7 +134,8 @@
         "docs/service/vp-map.md",
         "agent/design-rethink/wave-3/roadmap-source.md"
       ],
-      "task": "go-notification-uow.md"
+      "task": "go-notification-uow.md",
+      "workpackage": "wp-go-notifications"
     },
     {
       "id": "attach-composition",
@@ -132,7 +144,8 @@
       "evidence": [
         "agent/attach-rule/REVIEW.md"
       ],
-      "task": "attach-rule.md"
+      "task": "attach-rule.md",
+      "workpackage": "wp-composition"
     },
     {
       "id": "middleware-selection",
@@ -141,7 +154,8 @@
       "evidence": [
         "docs/service/backlog/middleware-selection.md"
       ],
-      "task": "middleware-selection.md"
+      "task": "middleware-selection.md",
+      "workpackage": "wp-composition"
     }
   ],
   "delivery_planning": {
@@ -170,7 +184,8 @@
       "Cache",
       "Redis",
       "InMemory"
-    ]
+    ],
+    "workpackage": "wp-refactoring"
   },
-  "scope": "Proposed remaining scope for owner review; no implementation readiness or feature classification is changed."
+  "scope": "Workpackage-separated completion: wp-refactoring covers catalog organization/contracts/documentation; known behavior corrections and evolution remain required within their own releasable workpackages and do not block its merge."
 }

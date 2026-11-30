@@ -2,6 +2,8 @@
 
 Status: Ready
 
+Workpackage: [wp-refactoring](README.md#wp-refactoring)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context
@@ -19,7 +21,7 @@ Cover directory-structure illustrations in current architecture docs/spec/stack 
 
 ## Dependencies and start condition
 
-Can start independently in the current phase; the Mermaid convention is already owner-selected. Coordinate path extraction/ownership with the layout-validation task.
+Low effort. The owner reserved execution for another model; this agent must not pick up the conversion. Apply the already selected treeView/config convention mechanically and coordinate path meaning with layout validation.
 
 ## Expected result
 

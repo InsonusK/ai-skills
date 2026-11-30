@@ -1,6 +1,8 @@
 # Deliver the accepted Go notification and unit-of-work contract
 
-Status: Needs decision
+Status: Deferred
+
+Workpackage: [wp-go-notifications](README.md#wp-go-notifications)
 
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
@@ -19,7 +21,7 @@ Cover Go notification dispatch and participation in the existing command/UoW lif
 
 ## Dependencies and start condition
 
-The accepted behavior remains valid; the owner must decide whether its delivery is required before current-catalog acceptance or explicitly scheduled later. If included, coordinate registration with attach/middleware decisions.
+Start wp-go-notifications on its own branch after wp-refactoring has merged into develop and the owner schedules delivery. The accepted behavior remains valid and does not block refactoring completion. Use the active registration contract; a composition redesign is not a prerequisite unless the chosen notification design actually depends on it.
 
 ## Expected result
 
@@ -31,4 +33,4 @@ Exercise multiple subscribers, notification-triggered writes and nested commands
 
 ## Open decisions
 
-The missing implementation must have an explicit release-scope disposition; do not silently defer an accepted requirement or reopen its accepted transaction participation.
+The missing implementation is explicitly owned by wp-go-notifications; schedule and settle its dispatch details there without reopening accepted transaction participation or claiming it was delivered by refactoring.

@@ -2,11 +2,13 @@
 
 Status: Needs decision
 
+Workpackage: [wp-refactoring](README.md#wp-refactoring)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context
 
-Origin: after PR #323 the agent moved to legacy retirement too early. The owner clarified that the current library/architecture must be completed first. The existing queue mixed current defects, design proposals, conditional future work and old-catalog cleanup without an explicit completion boundary.
+Origin: after PR #323 the agent moved to legacy retirement too early. The owner clarified that the current library/architecture must be completed first. The queue mixed refactoring obligations, pre-existing defects, capability evolution and old-catalog cleanup. The owner subsequently required bounded workpackages, each releasable to develop when complete.
 
 ## Sources and scope
 
@@ -29,7 +31,7 @@ Start next. PR #319 accepted the documentation shape, PR #323 delivered authorin
 
 Produce a concise requirement-to-artifact/evidence matrix: delivered and verified; required repair or missing delivery; unresolved decision; explicitly future/deferred. Check the client/service contract and layer links, both maps and dependencies/status, aggregate layouts, authoring procedure outputs and current spec/stack consistency. Check the updated Mermaid requirements where the current architecture consumes diagram guidance.
 
-Present the remaining completion scope to the owner, including which attach/middleware work is required and which Client/Service reuse, library extraction or planned VP deliveries are future work. Do not presume that every planned VP must be implemented, or that all planned VPs are outside scope. Create/update specific task cards for admitted gaps, order their real dependencies and keep the legacy phase gated until final acceptance.
+Present the remaining completion scope to the owner, using the explicit workpackage membership: refactoring scope versus separately releasable corrective, evolution and legacy results. Do not presume that every planned VP must be implemented, or that all planned VPs are outside scope. Create/update task cards and one bounded package owner for admitted gaps; order actual dependencies and keep legacy migration gated until the refactoring package merges.
 
 ## Validation
 
@@ -37,8 +39,8 @@ Every original requirement has an explicit disposition and source/check evidence
 
 ## Open decisions
 
-The owner must confirm the remaining delivery boundary and disposition of proposals. The governing sequence is already decided: complete and accept the current architecture, then begin legacy cleanup. This review does not reopen settled layer/client responsibilities or admit a new kind.
+The owner reviews the concrete refactoring boundary; unrelated proposal decisions belong to their own workpackages. The governing sequence is already decided: complete and accept the current architecture, then begin legacy cleanup. This review does not reopen settled layer/client responsibilities or admit a new kind.
 
 ## Review result
 
-The [requirement/evidence matrix](../current-architecture-review.md) and [scope check](../../../agent/design-rethink/wave-6/check.py) are prepared. Confirmed diagram, placement-proof and task-context gaps have new owners; existing error/health tasks remain required. Accepted Go notification work now has a task, while its release scope and the attach/middleware proposal dispositions need owner review. No current readiness or legacy source was changed.
+The [requirement/evidence matrix](../current-architecture-review.md) and [scope check](../../../agent/design-rethink/wave-6/check.py) are prepared. Diagram, placement-proof and task-context gaps belong to wp-refactoring. Error/health corrections, accepted Go notification delivery and attach/middleware proposal decisions have separate workpackage owners and no longer hold refactoring acceptance open. No current readiness or legacy source was changed.

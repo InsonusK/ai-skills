@@ -2,6 +2,8 @@
 
 Status: Completed
 
+Workpackage: [wp-refactoring](README.md#wp-refactoring)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context

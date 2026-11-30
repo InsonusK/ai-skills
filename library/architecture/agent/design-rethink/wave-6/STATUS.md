@@ -14,7 +14,7 @@ The human anchor is [the current completion review](../../../docs/service/curren
 - Treat the missing ownership/collision gate as missing proof, not as evidence of a runtime collision.
 - Give the accepted Go notification requirement a task without inventing another VP or silently deferring it.
 - Keep the 12 planned choices, spec-only external-ID realizations and unmapped Common/test/cache work visible; task-context planning does not choose their contracts or current-release inclusion.
-- Recommend repairing current documentary/verification gaps plus confirmed error/health defects before acceptance. Owner review decides release scope and disposition of unadopted attach/middleware proposals.
+- Owner review subsequently separated workpackages: refactoring acceptance covers its documentary/verification obligations; error/health corrections and accepted/proposed runtime evolution have their own packages and do not block its merge.
 - The owner-updated installed Mermaid contract (20261128) differs from this branch's published source snapshot (20261011); repair the maintained Mermaid source and consumed VP diagram rule narrowly, without editing generated copies or relocating legacy catalogs.
 
 ## Progress
@@ -29,4 +29,10 @@ The combined design gate and full test/test.sh pass, including sync of 817 skill
 
 Independent read-only audits covered documentation/authoring and current spec/stack contracts. The final report audit found an ambiguous Mermaid source link; the card/report now distinguish the owner-supplied installed contract from the older checked-in source and explicitly include source reconciliation in the narrow repair. The repeat review reports no remaining substantive findings.
 
-The review result is complete for an isolated stage PR, but remaining-scope acceptance is an owner decision and the current catalog is not marked complete. Legacy work and final acceptance remain gated. Follow-up implementation tasks retain their own validation obligations.
+The review result is complete for an isolated stage PR, but wp-refactoring acceptance is still an owner decision and that package is not marked complete. Legacy work waits for its merge to develop; other package obligations remain separately owned. Follow-up implementation tasks retain their own validation obligations.
+
+## Workpackage review correction
+
+The owner requested independently mergeable workpackages and set Mermaid conversion to low effort, reserving execution for another model. The registry now gives every task one package, dependencies and completion criteria. The current branch delivers only wp-refactoring; known error/health repairs, composition evolution and Go notifications no longer implicitly block it. No diagrams or implementations were changed by this planning correction.
+
+Workpackage correction validation: nine bounded packages own all 23 tasks exactly once, declare develop as their merge target and provide checked completion criteria. The backlog and scope gates pass; in-memory negative probes reject double ownership, cyclic dependencies, missing completion and an incorrect merge target. The full repository suite passes with sync of 817 skills. Independent review confirmed the package separation; stale middleware start wording and acceptance self-dependency wording were corrected. No directory diagram, runtime implementation, template or scenario was changed.
