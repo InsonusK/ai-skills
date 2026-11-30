@@ -21,11 +21,11 @@ Reconcile the published Mermaid source `library/common-workflow/mermaid-diagram.
 
 | Wave | Artifacts | Classification | Status |
 |---|---|---|---|
-| 1 | `mermaid-diagram.skill.md`, `vp-diagrams.skill.md` | Modify (contract reconcile) | pending |
-| 2 | `docs/service/layouts/{dotnet,go,python}.md` + 3 new `.mmd` | Modify + new diagrams | pending |
-| 3 | 12 dotnet stack skills (`base-plateau-extension`, 11 `vp-*-in-dotnet`) | Modify + new `.mmd` | pending |
-| 4 | 11 go stack skills (`base-plateau-extension`, 10 `vp-*-in-go`) | Modify + new `.mmd` | pending |
-| 5 | 13 python skills (`base-plateau-in-python`, `base-plateau-extension`, 11 `vp-*-in-python`) + `spec/base-plateau-extension.skill` | Modify + new `.mmd` | pending |
-| 6 | Residual guidance sweep, backlog status | Modify | pending |
+| 1 | `mermaid-diagram.skill.md`, `vp-diagrams.skill.md` | Modify (contract reconcile) | merged in one commit |
+| 2 | `docs/service/layouts/{dotnet,go,python}.md` + 3 new `.mmd` | Modify + new diagrams | merged in one commit |
+| 3 | 12 dotnet stack skills (`base-plateau-extension`, 11 `vp-*-in-dotnet`) | Modify + new `.mmd` | merged in one commit |
+| 4 | 11 go stack skills (`base-plateau-extension`, 10 `vp-*-in-go`) | Modify + new `.mmd` | merged in one commit |
+| 5 | 13 python skills (`base-plateau-in-python`, `base-plateau-extension`, 11 `vp-*-in-python`) + `spec/base-plateau-extension.skill` | Modify + new `.mmd` | merged in one commit |
+| 6 | Residual guidance sweep, backlog status | Modify | merged in one commit |
 
 Checks per wave: `python3 library/architecture/agent/diagram-conformance/check.py` plus `node tmp/parse-mermaid.mjs` on every changed `.mmd` (mermaid 12.4.0, installed under the gitignored `tmp/`). A separate audit pass follows each wave before its commit. Each wave is one commit on `architecture-diagram-conformance`.

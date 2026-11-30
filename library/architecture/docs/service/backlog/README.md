@@ -35,10 +35,9 @@ Complete when: Its required task results are verified, diagrams and placement ch
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
 | 1 | [Review the remaining current-catalog scope](current-architecture-review.md) | Identify required gaps across authoring, docs, spec and stack VP; agree what must be finished | Needs decision | high | Review the refactoring workpackage boundary and recorded requirements |
-| 2 | [Align current directory diagrams with Mermaid](architecture-diagram-conformance.md) | Remove conflicting text-tree guidance and preserve current layout meaning in treeView diagrams | Ready | low | Reserved by the owner for another model; do not pick up here |
-| 3 | [Verify aggregate layout ownership and placement](layout-ownership-validation.md) | Detect incompatible path ownership while permitting shared files and alternatives | Ready | high | Verify the existing refactoring layout guarantee |
-| 4 | [Give planned work recoverable task context](planned-vp-task-context.md) | Assign contextual task owners and release scope to planned/spec-only and unmapped work | Ready | medium | Create contextual future workpackages/cards; do not implement them here |
-| 5 | [Accept the completed catalog refactoring](current-architecture-acceptance.md) | Verify this workpackage and authorize its PR to develop | Deferred | high | Other required wp-refactoring tasks and decisions are complete |
+| 2 | [Verify aggregate layout ownership and placement](layout-ownership-validation.md) | Detect incompatible path ownership while permitting shared files and alternatives | Ready | high | Verify the existing refactoring layout guarantee |
+| 3 | [Give planned work recoverable task context](planned-vp-task-context.md) | Assign contextual task owners and release scope to planned/spec-only and unmapped work | Ready | medium | Create contextual future workpackages/cards; do not implement them here |
+| 4 | [Accept the completed catalog refactoring](current-architecture-acceptance.md) | Verify this workpackage and authorize its PR to develop | Deferred | high | Other required wp-refactoring tasks and decisions are complete |
 
 ### wp-loaded-data-errors
 
@@ -50,7 +49,7 @@ Complete when: The scoped reconstruction paths and dependent templates/examples 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 6 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | medium | Refactoring merged; start its separate corrective workpackage |
+| 5 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | medium | Refactoring merged; start its separate corrective workpackage |
 
 ### wp-health-verification
 
@@ -62,7 +61,7 @@ Complete when: Separate-port and shared-port commands match published/forwarded 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 7 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | medium | Refactoring merged; start its separate deployment-guide correction |
+| 6 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | medium | Refactoring merged; start its separate deployment-guide correction |
 
 ### wp-legacy-migration
 
@@ -74,12 +73,12 @@ Complete when: The agreed inventory has explicit dispositions, affected consumer
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 8 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
-| 9 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
-| 10 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
-| 11 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
-| 12 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
-| 13 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
+| 7 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
+| 8 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
+| 9 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | medium | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
+| 10 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | medium | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
+| 11 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
+| 12 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
 
 ### wp-composition
 
@@ -91,8 +90,8 @@ Complete when: Both proposals have explicit dispositions; adopted behavior is pr
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 14 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Refactoring merged; agree the composition workpackage scope |
-| 15 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Within wp-composition; coordinate the active attach/registration contract |
+| 13 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Refactoring merged; agree the composition workpackage scope |
+| 14 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Within wp-composition; coordinate the active attach/registration contract |
 
 ### wp-go-notifications
 
@@ -104,7 +103,7 @@ Complete when: Notification dispatch, ordering/failure/cancellation and transact
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 16 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Deferred | high | Refactoring merged; schedule the accepted notification workpackage |
+| 15 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Deferred | high | Refactoring merged; schedule the accepted notification workpackage |
 
 ### wp-client-service-reuse
 
@@ -116,7 +115,7 @@ Complete when: The bounded consumer/configuration case has an accepted contract 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 17 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | Refactoring merged and a concrete reuse/settings consumer exists |
+| 16 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | Refactoring merged and a concrete reuse/settings consumer exists |
 
 ### wp-library-extraction-review
 
@@ -128,7 +127,7 @@ Complete when: Candidate decisions and consumer/build proofs required by the rev
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 18 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Refactoring merged; owner confirms VP maturity for this review |
+| 17 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Refactoring merged; owner confirms VP maturity for this review |
 
 ### wp-second-kind-layout
 
@@ -140,7 +139,7 @@ Complete when: Implementation roots, registry and consumers pass migration check
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 19 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | Refactoring merged and a justified second kind is being admitted |
+| 18 | [Move implementations before admitting the second kind](second-kind-layout.md) | Isolate Service and the new family's implementation roots without breaking consumers | Deferred | medium | Refactoring merged and a justified second kind is being admitted |
 
 ## Completed
 
@@ -152,6 +151,7 @@ Completed tasks retain their workpackage membership in the registry and the card
 | [Organize kind-specific architecture documentation](catalog-documentation.md) | Make capabilities, choices, readiness and task context discoverable | Completed | medium | Owner merged PR #319; maps and documentation shape accepted |
 | [Qualify .NET service namespaces](dotnet-namespaces.md) | Remove ambiguous identities and keep project references consistent | Completed | medium | Read the card outcome and owning ADR |
 | [Remove artificial Markdown prose wrapping](markdown-line-breaks.md) | Preserve semantic paragraphs without fixed source-width wrapping | Completed | low | Owner merged PR #325; no longer queued |
+| [Align current directory diagrams with Mermaid](architecture-diagram-conformance.md) | Remove conflicting text-tree guidance and preserve current layout meaning in treeView diagrams | Completed | low | Contracts reconciled and all 41 catalog trees converted to configured treeView-beta diagrams; PR pending owner review |
 
 ## Effort
 
@@ -160,8 +160,6 @@ Effort estimates complexity and required agent capability, independently of prio
 - `low`: mechanical work suitable for a lightweight agent.
 - `medium`: work requiring a capable general-purpose agent at medium reasoning effort.
 - `high`: work requiring the same capable-agent class with reasoning above medium.
-
-The diagram conversion is low effort and reserved by the owner for another model. Assignment does not change the task's acceptance criteria.
 
 ## Taking a task
 
