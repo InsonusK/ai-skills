@@ -2,6 +2,8 @@
 
 Status: Needs decision
 
+Workpackage: [wp-composition](README.md#wp-composition)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md)
 
 ## Context
@@ -20,7 +22,9 @@ Cover command and API middleware in Go, Python and .NET, then propagate the appr
 
 ## Dependencies and start condition
 
-Investigation can start now. Resolve the registration contract with the owner before the migration, and coordinate shared edits with [attach-rule](attach-rule.md).
+This belongs to wp-composition after the refactoring package merges to develop. Its proposal decision or implementation does not block wp-refactoring.
+
+Once wp-composition starts, investigation can begin. Resolve the registration contract with the owner before the migration, and coordinate shared edits with [attach-rule](attach-rule.md).
 
 ## Expected result
 

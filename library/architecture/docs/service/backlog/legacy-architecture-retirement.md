@@ -2,6 +2,8 @@
 
 Status: Deferred
 
+Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context
@@ -18,9 +20,9 @@ Origin: the owner expects the old common-workflow and per-stack architecture sec
 
 ## Dependencies and start condition
 
-Start only after the owner accepts [the completed current architecture](current-architecture-acceptance.md); respect this gate for inventory, compatibility investigation and migration as well as deletion.
+Start only after [wp-refactoring](README.md#wp-refactoring) is accepted and merged into develop; respect this gate for inventory, compatibility investigation and migration as well as deletion.
 
-After current-catalog acceptance, agree the retained contracts and replacement plan before migration. Required consumers without replacements block removal. The prepared audit in PR #326 is paused context, not a completed retirement or permission to resume before this gate.
+After current-catalog acceptance, agree the retained contracts and replacement plan before migration. Required consumers without replacements block removal. The prepared audit in PR #326 is paused context, not a completed retirement or permission to resume before this gate. Resume or recreate that audit on the legacy package branch from develop; do not merge it into the refactoring branch.
 
 ## Expected result
 

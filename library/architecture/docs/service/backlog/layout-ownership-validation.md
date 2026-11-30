@@ -2,6 +2,8 @@
 
 Status: Ready
 
+Workpackage: [wp-refactoring](README.md#wp-refactoring)
+
 [Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
 
 ## Context
@@ -19,7 +21,7 @@ Cover current Go/.NET/Python aggregate placements and the actual example/templat
 
 ## Dependencies and start condition
 
-Can start independently in the current phase against the already recorded ownership/checking requirement. Coordinate source ownership with the diagram conversion, without inferring paths from display formatting alone.
+Can start independently within wp-refactoring against the already recorded ownership/checking requirement. Coordinate source ownership with the diagram conversion, without inferring paths from display formatting alone.
 
 ## Expected result
 
