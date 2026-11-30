@@ -20,12 +20,23 @@ adr:
 - **The scope is the unit** - `ScopedSender` gives a command, its nested commands, and its notification handlers one scope, so one `AppDbContext` and one `PostgresUnitOfWork`.
 - **The saves open the transaction** - `PostgresUnitOfWork` watches `SaveChanges`, so a repository stays unaware of it and a command that only reads holds nothing. Decision recorded in [saves-watched-by-an-interceptor](./adr/saves-watched-by-an-interceptor.md).
 
-```
-src/
-├── Shared/UnitOfWork/                       copied: IUnitOfWork, UnitOfWorkErrors
-├── Middleware/UnitOfWork/                   copied: UnitOfWorkMiddleware<,>
-└── Infrastructure/Postgres/Postgres/UnitOfWork/
-    └── PostgresUnitOfWork.cs                copied: the interceptor, AddPostgresUnitOfWork
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    src/
+        Shared/UnitOfWork/ ## copied: IUnitOfWork, UnitOfWorkErrors
+        Middleware/UnitOfWork/ ## copied: UnitOfWorkMiddleware<,>
+        Infrastructure/Postgres/Postgres/UnitOfWork/
+            PostgresUnitOfWork.cs ## copied: the interceptor, AddPostgresUnitOfWork
 ```
 
 # Rule

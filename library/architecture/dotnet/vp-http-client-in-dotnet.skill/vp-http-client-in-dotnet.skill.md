@@ -20,17 +20,7 @@ tags:
 - **Copied once, written per operation** - `Client.Abstractions` and `Client.Http` are copied from templates and never edited; per API the application writes `{ApiName}.Client.Abstractions` with its interface, `{ApiName}.Client` with the client whose operations are calls of `HttpApiClient.CallAsync` and its mock, and the service over it.
 - **The service sees outcomes, never a transport** - `{ApiServiceName}.Service` references `{ApiName}.Client.Abstractions`, which references `Client.Abstractions`: the service catches `ApiUnavailableException` and `ApiStatusException`, the same for an HTTP and a gRPC client. Decision recorded in [one-outcome-project-for-every-client](./adr/one-outcome-project-for-every-client.md).
 
-```text
-docs/integration/client/{api-name}/       provider's wire contract
-src/Client/
-  Core/{Client.Abstractions,Client.Pipeline,Client.Http}/
-  {ApiName}/{ApiName}.Client.Abstractions/   logical API DTOs and I{ApiName}Client
-  {ApiName}/{ApiName}.Client/                concrete protocol implementation and Mock/
-  {ApiName}/{ApiName}.Client.Tests/          emulator and contract scenarios
-src/Modules/{Module}/{Module}.Application/Services/I{Service}.cs
-src/Service/{ApiServiceName}/{ApiServiceName}.Service/      adapting implementation and errors
-src/Service/{ApiServiceName}/{ApiServiceName}.Service.Tests/ service tests with clients faked
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

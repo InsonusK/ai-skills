@@ -19,22 +19,7 @@ tags:
 - **EF Core compares it** - A `uint Version` configured `IsRowVersion()` is PostgreSQL's `xmin` for Npgsql; EF Core puts it into the `WHERE` of every update and delete of the entity, reads the new one back, and throws `DbUpdateConcurrencyException`, which the store failures middleware already answers as a concurrent change.
 - **The caller's version is the one saved** - A handler reads the entity untracked, applies its rule, and saves it under the version the caller sent — `UpdateAsync` attaches it, so the caller's version is the original EF Core compares — never under the one just read.
 
-```
-src/
-├── Shared.Persistence/
-│   └── INeverChanges.cs                     the mark of an entity with no row version
-├── Modules/Todo/Todo.Domain/
-│   ├── Entities/Item.cs                     uint Version, ChangeUnder(version)
-│   └── Configurations/ItemConfiguration.cs  Version: IsRowVersion() (xmin, a system column)
-├── Infrastructure/Postgres/Postgres/
-│   └── Migrations/                          AddItemRowVersion: no DDL in the SQL, the snapshot knows the row version
-├── Infrastructure/Postgres/Postgres.Tests/
-│   ├── features/row-version.feature         the copy of the shared scenarios, on a table of notes
-│   └── Steps/RowVersionSteps.cs             their steps, scoped to the feature
-└── Modules/Todo/Todo.Application/
-    ├── Specifications/ItemsOfList.cs        ItemOfListById: read untracked
-    └── Commands/CompleteItemHandler.cs      the sample
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

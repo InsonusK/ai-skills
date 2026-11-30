@@ -21,24 +21,7 @@ adr:
 - **A route is written for its success** - A route binds its request type, sends one command, and returns `TypedResults`; every error it lets out is answered once, by the fixed `AnswerFailuresMiddleware`, as `google.rpc.Status`. Decision recorded in [minimal-api-with-binding-and-one-error-middleware](./adr/minimal-api-with-binding-and-one-error-middleware.md).
 - **Copied once, written per command** - The entry point is split as [app-layers-in-dotnet](library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `Pipeline/` is copied from templates and never edited; per command the application writes, in its resource's class of `Endpoint/`, a route line, a method, and a request and a response record.
 
-```
-src/App/App.Host/Api/
-├── Errors/RpcStatus.cs        copied from error-kinds-in-dotnet; the same in every network entry point
-├── Hosting/WebHost.cs         copied; the same in every web entry point (HTTP, management, gRPC)
-└── Http/
-    ├── Pipeline/              copied from templates, never edited
-    │   ├── HttpConfig.cs  HttpServer.cs  HttpDocs.cs   HttpServer: the fixed middleware around all, the list around the contract
-    │   └── ProtoJson.cs       only for a proto contract: the generated messages in proto-JSON
-    ├── Middleware/            one folder per middleware
-    │   ├── RequestLog/        copied, fixed, outermost: RequestLogMiddleware, request id
-    │   ├── AnswerFailures/    copied, fixed: AnswerFailuresMiddleware, every exception as google.rpc.Status
-    │   └── {Name}/            an application's {Name}Middleware, given in AddHttpApi's list
-    ├── Endpoint/              written per application, grows with the API
-    │   └── ItemsHandler.cs    one class per resource ≈ a controller
-    └── Routes.cs              HttpEndpoints (one parameter per resource), Map, HttpApi.AddHttpApi
-docs/integration/api/{contract-name}/openapi.json    the hand-written contract, embedded into App.Host
-  — or, for a proto contract: {file}.proto and {file}.swagger.json generated beside it (make proto-gen)
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

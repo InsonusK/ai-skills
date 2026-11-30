@@ -38,6 +38,9 @@ def fail(msg):
     print(f"   ERROR {msg}", file=sys.stderr)
 
 
+PATH_TOKEN_RE = re.compile(r"[\w{}\[\]().,-]+/[\w{}\[\]()./,-]*")
+
+
 def looks_like_text_tree(body):
     lines = [l for l in body.splitlines() if l.strip()]
     if any("├──" in l or "└──" in l for l in lines):
@@ -46,7 +49,11 @@ def looks_like_text_tree(body):
     if any("→" in l or "►" in l or "▲" in l or "▼" in l for l in lines):
         return False
     indented = [l for l in lines if l.startswith(" ")]
-    slashed = [l for l in indented if "/" in l]
+    slashed = [
+        l
+        for l in indented
+        if not l.lstrip().startswith(("//", "#")) and PATH_TOKEN_RE.search(l)
+    ]
     return len(indented) >= 3 and len(slashed) >= 3
 
 

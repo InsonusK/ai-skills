@@ -22,22 +22,9 @@ adr:
 - **MediatR is the command registry** - A module's `Add{Module}Module()` lets MediatR find every handler of its assembly, so a new command adds no line anywhere; `ISender` is what an entry point takes, and every middleware of the list wraps every handler.
 - **A mark is an interface of Shared** - `Shared` references nothing, so a module's `Commands` project implements a mark (`IRestricted`) without referencing the variation point, and a middleware asks `command is IRestricted`.
 
-```
-src/
-├── Shared/Access/              IRestricted, IBatch             the marks (sample VP)
-├── BuildingBlocks/Pipeline/    AddCommandMiddleware            the registration of the list
-├── Middleware/                 one folder per command middleware - no ASP.NET
-│   ├── Logging/                LoggingMiddleware<,>            base plateau
-│   ├── Access/                 AccessMiddleware<,>, settings   sample VP
-│   └── BatchLimit/             BatchLimitMiddleware<,>         sample VP
-├── Middleware.Tests/
-└── App/App.Host/Api/Http/
-    ├── Pipeline/               HttpServer: the fixed middleware around all, the list around the contract
-    └── Middleware/
-        ├── RequestLog/         RequestLogMiddleware            fixed, outermost
-        ├── AnswerFailures/     AnswerFailuresMiddleware        fixed: every exception as google.rpc.Status
-        └── Authentication/     AuthenticationMiddleware        sample VP
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
+```
 src/App/App.Host/Program.cs
   accessConfig = AccessConfig.Load()                          the variation point's own settings (in the try of AppConfig)
   // [services]  services.AddSingleton(accessConfig)
