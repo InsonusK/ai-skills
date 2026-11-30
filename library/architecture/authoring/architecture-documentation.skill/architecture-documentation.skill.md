@@ -2,7 +2,7 @@
 name: architecture-documentation
 description: Maintain a readable architecture catalog with kind discovery, feature and VP maps, explicit implementation readiness and an ordered contextual backlog
 whenToUse: when creating, reviewing or updating documentation of an architecture catalog, including its kind index, feature/VP maps, language readiness or backlog
-updated: 20261128
+updated: 20261130
 adr:
   - adr/shared-documentation-contract.md
 tags:
@@ -78,7 +78,7 @@ Maintain each kind's proposed execution order and task cards with status, effort
 ### Use the agreed effort scale
 Assign every queued/completed task an effort of `low`, `medium` or `high` according to the capability and reasoning required.
 - Risk: file count or priority is mistaken for difficulty, causing unsuitable task assignment.
-- Fix: use `low` for mechanical work suitable for a lightweight agent, `medium` for a capable general-purpose agent at medium reasoning effort, and `high` for the same capable-agent class with reasoning above medium; revise the estimate when scope changes.
+- Fix: use `low` for bounded execution under settled requirements and architecture, including coding, diagnosis, migration and tests; use `medium` when architectural judgment, incomplete contracts or difficult implementation reasoning need a strong general-purpose agent at medium reasoning effort, and `high` for that agent with reasoning above medium when interacting architectural choices demand it; revise or split the estimate if new decisions emerge rather than rating by task length, language count or validation volume.
 
 ### Keep records owned and references valid
 Link architecture decisions to their owning skills, preserve superseded records through their replacements, and keep catalog navigation independent of the source repository's internal task history.

@@ -149,7 +149,7 @@ Completed tasks retain their workpackage membership in the registry and the card
 |---|---|---|---|---|
 | [Create the four architecture authoring skills](authoring-skills.md) | Provide reusable procedures for kind, feature-map, VP-map and VP delivery | Completed | high | Owner merged PR #323; this is one part of the current rework |
 | [Organize kind-specific architecture documentation](catalog-documentation.md) | Make capabilities, choices, readiness and task context discoverable | Completed | medium | Owner merged PR #319; maps and documentation shape accepted |
-| [Qualify .NET service namespaces](dotnet-namespaces.md) | Remove ambiguous identities and keep project references consistent | Completed | medium | Read the card outcome and owning ADR |
+| [Qualify .NET service namespaces](dotnet-namespaces.md) | Remove ambiguous identities and keep project references consistent | Completed | low | Read the card outcome and owning ADR |
 | [Remove artificial Markdown prose wrapping](markdown-line-breaks.md) | Preserve semantic paragraphs without fixed source-width wrapping | Completed | low | Owner merged PR #325; no longer queued |
 | [Align current directory diagrams with Mermaid](architecture-diagram-conformance.md) | Remove conflicting text-tree guidance and preserve current layout meaning in treeView diagrams | Completed | low | Contracts reconciled and all 41 catalog trees converted to configured treeView-beta diagrams; PR pending owner review |
 
@@ -157,9 +157,11 @@ Completed tasks retain their workpackage membership in the registry and the card
 
 Effort estimates complexity and required agent capability, independently of priority, assignment or file count.
 
-- `low`: mechanical work suitable for a lightweight agent.
-- `medium`: work requiring a capable general-purpose agent at medium reasoning effort.
-- `high`: work requiring the same capable-agent class with reasoning above medium.
+- `low`: bounded work with settled requirements and architecture, suitable for the owner's Kimi 3.5 executor; this includes ordinary coding, diagnosis, migrations, documentation and tests, not only trivial substitutions.
+- `medium`: work requiring architectural judgment, resolution of incomplete contracts or difficult implementation reasoning beyond established patterns, suitable for a strong general-purpose agent at medium reasoning effort.
+- `high`: work requiring the same strong agent with reasoning above medium because of interacting architectural choices or difficult cross-contract consistency.
+
+Rate the decisions still needed, not the model's price, task length, language count or volume of validation. A large mechanical migration can be low after its mapping and compatibility policy are agreed. A short change that chooses a new responsibility boundary is not low. If a supposedly bounded task uncovers an unresolved architectural choice, record that question and revise/split the scope rather than silently making it under the low estimate. Completed rows use the same rubric; changing their estimate does not reopen completed work.
 
 ## Taking a task
 
