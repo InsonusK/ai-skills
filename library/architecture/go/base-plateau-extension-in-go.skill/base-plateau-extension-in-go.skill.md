@@ -21,16 +21,9 @@ adr:
 - **Typed handlers, untyped middleware** - A Go generic function cannot stand in a slice, so a [command middleware](library/architecture/go/base-plateau-in-go.skill/glossary/command-middleware.md) sees the command as `any`, and `pipeline.Decorate` — the one place with type assertions — turns the list back into a typed `Handler[TCommand, TResult]` ([ADR](./adr/untyped-middleware-with-typed-adapter.md)).
 - **A mark is a method** - Go interfaces are implicit: a command carries a mark by having the mark's method, and the middleware asks `cmd.(Restricted)`; the command layer imports nothing of the variation point.
 
-```
-internal/command/                         internal/api/http/
-├── pipeline/       Handler, Middleware,  ├── pipeline/       Server, Endpoint, Config
-│                   Decorate, kinds       ├── middleware/
-├── middleware/                           │   ├── requestlog/      fixed, outermost
-│   ├── logging/        base plateau      │   ├── answerfailures/  fixed: kinds, panics, WriteError
-│   ├── access/         sample VP         │   └── authentication/  sample VP
-│   └── batchlimit/     sample VP         └── routes.go       Entry(handlers, logger, middlewares)
-└── handlers.go     NewHandlers(middlewares, services...)
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
+```
 cmd/{app}/main.go
   // [services]  accessCfg, err := access.LoadConfig()                the variation point's own settings
   // [handlers]  command.NewHandlers([]pipeline.Middleware{

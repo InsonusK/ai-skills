@@ -20,15 +20,7 @@ adr:
 - **The context is the unit** - `Begin` puts the unit into the command's `context.Context`. Every nested command, service, and repository called with that context joins it.
 - **The plugin routes the statements** - GORM's callbacks put a write of a begun unit into its transaction, and a read once the transaction is open, so a repository stays unaware of it. Decision recorded in [statements-routed-by-a-gorm-plugin](./adr/statements-routed-by-a-gorm-plugin.md).
 
-```
-internal/
-├── infrastructure/postgres/unitofwork/      copied: Attach, UnitOfWork (Begin, Commit, Rollback), the plugin
-│   └── features/  test/                     the copy of the shared scenarios, the Go ones, the steps
-└── command/
-    ├── middleware/unitofwork/               copied: Middleware(units), Units
-    │   └── features/  test/                 the middleware; nested commands over the database
-    └── import_items.go                      the sample: AddItem once per title
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

@@ -17,15 +17,7 @@ tags:
 # Core Principle
 - **A middleware of client/core/pipeline** - `retry.Middleware` is a `pipeline.Middleware`: it sees `pipeline.Call` (API, operation, `Retryable`) and calls `next`, the attempt, once or more; the client runs it around its attempts, so it is the same over `httpclient` and `grpcclient`.
 
-```
-internal/client/
-├── core/pipeline/           of the client: Call, Attempt, Middleware, Run
-├── middleware/retry/        copied from templates, never edited
-│   ├── config.go            LoadConfig(prefix): {API}_RETRY_ATTEMPTS (3), {API}_RETRY_BACKOFF (100ms)
-│   ├── retry.go             Middleware(cfg, logger): Retryable + ErrUnavailable → wait, attempt again
-│   └── features/ test/      the scenarios, with attempts that end as each scenario lists
-└── {api}/{api}.go           Operations / Methods: Retryable where a repeat does what one call does
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

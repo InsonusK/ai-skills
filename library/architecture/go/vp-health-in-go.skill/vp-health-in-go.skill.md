@@ -17,11 +17,23 @@ tags:
 # Core Principle
 - **Copied whole, one line in main.go** - `internal/api/management/` is copied from templates and never edited; the application adds one `entry.Entry` and, per dependency, one `management.Check`.
 
-```
-internal/api/management/      copied from templates, never edited
-├── config.go                 MANAGEMENT_LISTEN_PORT (8081)
-├── server.go                 Run, Check, /health/live /health/ready /health, graceful stop
-└── features/  test/          the scenarios, copied
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    internal/api/management/ ## copied from templates, never edited
+        config.go ## MANAGEMENT_LISTEN_PORT (8081)
+        server.go ## Run, Check, /health/live /health/ready /health, graceful stop
+        features/ ## the scenarios, copied
+        test/ ## the scenarios, copied
 ```
 
 # Rule

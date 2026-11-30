@@ -23,21 +23,7 @@ adr:
 - **A write is saved when it returns** - No transaction of its own, no session state: GORM's default transaction is off, and the next call starts on a clean statement.
 - **Migrations are SQL, checked against the rows** - goose applies the embedded files; a scenario compares their schema with the rows. Decision recorded in [goose-migrations-checked-against-the-rows](./adr/goose-migrations-checked-against-the-rows.md).
 
-```
-cmd/migrate/main.go                    copied: the job, /app/migrate of the image
-internal/infrastructure/postgres/      copied, never edited
-├── config.go                          Config: DATABASE_DSN hidden from every print, MIGRATE_ON_START
-├── database.go                        Open (no statement), Ping (the readiness check), Use (a GORM plugin), SQL, Close
-├── repository.go                      Statements.Run, Repository[TRow], Projections[TRow, TResult]
-├── selector.go                        Selector, OrderedSelector, ResultSelector, OrderedResultSelector
-├── specification.go                   Specification, SpecificationOf, Projection, ProjectionOf, Key
-├── outcomes.go                        ErrDuplicateKey, ErrMissingReference, ErrRowChanged, ErrUnavailable, ErrRefused
-├── migrate.go                         Migrate(ctx, db, migrations.Files)
-├── postgrestest/                      copied: Create (a database per scenario), NotAnswering, Failing
-├── tables/                            per table: the row, its keys, its specifications
-├── migrations/                        per change: 0000N_{what}.sql, embedded
-└── features/  test/                   the copies of the shared scenarios, the Go ones, the steps
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 
