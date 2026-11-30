@@ -83,11 +83,13 @@ def check_imports_resolve():
 
 
 def check_rules_reconciled():
+    prescriptions = ("text tree in a code block", "stay text trees", "keep a text tree")
     for rule in RULES:
         text = rule.read_text()
         lowered = text.lower()
-        if "text tree" in lowered or "text-tree" in lowered:
-            fail(f"{rule.relative_to(ROOT)} still prescribes text trees")
+        for phrase in prescriptions:
+            if phrase in lowered:
+                fail(f"{rule.relative_to(ROOT)} still prescribes text trees: {phrase!r}")
         if "treeView-beta" not in text:
             fail(f"{rule.relative_to(ROOT)} does not require treeView-beta diagrams")
 

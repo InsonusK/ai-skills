@@ -1,8 +1,8 @@
 ---
 name: vp-diagrams
-description: How a variation point of the architecture catalog is drawn — mermaid only for what flows or connects, the concept in its spec skill without classes or a language, one call of the example in each stack extension, each part with its real class and file, a text tree only for a file layout, and every diagram parsed before it is committed
+description: How a variation point of the architecture catalog is drawn — mermaid only for what flows or connects, the concept in its spec skill without classes or a language, one call of the example in each stack extension, each part with its real class and file, a treeView diagram for a file layout, and every diagram parsed before it is committed
 whenToUse: when you create or revise a variation point's spec or stack skill, or draw or review a diagram of one
-updated: 20261102
+updated: 20261130
 tags:
   - stack
   - concern/architecture
@@ -31,10 +31,10 @@ Draw in `{stack}/{vp}-in-{stack}.skill/diagrams/example-flow.mmd` a `sequenceDia
 - Risk: a diagram without its files leaves the reader searching for the code it describes; a diagram whose names are not the code's sends them after classes that do not exist; a diagram of every branch is read by nobody.
 - Fix: one path through the parts; the outcomes are notes.
 
-### Keep a text tree for a file layout
-Write the layout of a variation point's files as a text tree in a code block, not as a diagram.
-- Risk: a file tree in mermaid is a picture of what a tree already says, and it takes more lines to change.
-- Fix: everything that flows or connects is mermaid; only `path  what it holds` lines stay text.
+### Draw a file layout as a treeView diagram
+Draw the layout of a variation point's files as a mermaid `treeView-beta` diagram with the `config` block, as [mermaid-diagram](library/common-workflow/mermaid-diagram.skill.md) requires — inline while it has at most 5 entries, in `diagrams/file-layout.mmd` embedded via `@import` past that.
+- Risk: a file tree pasted as indented plain text renders without hierarchy cues, and it contradicts the diagram contract the catalog consumes.
+- Fix: each entry keeps its `path` and its `## what it holds` note; everything that flows or connects stays a flow or sequence diagram.
 
 ### Parse every diagram before committing it
 Parse each new or changed `.mmd` with mermaid's own parser.
@@ -44,5 +44,5 @@ Parse each new or changed `.mmd` with mermaid's own parser.
 # Check list
 - [ ] The spec skill imports `diagrams/concept.mmd`, with roles and no class names.
 - [ ] Each stack extension imports `diagrams/example-flow.mmd` in Example; each participant names its real class and its file.
-- [ ] No flow is drawn in ASCII; only file layouts stay text trees.
+- [ ] No flow is drawn in ASCII; file layouts are `treeView-beta` diagrams with the `config` block.
 - [ ] Every diagram parses.
