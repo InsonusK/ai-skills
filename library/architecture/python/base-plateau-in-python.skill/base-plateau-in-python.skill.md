@@ -22,21 +22,7 @@ adr:
 - **Async from the entry to the handler** - Every handler is `async def handle`; an entry point runs as an asyncio task and stops when the event it is given is set ([ADR](./adr/async-handlers.md)).
 - **Delivered, not retyped** - The fixed code is copied from templates; only the domain, the commands, the command registry, and the composition-root lines are written per application.
 
-```
-src/{package}/
-├── main.py                        composition root: run(stdout, stderr, stopping) -> exit code
-├── __main__.py                    python -m {package}
-├── config/                        LOG_LEVEL
-├── log/                           copied: attrs(), JsonFormatter, new_logger, request id
-├── api/startup/                   copied: run(handler, command, out), env_list
-├── api/core/entry/                copied: Entry, run_all, exit_code
-├── command/                       one module per command: command, result, handler
-│   └── handlers.py                the command registry: Handlers, build_handlers
-├── command/pipeline/              copied: Handler, HandlerFunc, Middleware, decorate, the error kinds
-├── command/middleware/logging/    copied: LoggingMiddleware - one package per command middleware
-├── domain/entity, domain/service  entities and the rule errors; domain services
-└── shared/errors                  the error kinds and KindError, which every layer may import
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

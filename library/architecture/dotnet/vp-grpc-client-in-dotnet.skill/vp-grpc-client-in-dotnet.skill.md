@@ -18,17 +18,7 @@ tags:
 - **Copied once, compiled per contract, written per method** - `Client.Abstractions` and `Client.Grpc` are copied from templates and never edited; per API the application copies its `.proto`, compiles it in the client's project, and writes `{ApiName}.Client.Abstractions`, the client whose methods are calls of the generated client over `GrpcApiClient.CallInvoker`, its mock, and the service over it.
 - **Protocol-independent adaptation** - Service depends on logical API DTOs and `Client.Abstractions` outcomes, preserving its implementation when an equivalent HTTP/gRPC client is exchanged, as [one-outcome-project-for-every-client](library/architecture/dotnet/vp-http-client-in-dotnet.skill/adr/one-outcome-project-for-every-client.md) records.
 
-```text
-docs/integration/client/{api-name}/       provider's wire contract
-src/Client/
-  Core/{Client.Abstractions,Client.Pipeline,Client.Grpc}/
-  {ApiName}/{ApiName}.Client.Abstractions/   logical API DTOs and I{ApiName}Client
-  {ApiName}/{ApiName}.Client/                concrete protocol implementation and Mock/
-  {ApiName}/{ApiName}.Client.Tests/          emulator and contract scenarios
-src/Modules/{Module}/{Module}.Application/Services/I{Service}.cs
-src/Service/{ApiServiceName}/{ApiServiceName}.Service/      adapting implementation and errors
-src/Service/{ApiServiceName}/{ApiServiceName}.Service.Tests/ service tests with clients faked
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

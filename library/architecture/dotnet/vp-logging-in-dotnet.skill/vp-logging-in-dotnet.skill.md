@@ -21,18 +21,7 @@ adr:
 - **One provider** - Every part already logs through `ILogger` with `LogAttr.Payload(v)` ([logging](library/architecture/dotnet/base-plateau-in-dotnet.skill/glossary/logging.md)); `MaskedLogProvider` is the provider that writes that payload instead of dropping it, through the same `JsonLogLine` as the base provider.
 - **Marks without a logger** - `[LogMask]` and `[LogOmit]` live in `Shared`, which references nothing, so a module's `Commands` project marks its fields without depending on any logging package ([ADR](./adr/own-masking-not-serilog.md)).
 
-```
-src/
-├── Shared/Logging/LogMarks.cs         [LogMask], [LogOmit]
-├── MaskedLogging/                     copied from templates, never edited
-│   ├── MaskedLogConfig.cs             LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-│   ├── MaskedLogProvider.cs           payload kept, masked, cut; request_id; one warning per unparsed body
-│   ├── PayloadMask.cs                 marks, [JsonIgnore], debug_redact, secret names, JSON, Any, unparsed
-│   └── ProtoTypes.cs                  the proto messages of the process, for an Any
-└── MaskedLogging.Tests/
-    ├── features/                      the shared scenarios (conformance.copy) + payload-in-dotnet.feature
-    └── Steps/                         the dotnet step definitions
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

@@ -1,6 +1,6 @@
 # Align current architecture diagrams with the Mermaid contract
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -34,3 +34,11 @@ Parse every changed diagram with a supporting Mermaid version and inspect via Ma
 ## Open decisions
 
 The installed contract is an owner-provided input, not a file to hand-edit or an instruction to retain competing sources; update its maintained library source. The rendering convention is already owner-selected; no new architecture behavior or permission for legacy retirement is implied.
+
+## Outcome
+
+The owner reassigned the task to this agent, releasing the reservation recorded in Dependencies and start condition. Executed on branch `architecture-diagram-conformance` under the bulk-authoring harness ([invariants and decisions](../../../agent/diagram-conformance/INVARIANTS.md)):
+
+- `library/common-workflow/mermaid-diagram.skill.md` carries the owner contract content (treeView-beta directory diagrams with the mandatory config block); `vp-diagrams.skill.md` lost the text-tree rule and now requires file layouts to follow it, so the obsolete format cannot be recreated from the checklist.
+- All 41 directory-structure illustrations in the current catalog converted to configured `treeView-beta` diagrams: the three `docs/service/layouts/` pages (as `diagrams/{stack}.mmd` imports) and every dotnet/go/python/spec skill file layout (as `diagrams/file-layout.mmd` imports, inline where a tree has at most 5 entries). Paths, placeholders, alternatives and ownership annotations are preserved one-to-one; ASCII flow schemes in glossaries and ADRs stayed untouched.
+- Validation: every changed diagram parses with mermaid 12.4.0; `library/architecture/agent/diagram-conformance/check.py` passes (no text trees, config blocks, resolving imports, reconciled rules); per-wave entry audits confirmed no lost content. Graphical preview via Markdown Preview Enhanced was not available to the agent and is not claimed as verified.

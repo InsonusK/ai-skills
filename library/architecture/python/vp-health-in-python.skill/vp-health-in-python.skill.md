@@ -20,11 +20,23 @@ adr:
 - **Copied whole, one line in main.py** - `api/management/` is copied from templates and never edited; the application adds one entry and, per dependency, one `management.Check`.
 - **No dependency** - The server is written on asyncio's own streams, so a gRPC-only service or one with no API gains no web framework for its probes ([ADR](./adr/asyncio-server-without-a-framework.md)).
 
-```
-src/{package}/api/management/   copied from templates, never edited
-├── config.py                   MANAGEMENT_LISTEN_PORT (8081)
-├── server.py                   Check, Server, run, entry: /health/live /health/ready /health, graceful stop
-└── features/  test/            the scenarios, copied
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    src/{package}/api/management/ ## copied from templates, never edited
+        config.py ## MANAGEMENT_LISTEN_PORT (8081)
+        server.py ## Check, Server, run, entry: /health/live /health/ready /health, graceful stop
+        features/ ## the scenarios, copied
+        test/ ## the scenarios, copied
 ```
 
 # Rule

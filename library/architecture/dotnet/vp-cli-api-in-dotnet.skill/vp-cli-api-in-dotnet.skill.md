@@ -20,16 +20,7 @@ adr:
 - **Copied once, written per command** - `Pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `Endpoint/`, a flag list, a `read`, an output type with `encode`, and a `text`.
 - **MediatR is the way to the handlers** - Each endpoint's handler takes `ISender` and sends the command, so every command middleware runs; the entry itself takes no list of middleware.
 
-```
-src/App/App.Host/Api/Cli/
-├── Pipeline/             copied, never edited
-│   ├── Cli.cs            Resource, RunAsync(): the root, --version, help at every level, usage errors as invalid, a crash as a failure with no kind
-│   ├── CliCommand.cs     CliFlag, CliFlags, Command(): flags → command → handler → JSON line or text
-│   └── RunLog.cs         the run log: cli call received / cli call answered / cli action crashed
-├── Endpoint/             one file per resource: {Resource}Handler with Resource()
-│   └── ItemsHandler.cs
-└── Commands.cs           CliEndpoints, AddCliEntry(), Run() for the scenarios
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

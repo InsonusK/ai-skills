@@ -18,15 +18,7 @@ tags:
 - **An IClientMiddleware of Client.Pipeline** - `RetryMiddleware` sees the `ClientCall` (API, operation, `Retryable`) and calls `next`, the attempt, once or more; `HttpApiClient` and `CallInterceptor` run it around their attempts, so it is the same over HTTP and gRPC.
 - **The caller's cancellation ends the wait** - A `CancellationToken` carries no deadline to check before a wait, so `Task.Delay` takes the caller's token and a cancelled wait throws the `ApiUnavailableException` of the last attempt.
 
-```
-src/Client/
-├── Core/Client.Pipeline/          of the clients: ClientCall, ClientAttempt, IClientMiddleware, ClientPipeline
-├── Middleware/Retry/              copied from templates, never edited
-│   ├── RetryConfig.cs             Load(prefix): {API}_RETRY_ATTEMPTS (3), {API}_RETRY_BACKOFF (100ms)
-│   └── RetryMiddleware.cs         Retryable + ApiUnavailableException → WARN, wait, attempt again
-├── Middleware/Retry.Tests/        the scenarios, with attempts that end as each scenario lists
-└── {ApiName}/{ApiName}.Client/{ApiName}Client.cs     Operations / Methods: Retryable where a repeat does what one call does
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

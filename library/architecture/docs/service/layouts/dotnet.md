@@ -4,52 +4,7 @@
 
 This is the full catalog placement overlay. Optional directories appear only when their capability is selected; repeated shared directories retain one owner. Fixed code comes from the owning skill's templates. Entity clients, endpoints, commands, domain behavior and adapting services are application-specific.
 
-```text
-src/
-  App/
-    App.Host/
-      Program.cs                         # composition and service wiring
-      Api/
-        Core/{Entry,Errors,Hosting}/
-        Startup/                         # base-only entry
-        {Http,Grpc,Cli}/
-          Pipeline/
-          Middleware/{Name}/
-          Endpoint/
-          Routes.cs | Services.cs
-        Management/                      # health entry
-    App.Migrate/                         # own-store migration process
-  Modules/{Module}/
-    {Module}.Commands/                   # command/result contracts
-    {Module}.Application/
-      Commands/                          # handlers
-      Factories/                         # optional selection
-      Services/I{Service}.cs             # consumer-owned service ports
-      Specifications/                    # own-store queries
-    {Module}.Domain/
-      Entities/
-      Services/                          # domain behavior and its service ports
-      Configurations/                    # entity mappings owned by the module
-      Errors/
-  Service/{ApiServiceName}/{ApiServiceName}.Service/      # concrete integration services
-                                         # references consumer ports, Domain,
-                                         # Client abstractions, never handlers
-  Client/
-    Core/{Client.Abstractions,Client.Pipeline,Client.Http,Client.Grpc}/
-    Middleware/Retry/
-    {ApiName}/{ApiName}.Client.Abstractions/             # logical API DTOs and client contract
-    {ApiName}/{ApiName}.Client/                         # protocol implementation and Mock/
-  Infrastructure/Postgres/Postgres/      # own-store context, repositories,
-                                         # migrations, readiness and UoW hook
-  Shared.Persistence/                    # own-store repository contracts
-  Shared/{Errors,Logging,UnitOfWork}/
-  BuildingBlocks/{Pipeline,Logging}/
-  Middleware/{Logging,StoreFailures,UnitOfWork,...}/
-  MaskedLogging/
-docs/integration/{api,client}/{contract}/ # generated proto at build time
-{Project}.Tests/                         # beside each subject project;
-                                         # service tests beside ApiServiceName.Service
-```
+@import "./diagrams/dotnet.mmd" {as="mermaid"}
 
 ApiServiceName identifies the external system or its coherent subsystem; ApiName identifies the API/entity responsibility. Neither derives from the consuming module. For one client use Todo.Service and Todo.Client; for several use Todo.Service with TodoTask.Client and TodoLog.Client. The shared prefix aids navigation; constructor dependencies establish ownership. See the owning [.NET naming rule](../../../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md#name-integration-projects-by-external-responsibility).
 

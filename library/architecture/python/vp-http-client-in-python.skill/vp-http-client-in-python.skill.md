@@ -20,19 +20,7 @@ tags:
 - **Copied once, written per operation** - `client/core/` is copied from templates and never edited; per API the application writes a client package whose operations are calls of `HttpClient.call`, the client's emulator, and the service over it.
 - **The service sees outcomes, never a transport** - The service catches `ApiUnavailableError` and `ApiStatusError` of `core/outcomes.py`, the same for an HTTP and a gRPC client. Decision recorded in [httpx2-and-one-outcome-module](./adr/httpx2-and-one-outcome-module.md).
 
-```text
-docs/integration/client/{api-name}/       provider's wire contract
-src/{package}/client/
-  core/outcomes.py                         protocol-neutral technical errors
-  core/{pipeline,httpclient}/             fixed mechanics
-  {api}/
-    __init__.py                            DTO-only exports; no concrete transport
-    dto.py                                 logical API DTOs
-    {api}.py                               concrete protocol implementation
-    mock/                                  in-process emulator
-    features/ test/                        operation and contract scenarios
-src/{package}/service/{name}.py             Domain Model adaptation and error meanings
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

@@ -18,17 +18,7 @@ tags:
 - **One column declares it** - `version: Mapped[str | None] = version_column()` makes the base repository compare the version on every write of the row; nothing else of the infrastructure changes.
 - **The caller's version is the one saved** - A command reads the row to apply its rule, then saves under the version the caller sent, never under the one it just read.
 
-```
-src/{package}/
-├── infrastructure/postgres/tables/
-│   ├── items.py                      ItemRow declares version_column(); ItemOfList picks one item
-│   └── marks.py                      NeverChanges: the mark of a row that declares no version
-├── infrastructure/postgres/rowversion/
-│   └── features/  test/              the copy of the shared scenarios, on a table of notes; the steps
-├── domain/entity/kept_item.py        KeptItem: an item with its id and the version a caller read
-├── service/item_lists.py             add, items, item answer versions; save under the item's version
-└── command/complete_item.py          the sample: read, complete, save under the caller's version
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

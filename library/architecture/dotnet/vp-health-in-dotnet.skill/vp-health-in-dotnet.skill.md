@@ -19,12 +19,23 @@ adr:
 # Core Principle
 - **Copied whole, one entry in Program.cs** - `Api/Management/` is copied from templates and never edited; the application adds one `Entry`, and every dependency registers its own check.
 
-```
-src/App/App.Host/Api/
-├── Hosting/WebHost.cs          copied; the same in every web entry point (HTTP, management, gRPC)
-└── Management/                 copied from templates, never edited
-    ├── ManagementConfig.cs     MANAGEMENT_LISTEN_PORT (8081)
-    └── ManagementServer.cs     RunAsync, ReadinessCheck, /health/live /health/ready /health
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    src/App/App.Host/Api/
+        Hosting/WebHost.cs ## copied; the same in every web entry point (HTTP, management, gRPC)
+        Management/ ## copied from templates, never edited
+            ManagementConfig.cs ## MANAGEMENT_LISTEN_PORT (8081)
+            ManagementServer.cs ## RunAsync, ReadinessCheck, /health/live /health/ready /health
 ```
 
 # Rule

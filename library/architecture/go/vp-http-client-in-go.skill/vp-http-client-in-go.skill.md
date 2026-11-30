@@ -18,17 +18,7 @@ tags:
 - **Copied once, written per operation** - `internal/client/core/httpclient` is copied from templates and never edited; per API the application writes a client package whose operations are calls of `httpclient.Client.Call`, the client's emulator, and the service over it.
 - **The service sees outcomes, never a transport** - The service catches `outcome.ErrUnavailable` and `*outcome.StatusError`, the same for an HTTP and a gRPC client, as dotnet's `Client.Abstractions` and Python's `outcomes.py`: the service, its interface, and its scenarios are the same over both transports.
 
-```text
-docs/integration/client/{api-name}/       provider's wire contract
-internal/client/
-  core/{outcome,pipeline,httpclient}/  fixed code copied from templates
-  {api}/
-    contract/dto.go                         protocol-neutral logical API DTOs
-    {api}.go                               concrete protocol implementation
-    mock/                                  in-process emulator
-    features/ test/                        operation and contract scenarios
-internal/service/{name}.go                 consumer adaptation and error meanings
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

@@ -32,27 +32,7 @@ adr:
 - **The context tracks one command** - A loaded entity saves what changed; a failed save clears the tracker. Decision recorded in [the-context-tracks-one-command](./adr/the-context-tracks-one-command.md).
 - **One scope per command** - `ScopedSender` gives a command and its nested commands one context. Decision recorded in [one-scope-per-command](./adr/one-scope-per-command.md).
 
-```
-src/
-├── Shared.Persistence/                         copied: IRepository, SpecificationPage, IStoreFailures, the project
-├── Middleware/StoreFailures/                   copied: StoreFailuresMiddleware<,>
-├── BuildingBlocks/Pipeline/ScopedSender.cs     copied: AddCommandScope, one scope per command
-├── App/App.Migrate/                            copied: the job, /app/migrate of the image
-├── Modules/{Module}/
-│   ├── {Module}.Domain/Entities/{Entity}.cs    per table: the entity, a row of it
-│   ├── {Module}.Domain/Configurations/{Entity}Configuration.cs   per table: its mapping
-│   └── {Module}.Application/Specifications/{Name}.cs   per set of rows a handler picks
-└── Infrastructure/Postgres/
-    ├── Postgres/
-    │   ├── Postgres.csproj                     references every {Module}.Domain that keeps data
-    │   ├── AppDbContext.cs                     one line per module: its configurations
-    │   ├── AppDbContextFactory.cs, PostgresConfig.cs, PostgresModule.cs,
-    │   │   PostgresMigrations.cs, PostgresFailures.cs     copied
-    │   ├── Repositories/PostgresRepository.cs  copied
-    │   └── Migrations/                         generated: make migration NAME=...
-    ├── Postgres.Testing/                       copied: TestDatabase, InMemoryRepository
-    └── Postgres.Tests/                         features/ holds the copies of the shared scenarios
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

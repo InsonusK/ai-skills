@@ -18,14 +18,7 @@ tags:
 # Core Principle
 - **One slog.Handler** - Every part already logs through `*slog.Logger` with `logging.Payload(v)` ([logging](library/architecture/go/base-plateau-in-go.skill/glossary/logging.md)); `masked.Handler` is the `slog.Handler` behind it that writes that payload instead of dropping it.
 
-```
-internal/logging/masked/      copied from templates, never edited
-├── config.go                 LOG_PAYLOAD, LOG_PAYLOAD_MAX_BYTES, LOG_PAYLOAD_UNMASKED
-├── handler.go                Handler: payload kept, masked, cut; request_id added
-├── mask.go                   Mask: tags, debug_redact, secret names, JSON, Any, unparsed
-├── features/                 the shared scenarios (conformance.copy) + payload-in-go.feature
-└── test/                     the Go step definitions
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 

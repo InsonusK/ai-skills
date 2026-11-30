@@ -19,15 +19,7 @@ adr:
 - **Copied once, written per command** - `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's module of `endpoint/`, a handler, an action line, and its `bind`, output type with `encode`, and `text`.
 - **click parses, the loop runs** - click builds and parses the command line; each action returns a coroutine that `run()` awaits on the application's event loop, and every failure is answered by `run()` ([ADR](./adr/click-with-coroutine-actions.md)).
 
-```
-src/{package}/api/cli/
-├── pipeline/             copied, never edited
-│   ├── cli.py            Resource, run(): the click root, --version, usage errors → invalid, a crash → internal error
-│   ├── command.py        Binding, command(): flags → command → handler → JSON line or text
-│   └── run_log.py        the run log: received / answered
-├── endpoint/             one module per resource: {Resource}Handler with resource(), `todo items plan`
-└── commands.py           Endpoints with from_handlers, resources(), entry(), run()
-```
+@import "./diagrams/file-layout.mmd" {as="mermaid"}
 
 # Rule
 
