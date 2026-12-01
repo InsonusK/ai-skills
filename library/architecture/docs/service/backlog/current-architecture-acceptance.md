@@ -1,6 +1,6 @@
 # Accept the completed architecture catalog refactoring
 
-Status: Deferred
+Status: Ready
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -47,3 +47,9 @@ The owner accepts the final reviewed result; required implementation decisions m
 Verify kind discovery remains Service-only; the capability/VP maps preserve the reference Common bundle, typed prerequisites/OR groups, explicit stack readiness and all planned gaps; each planned/spec-only delivery has contextual task ownership. Verify layer/client/service contracts, per-language layouts, placement declarations and owning ADR navigation agree with the shared authoring contract. Service roots must be implementation/service/{spec,stack}; checks and reports must be under test with explanatory docs independently navigable. Run the supported catalog and repository checks plus affected runtime checks, retaining honest skips and limitations.
 
 The diagram task records parsed treeView-beta diagrams but did not claim graphical Markdown Preview Enhanced inspection; perform the remaining graphical review as part of final acceptance. The owner accepts wp-refactoring explicitly before this card is completed. Loaded-data and deployment-port corrections, Go notifications, composition proposals and legacy retirement retain their separate package boundaries; any regression caused by refactoring remains a blocker here.
+
+## Verification checkpoint — 2026-12-01
+
+All preceding wp-refactoring task PRs are merged, so this task is Ready for execution, not Completed or accepted. The [verification report](../../../test/acceptance/README.md) records the current catalog checks, independent audits, reachable merged stage revisions and the develop integration probe. The report is evidence; this card continues to own acceptance requirements.
+
+The check against develop revision 7f038826 found 75 conflicting paths, including concurrent diagram/client-skill edits overlapping the relocated Service roots. Resolve that integration through reviewable changes and rerun affected checks before proposing final package acceptance. Agents do not merge branches or PRs; AGENTS.md assigns those merges to the owner. The separate graphical Markdown Preview Enhanced inspection and explicit owner acceptance are still outstanding. Keep package PR #310 draft until these obligations are satisfied; merging this verification checkpoint is not acceptance of the package.

@@ -23,6 +23,7 @@ The repository runner includes reference direction, attach, diagram bindings, te
 | `conformance-all/`, `error-shape/`, `dotnet-entities/`, `row-version-external-id/` | Historical migration checks with optional runtime modes where documented |
 | `dotnet-namespaces/` | Namespace identity/reference validation and historical inventory; `migrate.py` checks by default, `--write` is an explicit repair mode |
 | `attach-rule/` | File-delta inventory and historical investigation evidence; unaccepted alternatives belong to the backlog task |
+| `acceptance/` | Final wp-refactoring checkpoint, merged-stage manifest and develop integration findings; unresolved gates remain explicit |
 | `reports/service/` | Generated placement evidence and the historical read-only requirement review |
 | `refactoring-low-tasks/` | Reviewed migration anchor, before/after artifact dispositions, current validation evidence and migration coverage gate |
 

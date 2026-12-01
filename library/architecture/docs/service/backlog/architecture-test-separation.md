@@ -44,4 +44,4 @@ The destination and separation of responsibilities are agreed. This is a bounded
 
 ## Outcome
 
-Catalog checks, fixtures and reports moved to architecture/test with 72 explicit artifact dispositions; mixed planning/requirements split to owning cards, maintenance tools documented separately. Relocated and repository checks pass; PR pending owner review.
+Catalog checks, fixtures and reports moved to architecture/test with 72 explicit artifact dispositions; mixed planning/requirements split to owning cards, maintenance tools documented separately. Relocated and repository checks pass; Owner merged PR #334 with stage PR #335.
