@@ -42,4 +42,8 @@ The final gate and all 18 behavioral tests pass. Coverage includes unknown owner
 
 The design gate, scope/backlog checks, new view/status links and full test/test.sh pass; sync processes 817 skills. Catalog readiness, feature classification, implementation source, templates, scenarios and directory diagrams are unchanged. No application runtime suite was rerun for this tooling-only task.
 
-The owner-accepted scope review is closed, and the placement task is delivered for its isolated stage PR. The remaining low Mermaid and planned-task-context tasks stay open for owner assignment; final workpackage acceptance remains deferred until those obligations are complete. No later workpackage or legacy cleanup is started.
+The owner-accepted scope review is closed, and the placement task is delivered for its isolated stage PR. PR #331 subsequently completed Mermaid conversion. Planned-task-context remains low and open for owner assignment; final workpackage acceptance remains deferred until that obligation and its final review are complete. No later workpackage or legacy cleanup is started.
+
+## Parent refresh before publication
+
+Rebased this stage over owner-merged PR #331. The combined queue keeps Mermaid completed, closes the accepted scope review and placement task, and preserves the effort calibration approved in PR #330. The remaining low task is planned-task context. Ownership-table values and all 42 source contexts still validate after the diagram conversion; no diagram implementation was redone here.
