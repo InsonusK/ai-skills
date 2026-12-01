@@ -13,9 +13,9 @@ The catalog preserves an accepted 2026-10-17 decision to add Go in-process notif
 ## Sources and scope
 
 - [Recorded accepted work](../vp-map.md#open-questions)
-- [Original accepted decision](../../../agent/design-rethink/wave-3/roadmap-source.md#decisions-waiting-for-their-variation-point)
-- [Current transaction contract](../../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md)
-- [Go command/transaction realization](../../../go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md)
+- [Original accepted decision](../roadmap-source.md#decisions-waiting-for-their-variation-point)
+- [Current transaction contract](../../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md)
+- [Go command/transaction realization](../../../implementation/service/go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md)
 
 Cover Go notification dispatch and participation in the existing command/UoW lifecycle. Preserve the already implemented command transaction guarantees and do not relabel the whole current UoW realization as undelivered.
 

@@ -583,7 +583,7 @@
       ],
       "description": "Liveness/readiness for a long-running execution context.",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#goal"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#goal"
       ],
       "coverage": "Catalog extension: conditional on long-running hosting, not a CLI requirement.",
       "coverage_policy": "mapped"
@@ -599,7 +599,7 @@
       ],
       "description": "Cache selected external API results.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "coverage": "Catalog extension: not the Cache store kind. Composition under the no-service-to-service rule is unresolved.",
       "coverage_policy": "mapped"
@@ -621,7 +621,7 @@
       ],
       "constraint": "Mandatory base; real API entries replace Startup.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#core-principle"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#core-principle"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -636,7 +636,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -654,7 +654,7 @@
       ],
       "constraint": "Mandatory composition contract, not a selectable transport or sample access VP.",
       "evidence": [
-        "../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md#goal"
+        "../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md#goal"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -669,7 +669,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -687,7 +687,7 @@
       ],
       "constraint": "Optional entry; proto mode has a conditional gRPC prerequisite.",
       "evidence": [
-        "../../spec/vp-http-api.skill/vp-http-api.skill.md#scope"
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -702,7 +702,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -720,7 +720,7 @@
       ],
       "constraint": "Optional service entry; streaming is outside current scope.",
       "evidence": [
-        "../../spec/vp-grpc-api.skill/vp-grpc-api.skill.md#scope"
+        "../../implementation/service/spec/vp-grpc-api.skill/vp-grpc-api.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -735,7 +735,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -753,7 +753,7 @@
       ],
       "constraint": "Optional CLI entry; interactive shells and long-running CLI daemons are outside scope.",
       "evidence": [
-        "../../spec/vp-cli-api.skill/vp-cli-api.skill.md#scope"
+        "../../implementation/service/spec/vp-cli-api.skill/vp-cli-api.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -768,7 +768,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -786,7 +786,7 @@
       ],
       "constraint": "Required when deployed as a long-running service; not part of the startup-only common baseline.",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#scope"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -801,7 +801,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -820,7 +820,7 @@
       ],
       "constraint": "Does not require any particular entry/client transport.",
       "evidence": [
-        "../../spec/vp-logging.skill/vp-logging.skill.md#scope"
+        "../../implementation/service/spec/vp-logging.skill/vp-logging.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -835,7 +835,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -854,7 +854,7 @@
       ],
       "constraint": "Entity-focused partial contract coverage; service owns Domain Model mapping.",
       "evidence": [
-        "../../spec/vp-http-client.skill/vp-http-client.skill.md#scope"
+        "../../implementation/service/spec/vp-http-client.skill/vp-http-client.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -869,7 +869,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -888,7 +888,7 @@
       ],
       "constraint": "Equivalent transport swaps preserve service/DTO/outcome contracts.",
       "evidence": [
-        "../../spec/vp-grpc-client.skill/vp-grpc-client.skill.md#scope"
+        "../../implementation/service/spec/vp-grpc-client.skill/vp-grpc-client.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -903,7 +903,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -922,7 +922,7 @@
       ],
       "constraint": "Requires at least one supported client; policy is per operation/API.",
       "evidence": [
-        "../../spec/vp-client-retry.skill/vp-client-retry.skill.md#scope"
+        "../../implementation/service/spec/vp-client-retry.skill/vp-client-retry.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -937,7 +937,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -956,7 +956,7 @@
       ],
       "constraint": "Rows-form repositories in Go/Python; entities-form in .NET; classify every table.",
       "evidence": [
-        "../../spec/vp-postgres.skill/vp-postgres.skill.md#scope"
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -971,7 +971,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -990,8 +990,8 @@
       ],
       "constraint": "DB capability required; current realizations use PostgreSQL; external calls are not rolled back.",
       "evidence": [
-        "../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#scope",
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-waiting-for-their-variation-point"
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#scope",
+        "roadmap-source.md#decisions-waiting-for-their-variation-point"
       ],
       "open_questions": [
         "Accepted 2026-10-17: add Go in-process notifications (the MediatR counterpart) that join the command unit of work; the current Go catalog does not yet deliver notification dispatch. This is pending work within the command/transaction capability, not an invented standalone VP."
@@ -1008,7 +1008,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1027,7 +1027,7 @@
       ],
       "constraint": "Per-table choice over PostgreSQL; independent of identity source.",
       "evidence": [
-        "../../spec/vp-row-version.skill/vp-row-version.skill.md#scope"
+        "../../implementation/service/spec/vp-row-version.skill/vp-row-version.skill.md#scope"
       ],
       "open_questions": [],
       "applicable_stacks": [
@@ -1042,7 +1042,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1060,7 +1060,7 @@
       ],
       "constraint": "Per-table choice over PostgreSQL; a duplicate ID is conflict, not stored-answer idempotency.",
       "evidence": [
-        "../../spec/vp-external-id.skill/vp-external-id.skill.md#scope"
+        "../../implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md#scope"
       ],
       "open_questions": [
         "CLI applicability is not declared in this spec although PostgreSQL table classification also covers CLI; confirm before adding CLI support."
@@ -1077,7 +1077,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1096,7 +1096,7 @@
       ],
       "constraint": "Table classification and exact mechanism remain planned.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "No current spec; timestamp semantics and clock/ownership contract remain open."
@@ -1113,7 +1113,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1131,7 +1131,7 @@
       ],
       "constraint": "Distinct from external row identity; exact transaction/key policy remains planned.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Transport coverage, key lifetime and transaction boundary need a VP contract."
@@ -1148,7 +1148,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1166,7 +1166,7 @@
       ],
       "constraint": "Requires Storage (persistent and/or cache). Critical task types require Persistent; NonCritical task types may use either store. Criticality is per task type, and workers require a suitable execution lifetime.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#library-candidates",
+        "roadmap-source.md#library-candidates",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
       ],
       "open_questions": [
@@ -1184,7 +1184,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#library-candidates",
+        "roadmap-source.md#library-candidates",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
       ]
     },
@@ -1203,7 +1203,7 @@
       ],
       "constraint": "Inbox requires TaskBox according to the Service feature reference; transaction/claim guarantees remain open.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
       ],
       "open_questions": [
@@ -1221,7 +1221,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
       ]
     },
@@ -1240,7 +1240,7 @@
       ],
       "constraint": "Outbox requires TaskBox and an OutboundSync protocol adapter. Guarded-write atomicity requires the same store; cache-backed and persistent-backed guarantees cannot be freely interchanged.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
       ],
       "open_questions": [
@@ -1258,7 +1258,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
       ]
     },
@@ -1278,7 +1278,7 @@
       ],
       "constraint": "Planned replacement store; not limited to CLI. Existing DB VPs are not automatically proven compatible. The DB file is not shared between pods and needs a volume to survive container restart.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Driver/migration design, limits and compatibility of higher DB VPs remain open."
@@ -1295,7 +1295,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1314,7 +1314,7 @@
       ],
       "constraint": "Requires DB/client capabilities; earlier wrapper-service shape conflicts with current no-service-to-service rule. Cacheable methods, TTL and stale-answer behavior are application decisions; the VP supplies a mechanism.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Composition, key/expiry defaults and stale-data behavior remain unresolved."
@@ -1331,7 +1331,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1350,7 +1350,7 @@
       ],
       "constraint": "Listed by application type but absent from the old execution steps.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name and service/CLI lifecycle constraints remain open."
@@ -1367,7 +1367,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1386,7 +1386,7 @@
       ],
       "constraint": "Listed by application type but absent from the old execution steps.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name and service/CLI lifecycle constraints remain open."
@@ -1403,7 +1403,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1422,7 +1422,7 @@
       ],
       "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name, service adapter and publication guarantees remain open."
@@ -1439,7 +1439,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1458,7 +1458,7 @@
       ],
       "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name, service adapter and publication guarantees remain open."
@@ -1475,7 +1475,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1493,7 +1493,7 @@
       ],
       "constraint": "Mentioned by health Scope but no current spec, realization or stable VP name.",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#scope"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
       ],
       "open_questions": [
         "Metric API, stable VP name and dependency on management hosting versus health remain open."
@@ -1510,7 +1510,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#scope"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
       ]
     }
   ],
@@ -1519,7 +1519,7 @@
       "id": "database-capability",
       "title": "Own-store DB capability",
       "evidence": [
-        "../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
       ]
     },
     {
@@ -1533,14 +1533,14 @@
       "id": "readiness-contract",
       "title": "Readiness check contract",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
       ]
     },
     {
       "id": "proto-contract",
       "title": "Served proto contract",
       "evidence": [
-        "../../spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
       ]
     },
     {
@@ -1554,7 +1554,7 @@
       "id": "transactional-storage",
       "title": "Transactional claim/publication contract",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -1574,7 +1574,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1587,7 +1587,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1600,7 +1600,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1613,7 +1613,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1626,7 +1626,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1639,7 +1639,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1652,7 +1652,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1665,7 +1665,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1678,7 +1678,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1691,7 +1691,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1704,7 +1704,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1717,7 +1717,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1730,7 +1730,7 @@
       ],
       "note": "All current capabilities attach to the startup-only base.",
       "evidence": [
-        "../../spec/base-plateau.skill/base-plateau.skill.md#goal"
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1744,7 +1744,7 @@
       ],
       "note": "At least one client transport; this is one OR requirement, not two mandatory clients.",
       "evidence": [
-        "../../spec/vp-client-retry.skill/vp-client-retry.skill.md#goal"
+        "../../implementation/service/spec/vp-client-retry.skill/vp-client-retry.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1757,7 +1757,7 @@
       ],
       "note": "DB semantics are generic; current stack examples realize them over PostgreSQL.",
       "evidence": [
-        "../../spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
       ],
       "condition": null,
       "state": "current"
@@ -1770,7 +1770,7 @@
       ],
       "note": "Current shared scope attaches this capability table by table to PostgreSQL.",
       "evidence": [
-        "../../spec/vp-row-version.skill/vp-row-version.skill.md#scope"
+        "../../implementation/service/spec/vp-row-version.skill/vp-row-version.skill.md#scope"
       ],
       "condition": null,
       "state": "current"
@@ -1783,7 +1783,7 @@
       ],
       "note": "Current shared scope attaches this capability table by table to PostgreSQL.",
       "evidence": [
-        "../../spec/vp-external-id.skill/vp-external-id.skill.md#scope"
+        "../../implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md#scope"
       ],
       "condition": null,
       "state": "current"
@@ -1796,7 +1796,7 @@
       ],
       "note": "Mutable tables take version protection; this is contextual table policy, not a build-order edge.",
       "evidence": [
-        "../../spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
       ],
       "condition": "table rows change after creation",
       "state": "current"
@@ -1809,7 +1809,7 @@
       ],
       "note": "Caller-created rows take external identity independently of mutable/immutable classification.",
       "evidence": [
-        "../../spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
       ],
       "condition": "row identity assigned by an external caller",
       "state": "current"
@@ -1822,7 +1822,7 @@
       ],
       "note": "The current proto mode explicitly co-hosts gRPC; OpenAPI-only HTTP has no such prerequisite.",
       "evidence": [
-        "../../spec/vp-http-api.skill/vp-http-api.skill.md#scope"
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#scope"
       ],
       "condition": "HTTP contract mode is proto",
       "state": "current"
@@ -1835,7 +1835,7 @@
       ],
       "note": "Independent optional capabilities meet through a readiness-check interface.",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
       ],
       "condition": null,
       "state": "current"
@@ -1848,7 +1848,7 @@
       ],
       "note": "Independent optional capabilities meet through a readiness-check interface.",
       "evidence": [
-        "../../spec/vp-postgres.skill/vp-postgres.skill.md#bring-the-readiness-check"
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#bring-the-readiness-check"
       ],
       "condition": null,
       "state": "current"
@@ -1861,7 +1861,7 @@
       ],
       "note": "Shared schema/serialization is distinct from the explicit proto-mode co-hosting condition.",
       "evidence": [
-        "../../spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
       ],
       "condition": "HTTP contract mode is proto",
       "state": "current"
@@ -1874,7 +1874,7 @@
       ],
       "note": "Shared schema/serialization is distinct from the explicit proto-mode co-hosting condition.",
       "evidence": [
-        "../../spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
       ],
       "condition": null,
       "state": "current"
@@ -1887,7 +1887,7 @@
       ],
       "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "condition": null,
       "state": "planned"
@@ -1900,7 +1900,7 @@
       ],
       "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "condition": null,
       "state": "planned"
@@ -1913,7 +1913,7 @@
       ],
       "note": "The earlier service wrapper would call another service; no compliant replacement composition is approved.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1926,7 +1926,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1939,7 +1939,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1952,7 +1952,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1965,7 +1965,7 @@
       ],
       "note": "A shared management port is planned; requiring health itself versus shared hosting is not decided.",
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#scope"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
       ],
       "condition": null,
       "state": "unresolved"
@@ -2499,7 +2499,7 @@
       "kind": "Optional",
       "group": null,
       "evidence": [
-        "../../spec/vp-health.skill/vp-health.skill.md#goal"
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#goal"
       ]
     },
     {
@@ -2508,7 +2508,7 @@
       "kind": "Optional",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -2517,7 +2517,7 @@
       "kind": "Requires",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -2526,7 +2526,7 @@
       "kind": "Requires",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     }
   ],

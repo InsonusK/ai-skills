@@ -11,17 +11,17 @@ if ! command -v aism >/dev/null 2>&1; then
 fi
 
 bash ./check-link-direction.sh
-bash ./check-vp-attach.sh
-bash ./check-vp-diagrams.sh
-bash ./check-templates.sh
-python3 ../library/architecture/agent/dotnet-namespaces/migrate.py
-bash ./check-conformance.sh
-python3 ./check-architecture-tags.py
-python3 ./check-architecture-backlog.py
-python3 ../library/architecture/agent/design-rethink/wave-3/catalog.py
-python3 ../library/architecture/agent/design-rethink/wave-4/check.py
-python3 ../library/architecture/agent/layout-placement/check.py
-python3 ../library/architecture/agent/layout-placement/test_placement.py
+bash ../library/architecture/test/check-vp-attach.sh
+bash ../library/architecture/test/check-vp-diagrams.sh
+bash ../library/architecture/test/check-templates.sh
+python3 ../library/architecture/test/dotnet-namespaces/migrate.py
+bash ../library/architecture/test/check-conformance.sh
+python3 ../library/architecture/test/check-architecture-tags.py
+python3 ../library/architecture/test/check-architecture-backlog.py
+python3 ../library/architecture/test/design-rethink/check.py
+python3 ../library/architecture/test/design-rethink/wave-6/check.py
+python3 ../library/architecture/test/diagram-conformance/check.py
+python3 ../library/architecture/test/layout-placement/test_placement.py
 python3 ./check-adr-conformance.py
 
 aism --version

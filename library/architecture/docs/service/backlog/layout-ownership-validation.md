@@ -12,14 +12,14 @@ The original layout contract promised mechanical ownership/path collision checks
 
 ## Sources and scope
 
-- [Original layout invariants](../../../agent/design-rethink/INVARIANTS.md#complete-layout-views-and-base-capabilities)
-- [Current structural check](../../../agent/design-rethink/wave-2/check.py)
+- [Original layout invariants](../../../test/design-rethink/INVARIANTS.md#complete-layout-views-and-base-capabilities)
+- [Current structural check](../../../test/design-rethink/wave-2/check.py)
 - [Aggregate layouts](../layouts)
-- [Maintained placement input](../../../agent/layout-placement/placements.json)
-- [Placement gate and behavioral tests](../../../agent/layout-placement/check.py)
-- [Behavioral regression tests](../../../agent/layout-placement/test_placement.py)
-- [Derived evidence and limits](../layout-placement.md)
-- [Composition contract](../../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md)
+- [Maintained placement input](../../../test/layout-placement/placements.json)
+- [Placement gate and behavioral tests](../../../test/layout-placement/check.py)
+- [Behavioral regression tests](../../../test/layout-placement/test_placement.py)
+- [Derived evidence and limits](../../../test/reports/service/layout-placement.md)
+- [Composition contract](../../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md)
 
 Cover current Go/.NET/Python aggregate placements and the actual example/template elements they describe, respecting optional branches, replacement alternatives and legitimately shared files. The audit found a missing check, not proof of an existing runtime collision.
 

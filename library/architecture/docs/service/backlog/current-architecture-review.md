@@ -18,7 +18,7 @@ Origin: after PR #323 the agent moved to legacy retirement too early. The owner 
 - [Service VP map](../vp-map.md)
 - [Base/layer ownership](../base-capabilities.md)
 - [Per-language layouts](../layouts)
-- [Original redesign invariants](../../../agent/design-rethink/INVARIANTS.md)
+- [Original redesign invariants](../../../test/design-rethink/INVARIANTS.md)
 - [Final acceptance task](current-architecture-acceptance.md)
 
 Review authoring, documentation, normative spec and Go/.NET/Python realizations against the owner's accepted requirements. Required layer contracts outside architecture are inputs. Do not migrate or clean old catalogs during this task; a current contract's dependency on old guidance is a gap to classify, not permission for wholesale retirement. Any necessary repair to that shared input must have an explicit current-phase scope; defer unrelated relocation or cleanup.
@@ -43,7 +43,7 @@ The owner accepted the review and workpackage boundaries by merging PR #328 and 
 
 ## Review result
 
-The [requirement/evidence matrix](../current-architecture-review.md) and [scope check](../../../agent/design-rethink/wave-6/check.py) are prepared. Diagram, placement-proof and task-context gaps belong to wp-refactoring. Error/health corrections, accepted Go notification delivery and attach/middleware proposal decisions have separate workpackage owners and no longer hold refactoring acceptance open. No current readiness or legacy source was changed.
+The [requirement/evidence matrix](../../../test/reports/service/current-architecture-review.md) and [scope check](../../../test/design-rethink/wave-6/check.py) are prepared. Diagram, placement-proof and task-context gaps belong to wp-refactoring. Error/health corrections, accepted Go notification delivery and attach/middleware proposal decisions have separate workpackage owners and no longer hold refactoring acceptance open. No current readiness or legacy source was changed.
 
 ## Outcome
 

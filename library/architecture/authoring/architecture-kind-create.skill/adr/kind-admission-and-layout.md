@@ -2,7 +2,7 @@
 name: kind-admission-and-layout
 description: How should new repository families be admitted without confusing language or transport variants with kinds?
 problem: How should new repository families be admitted without confusing language or transport variants with kinds?
-decision: Admit kinds by accepted family baselines, resolve their target catalog locations, and create coherent maps and navigation before declaring admission complete.
+decision: Admit kinds by accepted family baselines, resolve their target catalog locations, and create coherent maps, per-kind implementation roots and navigation before declaring admission complete.
 status: accepted
 tags:
   - stack
@@ -24,14 +24,14 @@ How should new repository families be admitted without confusing language or tra
 **Selected.**
 
 ### Description
-Admit kinds by accepted family baselines, resolve their target catalog locations, and create coherent maps and navigation before declaring admission complete.
+Admit kinds by accepted family baselines, resolve their target catalog locations, and create coherent maps, per-kind implementation roots and navigation before declaring admission complete.
 
 ### Benefits
 - Reusable admission works across catalogs.
 - New languages and CLI interfaces do not duplicate existing Service architecture.
 
 ### Costs
-- The current flat Service catalog needs a guarded one-time move before its second kind, followed by removal of all active temporary instructions by the procedure owner when its own catalog finishes that transition; an external consumer migration does not retire the shared source.
+- Every declared kind needs explicit implementation/{kind}/spec and implementation/{kind}/{stack} bindings; planned deliveries must remain distinct from implemented ones.
 
 ## Treat every language or interface as a kind
 

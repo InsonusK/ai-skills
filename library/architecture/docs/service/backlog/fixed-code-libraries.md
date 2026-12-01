@@ -13,8 +13,8 @@ Library candidates are listed in the catalog README with their current owners an
 ## Sources and scope
 
 - [Library candidates inventory and roadmap](../../../README.md)
-- [Go fixed templates and consumers](../../../go)
-- [.NET fixed templates and consumers](../../../dotnet)
+- [Go fixed templates and consumers](../../../implementation/service/go)
+- [.NET fixed templates and consumers](../../../implementation/service/dotnet)
 - [Testing tooling contract](../../../../testing/core/solution-conformance-testing.skill)
 
 Review the complete candidate list, including fixed Go/.NET infrastructure, testing tooling and TaskBox. TaskBox has its own prior library decision; do not infer the same readiness for other candidates. This card produces an extraction plan, not immediate publication of every proposed package.

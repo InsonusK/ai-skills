@@ -14,7 +14,7 @@ Origin: the owner reviewing PR #319 noticed that prose was split at a preferred 
 
 - [Architecture documentation](../../README.md)
 - [Authoring procedure contracts](../../../authoring/README.md)
-- [Catalog generator](../../../agent/design-rethink/wave-3/catalog.py)
+- [Catalog generator](../../../test/design-rethink/wave-3/catalog.py)
 
 Start with Markdown prose under library/architecture and its generated views. Inspect owning source templates/generator strings so regeneration preserves the correction. A repository-wide cleanup or unrelated legacy-catalog rewrite requires its own explicit scope.
 
@@ -36,4 +36,4 @@ The owner chose semantic paragraph boundaries over source-width wrapping. Only n
 
 ## Outcome
 
-Prose paragraphs and list items across the architecture catalog now occupy one physical line each; 85 Markdown files under `library/architecture` changed in whitespace only. The [mechanical unwrap and invariant check](../../../agent/markdown-line-breaks/unwrap.py) prove that non-whitespace content, frontmatter, fenced code, table rows, headings, the list-marker sequence, imports and blank-line structure are identical to the pre-cleanup state, and that the transformation is idempotent. The [catalog generator](../../../agent/design-rethink/wave-3/catalog.py) now emits the same unwrapped prose, so regeneration does not restore artificial wrapping; regenerated views matched the edited files byte-for-byte. Validation ran `python3 test/check-architecture-backlog.py`, `python3 library/architecture/agent/design-rethink/check.py` and `bash test/test.sh`; no architecture or implementation behavior changed. No ambiguous deliberate line break turned up. Prose outside `library/architecture` kept its existing wrapping; a repository-wide pass requires its own explicitly scoped task.
+Prose paragraphs and list items across the architecture catalog now occupy one physical line each; 85 Markdown files under `library/architecture` changed in whitespace only. The [mechanical unwrap and invariant check](../../../agent/markdown-line-breaks/unwrap.py) prove that non-whitespace content, frontmatter, fenced code, table rows, headings, the list-marker sequence, imports and blank-line structure are identical to the pre-cleanup state, and that the transformation is idempotent. The [catalog generator](../../../test/design-rethink/wave-3/catalog.py) now emits the same unwrapped prose, so regeneration does not restore artificial wrapping; regenerated views matched the edited files byte-for-byte. Validation ran `python3 library/architecture/test/check-architecture-backlog.py`, `python3 library/architecture/test/design-rethink/check.py` and `bash test/test.sh`; no architecture or implementation behavior changed. No ambiguous deliberate line break turned up. Prose outside `library/architecture` kept its existing wrapping; a repository-wide pass requires its own explicitly scoped task.

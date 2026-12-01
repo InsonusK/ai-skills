@@ -2,7 +2,7 @@
 name: app-layers-in-dotnet
 description: The application layers in dotnet — one project per layer of each module (Domain, Commands, Application) plus Shared, BuildingBlocks, App.Host, and the repository's contract in Shared.Persistence for the service's own store, an Abstractions and an implementation project per other infrastructure, project references that let the compiler hold the direction of the calls, entry points and other modules that see only a module's Commands, service interfaces declared beside their consumer, and entities that guard their state
 whenToUse: when you design a dotnet application or feature, when you add or change a dotnet entry point, command, handler, entity, or domain service, or when you review such a change
-updated: 20261128
+updated: 20261201
 tags:
   - stack/dotnet
   - concern/architecture
@@ -73,7 +73,7 @@ Place each layer of [app-layers](library/develop/core/app-layers.skill/app-layer
 | command factory | `src/Modules/{Module}/{Module}.Application/Factories` |
 | command pipeline (behaviors), logging | `src/BuildingBlocks/Pipeline`, `src/BuildingBlocks/Logging` |
 | error kinds | `src/Shared/Errors`, per [error-kinds-in-dotnet](library/develop/dotnet/error-kinds-in-dotnet.skill/error-kinds-in-dotnet.skill.md) |
-| the repository's contract — `IRepository<T>`, `IReadRepository<T>`, `IStoreFailures` | `src/Shared.Persistence`, a project beside `Shared`, per [vp-postgres-in-dotnet](library/architecture/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md) |
+| the repository's contract — `IRepository<T>`, `IReadRepository<T>`, `IStoreFailures` | `src/Shared.Persistence`, a project beside `Shared`, per [vp-postgres-in-dotnet](library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md) |
 | service — its interface, declared by its consumer | `src/Modules/{Module}/{Module}.Application/Services/I{Service}.cs` (a handler's); `{Module}.Domain/Services/I{Service}.cs` (a domain service's) |
 | service — its implementation | `src/Service/{ApiServiceName}/{ApiServiceName}.Service/{Service}Service.cs`, with its error translation beside it |
 | infrastructure — the store of the service's own data (`Memory`, `Postgres`) | `src/Infrastructure/{Store}/{Store}`: the repository over the contract of `Shared.Persistence`, and the context that applies each module's configurations |
@@ -146,7 +146,7 @@ Infrastructure/Postgres/Postgres.Testing         InMemoryRepository<T> : IReposi
 
 - Violation: a service between a handler and the service's own store; a handler taking `AppDbContext`.
 - Risk: a layer that only forwards; a handler that cannot run over the in-memory store of its scenarios.
-- Fix: the handler takes the contract, never the store, so its scenarios run over the repository in memory; the store's failures become kinds in a command middleware ([vp-postgres-in-dotnet](library/architecture/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md)).
+- Fix: the handler takes the contract, never the store, so its scenarios run over the repository in memory; the store's failures become kinds in a command middleware ([vp-postgres-in-dotnet](library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md)).
 
 ### Declare a service's interface beside its consumer
 Declare the interface a handler uses to reach a service — another system's API, a computation with I/O — in `{Module}.Application/Services/`, with its implementation in `src/Service/{ApiServiceName}/{ApiServiceName}.Service/`, listing only the methods the module's handlers call; declare the interface a service uses to reach its infrastructure in `{Infra}.Abstractions`, in the technique's terms; build both implementations in `// [services]` of `Program.cs`.

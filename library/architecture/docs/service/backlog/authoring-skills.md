@@ -13,7 +13,7 @@ Origin: the owner requested reusable procedures to create feature-map, VP-map an
 ## Sources and scope
 
 - [Procedure entry points](../../../authoring/README.md)
-- [Stage validation and independent audit](../../../agent/design-rethink/wave-4/REVIEW.md)
+- [Stage validation and independent audit](../../../test/design-rethink/wave-4/REVIEW.md)
 - [Shared documentation contract](../../../authoring/architecture-documentation.skill/architecture-documentation.skill.md)
 - [Documentation task](catalog-documentation.md)
 - [Skill standard](../../../../design/skill-design.skill/skill-design.skill.md)

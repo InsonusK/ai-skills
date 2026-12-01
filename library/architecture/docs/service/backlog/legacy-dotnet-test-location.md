@@ -14,7 +14,7 @@ The current testing convention places each .Tests project beside the production 
 
 - [Authoritative test-location decision](../../../../testing/dotnet/cucumber-testing-in-dotnet.skill/adr/test-location.md)
 - [Legacy plateaus, solutions and templates](../../../../dotnet/architecture)
-- [Current catalog as a comparison](../../../dotnet)
+- [Current catalog as a comparison](../../../implementation/service/dotnet)
 
 Inventory legacy examples, *.Tests.csproj.create.md instructions, solution entries, relative ProjectReference paths, test commands, CI paths and docs. Do not rework the current catalog or move unrelated test assets.
 

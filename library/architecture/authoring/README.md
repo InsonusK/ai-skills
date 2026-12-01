@@ -17,6 +17,6 @@ Reusable procedures for architecture families, capabilities and variation points
 
 For an existing kind, start from the artifact being changed. Adding a feature does not require a new kind; recording a planned VP does not require implementing it. Kind admission uses both map procedures as sub-steps. VP delivery consumes an admitted choice and updates affected documentation from verification evidence. The procedures resolve paths and languages from their target catalog, so another repository can use them without this library's tooling or directory bindings.
 
-## Current Service transition
+## Implementation roots
 
-The kind-admission procedure includes the agreed [guarded second-kind transition](architecture-kind-create.skill/references/second-kind-transition.md). The [migration card](../docs/service/backlog/second-kind-layout.md) owns execution context and evidence. Remove the temporary instruction after that migration succeeds; the permanent admission procedure remains.
+Kind admission uses implementation/{kind}/spec/ and implementation/{kind}/{stack}/. The Service migration history and evidence remain in its [migration card](../docs/service/backlog/second-kind-layout.md).
