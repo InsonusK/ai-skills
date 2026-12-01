@@ -51,6 +51,20 @@
       ]
     },
     {
+      "id": "wp-mermaid-validation",
+      "title": "Make Mermaid skill validation reusable and permanent",
+      "goal": "Ship a portable skill-validation script and run its repository adapter as a permanent diagram check.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged into develop; take this separately without blocking PR #310.",
+      "completion": "The Mermaid skill ships its reusable validator, the former migration harness is a general repository adapter, and test/test.sh runs it with reproducible dependencies and meaningful failure diagnostics.",
+      "merge_target": "develop",
+      "tasks": [
+        "mermaid-skill-validation.md"
+      ]
+    },
+    {
       "id": "wp-legacy-migration",
       "title": "Migrate and retire legacy guidance",
       "goal": "Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.",
