@@ -2,7 +2,9 @@
 
 Date: 2026-12-01 UTC. Task baseline: `2179486744ceed71b789f7d15f79a7014c54d04f`. Compared develop: `7f03882655458050938fb105f1099c622d91d892`.
 
-**Result: catalog verification passed; final package acceptance remains open.** Develop integration has conflicts, graphical Markdown Preview Enhanced inspection has not been performed, and the owner has not accepted the final package. [The acceptance card](../../docs/service/backlog/current-architecture-acceptance.md) owns those gates. Package PR #310 remains draft.
+**Frozen checkpoint result: catalog verification passed; final package acceptance remained open.** Develop integration has conflicts, graphical Markdown Preview Enhanced inspection has not been performed, and the owner has not accepted the final package. [The acceptance card](../../docs/service/backlog/current-architecture-acceptance.md) owns those gates. Package PR #310 remains draft.
+
+The subsequent [integration report](integration.md) records the separately prepared, verified resolution of this checkpoint’s develop conflicts. Its PR still requires the owner’s merge; the snapshot below is not rewritten as a new run.
 
 ## Scope and evidence
 
