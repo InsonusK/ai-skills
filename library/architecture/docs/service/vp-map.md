@@ -68,18 +68,20 @@ A VP records an architectural choice and its guarantees. Foundations describe ma
 
 ## Planned work
 
-- vp-edit-timestamp: No current spec; timestamp semantics and clock/ownership contract remain open.
-- vp-idempotency: Transport coverage, key lifetime and transaction boundary need a VP contract.
-- planned-taskbox: Stable VP name, claim/UoW integration and packaging remain open.
-- planned-inbox: Stable VP name and processing/claim transaction contract remain open.
-- planned-outbox: Stable VP name, publication/claim transaction and delivery contract remain open.
-- vp-sqlite: Driver/migration design, limits and compatibility of higher DB VPs remain open.
-- vp-cache-data: Composition, key/expiry defaults and stale-data behavior remain unresolved.
-- planned-kafka-listener: Stable VP name and service/CLI lifecycle constraints remain open.
-- planned-rabbitmq-listener: Stable VP name and service/CLI lifecycle constraints remain open.
-- planned-kafka-producer: Stable VP name, service adapter and publication guarantees remain open.
-- planned-rabbitmq-producer: Stable VP name, service adapter and publication guarantees remain open.
-- planned-metrics: Metric API, stable VP name and dependency on management hosting versus health remain open.
+- [vp-edit-timestamp](backlog/edit-timestamp-delivery.md): No current spec; timestamp semantics and clock/ownership contract remain open.
+- [vp-idempotency](backlog/idempotency-delivery.md): Transport coverage, key lifetime and transaction boundary need a VP contract.
+- [planned-taskbox](backlog/taskbox-delivery.md): Stable VP name, claim/UoW integration and packaging remain open.
+- [planned-inbox](backlog/inbox-delivery.md): Stable VP name and processing/claim transaction contract remain open.
+- [planned-outbox](backlog/outbox-delivery.md): Stable VP name, publication/claim transaction and delivery contract remain open.
+- [vp-sqlite](backlog/sqlite-delivery.md): Driver/migration design, limits and compatibility of higher DB VPs remain open.
+- [vp-cache-data](backlog/cache-data-delivery.md): Composition, key/expiry defaults and stale-data behavior remain unresolved.
+- [planned-kafka-listener](backlog/kafka-listener-delivery.md): Stable VP name and service/CLI lifecycle constraints remain open.
+- [planned-rabbitmq-listener](backlog/rabbitmq-listener-delivery.md): Stable VP name and service/CLI lifecycle constraints remain open.
+- [planned-kafka-producer](backlog/kafka-producer-delivery.md): Stable VP name, service adapter and publication guarantees remain open.
+- [planned-rabbitmq-producer](backlog/rabbitmq-producer-delivery.md): Stable VP name, service adapter and publication guarantees remain open.
+- [planned-metrics](backlog/metrics-delivery.md): Metric API, stable VP name and dependency on management hosting versus health remain open.
+
+[External-ID stack delivery](backlog/external-id-stack-delivery.md) owns the spec-only realization gap. [Delivery ownership and gap dispositions](backlog/planned-deliveries.json) preserves Common/test/cache task context without duplicating readiness.
 
 ## Open questions
 

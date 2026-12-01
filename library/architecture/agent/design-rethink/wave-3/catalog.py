@@ -496,7 +496,9 @@ The [source model](catalog.json) retains detailed evidence and coverage notes. T
     vp_text += '\n## Choice contracts\n\n'
     vp_text += table(['VP','Question / choices','Constraint'], [[vp_link(v['id']),v['question']+' '+ '; '.join(v['choices']),v['constraint']] for v in vps.values()])
     vp_text += '\n## Planned work\n\n'
-    vp_text += ''.join('- '+v['id']+': '+ '; '.join(v['open_questions'])+'\n' for v in vps.values() if v['planned'])
+    owners = json.loads((DOCS / 'backlog/planned-deliveries.json').read_text())['delivery_intents']
+    vp_text += ''.join('- '+link('backlog/'+owners[v['id']], v['id'])+': '+ '; '.join(v['open_questions'])+'\n' for v in vps.values() if v['planned'])
+    vp_text += '\n'+link('backlog/'+owners['vp-external-id'], 'External-ID stack delivery')+' owns the spec-only realization gap. '+link('backlog/planned-deliveries.json', 'Delivery ownership and gap dispositions')+' preserves Common/test/cache task context without duplicating readiness.\n'
     vp_text += '\n## Open questions\n\n'+''.join('- '+q+'\n' for q in model['questions'])
     vp_text += ''.join('- '+v['id']+': '+q+'\n' for v in vps.values() if not v['planned'] for q in v['open_questions'])
     vp_text += '\nRead [feature-map](feature-map.md) for capability meaning/dependencies, [dependency detail](vp-dependencies.md) for typed VP constraints/example lineage, and [backlog](backlog/README.md#queue) for execution order and task context.\n'

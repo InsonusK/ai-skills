@@ -70,7 +70,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 111,
+      "owned_file_count": 112,
       "example_roots": [
         "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples"
       ]
@@ -93,7 +93,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 80,
+      "owned_file_count": 81,
       "example_roots": [
         "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/templates"
@@ -105,7 +105,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 122,
+      "owned_file_count": 123,
       "example_roots": [
         "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates"
@@ -117,7 +117,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 103,
+      "owned_file_count": 104,
       "example_roots": [
         "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/templates"
@@ -130,7 +130,7 @@
         "api-client",
         "app-layers"
       ],
-      "owned_file_count": 120,
+      "owned_file_count": 121,
       "example_roots": [
         "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates"
@@ -154,7 +154,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 242,
+      "owned_file_count": 243,
       "example_roots": [
         "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-http-api-in-dotnet.skill/templates"
@@ -167,7 +167,7 @@
         "api-client",
         "app-layers"
       ],
-      "owned_file_count": 116,
+      "owned_file_count": 117,
       "example_roots": [
         "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates"
@@ -179,7 +179,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 92,
+      "owned_file_count": 93,
       "example_roots": [
         "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-logging-in-dotnet.skill/templates"
@@ -191,7 +191,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 169,
+      "owned_file_count": 170,
       "example_roots": [
         "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples",
         "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates"
@@ -203,7 +203,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 154,
+      "owned_file_count": 155,
       "example_roots": [
         "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples"
       ]
@@ -226,7 +226,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 110,
+      "owned_file_count": 111,
       "example_roots": [
         "library/architecture/go/base-plateau-extension-in-go.skill/examples"
       ]
@@ -249,7 +249,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 71,
+      "owned_file_count": 72,
       "example_roots": [
         "library/architecture/go/vp-cli-api-in-go.skill/examples",
         "library/architecture/go/vp-cli-api-in-go.skill/templates"
@@ -261,7 +261,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 98,
+      "owned_file_count": 99,
       "example_roots": [
         "library/architecture/go/vp-client-retry-in-go.skill/examples",
         "library/architecture/go/vp-client-retry-in-go.skill/templates"
@@ -273,7 +273,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 97,
+      "owned_file_count": 98,
       "example_roots": [
         "library/architecture/go/vp-grpc-api-in-go.skill/examples",
         "library/architecture/go/vp-grpc-api-in-go.skill/templates"
@@ -285,7 +285,7 @@
       "evidence": [
         "api-client"
       ],
-      "owned_file_count": 99,
+      "owned_file_count": 100,
       "example_roots": [
         "library/architecture/go/vp-grpc-client-in-go.skill/examples",
         "library/architecture/go/vp-grpc-client-in-go.skill/templates"
@@ -309,7 +309,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 230,
+      "owned_file_count": 231,
       "example_roots": [
         "library/architecture/go/vp-http-api-in-go.skill/examples",
         "library/architecture/go/vp-http-api-in-go.skill/templates"
@@ -321,7 +321,7 @@
       "evidence": [
         "api-client"
       ],
-      "owned_file_count": 93,
+      "owned_file_count": 94,
       "example_roots": [
         "library/architecture/go/vp-http-client-in-go.skill/examples",
         "library/architecture/go/vp-http-client-in-go.skill/templates"
@@ -333,7 +333,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 72,
+      "owned_file_count": 73,
       "example_roots": [
         "library/architecture/go/vp-logging-in-go.skill/examples",
         "library/architecture/go/vp-logging-in-go.skill/templates"
@@ -345,7 +345,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 182,
+      "owned_file_count": 183,
       "example_roots": [
         "library/architecture/go/vp-postgres-in-go.skill/examples",
         "library/architecture/go/vp-postgres-in-go.skill/templates"
@@ -357,7 +357,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 183,
+      "owned_file_count": 184,
       "example_roots": [
         "library/architecture/go/vp-row-version-in-go.skill/examples"
       ]
@@ -368,7 +368,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 186,
+      "owned_file_count": 187,
       "example_roots": [
         "library/architecture/go/vp-unit-of-work-in-go.skill/examples",
         "library/architecture/go/vp-unit-of-work-in-go.skill/templates"
@@ -380,7 +380,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 106,
+      "owned_file_count": 107,
       "example_roots": [
         "library/architecture/python/base-plateau-extension-in-python.skill/examples"
       ]
@@ -391,7 +391,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 77,
+      "owned_file_count": 78,
       "example_roots": [
         "library/architecture/python/base-plateau-in-python.skill/examples",
         "library/architecture/python/base-plateau-in-python.skill/templates"
@@ -403,7 +403,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 71,
+      "owned_file_count": 72,
       "example_roots": [
         "library/architecture/python/vp-cli-api-in-python.skill/examples",
         "library/architecture/python/vp-cli-api-in-python.skill/templates"
@@ -415,7 +415,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 105,
+      "owned_file_count": 106,
       "example_roots": [
         "library/architecture/python/vp-client-retry-in-python.skill/examples",
         "library/architecture/python/vp-client-retry-in-python.skill/templates"
@@ -427,7 +427,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 110,
+      "owned_file_count": 111,
       "example_roots": [
         "library/architecture/python/vp-grpc-api-in-python.skill/examples",
         "library/architecture/python/vp-grpc-api-in-python.skill/templates"
@@ -440,7 +440,7 @@
         "api-client",
         "app-layers"
       ],
-      "owned_file_count": 108,
+      "owned_file_count": 109,
       "example_roots": [
         "library/architecture/python/vp-grpc-client-in-python.skill/examples",
         "library/architecture/python/vp-grpc-client-in-python.skill/templates"
@@ -464,7 +464,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 258,
+      "owned_file_count": 259,
       "example_roots": [
         "library/architecture/python/vp-http-api-in-python.skill/examples",
         "library/architecture/python/vp-http-api-in-python.skill/templates"
@@ -477,7 +477,7 @@
         "api-client",
         "app-layers"
       ],
-      "owned_file_count": 101,
+      "owned_file_count": 102,
       "example_roots": [
         "library/architecture/python/vp-http-client-in-python.skill/examples",
         "library/architecture/python/vp-http-client-in-python.skill/templates"
@@ -489,7 +489,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 76,
+      "owned_file_count": 77,
       "example_roots": [
         "library/architecture/python/vp-logging-in-python.skill/examples",
         "library/architecture/python/vp-logging-in-python.skill/templates"
@@ -501,7 +501,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 212,
+      "owned_file_count": 213,
       "example_roots": [
         "library/architecture/python/vp-postgres-in-python.skill/examples",
         "library/architecture/python/vp-postgres-in-python.skill/templates"
@@ -513,7 +513,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 208,
+      "owned_file_count": 209,
       "example_roots": [
         "library/architecture/python/vp-row-version-in-python.skill/examples"
       ]
@@ -524,7 +524,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 216,
+      "owned_file_count": 217,
       "example_roots": [
         "library/architecture/python/vp-unit-of-work-in-python.skill/examples",
         "library/architecture/python/vp-unit-of-work-in-python.skill/templates"
@@ -537,7 +537,7 @@
         "app-layers",
         "app-command-layer"
       ],
-      "owned_file_count": 8,
+      "owned_file_count": 9,
       "example_roots": []
     },
     {

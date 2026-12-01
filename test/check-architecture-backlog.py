@@ -124,6 +124,24 @@ for kind in registry['kinds']:
         if '[Backlog index](README.md#queue)' not in text or '[Shared execution guidance](README.md' not in text:
             errors.append(f'{path}: missing canonical queue/shared guidance')
     for path in [index,*sorted(backlog.glob('*.md'))]:check_links(path)
+    intents_path=backlog/'planned-deliveries.json'
+    if kind['id']=='service':
+        model=json.loads((backlog.parent/'catalog.json').read_text())
+        contexts=json.loads(intents_path.read_text())
+        expected={v['id'] for v in model['variation_points'] if v['planned'] or v['spec_status']=='implemented' and any(s=='planned' for s in v['stack_status'].values())}
+        if set(contexts['delivery_intents'])!=expected:
+            errors.append('planned delivery ownership differs from planned/spec-only intents')
+        for intent,task in contexts['delivery_intents'].items():
+            if task not in ownership or intent not in (backlog/task).read_text():
+                errors.append(f'{intent}: missing contextual task owner')
+        gaps={f['id'] for f in model['features'] if f['coverage_policy'] in ('not-mapped','partial')}
+        if set(contexts['feature_dispositions'])!=gaps:
+            errors.append('feature gap disposition coverage differs from model')
+        for feature,disposition in contexts['feature_dispositions'].items():
+            if disposition['task'] not in ownership or not disposition['disposition']:
+                errors.append(f'{feature}: missing gap task/disposition')
+        if not contexts.get('common_disposition'):
+            errors.append('Common has no explicit disposition')
     count+=len(cards)
 for path in [CATALOG/'README.md',DOCS/'README.md',CATALOG/'agent/backlog-cards/PLAN.md']:
     check_links(path)

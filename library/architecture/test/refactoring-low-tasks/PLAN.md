@@ -11,7 +11,7 @@ Base: rethink-architecture-design at 74fabb38. Task branch: architecture-low-bac
 
 ## Batches and artifacts
 
-Each delivery stage gets its own branch/worktree from the task branch and a PR into that branch, as required by work-in-git-tree. The owner performs merges; subsequent dependent stages use the reviewed predecessor after its merge. No automatic merging.
+One implementation stage uses architecture-low-backlog-step-1, with a PR into architecture-low-backlog. The three tasks are ordered waves within that stage, each checked, audited and committed separately. This keeps the coupled path changes executable together without requiring interim owner merges. The owner performs all merges.
 
 | Batch | Classification and deliverables | Gate | Status |
 |---|---|---|---|
@@ -36,3 +36,5 @@ Run `python3 library/architecture/test/refactoring-low-tasks/check.py` for the p
 ## Preparation evidence
 
 The preparation check verifies 12 planned records plus external-ID stack work, inventories every tracked agent artifact exactly once, and checks all four implementation-root counts against the baseline. This is inventory evidence only; none of the three tasks is marked completed.
+
+- 2026-12-01: Owner approved the anchor and requested continuation. Combine the three coupled tasks into one implementation stage with separate wave commits; do not merge any branch to advance the next wave.
