@@ -27,11 +27,13 @@ The [machine requirement record](../../agent/design-rethink/wave-6/review.json) 
 1. **Completed in PR #331:** published/consumed Mermaid rules and current directory illustrations now use configured treeView-beta. Paths were preserved and diagrams parsed; the agent did not claim graphical MPE preview.
 2. **Completed:** [aggregate placement/ownership validation](layout-placement.md) now covers concrete source paths, explicit shared files and alternative fixture modes; its limitations are recorded with the evidence.
 3. Give planned/spec-only delivery and unmapped Common/test/cache work recoverable task ownership and an explicit release-scope disposition.
+4. **Owner-added scope during PR #332 review:** [move Service implementations](backlog/second-kind-layout.md) to implementation/service roots now, without adding a second kind.
+5. **Owner-added scope during PR #332 review:** [separate catalog tests and reports](backlog/architecture-test-separation.md) under test, keeping docs explanatory and backlog responsible for task planning. This review itself must be classified/split by that task.
 Corrupt loaded-data classification is owned by wp-loaded-data-errors; Go/Python paths are confirmed and .NET needs targeted verification. Deployment readiness guides are owned by wp-health-verification. Both remain real defects, but their correction is a separate package, not a condition for finishing catalog refactoring.
 
 The former installed/source Mermaid mismatch was reconciled in the owner-merged PR #331. The assigned agent completed conversion and parsing; no additional diagram conversion is performed by this placement-verification task.
 
-The three refactoring obligations are in [wp-refactoring](backlog/README.md#wp-refactoring); the queue separately identifies the corrective workpackages. No runtime source or implementation contract is repaired by this review itself.
+The refactoring obligations are in [wp-refactoring](backlog/README.md#wp-refactoring); the queue separately identifies the corrective workpackages. No runtime source or implementation contract is repaired by this review itself.
 
 ## Decisions that must remain explicit
 
@@ -43,6 +45,6 @@ The current source contains 14 spec contracts and 13 stack realizations per lang
 
 ## Recommended next sequence
 
-Diagram conversion and placement verification are complete. Remaining wp-refactoring work is contextual future-package planning (low effort, for owner assignment), followed by final package acceptance and its outstanding manual review obligations. When that result passes its checks, give the owner the refactoring PR into develop; do not wait for unrelated corrective or evolution packages.
+Diagram conversion and placement verification are complete. Remaining wp-refactoring work is contextual future-package planning, Service implementation-root migration, then test/report separation (all low effort, for owner assignment), followed by final package acceptance and its outstanding manual review obligations. When that result passes its checks, give the owner the refactoring PR into develop; do not wait for unrelated corrective or evolution packages.
 
 Then select a separate bounded package from [the registry](backlog/workpackages.json). Legacy migration requires the merged refactoring baseline, not completion of notifications, middleware redesign, reuse or package extraction. Use package-specific branches and stage/review PRs; the owner merges each completed package into develop. Known defects remain visible in their own packages, and any regression introduced by refactoring remains a blocker of that package itself. No new kind or readiness promotion is authorized by this review.
