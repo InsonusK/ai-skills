@@ -2,7 +2,9 @@
 name: bulk-authoring-harness
 description: How to run a large authoring or migration task that produces many interdependent artifacts, so the user reviews an anchor document and objective checks instead of every file
 whenToUse: when one task will create or migrate more artifacts than the user can realistically review file-by-file — a catalog of skills or solution skills, a plateau/solution tree, a large documentation set, or a code migration spanning many files — especially when the artifacts cross-reference each other
-updated: 20260909
+updated: 20261201
+adr:
+  - adr/reviewable-stage-budgets.md
 tags:
   - skill/core
   - stack
@@ -23,13 +25,13 @@ tags:
 - **Harness is additive to the design skills** - This skill governs how the work is organised and verified; it does not replace the design skills that govern each artifact's content (e.g. [[library/design/skill-design.skill/skill-design.skill.md|skill-design]], [[library/common-workflow/architecture/design/solution-create.skill/solution-create.skill.md|solution-create]]).
 
 # Workflow
-1. **Scope and plan.** List every artifact to produce, classify each (copy-as-is / copy-and-modify / new), and group them into batches ("waves") small enough to review as a diff. Write the plan to a status document in the target tree.
+1. **Scope and plan.** List every artifact to produce, classify each (copy-as-is / copy-and-modify / new), and group them into separately reviewed stages under [[#Bound each stage review]] and [[#Separate kinds of change]]. Write the plan to a status document in the target tree.
 2. **Write the anchor document** (`INVARIANTS.md` or similar) in the target tree: the baseline every artifact assumes, the fixed vocabulary, the link/naming conventions, the per-classification change checklist, and the mapping from units-of-work (features, requirements, VPs) to artifacts. Get the user's review before authoring the bulk.
 3. **Write the check script** (`check.sh` or similar) in the target tree: every wiki/relative link resolves; every declared dependency/reference resolves; no forbidden format construct is present; every unit-of-work maps to at least one artifact and vice versa. It exits non-zero on any failure and is re-runnable.
 4. **Start the decisions log** (`DECISIONS.md`): one line per choice made during execution, with genuine architectural forks marked distinctly (e.g. a leading `⚠️`).
-5. **Per wave:** author the wave's artifacts against the anchor document; run the check script and fix every failure; run a fresh-eyes audit of the wave against the anchor document plus the relevant design skills and fix confirmed defects; update the status document; commit the wave as one commit with a skimmable summary.
+5. **Per wave:** author the wave's artifacts against the anchor document; run the check script and fix every failure; run a fresh-eyes audit of the wave against the anchor document plus the relevant design skills and fix confirmed defects; update the status document; commit the wave as one commit with a skimmable summary, then deliver its separate stage PR under [[#Publish each stage separately]].
 6. **Ground truth.** Where the artifacts have an objective test — code that builds, tests that run, diagrams that render, an example application — run it and require it to pass before the task is done.
-7. **Hand-off.** Point the user at the anchor document, the check script's clean output, the per-wave commits, the decisions log (⚠️ entries especially), and the ground-truth result.
+7. **Hand-off.** Point the user at the anchor document, the check script's clean output, the per-wave commits, the decisions log (⚠️ entries especially), the stage-review manifest, and the ground-truth result.
 
 # Rule
 
@@ -39,6 +41,30 @@ tags:
 Write the anchor document and have the user review it before authoring more than the first sample artifact.
 - Risk: without an agreed contract, every artifact encodes the author's in-the-moment assumptions, they drift apart across the batch, and the only way to find the drift later is the file-by-file review this skill exists to avoid.
 - Fix: write the invariants down first; treat the user's review of that one document as the review of the whole batch's shape.
+
+### Bound each stage review
+Split any planned wave exceeding 300 changed paths or a lower hosting review limit into smaller stages before authoring the bulk.
+- Violation: Treating a 1,000-file mechanical migration as one reviewable stage, or relying on a check script to compensate for a truncated diff.
+- Risk: The review interface hides changes and the owner cannot establish what was accepted.
+- Fix: Budget all additions, deletions, edits and required consumer repairs, counting a move as a deletion plus an addition; partition large homogeneous changes by independent subtree, stack or capability, keep every intermediate stage valid and checked, and redesign the boundary if its smallest valid slice exceeds the budget. The review-budget decision is recorded in [[./adr/reviewable-stage-budgets.md|reviewable-stage-budgets]].
+
+### Separate kinds of change
+Give mechanical relocation, behavioral or contract changes, and documentation or test reorganization their own stages when they can be validated independently.
+- Violation: Combining future-work planning, thousands of implementation moves and verification-tool relocation in one stage PR because they share a final task.
+- Risk: Repeated mechanical changes obscure substantive edits and make failures difficult to attribute.
+- Fix: Keep each stage to one review question, including only the consumer repairs needed for that stage, and split an oversized single-kind stage further under [[#Bound each stage review]].
+
+### Publish each stage separately
+Deliver every planned stage as its own PR into the final task branch before presenting the aggregate result for acceptance.
+- Violation: Renaming several planned stages as waves or commits inside one oversized PR to avoid intermediate review or merge waits.
+- Risk: Separate commits do not provide separately accepted PR boundaries, and later stages can silently incorporate unreviewed changes.
+- Fix: Follow the repository's stage-worktree workflow, wait for the owner to merge prerequisites before starting dependent stages, and record each stage PR, merged revision, checked scope and result in a review manifest; the aggregate PR may exceed the stage budget only as an assembly of reviewed stages, with any new integration edits reviewed in a separate bounded stage.
+
+### Verify the actual review surface
+Check the complete local diff against the intended PR target and its display limits before requesting review.
+- Violation: Trusting an incomplete hosting file list or assuming rename detection makes every moved path visible.
+- Risk: An estimated small stage becomes an oversized PR, or generated and duplicate files hide unexpected deletions.
+- Fix: Count changed paths with `git diff --no-renames --name-only {target}...HEAD`, inspect the full local name/status diff and published comparison for truncation, and split the stage before review if it exceeds [[#Bound each stage review]]; automated evidence supplements a visible stage diff.
 
 ### Every batch passes the check script
 Run the check script after each wave and fix every failure before committing that wave.
@@ -94,9 +120,12 @@ Combine the status document, the anchor document, and the decisions log into one
 
 # Check list
 - [ ] Every artifact to produce is listed, classified, and grouped into review-sized waves in a status document.
+- [ ] Every stage satisfies [[#Bound each stage review]] and [[#Separate kinds of change]], including its consumer repairs.
+- [ ] The actual target diff satisfies [[#Verify the actual review surface]].
 - [ ] An anchor document states every invariant the artifacts must satisfy, and the user has reviewed it.
 - [ ] A re-runnable check script verifies link resolution, dependency resolution, format compliance, and unit-of-work coverage, and exits non-zero on failure.
 - [ ] A decisions log exists; architectural forks are marked distinctly and were the only things escalated to the user.
 - [ ] Each wave was checked, audited by fresh eyes, and committed as its own commit.
+- [ ] Stage PRs and aggregate acceptance satisfy [[#Publish each stage separately]]; the review manifest identifies all accepted stages and remaining integration edits.
 - [ ] The ground-truth test (build / tests / render / runnable example) was run and passed, where one exists.
 - [ ] Each artifact still satisfies its own governing design skill's checklist.
