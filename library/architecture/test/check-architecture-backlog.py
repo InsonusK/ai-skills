@@ -17,7 +17,7 @@ count = 0
 
 
 def check_links(path):
-    for target in re.findall(r'\[[^\]\n]*\]\(([^\s)]+)\)',path.read_text()):
+    for target in re.findall(r'\[[^\]\n]*\]\(([^\s)]+)\)',path.read_text(encoding='utf-8')):
         url=urlsplit(target)
         if url.scheme or url.netloc or not url.path:
             continue
@@ -26,7 +26,7 @@ def check_links(path):
             errors.append(f'{path.relative_to(ROOT)}: missing link {target}')
 
 
-registry=json.loads((DOCS/'kinds.json').read_text())
+registry=json.loads((DOCS/'kinds.json').read_text(encoding='utf-8'))
 for kind in registry['kinds']:
     backlog=(DOCS/kind['docs']).parent/'backlog'
     index=backlog/'README.md'
@@ -37,7 +37,7 @@ for kind in registry['kinds']:
     if not packages_path.is_file():
         errors.append(f'{kind["id"]}: no workpackage registry')
         continue
-    packages=json.loads(packages_path.read_text()).get('workpackages',[])
+    packages=json.loads(packages_path.read_text(encoding='utf-8')).get('workpackages',[])
     package_ids=[p['id'] for p in packages]
     if not packages or len(package_ids)!=len(set(package_ids)):
         errors.append(f'{kind["id"]}: missing or duplicate workpackage identity')
@@ -71,7 +71,7 @@ for kind in registry['kinds']:
     rows=[]
     orders=[]
     current_package=None
-    for line in index.read_text().splitlines():
+    for line in index.read_text(encoding='utf-8').splitlines():
         heading=re.fullmatch(r'### (wp-[a-z0-9-]+)',line)
         if heading:
             current_package=heading.group(1)
@@ -97,7 +97,7 @@ for kind in registry['kinds']:
     if set(ownership)!=cards:
         errors.append(f'{kind["id"]}: task/workpackage coverage mismatch: {set(ownership)^cards}')
     for package_id in package_ids:
-        section=re.search(rf'^### {re.escape(package_id)}\n(.*?)(?=^### |^## |\Z)',index.read_text(),re.M|re.S)
+        section=re.search(rf'^### {re.escape(package_id)}\n(.*?)(?=^### |^## |\Z)',index.read_text(encoding='utf-8'),re.M|re.S)
         if not section:
             errors.append(f'{package_id}: no discoverable queue section')
         else:
@@ -109,7 +109,7 @@ for kind in registry['kinds']:
     for name,goal,status,effort,trigger,_ in rows:
         path=backlog/name
         if not path.exists():continue
-        text=path.read_text()
+        text=path.read_text(encoding='utf-8')
         if f'Workpackage: [{ownership.get(name)}](README.md#{ownership.get(name)})' not in text:
             errors.append(f'{path}: missing/inconsistent workpackage link')
         if not goal:
@@ -126,13 +126,13 @@ for kind in registry['kinds']:
     for path in [index,*sorted(backlog.glob('*.md'))]:check_links(path)
     intents_path=backlog/'planned-deliveries.json'
     if kind['id']=='service':
-        model=json.loads((backlog.parent/'catalog.json').read_text())
-        contexts=json.loads(intents_path.read_text())
+        model=json.loads((backlog.parent/'catalog.json').read_text(encoding='utf-8'))
+        contexts=json.loads(intents_path.read_text(encoding='utf-8'))
         expected={v['id'] for v in model['variation_points'] if v['planned'] or v['spec_status']=='implemented' and any(s=='planned' for s in v['stack_status'].values())}
         if set(contexts['delivery_intents'])!=expected:
             errors.append('planned delivery ownership differs from planned/spec-only intents')
         for intent,task in contexts['delivery_intents'].items():
-            if task not in ownership or intent not in (backlog/task).read_text():
+            if task not in ownership or intent not in (backlog/task).read_text(encoding='utf-8'):
                 errors.append(f'{intent}: missing contextual task owner')
         gaps={f['id'] for f in model['features'] if f['coverage_policy'] in ('not-mapped','partial')}
         if set(contexts['feature_dispositions'])!=gaps:
