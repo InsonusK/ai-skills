@@ -8,8 +8,9 @@ Run from anywhere: python3 propagate.py [--dry]
 """
 import fnmatch, glob, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-ARCH = os.path.dirname(os.path.dirname(HERE))
-REPO = os.path.dirname(os.path.dirname(ARCH))
+CATALOG = os.path.dirname(os.path.dirname(HERE))
+ARCH = os.path.join(CATALOG, "implementation/service")
+REPO = os.path.dirname(os.path.dirname(CATALOG))
 dry = "--dry" in sys.argv
 SKIP = ("/bin/", "/obj/", "/TestResults/", "/.venv/", "/__pycache__/", ".egg-info/", "/.pytest_cache/", "/.mypy_cache/", "/node_modules/")
 

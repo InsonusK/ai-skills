@@ -1,6 +1,6 @@
 # Separate catalog tests and reports from architecture documentation
 
-Status: Deferred
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -15,8 +15,8 @@ Origin: during PR #332 review, the owner found current-architecture-review.md an
 - [Service-root migration](second-kind-layout.md)
 - [Current catalog](../../../README.md)
 - [Current Service documentation](../README.md)
-- [Current requirement/evidence review](../current-architecture-review.md)
-- [Generated placement report](../layout-placement.md)
+- [Current requirement/evidence review](../../../test/reports/service/current-architecture-review.md)
+- [Generated placement report](../../../test/reports/service/layout-placement.md)
 - [Catalog verification/tooling area](../../../agent)
 - [Repository check entry point](../../../../../test/test.sh)
 
@@ -41,3 +41,7 @@ Use a before/after artifact inventory to prove coverage and justify retained non
 ## Open decisions
 
 The destination and separation of responsibilities are agreed. This is a bounded classification and migration using those rules, so effort is low. If an artifact reveals a genuine unresolved ownership decision, record it rather than turning a report into a new architectural authority.
+
+## Outcome
+
+Catalog checks, fixtures and reports moved to architecture/test with 72 explicit artifact dispositions; mixed planning/requirements split to owning cards, maintenance tools documented separately. Relocated and repository checks pass; PR pending owner review.

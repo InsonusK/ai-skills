@@ -14,7 +14,7 @@ Deployment verification guides curl /health/ready through {host-port}, the publi
 
 - [Deployment contract and port placeholders](../../../../devops/core/devops-service-deploy.skill/devops-service-deploy.skill.md)
 - [Deployment guide and manifest templates](../../../../devops/core/devops-service-deploy.skill/templates)
-- [Architecture health contract](../../../spec/vp-health.skill)
+- [Architecture health contract](../../../implementation/service/spec/vp-health.skill)
 
 Inspect the k8s, Helm, Docker Compose and Docker Stack deployment guides under the template directory. Change related port publication/forwarding instructions only where needed for a working verification command. Preserve each deployment mode's live/readiness probe semantics.
 

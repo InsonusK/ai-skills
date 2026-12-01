@@ -11,14 +11,14 @@ Base: rethink-architecture-design at 74fabb38. Task branch: architecture-low-bac
 
 ## Batches and artifacts
 
-Each delivery stage gets its own branch/worktree from the task branch and a PR into that branch, as required by work-in-git-tree. The owner performs merges; subsequent dependent stages use the reviewed predecessor after its merge. No automatic merging.
+One implementation stage uses architecture-low-backlog-step-1, with a PR into architecture-low-backlog. The three tasks are ordered waves within that stage, each checked, audited and committed separately. This keeps the coupled path changes executable together without requiring interim owner merges. The owner performs all merges.
 
 | Batch | Classification and deliverables | Gate | Status |
 |---|---|---|---|
-| Preparation | New: this anchor, before-inventory and a repeatable preparation check | Inventory coverage and baseline intent assertions | Awaiting owner review of this anchor |
-| Task context | New: bounded packages/cards and intent ownership; modify: backlog registry/index and context checks | Each delivery intent has one owner; card/index/dependency/evidence checks; separate audit; commit | Pending anchor review |
-| Service roots | Move unchanged: four implementation trees; modify: all consumers and permanent layout instructions; remove: temporary transition reference | Reference/sync checks, attach/template/conformance checks and affected runtime checks; separate audit; commit | Pending task-stage merge |
-| Test separation | Classify/split/move: all inventoried verification support and reports; modify: consumers, entry points and task outcomes; new: test README | Before/after inventory coverage, relocated checks and behavioral tests, repository checks; separate audit; commit | Pending Service-stage merge |
+| Preparation | New: this anchor, before-inventory and a repeatable preparation check | Inventory coverage and baseline intent assertions | Approved by owner; preparation checked |
+| Task context | New: bounded packages/cards and intent ownership; modify: backlog registry/index and context checks | Each delivery intent has one owner; card/index/dependency/evidence checks; separate audit; commit | Checked, audited, committed (8daaac34) |
+| Service roots | Move: four implementation trees with reference repairs; modify: all consumers and permanent layout instructions; remove: temporary transition reference | Reference/sync checks, attach/template/conformance checks and affected runtime checks; separate audit; commit | Checked, audited, committed (ec67930c) |
+| Test separation | Classify/split/move: all inventoried verification support and reports; modify: consumers, entry points and task outcomes; new: test README | Before/after inventory coverage, relocated checks and behavioral tests, repository checks; separate audit; commit | Completed; checked and separately audited |
 
 ## Inventory and validation
 
@@ -35,4 +35,12 @@ Run `python3 library/architecture/test/refactoring-low-tasks/check.py` for the p
 
 ## Preparation evidence
 
-The preparation check verifies 12 planned records plus external-ID stack work, inventories every tracked agent artifact exactly once, and checks all four implementation-root counts against the baseline. This is inventory evidence only; none of the three tasks is marked completed.
+The preparation check verifies 12 planned records plus external-ID stack work, inventories every tracked agent artifact exactly once, and checks all four implementation-root counts against the baseline. The original preparation checkpoint was inventory evidence only. Delivery results and limitations are now recorded in [RESULTS.md](RESULTS.md); the final migration gate also checks destinations, readiness, links and source preservation.
+
+- 2026-12-01: Owner approved the anchor and requested continuation. Combine the three coupled tasks into one implementation stage with separate wave commits; do not merge any branch to advance the next wave.
+
+- 2026-12-01: Keep roadmap-source.md as explanatory provenance under docs/service rather than a test report: the model cites its capability/choice origins, and it contains no verification run.
+- 2026-12-01: Keep ten asset-writing utilities under agent with explicit purposes; namespace migrate.py is primarily a verification entry point and moves to test with its optional --write mode.
+- 2026-12-01: Correct two stale historical check assumptions uncovered by running all relocated gates: imported Mermaid labels and service namespace placeholders. No application contract/source changes.
+
+- 2026-12-01: Keep the history-based migration proof outside the permanent repository entry point; it requires the original baseline commit, while normal checks must work in shallow CI checkouts.

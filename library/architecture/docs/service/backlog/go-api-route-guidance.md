@@ -13,8 +13,8 @@ api-develop-in-go still requires routes in internal/api/http/server.go and a Con
 ## Sources and scope
 
 - [Legacy Go API instructions](../../../../common-workflow/develop/api-develop-in-go.skill/api-develop-in-go.skill.md)
-- [Current Go routes, templates and tests](../../../go/vp-http-api-in-go.skill)
-- [Agreed HTTP test split](../../../spec/vp-http-api.skill/adr/shared-contract-and-example-operations.md)
+- [Current Go routes, templates and tests](../../../implementation/service/go/vp-http-api-in-go.skill)
+- [Agreed HTTP test split](../../../implementation/service/spec/vp-http-api.skill/adr/shared-contract-and-example-operations.md)
 - [Adjacent client contract; preserve its scope](../../../../develop/core/api-client.skill/api-client.skill.md)
 
 Update Go API route ownership instructions, examples and checks, coordinating with the skill's eventual move to develop/go. Inventory old-catalog consumers before replacing an instruction they still depend on. Do not add a duplicate ContractRoutes adapter solely to satisfy outdated prose.

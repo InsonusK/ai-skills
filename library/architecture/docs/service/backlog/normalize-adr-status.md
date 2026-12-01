@@ -15,7 +15,7 @@ Origin: while reviewing the Declared status column in PR #319, the owner agreed 
 - [Active decision index](../decisions.md)
 - [Legacy architecture migration](legacy-architecture-retirement.md)
 - [ADR writing contract](../../../../design/adr-create.skill/adr-create.skill.md)
-- [Index generator and checks](../../../agent/design-rethink/wave-3/catalog.py)
+- [Index generator and checks](../../../test/design-rethink/wave-3/catalog.py)
 
 Cover surviving active ADRs in the reorganized architecture catalog and the shared layer/client records included by its decision index. Historical/superseded records retain their own disposition; unrelated repository ADRs are outside this task.
 

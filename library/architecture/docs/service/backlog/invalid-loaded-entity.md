@@ -12,16 +12,16 @@ A domain constructor can reject data returned by a database or another service. 
 
 ## Sources and scope
 
-- [Confirmed Go database conversion](../../../go/vp-postgres-in-go.skill/examples/internal/service/item_lists.go)
-- [Versioned Go conversion](../../../go/vp-row-version-in-go.skill/examples/internal/service/item_lists.go)
-- [Shared database/service scenarios](../../../spec/vp-postgres.skill/conformance)
-- [Existing HTTP client conversion](../../../go/vp-http-client-in-go.skill/examples/internal/service/remote_planner.go)
-- [Existing gRPC client conversion](../../../go/vp-grpc-client-in-go.skill/examples/internal/service/remote_planner.go)
+- [Confirmed Go database conversion](../../../implementation/service/go/vp-postgres-in-go.skill/examples/internal/service/item_lists.go)
+- [Versioned Go conversion](../../../implementation/service/go/vp-row-version-in-go.skill/examples/internal/service/item_lists.go)
+- [Shared database/service scenarios](../../../implementation/service/spec/vp-postgres.skill/conformance)
+- [Existing HTTP client conversion](../../../implementation/service/go/vp-http-client-in-go.skill/examples/internal/service/remote_planner.go)
+- [Existing gRPC client conversion](../../../implementation/service/go/vp-grpc-client-in-go.skill/examples/internal/service/remote_planner.go)
 - [Upstream client outcome contract](../../../../develop/core/api-client.skill/api-client.skill.md)
-- [Existing transport failure mapping](../../../go/vp-http-api-in-go.skill/examples-proto/internal/api/core/rpcstatus)
-- [Inspect .NET conversions](../../../dotnet)
-- [Confirmed Python reconstruction](../../../python/vp-postgres-in-python.skill/examples/src/todo/service/item_lists.py)
-- [Inspect Python dependent conversions](../../../python)
+- [Existing transport failure mapping](../../../implementation/service/go/vp-http-api-in-go.skill/examples-proto/internal/api/core/rpcstatus)
+- [Inspect .NET conversions](../../../implementation/service/dotnet)
+- [Confirmed Python reconstruction](../../../implementation/service/python/vp-postgres-in-python.skill/examples/src/todo/service/item_lists.py)
+- [Inspect Python dependent conversions](../../../implementation/service/python)
 
 Inventory entity reconstruction at database and HTTP/gRPC client boundaries in all three stacks. Fix confirmed paths, owning templates, inherited examples and guidance; do not assume every stack has the same defect. Direct caller input must still receive invalid-input handling.
 

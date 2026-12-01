@@ -12,11 +12,11 @@ The catalog currently wraps calls in ordered middleware lists. Middleware that d
 
 ## Sources and scope
 
-- [Shared registration and middleware contract](../../../spec/base-plateau-extension.skill)
-- [Go registry and access example](../../../go/base-plateau-extension-in-go.skill)
-- [Python registry and access example](../../../python/base-plateau-extension-in-python.skill)
-- [.NET registry and access example](../../../dotnet/base-plateau-extension-in-dotnet.skill)
-- [Transaction middleware semantics](../../../spec/vp-unit-of-work.skill)
+- [Shared registration and middleware contract](../../../implementation/service/spec/base-plateau-extension.skill)
+- [Go registry and access example](../../../implementation/service/go/base-plateau-extension-in-go.skill)
+- [Python registry and access example](../../../implementation/service/python/base-plateau-extension-in-python.skill)
+- [.NET registry and access example](../../../implementation/service/dotnet/base-plateau-extension-in-dotnet.skill)
+- [Transaction middleware semantics](../../../implementation/service/spec/vp-unit-of-work.skill)
 
 Cover command and API middleware in Go, Python and .NET, then propagate the approved contract to dependent VP examples/templates. Preserve logging and failure handling, middleware order, nested commands, UoW joining and cancellation. Do not combine this with a general handler-registry rewrite.
 

@@ -17,8 +17,8 @@ The owner selected separate sibling Client and Service boundaries. Client hides 
 - [Protocol-neutral contract](../../../../develop/core/api-client.skill/adr/protocol-neutral-client-contract.md)
 - [Entity clients and system services](../../../../develop/core/api-client.skill/adr/entity-clients-and-system-services.md)
 - [.NET sibling projects](../../../../develop/dotnet/app-layers-in-dotnet.skill/adr/client-and-service-sibling-projects.md)
-- [HTTP client](../../../dotnet/vp-http-client-in-dotnet.skill/examples/src/Client/Todo/Todo.Client/TodoClient.cs)
-- [Adapting service](../../../dotnet/vp-http-client-in-dotnet.skill/examples/src/Service/Todo/Todo.Service/RemotePlannerService.cs)
+- [HTTP client](../../../implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Client/Todo/Todo.Client/TodoClient.cs)
+- [Adapting service](../../../implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Service/Todo/Todo.Service/RemotePlannerService.cs)
 - [Per-language layouts](../base-capabilities.md)
 
 Only the new architecture catalog and its develop extensions are migrated. [Legacy retirement](legacy-client-skills.md) remains a separate task.
@@ -35,7 +35,7 @@ Follow-up: demonstrate two actual module consumers without coupling either to th
 
 ## Validation
 
-The three stacks' HTTP, gRPC and retry examples exercise success, unavailable and rejected calls, malformed responses, timeout/cancellation, request/log propagation, emulators and retry safety/order. The wave-2 structural gate checks that service, DTO and outcome source contracts remain identical across transport and retry variants, and that .NET Application cannot reference clients. Runtime results are recorded in [the wave audit](../../../agent/design-rethink/wave-2/STATUS.md). This is evidence for protocol substitution, not a two-module reuse demonstration.
+The three stacks' HTTP, gRPC and retry examples exercise success, unavailable and rejected calls, malformed responses, timeout/cancellation, request/log propagation, emulators and retry safety/order. The wave-2 structural gate checks that service, DTO and outcome source contracts remain identical across transport and retry variants, and that .NET Application cannot reference clients. Runtime results are recorded in [the wave audit](../../../test/design-rethink/wave-2/STATUS.md). This is evidence for protocol substitution, not a two-module reuse demonstration.
 
 ## Open decisions
 

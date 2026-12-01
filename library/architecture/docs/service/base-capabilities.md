@@ -11,7 +11,7 @@ Use this page with a language layout: [Go](layouts/go.md), [.NET](layouts/dotnet
 | Client | [api-client](../../../develop/core/api-client.skill/api-client.skill.md) | Logical API DTOs/outcomes plus protocol-specific endpoint, serialization and policy implementations |
 | Service | Providing integration mechanism; [api-client](../../../develop/core/api-client.skill/api-client.skill.md) for APIs | Consumer-facing adaptation and composition of its system's clients; no service-to-service calls |
 | Infrastructure | Concrete store/broker mechanism | Technical non-client integration; own-store repositories use the stack's selected form |
-| Composition | [base plateau](../../spec/base-plateau.skill/base-plateau.skill.md) and [extension contract](../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md) | Construct implementations, wire ports, register commands, entries and ordered middleware |
+| Composition | [base plateau](../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md) and [extension contract](../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md) | Construct implementations, wire ports, register commands, entries and ordered middleware |
 
 ## Base client
 

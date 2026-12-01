@@ -1,6 +1,6 @@
 # Move Service implementations to per-kind roots
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -12,12 +12,13 @@ Origin: the owner originally deferred the agreed Service-root migration until ad
 
 ## Sources and scope
 
-- [Approved transition procedure](../../../authoring/architecture-kind-create.skill/references/second-kind-transition.md)
+- Historical transition procedure: retired after this migration; its agreed move/repair/verify steps are preserved in this card.
+- [Permanent per-kind layout decision](../../../authoring/architecture-kind-create.skill/adr/kind-admission-and-layout.md)
 - [Kind admission skill](../../../authoring/architecture-kind-create.skill/architecture-kind-create.skill.md)
 - [Kind registry](../../kinds.json)
 - [Current catalog](../../../README.md)
-- [Current specs](../../../spec)
-- [Current Go realizations](../../../go)
+- [Current specs](../../../implementation/service/spec)
+- [Current Go realizations](../../../implementation/service/go)
 - [Following test/report separation](architecture-test-separation.md)
 
 Move spec/ to implementation/service/spec/ and every existing stack root to implementation/service/{stack}/ under library/architecture. Inventory all affected consumers before moving. Preserve behavior, identifiers, delivery status and the Service-only registry. Do not start legacy retirement or add a new repository kind.
@@ -39,3 +40,7 @@ Require no unresolved active references to old Service implementation roots, val
 ## Open decisions
 
 Destination roots and execution timing are agreed by the owner. No second-kind scope is implied. This is a bounded migration with settled architecture, so effort is low; any newly discovered architectural fork must be recorded before changing the contract.
+
+## Outcome
+
+Service spec and Go/.NET/Python roots migrated to implementation/service; registry remains Service-only, consumers repaired and temporary transition retired. Structural, sync and baseline runtime checks pass; PR pending owner review.
