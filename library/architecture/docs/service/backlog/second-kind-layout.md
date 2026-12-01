@@ -43,4 +43,4 @@ Destination roots and execution timing are agreed by the owner. No second-kind s
 
 ## Outcome
 
-Service spec and Go/.NET/Python roots migrated to implementation/service; registry remains Service-only, consumers repaired and temporary transition retired. Structural, sync and baseline runtime checks pass; PR pending owner review.
+Service spec and Go/.NET/Python roots migrated to implementation/service; registry remains Service-only, consumers repaired and temporary transition retired. Structural, sync and baseline runtime checks pass; Owner merged PR #334 with stage PR #335.
