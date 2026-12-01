@@ -2,7 +2,7 @@
 name: mermaid-diagram
 description: How to draw mermaid diagrams — large diagrams as separate .mmd files embedded via @import, sequence diagrams with numbered steps, directory structures as treeView diagrams
 whenToUse: when you draw a mermaid diagram in a markdown file — a flow, a sequence, or a directory structure — inline or as a separate .mmd file
-updated: 20261128
+updated: 20261130
 tags:
   - stack
   - concern/documentation

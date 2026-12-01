@@ -1,0 +1,21 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    src/{package}/
+        infrastructure/postgres/tables/
+            items.py ## ItemRow declares version_column(); ItemOfList picks one item
+            marks.py ## NeverChanges: the mark of a row that declares no version
+        infrastructure/postgres/rowversion/
+            features/ ## the copy of the shared scenarios, on a table of notes; the steps
+            test/ ## the copy of the shared scenarios, on a table of notes; the steps
+        domain/entity/kept_item.py ## KeptItem: an item with its id and the version a caller read
+        service/item_lists.py ## add, items, item answer versions; save under the item's version
+        command/complete_item.py ## the sample: read, complete, save under the caller's version

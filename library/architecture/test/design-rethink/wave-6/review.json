@@ -1,0 +1,194 @@
+{
+  "requirements": [
+    {
+      "id": "kind-discovery",
+      "disposition": "delivered-evidence",
+      "finding": "Only Service is declared; CLI remains an interface.",
+      "evidence": [
+        "docs/kinds.json",
+        "docs/README.md",
+        "docs/service/README.md"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "feature-map",
+      "disposition": "delivered-evidence",
+      "finding": "Capability meaning, Common/Variable, typed dependencies, VP/language coverage and gaps are present.",
+      "evidence": [
+        "docs/service/feature-map.md",
+        "docs/service/catalog.json"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "vp-map",
+      "disposition": "delivered-evidence",
+      "finding": "Choice, applicability and independent spec/stack readiness are explicit, including plans.",
+      "evidence": [
+        "docs/service/vp-map.md",
+        "docs/service/vp-dependencies.md"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "decision-ownership",
+      "disposition": "delivered-evidence",
+      "finding": "Current owners and superseded-history navigation are separate from implementation readiness.",
+      "evidence": [
+        "docs/service/decisions.md",
+        "../design/adr-create.skill/adr-create.skill.md"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "backlog-context",
+      "disposition": "required-repair",
+      "finding": "Known planned deliveries and nonmapped capabilities need recoverable task ownership.",
+      "evidence": [
+        "docs/service/backlog/README.md",
+        "docs/service/vp-map.md"
+      ],
+      "task": "planned-vp-task-context.md",
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "layer-client-service",
+      "disposition": "delivered-evidence",
+      "finding": "Sibling layers, DTO boundaries, Service adaptation and consumer-owned ports propagated.",
+      "evidence": [
+        "../develop/core/app-layers.skill/app-layers.skill.md",
+        "../develop/core/api-client.skill/api-client.skill.md",
+        "test/design-rethink/wave-2/check.py",
+        "test/design-rethink/wave-2/STATUS.md"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "layout-visibility",
+      "disposition": "delivered-evidence",
+      "finding": "PR #331 converted current directory illustrations to configured treeView-beta and reconciled diagram sources; parsing/structural checks passed, graphical MPE preview was not claimed.",
+      "evidence": [
+        "docs/service/layouts/go.md",
+        "docs/service/layouts/dotnet.md",
+        "docs/service/layouts/python.md",
+        "test/diagram-conformance/check.py",
+        "docs/service/backlog/architecture-diagram-conformance.md"
+      ],
+      "task": "architecture-diagram-conformance.md",
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "layout-collision-proof",
+      "disposition": "delivered-evidence",
+      "finding": "Maintained placement declarations now check actual example/template paths, physical view bindings, shared fixed aliases, application contributors and inherited edit ownership; no runtime-order proof is claimed.",
+      "evidence": [
+        "test/layout-placement/placements.json",
+        "test/layout-placement/check.py",
+        "test/layout-placement/test_placement.py",
+        "test/reports/service/layout-placement.md"
+      ],
+      "task": "layout-ownership-validation.md",
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "portable-authoring",
+      "disposition": "delivered-evidence",
+      "finding": "Four creation procedures apply one documentation contract; kind implementation roots are per-kind.",
+      "evidence": [
+        "authoring/README.md",
+        "test/design-rethink/wave-4/REVIEW.md",
+        "test/design-rethink/wave-4/check.py"
+      ],
+      "task": null,
+      "workpackage": "wp-refactoring"
+    },
+    {
+      "id": "invalid-loaded-data",
+      "disposition": "required-repair",
+      "finding": "Go and Python loaded entity reconstruction can retain a caller-invalid kind.",
+      "evidence": [
+        "implementation/service/go/vp-postgres-in-go.skill/examples/internal/service/item_lists.go",
+        "implementation/service/python/vp-postgres-in-python.skill/examples/src/todo/service/item_lists.py"
+      ],
+      "task": "invalid-loaded-entity.md",
+      "workpackage": "wp-loaded-data-errors"
+    },
+    {
+      "id": "health-port",
+      "disposition": "required-repair",
+      "finding": "Deployment guides still target API host-port while readiness has a distinct health-port.",
+      "evidence": [
+        "../devops/core/devops-service-deploy.skill/templates"
+      ],
+      "task": "deployment-health-port.md",
+      "workpackage": "wp-health-verification"
+    },
+    {
+      "id": "go-notification",
+      "disposition": "accepted-pending",
+      "finding": "Accepted notification/UoW behavior is recorded but undelivered; current-release scope must be explicit.",
+      "evidence": [
+        "docs/service/vp-map.md",
+        "docs/service/roadmap-source.md"
+      ],
+      "task": "go-notification-uow.md",
+      "workpackage": "wp-go-notifications"
+    },
+    {
+      "id": "attach-composition",
+      "disposition": "owner-decision",
+      "finding": "Retain current interim rule until an adopted replacement or explicit deferral is reviewed.",
+      "evidence": [
+        "test/attach-rule/REVIEW.md"
+      ],
+      "task": "attach-rule.md",
+      "workpackage": "wp-composition"
+    },
+    {
+      "id": "middleware-selection",
+      "disposition": "owner-decision",
+      "finding": "Construction-time applicability is a proposal, not an approved mandatory redesign.",
+      "evidence": [
+        "docs/service/backlog/middleware-selection.md"
+      ],
+      "task": "middleware-selection.md",
+      "workpackage": "wp-composition"
+    }
+  ],
+  "delivery_planning": {
+    "task": "planned-vp-task-context.md",
+    "choices": [
+      "vp-external-id",
+      "vp-edit-timestamp",
+      "vp-idempotency",
+      "planned-taskbox",
+      "planned-inbox",
+      "planned-outbox",
+      "vp-sqlite",
+      "vp-cache-data",
+      "planned-kafka-listener",
+      "planned-rabbitmq-listener",
+      "planned-kafka-producer",
+      "planned-rabbitmq-producer",
+      "planned-metrics"
+    ],
+    "unmapped_features": [
+      "TestConformance",
+      "CucumberTest",
+      "CodeCoverageTest",
+      "MutationTest",
+      "TestReports",
+      "Cache",
+      "Redis",
+      "InMemory"
+    ],
+    "workpackage": "wp-refactoring"
+  },
+  "scope": "Workpackage-separated completion: wp-refactoring covers catalog organization/contracts/documentation; known behavior corrections and evolution remain required within their own releasable workpackages and do not block its merge."
+}

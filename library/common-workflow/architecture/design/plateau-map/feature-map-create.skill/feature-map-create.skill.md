@@ -2,11 +2,13 @@
 name: feature-map-create
 description: Define how to build a Feature Model — a Program Family's common/mandatory baseline versus its variable feature set — as a FODA-style diagram (every edge typed) plus a Name/Description/IsCommon table, grounded in a concrete baseline project structure rather than in an existing catalog's current shape
 whenToUse: when a plateau/solution catalog (existing or brand new) needs its Feature Model made explicit before any plateau is named or any Variability Map is built, or when reviewing whether a candidate capability belongs in the common baseline or in variability
-updated: 20260906
+updated: 20261128
 tags:
   - skill/architecture/variability/design
   - stack
   - concern/architecture
+adr:
+  - adr/service-reference-with-cli.md
 ---
 
 # Goal
@@ -36,7 +38,7 @@ feature/
 ## How to build a Feature Model
 1. Identify {output} — the catalog root (existing or new).
 2. **Write out the concrete baseline structure first** — the literal project/folder layout of a family member with nothing but common features (real names: `App.Host`, `{Module}.Application`, `Shared`, `BuildingBlocks`, ...). Every later step tests candidates against it. Derive the baseline from first principles — what the simplest legitimate family member needs to function at all — then check an existing catalog against it, never the other way round.
-3. Enumerate candidate features from every source: an existing catalog's solutions, fresh requirements not yet built anywhere, and — for a backend web-service family — the stack-agnostic starting menu in [[library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features|templates/web-service-common-features]] (a candidate list, not a ready verdict — every `IsCommon` call still runs against this catalog's own baseline). Mark aspirational candidates (no `Realized by` target exists yet) — the model describes the intended Program Family, not only what is already implemented.
+3. Enumerate candidate features from every source: an existing catalog's solutions, fresh requirements not yet built anywhere, and — for a service/application family — the stack-agnostic starting menu in [[library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features|templates/web-service-common-features]] (a candidate list, not a ready verdict — every `IsCommon` call still runs against this catalog's own baseline; its HTTP/gRPC/CLI input scope is recorded in [[./adr/service-reference-with-cli.md|service-reference-with-cli]]). Mark aspirational candidates (no `Realized by` target exists yet) — the model describes the intended Program Family, not only what is already implemented.
 4. Test each candidate against the baseline: requires anything beyond the baseline as written → variable; the baseline cannot function at all without it → common. Two traps, each governed by its own rule: dismissing a fixed-seeming capability as "infrastructure" ([Infrastructure is the owner's call](#infrastructure-is-the-owners-call)) and modeling one mechanism under two different names ([One mechanism, one feature](#one-mechanism-one-feature)).
 5. Decide each feature's shape:
    - **Leaf** — no further decomposition.

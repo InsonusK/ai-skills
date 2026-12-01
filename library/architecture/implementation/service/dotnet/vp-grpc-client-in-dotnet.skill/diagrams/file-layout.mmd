@@ -1,0 +1,20 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    docs/integration/client/{api-name}/ ## provider's wire contract
+    src/Client/
+        Core/{Client.Abstractions,Client.Pipeline,Client.Grpc}/
+        {ApiName}/{ApiName}.Client.Abstractions/ ## logical API DTOs and I{ApiName}Client
+        {ApiName}/{ApiName}.Client/ ## concrete protocol implementation and Mock/
+        {ApiName}/{ApiName}.Client.Tests/ ## emulator and contract scenarios
+    src/Modules/{Module}/{Module}.Application/Services/I{Service}.cs
+    src/Service/{ApiServiceName}/{ApiServiceName}.Service/ ## adapting implementation and errors
+    src/Service/{ApiServiceName}/{ApiServiceName}.Service.Tests/ ## service tests with clients faked

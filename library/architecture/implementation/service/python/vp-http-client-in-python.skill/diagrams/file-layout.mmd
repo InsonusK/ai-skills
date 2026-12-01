@@ -1,0 +1,23 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    docs/integration/client/{api-name}/ ## provider's wire contract
+    src/{package}/client/
+        core/outcomes.py ## protocol-neutral technical errors
+        core/{pipeline,httpclient}/ ## fixed mechanics
+        {api}/
+            __init__.py ## DTO-only exports; no concrete transport
+            dto.py ## logical API DTOs
+            {api}.py ## concrete protocol implementation
+            mock/ ## in-process emulator
+            features/ ## operation and contract scenarios
+            test/ ## operation and contract scenarios
+    src/{package}/service/{name}.py ## Domain Model adaptation and error meanings
