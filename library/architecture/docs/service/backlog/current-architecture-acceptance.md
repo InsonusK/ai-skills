@@ -18,6 +18,8 @@ Origin: the owner required the current architecture update to finish before old-
 - [Authoring contract](../../../authoring/README.md)
 - [Service documentation](../README.md)
 - [Current design gates](../../../agent/design-rethink/check.py)
+- [Service implementation-root migration](second-kind-layout.md)
+- [Catalog test/report separation](architecture-test-separation.md)
 - [Legacy transition task](legacy-architecture-retirement.md)
 
 Validate wp-refactoring end to end across the agreed authoring/docs/spec/stack organization and existing contracts. This task does not perform legacy cleanup, add a second kind or silently expand scope to every planned VP.
@@ -28,7 +30,7 @@ Start when all other required wp-refactoring tasks are complete and verified acc
 
 ## Expected result
 
-Reconcile the requirement/evidence matrix with the final catalog. Confirm that both maps, dependency views, readiness, layer contracts, spec/stack examples and aggregate layouts agree; require appropriate checks for changed runtime deliveries. Keep planned capabilities and known defects explicit under their own workpackages; task assignment and package membership do not claim those defects are fixed.
+Reconcile the requirement/evidence matrix with the final catalog. Confirm Service implementations use implementation/service roots and catalog tests/reports are separated from explanatory docs. Confirm that both maps, dependency views, readiness, layer contracts, spec/stack examples and aggregate layouts agree; require appropriate checks for changed runtime deliveries. Keep planned capabilities and known defects explicit under their own workpackages; task assignment and package membership do not claim those defects are fixed.
 
 Give the owner the concrete completion report and reviewable changes. Record the owner's acceptance of this workpackage before marking this card Completed and presenting its package PR into develop. Legacy work starts only after that merge, in its own package branch. Passing automated checks or merging a different subtask does not stand in for that acceptance.
 

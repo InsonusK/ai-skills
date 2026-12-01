@@ -1,6 +1,6 @@
 # Verify aggregate layout ownership and compatible VP placement
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -15,6 +15,10 @@ The original layout contract promised mechanical ownership/path collision checks
 - [Original layout invariants](../../../agent/design-rethink/INVARIANTS.md#complete-layout-views-and-base-capabilities)
 - [Current structural check](../../../agent/design-rethink/wave-2/check.py)
 - [Aggregate layouts](../layouts)
+- [Maintained placement input](../../../agent/layout-placement/placements.json)
+- [Placement gate and behavioral tests](../../../agent/layout-placement/check.py)
+- [Behavioral regression tests](../../../agent/layout-placement/test_placement.py)
+- [Derived evidence and limits](../layout-placement.md)
 - [Composition contract](../../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md)
 
 Cover current Go/.NET/Python aggregate placements and the actual example/template elements they describe, respecting optional branches, replacement alternatives and legitimately shared files. The audit found a missing check, not proof of an existing runtime collision.
@@ -34,3 +38,7 @@ Run positive compositions and negative probes for an unknown owner, missing deli
 ## Open decisions
 
 A small implementation format is routine; conflicts requiring a new composition guarantee belong to the attach task. If the original mechanical guarantee cannot be met, seek an explicit revised requirement instead of silently weakening it.
+
+## Outcome
+
+Delivered a maintained placement model and gate covering 42 example contexts, 1188 introduced-file claims, 208 template placements and 309 allowed edit/deletion contributions. The gate resolves ownership-table labels to physical paths, checks concrete required evidence and template targets, rejects fixed conflicts, preserves original edit owners and records application integration points without promising automatic composition. Eighteen behavioral tests and independent source/model review pass; the gate is part of the design and repository checks. Directory diagrams, runtime source, templates and scenarios were not changed.

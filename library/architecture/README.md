@@ -20,7 +20,7 @@ Service starts from one executable base with attachable VPs. Its capability mode
 
 ## Layout
 
-Implementation paths remain flat until the second kind is admitted. See [Go](docs/service/layouts/go.md), [.NET](docs/service/layouts/dotnet.md), [Python](docs/service/layouts/python.md) and [base capability owners](docs/service/base-capabilities.md). The [second-kind migration](docs/service/backlog/second-kind-layout.md) records the future move to implementation/service and removal of its temporary authoring instruction.
+Implementation paths are currently flat. The owner has scheduled the Service move to per-kind implementation roots within the current refactoring workpackage, without waiting for a second kind. See [Go](docs/service/layouts/go.md), [.NET](docs/service/layouts/dotnet.md), [Python](docs/service/layouts/python.md) and [base capability owners](docs/service/base-capabilities.md). The [second-kind migration](docs/service/backlog/second-kind-layout.md) records that migration to implementation/service and removal of its temporary authoring instruction.
 
 ## Variation points by application type
 
