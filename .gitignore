@@ -6,6 +6,8 @@ __pycache__
 .venv/
 venv/
 
+# JS dependencies
+/node_modules/
 
 # Ignore AI agent worktrees to avoid committing temporary workspace directories.
 /.ai-worktree
@@ -19,3 +21,4 @@ venv/
 .cache/
 tmp/
 /library/**/*.rdb
+

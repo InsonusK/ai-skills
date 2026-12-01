@@ -18,7 +18,7 @@ adr:
 - **Same shape in every Python application** - The [handler contract](./glossary/handler-contract.md), the [command registry](./glossary/command-registry.md), the [runner of the entry points](./glossary/entry-runner.md), the [logging](./glossary/logging.md), and the composition-root sections are identical across Python applications, so a variation point's instructions name the same module and the same section everywhere — how a variation point uses them is [base-plateau-extension-in-python](library/architecture/implementation/service/python/base-plateau-extension-in-python.skill/base-plateau-extension-in-python.skill.md).
 
 # Core Principle
-- **Layers per app-layers-in-python** - Packages, protocols, entities, and fakes follow [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md); this skill adds only what the base plateau itself contains.
+- **Layers per app-layers-in-python** - Packages, protocols, entities, and fakes follow [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md); this skill adds only what the base plateau itself contains.
 - **Async from the entry to the handler** - Every handler is `async def handle`; an entry point runs as an asyncio task and stops when the event it is given is set ([ADR](./adr/async-handlers.md)).
 - **Delivered, not retyped** - The fixed code is copied from templates; only the domain, the commands, the command registry, and the composition-root lines are written per application.
 
@@ -29,7 +29,7 @@ adr:
 ## MUST
 
 ### Base packages
-Create the packages [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
+Create the packages [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md) assigns to the api, command, and domain layers, with the startup entry as the only entry point and the base settings in their own package.
 
 | Part | Package |
 |---|---|
@@ -56,7 +56,7 @@ Copy [command/pipeline/](./templates/src/{package}/command/pipeline), [command/m
 - Fix: copy the templates; after filling, searching the copied files for `{package}` returns nothing.
 
 ### One module per command
-Write a command, its result types, and its handler in `command/{operation}.py` per [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md), the handler satisfying `Handler[{Operation}Command, {Operation}Result]`, and register it with a field and a line of the [command registry](./glossary/command-registry.md).
+Write a command, its result types, and its handler in `command/{operation}.py` per [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md), the handler satisfying `Handler[{Operation}Command, {Operation}Result]`, and register it with a field and a line of the [command registry](./glossary/command-registry.md).
 - Risk: a handler whose method differs from the protocol cannot be wrapped or served without an adapter written for it alone.
 - Fix: `async def handle(self, command)`; every service the handler uses is a constructor parameter typed by a protocol.
 
@@ -116,7 +116,7 @@ Name a type parameter after what it stands for (`TCommand`, `TResult`), never by
 - Fix: rename the parameter; add a docstring naming each parameter's role with a concrete type from the application.
 
 # Check list
-- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md).
+- [ ] Packages follow [Base packages](#base-packages) and [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md).
 - [ ] `command/pipeline`, `command/middleware/logging`, `api/startup`, `api/core/entry`, `log`, and the error-kinds modules are filled copies of the templates; none contains `{package}`.
 - [ ] Every business-rule error is a `KindError` subclass; an entry point checks kinds through `command.pipeline`.
 - [ ] Every command lives in its own module in `command` with a handler matching `Handler[TCommand, TResult]`, and has a field and a line in `command/handlers.py`.

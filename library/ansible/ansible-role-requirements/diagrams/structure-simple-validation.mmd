@@ -1,0 +1,22 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    roles/{{ role_name }}/
+        tasks/
+            main.yaml
+            validation.yaml
+            state/
+                install.yaml
+                configure.yaml
+            commands/
+                backup.yaml
+                restore.yaml
+                rotate.yaml
+                verify.yaml

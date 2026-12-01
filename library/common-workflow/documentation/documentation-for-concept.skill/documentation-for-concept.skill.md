@@ -16,7 +16,7 @@ tags:
 # Core Principle
 - Write for a reader who has never heard this specific term, but has general engineering literacy — do not assume they already know the library/pattern.
 - One page per concept. Answer, in this order: what is it, why does it exist / what problem does it solve, how does it work, how is it structured.
-- Prefer a diagram over a paragraph when explaining structure or flow; follow [mermaid-diagram.skill.md](library/common-workflow/mermaid-diagram.skill.md).
+- Prefer a diagram over a paragraph when explaining structure or flow; follow [mermaid-diagram.skill.md](library/design/mermaid-diagram.skill.md).
 - A concept page is not a tutorial or a copy of the official docs — link out for depth, keep the page itself short enough to read in a few minutes.
 - Documenting a term is only half the job: every place that used the undocumented term must be updated to link to the new page. A glossary entry that nothing points to has not achieved the goal.
 
@@ -70,7 +70,7 @@ File naming (inside whichever glossary root applies):
   - Fix: search the glossary root (including likely synonyms) before writing and update the existing page; keep one file per concept, indexed from the glossary root's `README.md`.
 - Cover, at minimum: what it is, why it exists / what problem it solves, how it works, how it is structured.
 - Use [templates/concept.template.md](./templates/concept.template.md) as the starting structure.
-- Add a diagram (mermaid, per [mermaid-diagram.skill.md](library/common-workflow/mermaid-diagram.skill.md)) whenever a structure or flow is hard to describe in prose alone.
+- Add a diagram (mermaid, per [mermaid-diagram.skill.md](library/design/mermaid-diagram.skill.md)) whenever a structure or flow is hard to describe in prose alone.
 - Update `{glossary-root}/README.md` with the new or changed entry.
 - After the page exists, find every other place using the term and add a link to it, per [# Linking existing mentions](#linking-existing-mentions). Never leave the term's other mentions unlinked after the page is created.
   - Violation: creating `solution-http-api-publication.skill/glossary/idempotency-key.md` but leaving the rest of that solution skill still saying "pass an idempotency key" with no link.

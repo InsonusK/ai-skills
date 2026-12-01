@@ -14,7 +14,7 @@ tags:
 - **Attached by the listed changes only** - Attaching it adds files and changes only the base files [attach.allow](./attach.allow) names, which the repository's attach check verifies against [base-plateau-in-go](library/architecture/implementation/service/go/base-plateau-in-go.skill/base-plateau-in-go.skill.md)'s example.
 
 # Core Principle
-- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, an action line, and its `bind`, `encode`, and `text` functions.
+- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, an action line, and its `bind`, `encode`, and `text` functions.
 
 @import "./diagrams/file-layout.mmd" {as="mermaid"}
 

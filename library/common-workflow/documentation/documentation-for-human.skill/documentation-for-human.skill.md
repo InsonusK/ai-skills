@@ -2,6 +2,7 @@
 name: documentation-for-human
 description: How to document a project for human readers using README.md and a docs directory
 whenToUse: when you need to create or update human-readable documentation for a project, library, CLI, or API
+updated: 20261128
 tags:
   - skill/documentation/for-human
   - stack
@@ -33,13 +34,24 @@ Use when the project has one coherent domain and a small-to-medium surface:
 
 **Documentation structure**
 
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    README.md ## quick start + link to docs/api/reference.md
+    docs/
+        installation.md ## detailed setup (optional, can stay in README.md)
+        api/
+            reference.md ## every public method on one page
 ```
-README.md                # quick start + link to docs/api/reference.md
-docs/
-├── installation.md      # detailed setup (optional, can stay in README.md)
-└── api/
-    └── reference.md     # every public method on one page
-```
+
 
 **Templates to use**
 
@@ -61,15 +73,8 @@ Use when any of these is true:
 
 **Documentation structure**
 
-```
-README.md                   # quick start + link table to docs/api/*.md
-docs/
-├── installation.md         # shared, detailed setup
-└── api/
-    ├── auth.md             # one domain page
-    ├── billing.md          # one domain page
-    └── ...
-```
+@import "./diagrams/structure-per-domain.mmd" {as="mermaid"}
+
 
 **Templates to use**
 

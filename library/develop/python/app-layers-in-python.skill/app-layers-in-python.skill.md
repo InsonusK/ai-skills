@@ -52,15 +52,8 @@ Place each layer of [app-layers](library/develop/core/app-layers.skill/app-layer
 ### Split each entry point into pipeline, endpoint, and registration
 Lay out every entry point `api/{kind}/` (`http`, `grpc`, `cli`, later `kafka`) in three parts.
 
-```
-api/{kind}/
-├── pipeline/            the fixed code, copied from templates: settings, server or runner,
-│   ├── ...              the generic adapter, and one module per wrapper around every call
-│   └── logging.py
-├── endpoint/            one module per resource or service: a {Resource}Handler class
-└── routes.py            the registration: the endpoints, the list, run
-                         (services.py for gRPC, commands.py for the CLI)
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
+
 
 - Violation: a resource module in `pipeline/`; a wrapper added to the server module.
 - Risk: application code mixed into the copied package is lost when the templates are copied again; a wrapper hidden in another module is not seen in the list of files.

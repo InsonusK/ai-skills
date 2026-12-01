@@ -79,8 +79,8 @@ library/common-workflow/develop/verify-current-apis.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-ai-agents.skill/documentation-for-ai-agents.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-concept.skill/documentation-for-concept.skill.md: 19700101
 library/common-workflow/documentation/documentation-for-human.skill/documentation-for-human.skill.md: 19700101
-library/common-workflow/mermaid-diagram.skill.md: 19700101
-library/common-workflow/work-in-git-tree.skill.md: 19700101
+library/design/mermaid-diagram.skill.md: 19700101
+library/common-workflow/work-in-git-tree.skill/work-in-git-tree.skill.md: 19700101
 library/design/adr-create.skill/adr-create.skill.md: 19700101
 library/design/skill-code-delivery.skill/skill-code-delivery.skill.md: 19700101
 library/design/skill-content.skill/skill-content.skill.md: 19700101
@@ -98,10 +98,10 @@ library/develop/core/project-version.skill.md: 19700101
 library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md: 19700101
 library/develop/dotnet/error-kinds-in-dotnet.skill/error-kinds-in-dotnet.skill.md: 19700101
 library/develop/dotnet/project-version-in-dotnet.skill/project-version-in-dotnet.skill.md: 19700101
-library/develop/go/app-layers-in-go.skill.md: 19700101
+library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md: 19700101
 library/develop/go/error-kinds-in-go.skill/error-kinds-in-go.skill.md: 19700101
 library/develop/go/project-version-in-go.skill/project-version-in-go.skill.md: 19700101
-library/develop/python/app-layers-in-python.skill.md: 19700101
+library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md: 19700101
 library/develop/python/error-kinds-in-python.skill/error-kinds-in-python.skill.md: 19700101
 library/develop/python/project-version-in-python.skill.md: 19700101
 library/develop/typescript/project-version-in-typescript.skill/project-version-in-typescript.skill.md: 19700101
