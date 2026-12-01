@@ -2,7 +2,9 @@
 name: work-in-git-tree
 description: Define rules how AI agent must work in a separate git worktree to avoid conflicts with user's parallel work
 whenToUse: work on any tasks in a git repository
-updated: 20261128
+updated: 20261201
+adr:
+  - adr/bounded-stage-prs.md
 tags:
   - workflow
   - git
@@ -21,7 +23,7 @@ tags:
 - The user continues working in the main repository without the risk of conflicts caused by the agent's unfinished changes
 - Changes merge along the chain `{base branch} <- {task branch} <- {step or review branch}`, each link its own pull request
 
-# How to work
+# Workflow
 1. Before creating the worktree, push the base branch to the remote server to synchronize the current repository with the server
    ```bash
    git push origin {base-branch}
@@ -109,11 +111,27 @@ Create the pull request into the branch the worktree branch was created from —
 - Risk: a step or review branch PR opened into the base branch also shows the task branch's unmerged changes, so the isolated diff is lost.
 - Fix: pass `--base {parent-branch}` explicitly to `gh pr create`.
 
+### Plan bounded stages before implementation
+Apply the [bulk-authoring review budget and change separation](../bulk-authoring-harness.skill/bulk-authoring-harness.skill.md#bound-each-stage-review) when a task or planned stage would exceed the reviewable diff size or combine independently reviewable kinds of change.
+- Risk: One task worktree accumulates an oversized mixed PR whose hidden files cannot be reviewed reliably.
+- Fix: Define the bounded stages before bulk edits, include required consumer repairs in each estimate, and use [One worktree per planned stage](#one-worktree-per-planned-stage) for their delivery; separate commits in one PR do not replace stage PRs. The branch-delivery decision is recorded in [bounded-stage-prs](./adr/bounded-stage-prs.md).
+
 ### One worktree per planned stage
 When the task's changes are split into planned stages, create a separate worktree and branch `{task-name}-step-{X}` from the task branch for each stage, and open each stage's pull request into the task branch.
 - Violation: committing every stage onto the task branch itself, or branching a stage from the base branch.
 - Risk: the user must review the whole task in one diff; a stage branched from the base branch misses the earlier stages' work, so stages cannot build on each other.
 - Fix: `git worktree add --no-track ./.ai-worktree/{task-name}-step-{X} -b {task-name}-step-{X} {task-name}`, then `gh pr create --base {task-name}` — the merge chain becomes `{base} <- {task-name} <- {task-name}-step-{X}`.
+
+### Start dependent stages from accepted predecessors
+Create each dependent stage from the task branch only after the owner has merged its prerequisite stage PRs into that branch.
+- Violation: Copying or cherry-picking an unmerged predecessor into the next stage, or combining stages merely to avoid waiting for owner merges.
+- Risk: The next PR repeats unreviewed changes and loses its isolated review boundary.
+- Fix: Give the owner each prerequisite PR to review and merge, perform only independent work while waiting, then branch the dependent stage from the updated task branch; agents never perform these merges themselves.
+
+### Preserve stage acceptance in the final PR
+Describe the final task PR as an assembly of its reviewed stage PRs with explicit remaining integration changes.
+- Risk: The owner must repeat review of a huge aggregate diff or unknowingly accepts new edits hidden among previously approved stages.
+- Fix: Link the stage-review manifest required by the bulk-authoring harness, verify its merged revisions against the task branch, and deliver any new integration edits through a separate bounded stage before final acceptance.
 
 ### Review fixes go on a review branch
 When fixing review feedback on a pull request requires changing files that pull request already changed, create a review branch `{head-branch}-review` from the PR's head branch and open the fix pull request into the head branch.
@@ -147,7 +165,10 @@ Create multiple worktrees when several branches need to be available at once (fo
 - [ ] Its upstream is `origin/{task-name}` (`git config branch.{task-name}.merge` prints `refs/heads/{task-name}`), never the base branch
 - [ ] All file changes are made only inside the worktree
 - [ ] All commits are made only on the worktree branch
+- [ ] Stage boundaries satisfy [Plan bounded stages before implementation](#plan-bounded-stages-before-implementation).
 - [ ] Each planned stage has its own worktree and `{task-name}-step-{X}` branch created from `{task-name}`, with a pull request into `{task-name}`
+- [ ] Dependent stages satisfy [Start dependent stages from accepted predecessors](#start-dependent-stages-from-accepted-predecessors).
+- [ ] The final task PR satisfies [Preserve stage acceptance in the final PR](#preserve-stage-acceptance-in-the-final-pr).
 - [ ] Review fixes touching files the reviewed pull request already changed are on a `{head-branch}-review` branch, with a pull request into `{head-branch}`
 - [ ] No second review branch is created while a review pull request is open — the user is asked to close it first
 - [ ] A pull request is created into the branch the worktree branch was created from
