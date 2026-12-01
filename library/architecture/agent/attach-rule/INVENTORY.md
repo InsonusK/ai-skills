@@ -6,11 +6,11 @@ Tracked files only; paths are relative to the named base/example. Intersections 
 
 39 allow files; 18 distinct bases.
 
-## `library/architecture/dotnet/base-plateau-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples`
 
 ### `dotnet/vp-cli-api-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples`; added 13, changed 5, deleted 3.
+Example: `library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples`; added 13, changed 5, deleted 3.
 
 Changed: `Directory.Packages.props`, `Makefile`, `README.md`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -18,7 +18,7 @@ Deleted: `src/App/App.Host.Tests/Steps/StartupSteps.cs`, `src/App/App.Host.Tests
 
 ### `dotnet/vp-grpc-api-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples`; added 33, changed 6, deleted 3.
+Example: `library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples`; added 33, changed 6, deleted 3.
 
 Changed: `Directory.Packages.props`, `Makefile`, `README.md`, `src/App/App.Host.Tests/App.Host.Tests.csproj`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -26,7 +26,7 @@ Deleted: `src/App/App.Host.Tests/Steps/StartupSteps.cs`, `src/App/App.Host.Tests
 
 ### `dotnet/vp-grpc-client-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples`; added 42, changed 7, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples`; added 42, changed 7, deleted 0.
 
 Changed: `Directory.Packages.props`, `Makefile`, `README.md`, `Todo.slnx`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`, `src/Modules/Todo/Todo.Application/Todo.Application.csproj`.
 
@@ -34,7 +34,7 @@ Deleted: none.
 
 ### `dotnet/vp-health-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-health-in-dotnet.skill/examples`; added 12, changed 5, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples`; added 12, changed 5, deleted 0.
 
 Changed: `Directory.Packages.props`, `README.md`, `src/App/App.Host.Tests/App.Host.Tests.csproj`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -42,7 +42,7 @@ Deleted: none.
 
 ### `dotnet/vp-http-api-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples`; added 32, changed 6, deleted 3.
+Example: `library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples`; added 32, changed 6, deleted 3.
 
 Changed: `Directory.Packages.props`, `Makefile`, `README.md`, `src/App/App.Host.Tests/App.Host.Tests.csproj`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -50,7 +50,7 @@ Deleted: `src/App/App.Host.Tests/Steps/StartupSteps.cs`, `src/App/App.Host.Tests
 
 ### `dotnet/vp-http-client-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples`; added 39, changed 6, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples`; added 39, changed 6, deleted 0.
 
 Changed: `Makefile`, `README.md`, `Todo.slnx`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`, `src/Modules/Todo/Todo.Application/Todo.Application.csproj`.
 
@@ -58,7 +58,7 @@ Deleted: none.
 
 ### `dotnet/vp-logging-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-logging-in-dotnet.skill/examples`; added 19, changed 5, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples`; added 19, changed 5, deleted 0.
 
 Changed: `Directory.Packages.props`, `README.md`, `Todo.slnx`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -109,11 +109,11 @@ Deleted: none.
 - Changed/deleted `src/Modules/Todo/Todo.Application/Todo.Application.csproj`: `dotnet/vp-grpc-client-in-dotnet.skill/attach.allow`, `dotnet/vp-http-client-in-dotnet.skill/attach.allow`.
 - Added `src/Modules/Todo/Todo.Commands/PlanRemoteItemsCommand.cs` (identical): `dotnet/vp-grpc-client-in-dotnet.skill/attach.allow`, `dotnet/vp-http-client-in-dotnet.skill/attach.allow`.
 
-## `library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples`
 
 ### `dotnet/vp-postgres-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples`; added 68, changed 17, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples`; added 68, changed 17, deleted 0.
 
 Changed: `Directory.Packages.props`, `Makefile`, `README.md`, `Todo.slnx`, `src/App/App.Host.Tests/App.Host.Tests.csproj`, `src/App/App.Host.Tests/Steps/Cli/CliItemsSteps.cs`, `src/App/App.Host.Tests/Steps/Cli/CliWorld.cs`, `src/App/App.Host/Api/Cli/Commands.cs`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`, `src/Middleware/Middleware.csproj`, `src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj`, `src/Modules/Todo/Todo.Application/Todo.Application.csproj`, `src/Modules/Todo/Todo.Application/TodoModule.cs`, `src/Modules/Todo/Todo.Domain/Entities/Item.cs`, `src/Modules/Todo/Todo.Domain/Errors/TodoErrors.cs`, `src/Modules/Todo/Todo.Domain/Todo.Domain.csproj`.
 
@@ -123,11 +123,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples`
 
 ### `dotnet/vp-http-api-in-dotnet.skill/attach-proto.allow`
 
-Example: `library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto`; added 44, changed 12, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto`; added 44, changed 12, deleted 0.
 
 Changed: `.gitignore`, `Directory.Packages.props`, `Makefile`, `README.md`, `docs/integration/api/todo/todo.proto`, `src/App/App.Host.Tests/Steps/Grpc/ItemsServiceSteps.cs`, `src/App/App.Host.Tests/features/Grpc/items.feature`, `src/App/App.Host/Api/Grpc/Endpoint/ItemsHandler.cs`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`, `src/Modules/Todo/Todo.Application/TodoModule.cs`, `src/Modules/Todo/Todo.Domain/Errors/TodoErrors.cs`.
 
@@ -137,11 +137,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples`
 
 ### `dotnet/base-plateau-extension-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples`; added 15, changed 5, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples`; added 15, changed 5, deleted 0.
 
 Changed: `Makefile`, `README.md`, `src/App/App.Host/Program.cs`, `src/Modules/Todo/Todo.Commands/PlanItemsCommand.cs`, `src/Modules/Todo/Todo.Commands/Todo.Commands.csproj`.
 
@@ -151,11 +151,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples`
 
 ### `dotnet/vp-client-retry-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples`; added 11, changed 4, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples`; added 11, changed 4, deleted 0.
 
 Changed: `README.md`, `Todo.slnx`, `src/App/App.Host/App.Host.csproj`, `src/App/App.Host/Program.cs`.
 
@@ -165,11 +165,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples`
+## `library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples`
 
 ### `dotnet/vp-row-version-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples`; added 10, changed 16, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples`; added 10, changed 16, deleted 0.
 
 Changed: `README.md`, `src/App/App.Host.Tests/Steps/Cli/CliListsSteps.cs`, `src/App/App.Host.Tests/Steps/PersistenceSteps.cs`, `src/App/App.Host.Tests/features/Cli/lists-in-dotnet.feature`, `src/App/App.Host/Api/Cli/Endpoint/ListsHandler.cs`, `src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs`, `src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs`, `src/Modules/Todo/Todo.Application.Tests/Commands/features/item-lists-in-dotnet.feature`, `src/Modules/Todo/Todo.Application/Commands/AddItemHandler.cs`, `src/Modules/Todo/Todo.Application/Commands/ListItemsHandler.cs`, `src/Modules/Todo/Todo.Application/Specifications/ItemsOfList.cs`, `src/Modules/Todo/Todo.Commands/PlanItemsCommand.cs`, `src/Modules/Todo/Todo.Domain/Configurations/ItemConfiguration.cs`, `src/Modules/Todo/Todo.Domain/Entities/Item.cs`, `src/Modules/Todo/Todo.Domain/Errors/TodoErrors.cs`, `src/Modules/Todo/Todo.Domain/Todo.Domain.csproj`.
 
@@ -177,7 +177,7 @@ Deleted: none.
 
 ### `dotnet/vp-unit-of-work-in-dotnet.skill/attach.allow`
 
-Example: `library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples`; added 14, changed 2, deleted 0.
+Example: `library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples`; added 14, changed 2, deleted 0.
 
 Changed: `README.md`, `src/App/App.Host/Program.cs`.
 
@@ -187,11 +187,11 @@ Deleted: none.
 
 - Changed/deleted `README.md`: `dotnet/vp-row-version-in-dotnet.skill/attach.allow`, `dotnet/vp-unit-of-work-in-dotnet.skill/attach.allow`.
 
-## `library/architecture/go/base-plateau-in-go.skill/examples`
+## `library/architecture/implementation/service/go/base-plateau-in-go.skill/examples`
 
 ### `go/vp-cli-api-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-cli-api-in-go.skill/examples`; added 14, changed 5, deleted 5.
+Example: `library/architecture/implementation/service/go/vp-cli-api-in-go.skill/examples`; added 14, changed 5, deleted 5.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`.
 
@@ -199,7 +199,7 @@ Deleted: `internal/api/startup/features/startup.feature`, `internal/api/startup/
 
 ### `go/vp-grpc-api-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-grpc-api-in-go.skill/examples`; added 36, changed 5, deleted 5.
+Example: `library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/examples`; added 36, changed 5, deleted 5.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`.
 
@@ -207,7 +207,7 @@ Deleted: `internal/api/startup/features/startup.feature`, `internal/api/startup/
 
 ### `go/vp-grpc-client-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-grpc-client-in-go.skill/examples`; added 35, changed 7, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/examples`; added 35, changed 7, deleted 0.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`, `internal/command/handlers.go`, `internal/command/test/runner_test.go`.
 
@@ -215,7 +215,7 @@ Deleted: none.
 
 ### `go/vp-health-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-health-in-go.skill/examples`; added 9, changed 2, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-health-in-go.skill/examples`; added 9, changed 2, deleted 0.
 
 Changed: `README.md`, `cmd/todo/main.go`.
 
@@ -223,7 +223,7 @@ Deleted: none.
 
 ### `go/vp-http-api-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-http-api-in-go.skill/examples`; added 36, changed 5, deleted 5.
+Example: `library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples`; added 36, changed 5, deleted 5.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`.
 
@@ -231,7 +231,7 @@ Deleted: `internal/api/startup/features/startup.feature`, `internal/api/startup/
 
 ### `go/vp-http-client-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-http-client-in-go.skill/examples`; added 29, changed 5, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-http-client-in-go.skill/examples`; added 29, changed 5, deleted 0.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `internal/command/handlers.go`, `internal/command/test/runner_test.go`.
 
@@ -239,7 +239,7 @@ Deleted: none.
 
 ### `go/vp-logging-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-logging-in-go.skill/examples`; added 10, changed 4, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-logging-in-go.skill/examples`; added 10, changed 4, deleted 0.
 
 Changed: `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`.
 
@@ -283,11 +283,11 @@ Deleted: none.
 - Added `internal/service/test/runner_test.go` (identical): `go/vp-grpc-client-in-go.skill/attach.allow`, `go/vp-http-client-in-go.skill/attach.allow`.
 - Added `internal/service/test/world_test.go` (identical): `go/vp-grpc-client-in-go.skill/attach.allow`, `go/vp-http-client-in-go.skill/attach.allow`.
 
-## `library/architecture/go/vp-grpc-api-in-go.skill/examples`
+## `library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/examples`
 
 ### `go/vp-http-api-in-go.skill/attach-proto.allow`
 
-Example: `library/architecture/go/vp-http-api-in-go.skill/examples-proto`; added 45, changed 16, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples-proto`; added 45, changed 16, deleted 0.
 
 Changed: `Makefile`, `README.md`, `buf.gen.yaml`, `buf.yaml`, `cmd/todo/main.go`, `docs/integration/api/todo/todo.proto`, `gen/api/todo/todo.pb.go`, `gen/api/todo/todo_grpc.pb.go`, `go.mod`, `go.sum`, `internal/api/grpc/endpoint/features/items.feature`, `internal/api/grpc/endpoint/items.go`, `internal/api/grpc/endpoint/test/items_steps_test.go`, `internal/api/grpc/endpoint/test/world_test.go`, `internal/command/handlers.go`, `internal/command/test/runner_test.go`.
 
@@ -297,11 +297,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/go/vp-http-api-in-go.skill/examples`
+## `library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples`
 
 ### `go/base-plateau-extension-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/base-plateau-extension-in-go.skill/examples`; added 19, changed 4, deleted 0.
+Example: `library/architecture/implementation/service/go/base-plateau-extension-in-go.skill/examples`; added 19, changed 4, deleted 0.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `internal/command/plan_items.go`.
 
@@ -311,11 +311,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/go/vp-http-api-in-go.skill/examples-proto`
+## `library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples-proto`
 
 ### `go/vp-postgres-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-postgres-in-go.skill/examples`; added 36, changed 6, deleted 3.
+Example: `library/architecture/implementation/service/go/vp-postgres-in-go.skill/examples`; added 36, changed 6, deleted 3.
 
 Changed: `Makefile`, `README.md`, `cmd/todo/main.go`, `go.mod`, `go.sum`, `internal/command/test/runner_test.go`.
 
@@ -325,11 +325,11 @@ Deleted: `internal/command/features/kept-lists-in-go.feature`, `internal/command
 
 None.
 
-## `library/architecture/go/vp-http-client-in-go.skill/examples`
+## `library/architecture/implementation/service/go/vp-http-client-in-go.skill/examples`
 
 ### `go/vp-client-retry-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-client-retry-in-go.skill/examples`; added 7, changed 2, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-client-retry-in-go.skill/examples`; added 7, changed 2, deleted 0.
 
 Changed: `README.md`, `cmd/todo/main.go`.
 
@@ -339,11 +339,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/go/vp-postgres-in-go.skill/examples`
+## `library/architecture/implementation/service/go/vp-postgres-in-go.skill/examples`
 
 ### `go/vp-row-version-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-row-version-in-go.skill/examples`; added 15, changed 22, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-row-version-in-go.skill/examples`; added 15, changed 22, deleted 0.
 
 Changed: `README.md`, `cmd/todo/persistence_test.go`, `docs/integration/api/todo/todo.proto`, `docs/integration/api/todo/todo.swagger.json`, `gen/api/todo/todo.pb.go`, `gen/api/todo/todo_grpc.pb.go`, `internal/api/grpc/endpoint/items.go`, `internal/api/grpc/endpoint/test/items_steps_test.go`, `internal/api/grpc/endpoint/test/world_test.go`, `internal/api/http/endpoint/features/operation-list-in-go.feature`, `internal/api/http/endpoint/items.go`, `internal/api/http/endpoint/lists.go`, `internal/api/http/endpoint/test/items_steps_test.go`, `internal/api/http/endpoint/test/world_test.go`, `internal/command/add_item.go`, `internal/command/handlers.go`, `internal/command/list_items.go`, `internal/command/plan_items.go`, `internal/command/test/item_lists_steps_test.go`, `internal/infrastructure/postgres/tables/items.go`, `internal/service/item_lists.go`, `internal/service/test/steps_test.go`.
 
@@ -351,7 +351,7 @@ Deleted: none.
 
 ### `go/vp-unit-of-work-in-go.skill/attach.allow`
 
-Example: `library/architecture/go/vp-unit-of-work-in-go.skill/examples`; added 15, changed 4, deleted 0.
+Example: `library/architecture/implementation/service/go/vp-unit-of-work-in-go.skill/examples`; added 15, changed 4, deleted 0.
 
 Changed: `README.md`, `cmd/todo/main.go`, `internal/command/handlers.go`, `internal/command/test/runner_test.go`.
 
@@ -362,11 +362,11 @@ Deleted: none.
 - Changed/deleted `README.md`: `go/vp-row-version-in-go.skill/attach.allow`, `go/vp-unit-of-work-in-go.skill/attach.allow`.
 - Changed/deleted `internal/command/handlers.go`: `go/vp-row-version-in-go.skill/attach.allow`, `go/vp-unit-of-work-in-go.skill/attach.allow`.
 
-## `library/architecture/python/base-plateau-in-python.skill/examples`
+## `library/architecture/implementation/service/python/base-plateau-in-python.skill/examples`
 
 ### `python/vp-cli-api-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-cli-api-in-python.skill/examples`; added 12, changed 4, deleted 4.
+Example: `library/architecture/implementation/service/python/vp-cli-api-in-python.skill/examples`; added 12, changed 4, deleted 4.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/main.py`.
 
@@ -374,7 +374,7 @@ Deleted: `src/todo/api/startup/__init__.py`, `src/todo/api/startup/features/star
 
 ### `python/vp-grpc-api-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-grpc-api-in-python.skill/examples`; added 44, changed 4, deleted 4.
+Example: `library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/examples`; added 44, changed 4, deleted 4.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/main.py`.
 
@@ -382,7 +382,7 @@ Deleted: `src/todo/api/startup/__init__.py`, `src/todo/api/startup/features/star
 
 ### `python/vp-grpc-client-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-grpc-client-in-python.skill/examples`; added 42, changed 6, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/examples`; added 42, changed 6, deleted 0.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/command/__init__.py`, `src/todo/command/handlers.py`, `src/todo/main.py`.
 
@@ -390,7 +390,7 @@ Deleted: none.
 
 ### `python/vp-health-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-health-in-python.skill/examples`; added 10, changed 2, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-health-in-python.skill/examples`; added 10, changed 2, deleted 0.
 
 Changed: `README.md`, `src/todo/main.py`.
 
@@ -398,7 +398,7 @@ Deleted: none.
 
 ### `python/vp-http-api-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-http-api-in-python.skill/examples`; added 36, changed 4, deleted 4.
+Example: `library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples`; added 36, changed 4, deleted 4.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/main.py`.
 
@@ -406,7 +406,7 @@ Deleted: `src/todo/api/startup/__init__.py`, `src/todo/api/startup/features/star
 
 ### `python/vp-http-client-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-http-client-in-python.skill/examples`; added 34, changed 6, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-http-client-in-python.skill/examples`; added 34, changed 6, deleted 0.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/command/__init__.py`, `src/todo/command/handlers.py`, `src/todo/main.py`.
 
@@ -414,7 +414,7 @@ Deleted: none.
 
 ### `python/vp-logging-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-logging-in-python.skill/examples`; added 14, changed 3, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-logging-in-python.skill/examples`; added 14, changed 3, deleted 0.
 
 Changed: `README.md`, `pyproject.toml`, `src/todo/main.py`.
 
@@ -461,11 +461,11 @@ Deleted: none.
 - Added `src/todo/service/remote_planner.py` (identical): `python/vp-grpc-client-in-python.skill/attach.allow`, `python/vp-http-client-in-python.skill/attach.allow`.
 - Added `src/todo/service/test/remote_planner_steps_test.py` (identical): `python/vp-grpc-client-in-python.skill/attach.allow`, `python/vp-http-client-in-python.skill/attach.allow`.
 
-## `library/architecture/python/vp-grpc-api-in-python.skill/examples`
+## `library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/examples`
 
 ### `python/vp-http-api-in-python.skill/attach-proto.allow`
 
-Example: `library/architecture/python/vp-http-api-in-python.skill/examples-proto`; added 56, changed 16, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples-proto`; added 56, changed 16, deleted 0.
 
 Changed: `.gitignore`, `Makefile`, `README.md`, `docs/integration/api/todo/todo.proto`, `pyproject.toml`, `src/todo/api/grpc/endpoint/features/items.feature`, `src/todo/api/grpc/endpoint/items.py`, `src/todo/api/grpc/endpoint/test/contract_steps_test.py`, `src/todo/api/grpc/endpoint/test/items_steps_test.py`, `src/todo/command/__init__.py`, `src/todo/command/handlers.py`, `src/todo/gen/api/todo/todo_pb2.py`, `src/todo/gen/api/todo/todo_pb2.pyi`, `src/todo/gen/api/todo/todo_pb2_grpc.py`, `src/todo/gen/api/todo/todo_pb2_grpc.pyi`, `src/todo/main.py`.
 
@@ -475,11 +475,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/python/vp-http-api-in-python.skill/examples`
+## `library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples`
 
 ### `python/base-plateau-extension-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/base-plateau-extension-in-python.skill/examples`; added 16, changed 4, deleted 0.
+Example: `library/architecture/implementation/service/python/base-plateau-extension-in-python.skill/examples`; added 16, changed 4, deleted 0.
 
 Changed: `Makefile`, `README.md`, `src/todo/command/plan_items.py`, `src/todo/main.py`.
 
@@ -489,11 +489,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/python/vp-http-api-in-python.skill/examples-proto`
+## `library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples-proto`
 
 ### `python/vp-postgres-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-postgres-in-python.skill/examples`; added 44, changed 4, deleted 3.
+Example: `library/architecture/implementation/service/python/vp-postgres-in-python.skill/examples`; added 44, changed 4, deleted 3.
 
 Changed: `Makefile`, `README.md`, `pyproject.toml`, `src/todo/main.py`.
 
@@ -503,11 +503,11 @@ Deleted: `src/todo/command/features/kept-lists-in-python.feature`, `src/todo/com
 
 None.
 
-## `library/architecture/python/vp-http-client-in-python.skill/examples`
+## `library/architecture/implementation/service/python/vp-http-client-in-python.skill/examples`
 
 ### `python/vp-client-retry-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-client-retry-in-python.skill/examples`; added 9, changed 2, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-client-retry-in-python.skill/examples`; added 9, changed 2, deleted 0.
 
 Changed: `README.md`, `src/todo/main.py`.
 
@@ -517,11 +517,11 @@ Deleted: none.
 
 None.
 
-## `library/architecture/python/vp-postgres-in-python.skill/examples`
+## `library/architecture/implementation/service/python/vp-postgres-in-python.skill/examples`
 
 ### `python/vp-row-version-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-row-version-in-python.skill/examples`; added 13, changed 28, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-row-version-in-python.skill/examples`; added 13, changed 28, deleted 0.
 
 Changed: `README.md`, `docs/integration/api/todo/todo.proto`, `docs/integration/api/todo/todo.swagger.json`, `src/todo/api/grpc/endpoint/items.py`, `src/todo/api/grpc/endpoint/test/contract_steps_test.py`, `src/todo/api/grpc/endpoint/test/items_steps_test.py`, `src/todo/api/http/endpoint/features/operation-list-in-python.feature`, `src/todo/api/http/endpoint/items.py`, `src/todo/api/http/endpoint/lists.py`, `src/todo/api/http/endpoint/test/contract_steps_test.py`, `src/todo/api/http/endpoint/test/lists_steps_test.py`, `src/todo/command/__init__.py`, `src/todo/command/add_item.py`, `src/todo/command/handlers.py`, `src/todo/command/list_items.py`, `src/todo/command/plan_items.py`, `src/todo/command/test/item_lists_steps_test.py`, `src/todo/domain/entity/__init__.py`, `src/todo/gen/api/todo/todo_pb2.py`, `src/todo/gen/api/todo/todo_pb2.pyi`, `src/todo/gen/api/todo/todo_pb2_grpc.py`, `src/todo/gen/api/todo/todo_pb2_grpc.pyi`, `src/todo/infrastructure/postgres/tables/__init__.py`, `src/todo/infrastructure/postgres/tables/items.py`, `src/todo/service/errors.py`, `src/todo/service/item_lists.py`, `src/todo/service/test/item_lists_steps_test.py`, `src/todo/test/application_steps_test.py`.
 
@@ -529,7 +529,7 @@ Deleted: none.
 
 ### `python/vp-unit-of-work-in-python.skill/attach.allow`
 
-Example: `library/architecture/python/vp-unit-of-work-in-python.skill/examples`; added 16, changed 3, deleted 0.
+Example: `library/architecture/implementation/service/python/vp-unit-of-work-in-python.skill/examples`; added 16, changed 3, deleted 0.
 
 Changed: `README.md`, `src/todo/command/handlers.py`, `src/todo/main.py`.
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import os,re,subprocess,shutil
 ROOT=Path(__file__).resolve().parents[5]
 os.chdir(ROOT)
-AREAS=('library/architecture/go','library/architecture/python','library/architecture/dotnet')
+AREAS=('library/architecture/implementation/service/go','library/architecture/implementation/service/python','library/architecture/implementation/service/dotnet')
 paths=[Path(x) for x in subprocess.check_output(['git','ls-files',*AREAS],text=True).splitlines()]
 
 def relocate(path):
@@ -74,10 +74,10 @@ for path in paths:
     elif s!=path.read_text():path.write_text(s)
 
 # Separate .NET integration-service assemblies from consumer handler assemblies.
-for skill in Path('library/architecture/dotnet').glob('vp-*-client-in-dotnet.skill'):
+for skill in Path('library/architecture/implementation/service/dotnet').glob('vp-*-client-in-dotnet.skill'):
     pass
 for name in ('vp-http-client','vp-grpc-client','vp-client-retry'):
-    skill=Path(f'library/architecture/dotnet/{name}-in-dotnet.skill'); example=skill/'examples'
+    skill=Path(f'library/architecture/implementation/service/dotnet/{name}-in-dotnet.skill'); example=skill/'examples'
     service=example/'src/Service/Todo/Todo.Service'; tests=example/'src/Service/Todo/Todo.Service.Tests'
     service.mkdir(parents=True,exist_ok=True);tests.mkdir(parents=True,exist_ok=True)
     (service/'Todo.Service.csproj').write_text('''<Project Sdk="Microsoft.NET.Sdk">

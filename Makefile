@@ -5,7 +5,7 @@ init:
 ai-skill-sync:
 	aism sync
 
-# Copies the shared conformance scenarios of library/architecture/spec into
+# Copies the shared conformance scenarios of library/architecture/implementation/service/spec into
 # every stack skill that runs them (see test/check-conformance.sh).
 conformance-sync:
 	bash ./test/check-conformance.sh --sync

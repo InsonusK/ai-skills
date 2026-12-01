@@ -13,7 +13,7 @@ The allow-list check makes changes to a VP's base explicit. Its earlier interpre
 ## Sources and scope
 
 - [Catalog Layout and interim rule](../../../README.md)
-- [Extension contract and ADRs](../../../spec/base-plateau-extension.skill)
+- [Extension contract and ADRs](../../../implementation/service/spec/base-plateau-extension.skill)
 - [Current attach gate](../../../../../test/check-vp-attach.sh)
 - [Entities integration invariants](../../../agent/dotnet-entities/INVARIANTS.md)
 

@@ -8,7 +8,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[4]
-CURRENT = 'library/architecture/dotnet/'
+CURRENT = 'library/architecture/implementation/service/dotnet/'
 LEGACY = 'library/dotnet/architecture/'
 paths = subprocess.check_output(
     ['git', 'ls-files', '-z', CURRENT, LEGACY], cwd=ROOT,

@@ -37,7 +37,7 @@
       "evidence": [
         "current-catalog-conformance-review"
       ],
-      "owned_file_count": 3,
+      "owned_file_count": 2,
       "example_roots": [
         "library/architecture/authoring/architecture-kind-create.skill/examples"
       ]
@@ -65,66 +65,66 @@
       ]
     },
     {
-      "skill": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/base-plateau-extension-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/base-plateau-extension-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 112,
       "example_roots": [
-        "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples"
+        "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 86,
       "example_roots": [
-        "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples",
-        "library/architecture/dotnet/base-plateau-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/vp-cli-api-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/vp-cli-api-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 81,
       "example_roots": [
-        "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/vp-client-retry-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/vp-client-retry-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 123,
       "example_roots": [
-        "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 104,
       "example_roots": [
-        "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client",
@@ -132,36 +132,36 @@
       ],
       "owned_file_count": 121,
       "example_roots": [
-        "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 86,
       "example_roots": [
-        "library/architecture/dotnet/vp-health-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-health-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 243,
       "example_roots": [
-        "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-http-api-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client",
@@ -169,272 +169,272 @@
       ],
       "owned_file_count": 117,
       "example_roots": [
-        "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-logging-in-dotnet.skill/vp-logging-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/vp-logging-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 93,
       "example_roots": [
-        "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-logging-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 170,
       "example_roots": [
-        "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/vp-row-version-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/vp-row-version-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 155,
       "example_roots": [
-        "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples"
+        "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/vp-unit-of-work-in-dotnet.skill.md",
+      "skill": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/vp-unit-of-work-in-dotnet.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 163,
       "example_roots": [
-        "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples",
-        "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/templates"
+        "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples",
+        "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 111,
       "example_roots": [
-        "library/architecture/go/base-plateau-extension-in-go.skill/examples"
+        "library/architecture/implementation/service/go/base-plateau-extension-in-go.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/go/base-plateau-in-go.skill/base-plateau-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/base-plateau-in-go.skill/base-plateau-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 76,
       "example_roots": [
-        "library/architecture/go/base-plateau-in-go.skill/examples",
-        "library/architecture/go/base-plateau-in-go.skill/templates"
+        "library/architecture/implementation/service/go/base-plateau-in-go.skill/examples",
+        "library/architecture/implementation/service/go/base-plateau-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-cli-api-in-go.skill/vp-cli-api-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-cli-api-in-go.skill/vp-cli-api-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 72,
       "example_roots": [
-        "library/architecture/go/vp-cli-api-in-go.skill/examples",
-        "library/architecture/go/vp-cli-api-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-cli-api-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-cli-api-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-client-retry-in-go.skill/vp-client-retry-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-client-retry-in-go.skill/vp-client-retry-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 99,
       "example_roots": [
-        "library/architecture/go/vp-client-retry-in-go.skill/examples",
-        "library/architecture/go/vp-client-retry-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-client-retry-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-client-retry-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 98,
       "example_roots": [
-        "library/architecture/go/vp-grpc-api-in-go.skill/examples",
-        "library/architecture/go/vp-grpc-api-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client"
       ],
       "owned_file_count": 100,
       "example_roots": [
-        "library/architecture/go/vp-grpc-client-in-go.skill/examples",
-        "library/architecture/go/vp-grpc-client-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-health-in-go.skill/vp-health-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-health-in-go.skill/vp-health-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 73,
       "example_roots": [
-        "library/architecture/go/vp-health-in-go.skill/examples",
-        "library/architecture/go/vp-health-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-health-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-health-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 231,
       "example_roots": [
-        "library/architecture/go/vp-http-api-in-go.skill/examples",
-        "library/architecture/go/vp-http-api-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-http-api-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client"
       ],
       "owned_file_count": 94,
       "example_roots": [
-        "library/architecture/go/vp-http-client-in-go.skill/examples",
-        "library/architecture/go/vp-http-client-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-http-client-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-http-client-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-logging-in-go.skill/vp-logging-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-logging-in-go.skill/vp-logging-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 73,
       "example_roots": [
-        "library/architecture/go/vp-logging-in-go.skill/examples",
-        "library/architecture/go/vp-logging-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-logging-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-logging-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 183,
       "example_roots": [
-        "library/architecture/go/vp-postgres-in-go.skill/examples",
-        "library/architecture/go/vp-postgres-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-postgres-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-postgres-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-row-version-in-go.skill/vp-row-version-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-row-version-in-go.skill/vp-row-version-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 184,
       "example_roots": [
-        "library/architecture/go/vp-row-version-in-go.skill/examples"
+        "library/architecture/implementation/service/go/vp-row-version-in-go.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md",
+      "skill": "library/architecture/implementation/service/go/vp-unit-of-work-in-go.skill/vp-unit-of-work-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 187,
       "example_roots": [
-        "library/architecture/go/vp-unit-of-work-in-go.skill/examples",
-        "library/architecture/go/vp-unit-of-work-in-go.skill/templates"
+        "library/architecture/implementation/service/go/vp-unit-of-work-in-go.skill/examples",
+        "library/architecture/implementation/service/go/vp-unit-of-work-in-go.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/base-plateau-extension-in-python.skill/base-plateau-extension-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/base-plateau-extension-in-python.skill/base-plateau-extension-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 107,
       "example_roots": [
-        "library/architecture/python/base-plateau-extension-in-python.skill/examples"
+        "library/architecture/implementation/service/python/base-plateau-extension-in-python.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
       "owned_file_count": 78,
       "example_roots": [
-        "library/architecture/python/base-plateau-in-python.skill/examples",
-        "library/architecture/python/base-plateau-in-python.skill/templates"
+        "library/architecture/implementation/service/python/base-plateau-in-python.skill/examples",
+        "library/architecture/implementation/service/python/base-plateau-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-cli-api-in-python.skill/vp-cli-api-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-cli-api-in-python.skill/vp-cli-api-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 72,
       "example_roots": [
-        "library/architecture/python/vp-cli-api-in-python.skill/examples",
-        "library/architecture/python/vp-cli-api-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-cli-api-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-cli-api-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-client-retry-in-python.skill/vp-client-retry-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-client-retry-in-python.skill/vp-client-retry-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 106,
       "example_roots": [
-        "library/architecture/python/vp-client-retry-in-python.skill/examples",
-        "library/architecture/python/vp-client-retry-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-client-retry-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-client-retry-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 111,
       "example_roots": [
-        "library/architecture/python/vp-grpc-api-in-python.skill/examples",
-        "library/architecture/python/vp-grpc-api-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client",
@@ -442,36 +442,36 @@
       ],
       "owned_file_count": 109,
       "example_roots": [
-        "library/architecture/python/vp-grpc-client-in-python.skill/examples",
-        "library/architecture/python/vp-grpc-client-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-health-in-python.skill/vp-health-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-health-in-python.skill/vp-health-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 75,
       "example_roots": [
-        "library/architecture/python/vp-health-in-python.skill/examples",
-        "library/architecture/python/vp-health-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-health-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-health-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 259,
       "example_roots": [
-        "library/architecture/python/vp-http-api-in-python.skill/examples",
-        "library/architecture/python/vp-http-api-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-http-api-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client",
@@ -479,59 +479,59 @@
       ],
       "owned_file_count": 102,
       "example_roots": [
-        "library/architecture/python/vp-http-client-in-python.skill/examples",
-        "library/architecture/python/vp-http-client-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-http-client-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-http-client-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-logging-in-python.skill/vp-logging-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-logging-in-python.skill/vp-logging-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 77,
       "example_roots": [
-        "library/architecture/python/vp-logging-in-python.skill/examples",
-        "library/architecture/python/vp-logging-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-logging-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-logging-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-postgres-in-python.skill/vp-postgres-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-postgres-in-python.skill/vp-postgres-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 213,
       "example_roots": [
-        "library/architecture/python/vp-postgres-in-python.skill/examples",
-        "library/architecture/python/vp-postgres-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-postgres-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-postgres-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-row-version-in-python.skill/vp-row-version-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-row-version-in-python.skill/vp-row-version-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 209,
       "example_roots": [
-        "library/architecture/python/vp-row-version-in-python.skill/examples"
+        "library/architecture/implementation/service/python/vp-row-version-in-python.skill/examples"
       ]
     },
     {
-      "skill": "library/architecture/python/vp-unit-of-work-in-python.skill/vp-unit-of-work-in-python.skill.md",
+      "skill": "library/architecture/implementation/service/python/vp-unit-of-work-in-python.skill/vp-unit-of-work-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
       ],
       "owned_file_count": 217,
       "example_roots": [
-        "library/architecture/python/vp-unit-of-work-in-python.skill/examples",
-        "library/architecture/python/vp-unit-of-work-in-python.skill/templates"
+        "library/architecture/implementation/service/python/vp-unit-of-work-in-python.skill/examples",
+        "library/architecture/implementation/service/python/vp-unit-of-work-in-python.skill/templates"
       ]
     },
     {
-      "skill": "library/architecture/spec/base-plateau-extension.skill/base-plateau-extension.skill.md",
+      "skill": "library/architecture/implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers",
@@ -541,7 +541,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/base-plateau.skill/base-plateau.skill.md",
+      "skill": "library/architecture/implementation/service/spec/base-plateau.skill/base-plateau.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers",
@@ -551,7 +551,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-cli-api.skill/vp-cli-api.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-cli-api.skill/vp-cli-api.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-api-layer",
@@ -561,7 +561,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-client-retry.skill/vp-client-retry.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-client-retry.skill/vp-client-retry.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client"
@@ -570,7 +570,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-external-id.skill/vp-external-id.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
@@ -579,7 +579,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-grpc-api.skill/vp-grpc-api.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-grpc-api.skill/vp-grpc-api.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers",
@@ -589,7 +589,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-grpc-client.skill/vp-grpc-client.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-grpc-client.skill/vp-grpc-client.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client"
@@ -598,7 +598,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-health.skill/vp-health.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-health.skill/vp-health.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
@@ -607,7 +607,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-http-api.skill/vp-http-api.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers",
@@ -617,7 +617,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-http-client.skill/vp-http-client.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-http-client.skill/vp-http-client.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "api-client"
@@ -626,7 +626,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-logging.skill/vp-logging.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-logging.skill/vp-logging.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
@@ -635,7 +635,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-postgres.skill/vp-postgres.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
@@ -644,7 +644,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-row-version.skill/vp-row-version.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-row-version.skill/vp-row-version.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "current-catalog-conformance-review"
@@ -653,7 +653,7 @@
       "example_roots": []
     },
     {
-      "skill": "library/architecture/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md",
+      "skill": "library/architecture/implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"

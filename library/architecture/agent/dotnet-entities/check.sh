@@ -5,7 +5,7 @@ cd "$(git rev-parse --show-toplevel)"
 python3 - "${1:-row-version}" <<'PY'
 from pathlib import Path
 import fnmatch, re, sys
-catalog = Path('library/architecture/dotnet')
+catalog = Path('library/architecture/implementation/service/dotnet')
 chain = ['cli-api', 'postgres', 'unit-of-work', 'row-version']
 through = sys.argv[1]
 assert through in chain, f'unknown wave: {through}'
@@ -43,7 +43,7 @@ for name in chain[:chain.index(through)+1]:
     for line in (skill/'conformance.copy').read_text().splitlines():
         if not line or line.startswith('#'): continue
         source, destination = line.split()
-        source = Path('library/architecture/spec')/source
+        source = Path('library/architecture/implementation/service/spec')/source
         check(source.is_dir(), f'{name}: missing conformance source {source}')
         for feature in source.glob('*.feature'):
             copy = skill/destination/feature.name

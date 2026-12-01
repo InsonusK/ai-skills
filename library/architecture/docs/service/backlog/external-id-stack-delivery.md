@@ -15,7 +15,7 @@ Origin: the retained `vp-external-id` delivery intent in the catalog model and i
 - [Catalog model](../catalog.json)
 - [VP choices/readiness](../vp-map.md)
 - [Feature coverage and dependencies](../feature-map.md)
-- [Origin evidence](../../../spec/vp-external-id.skill/vp-external-id.skill.md#scope)
+- [Origin evidence](../../../implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md#scope)
 
 Requested release scope: Existing shared spec plus Go/.NET/Python realizations. The owner confirms the selected release before delivery; any narrower release must explicitly retain the omitted stack/variant work here.
 

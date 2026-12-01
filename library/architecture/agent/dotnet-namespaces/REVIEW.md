@@ -24,7 +24,7 @@ The script reads tracked project XML, namespace declarations, infrastructure imp
 
 | Area | Project files | Infrastructure files | Scope detail |
 |---|---:|---:|---|
-| Current `library/architecture/dotnet` | 227 | 43 | 35 example projects, 8 template project files; inherited copies counted separately |
+| Current `library/architecture/implementation/service/dotnet` | 227 | 43 | 35 example projects, 8 template project files; inherited copies counted separately |
 | Old `library/dotnet/architecture` | 35 | 2 | Domain-service and offline-sync examples each contain `App.Infrastructure` |
 
 The 43 current infrastructure project files use 15 distinct project names:
@@ -43,9 +43,9 @@ Local `dotnet msbuild ... -getProperty:AssemblyName,RootNamespace` evaluations o
 
 ### Current propagation boundaries
 
-- PostgreSQL: the [owning skill](../../dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md), its templates, and its copies in UoW and row-version. The UoW template adds `Postgres.UnitOfWork` inside the existing project rather than a new project.
+- PostgreSQL: the [owning skill](../../implementation/service/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md), its templates, and its copies in UoW and row-version. The UoW template adds `Postgres.UnitOfWork` inside the existing project rather than a new project.
 - Client HTTP and gRPC: their fixed `Client.*` templates and examples; the retry example also inherits the HTTP client projects and adds `Retry`. `TodoApi` is sample adapter code; renaming a fixed core is different from prescribing the identity of every application's API adapter.
-- [Shared.Persistence](../../dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj) is outside `Infrastructure` and owns contracts used by modules. A new infrastructure naming rule must not pull those contracts into the provider's namespace or change their dependency direction.
+- [Shared.Persistence](../../implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj) is outside `Infrastructure` and owns contracts used by modules. A new infrastructure naming rule must not pull those contracts into the provider's namespace or change their dependency direction.
 - The gRPC client's proto explicitly uses `Contracts.Todo.V1`. Qualifying infrastructure does not imply changing a transport-contract namespace.
 - The [layer convention](../../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md) already describes short project paths beneath `Infrastructure`; a changed convention belongs there, with an owning ADR, rather than only in a VP.
 

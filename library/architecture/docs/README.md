@@ -6,7 +6,7 @@ Choose a repository kind, then read its feature map, VP map and ordered backlog.
 
 | Kind | Purpose | Documentation | Current VP implementations |
 |---|---|---|---|
-| `service` | Applications with domain behavior, selected input interfaces, storage and outbound capabilities | [Service / Application](service/README.md) | [spec](../spec/), [Go](../go/), [.NET](../dotnet/), [Python](../python/) |
+| `service` | Applications with domain behavior, selected input interfaces, storage and outbound capabilities | [Service / Application](service/README.md) | [spec](../implementation/service/spec), [Go](../implementation/service/go), [.NET](../implementation/service/dotnet), [Python](../implementation/service/python) |
 
 [kinds.json](kinds.json) is the registry. Only Service is declared today. Agent services describing teams of agents are a possible future family; no kind, feature model or implementation is declared for them yet.
 

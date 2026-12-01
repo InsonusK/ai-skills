@@ -12,8 +12,8 @@ The owner explicitly kept Postgres and Postgres.Testing during the entities work
 
 ## Sources and scope
 
-- [Current .NET catalog](../../../dotnet)
-- [PostgreSQL skill, examples and templates](../../../dotnet/vp-postgres-in-dotnet.skill)
+- [Current .NET catalog](../../../implementation/service/dotnet)
+- [PostgreSQL skill, examples and templates](../../../implementation/service/dotnet/vp-postgres-in-dotnet.skill)
 - [Entities decisions](../../../agent/dotnet-entities/DECISIONS.md)
 - [.NET layer conventions](../../../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md)
 

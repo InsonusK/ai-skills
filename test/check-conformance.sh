@@ -10,7 +10,7 @@
 #                                           (make conformance-sync)
 #
 # A line of conformance.copy is "<source> <destination>": the source is a
-# conformance/ folder relative to library/architecture/spec, the destination a
+# conformance/ folder relative to library/architecture/implementation/service/spec, the destination a
 # folder relative to the stack skill. Every file of the source is copied; the
 # destination may hold more files of its own (a stack's own scenarios).
 set -euo pipefail
@@ -21,7 +21,7 @@ cd "$ROOT"
 sync=false
 [ "${1:-}" = "--sync" ] && sync=true
 
-SPEC=library/architecture/spec
+SPEC=library/architecture/implementation/service/spec
 status=0 checked=0
 while read -r manifest; do
     skill=$(dirname "$manifest")

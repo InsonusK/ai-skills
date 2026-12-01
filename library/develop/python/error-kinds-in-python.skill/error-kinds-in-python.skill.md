@@ -2,7 +2,7 @@
 name: error-kinds-in-python
 description: The error kinds in Python — the Kind enum and the KindError exception (kind, message for the caller, cause for the log as its __cause__) declared once in src/{package}/shared/errors, re-exported with kind_of in src/{package}/command/pipeline/errors.py, one KindError subclass per error a caller can act on, the kind kept and the cause given through raise ... from, the cause logged apart from the message, and an exit code chosen by kind
 whenToUse: when a Python command, domain service, entity, or service raises an error a caller must act on, when a Python entry point turns an error into its answer, or when you review either
-updated: 20261104
+updated: 20261201
 tags:
   - stack/python
   - concern/architecture
@@ -69,7 +69,7 @@ Copy [api/core/rpcstatus/](./templates/src/{package}/api/core/rpcstatus/) with t
 ### Exit by kind in a CLI entry point
 Map an error to the exit code of the table in a command-line entry point: `0` for none, `1` when `kind_of(error)` is `None` or `Kind.UNAVAILABLE`, `2` otherwise.
 - Risk: a script retries a request that can never succeed, or gives up on one that a retry would fix.
-- Fix: follow `exit_code` of [base-plateau-in-python](library/architecture/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md)'s runner of the entry points.
+- Fix: follow `exit_code` of [base-plateau-in-python](library/architecture/implementation/service/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md)'s runner of the entry points.
 
 # Check list
 - [ ] `src/{package}/shared/`, `src/{package}/command/pipeline/errors.py`, and, in a service with a network entry point, `src/{package}/api/core/rpcstatus/` are filled copies of the templates.

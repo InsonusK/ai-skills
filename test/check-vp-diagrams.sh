@@ -20,11 +20,11 @@ imports() {
 }
 
 count=0
-for skill in library/architecture/spec/*.skill; do
+for skill in library/architecture/implementation/service/spec/*.skill; do
     imports "$skill" concept
     count=$((count + 1))
 done
-for skill in library/architecture/go/*.skill library/architecture/dotnet/*.skill library/architecture/python/*.skill; do
+for skill in library/architecture/implementation/service/go/*.skill library/architecture/implementation/service/dotnet/*.skill library/architecture/implementation/service/python/*.skill; do
     imports "$skill" example-flow
     count=$((count + 1))
     flow="$skill/diagrams/example-flow.mmd"

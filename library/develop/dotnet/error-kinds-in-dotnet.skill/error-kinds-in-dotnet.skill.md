@@ -2,7 +2,7 @@
 name: error-kinds-in-dotnet
 description: The error kinds in dotnet — an ErrorKind enum and an ErrorKindException (kind, message for the caller, inner exception as the cause for the log) declared once in the Shared project, thrown through one factory method per error in each module's errors class, read by entry points only through ErrorKindException.KindOf, with exceptions rather than Result types as the one channel of errors
 whenToUse: when a dotnet command, domain service, entity, or service raises an error a caller must act on, when a dotnet entry point turns an exception into its answer, or when you review either
-updated: 20261119
+updated: 20261201
 tags:
   - stack/dotnet
   - concern/architecture
@@ -29,7 +29,7 @@ src/App/App.Host/Api/Core/Errors/RpcStatus.cs                kind → RpcCode (g
 ```
 
 # Scope
-- Covers declaring, raising, and reading a kind, and the one table network entry points answer it by; a one-shot entry's exit code is [base-plateau-in-dotnet](library/architecture/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md)'s `EntryRunner.ExitCode`.
+- Covers declaring, raising, and reading a kind, and the one table network entry points answer it by; a one-shot entry's exit code is [base-plateau-in-dotnet](library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md)'s `EntryRunner.ExitCode`.
 
 # Rule
 

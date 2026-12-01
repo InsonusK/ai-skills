@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wave-2 architecture invariants and documented VP coverage, not runtime proof."""
 from pathlib import Path
-import re,subprocess,xml.etree.ElementTree as ET
+import html,re,subprocess,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[5]
 errors=[]
 source_paths=set(subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard"],cwd=ROOT,text=True).splitlines())
@@ -10,7 +10,7 @@ contracts={
 'python':['src/todo/service/remote_planner.py','src/todo/client/todo_api/dto.py','src/todo/client/core/outcomes.py'],
 'dotnet':['src/Service/Todo/Todo.Service/RemotePlannerService.cs','src/Client/Todo/Todo.Client.Abstractions/ITodoClient.cs','src/Client/Todo/Todo.Client.Abstractions/TodoItemDto.cs','src/Client/Core/Client.Abstractions/ApiOutcomes.cs']}
 for stack,relatives in contracts.items():
- examples=[ROOT/f'library/architecture/{stack}/{name}-in-{stack}.skill/examples' for name in ('vp-http-client','vp-grpc-client','vp-client-retry')]
+ examples=[ROOT/f'library/architecture/implementation/service/{stack}/{name}-in-{stack}.skill/examples' for name in ('vp-http-client','vp-grpc-client','vp-client-retry')]
  for relative in relatives:
   files=[example/relative for example in examples]
   if not all(p.is_file() for p in files):errors.append(f'{stack}: missing common contract {relative}');continue
@@ -35,24 +35,28 @@ for stack,relatives in contracts.items():
 # Naming is owned by the .NET layer contract, independently of consumer modules.
 naming_owner=ROOT/'library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md'
 for file in [naming_owner, ROOT/'library/architecture/docs/service/layouts/dotnet.md', *[
- ROOT/f'library/architecture/dotnet/{vp}-in-dotnet.skill/{vp}-in-dotnet.skill.md'
+ ROOT/f'library/architecture/implementation/service/dotnet/{vp}-in-dotnet.skill/{vp}-in-dotnet.skill.md'
  for vp in ('vp-http-client','vp-grpc-client')]]:
- text=file.read_text()
+ text=html.unescape(file.read_text())
+ for imported in re.findall(r'@import "([^\"]+)"',text):
+  text+=html.unescape((file.parent/imported).read_text())
  for required in ('{ApiServiceName}.Service','{ApiName}.Client','{ApiName}.Client.Abstractions'):
   if required not in text:errors.append(f'{file.relative_to(ROOT)}: missing integration naming {required}')
  if '{Module}.Service' in text:errors.append(f'{file.relative_to(ROOT)}: service named after consuming module')
 # Every current spec and stack implementation is navigable from each layout page.
 for stack in contracts:
  page=ROOT/f'library/architecture/docs/service/layouts/{stack}.md';text=page.read_text()
- for spec in (ROOT/'library/architecture/spec').glob('*/*.skill.md'):
+ for spec in (ROOT/'library/architecture/implementation/service/spec').glob('*/*.skill.md'):
   name=spec.name.removesuffix('.skill.md')
   if f'[{name}]' not in text:errors.append(f'{page}: missing VP {name}')
  for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)',text):
   if '://' not in target and not (page.parent/target.split('#',1)[0]).exists():errors.append(f'{page}: broken link {target}')
 # Retired client paths are forbidden in active stack instructions, not in ADR history.
-for area in ('library/architecture/go','library/architecture/python','library/architecture/dotnet','library/develop/go','library/develop/python','library/develop/dotnet'):
+for area in ('library/architecture/implementation/service/go','library/architecture/implementation/service/python','library/architecture/implementation/service/dotnet','library/develop/go','library/develop/python','library/develop/dotnet'):
  for file in (ROOT/area).rglob('*.skill.md'):
-  text=file.read_text()
+  text=html.unescape(file.read_text())
+ for imported in re.findall(r'@import "([^\"]+)"',text):
+  text+=html.unescape((file.parent/imported).read_text())
   if re.search(r'infrastructure/client|Infrastructure/Client|Infrastructure\.Client|infrastructure\.client',text):errors.append(f'{file.relative_to(ROOT)}: retired client path')
 if errors:raise SystemExit('\n'.join(errors))
 print('Wave 2 structure OK: stable service/DTO/outcomes across transports, sibling roots, .NET dependency direction, and 14-spec layout coverage per stack.')

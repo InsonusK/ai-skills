@@ -15,9 +15,9 @@ New architecture clients follow the shared api-client contract: an API-specific 
 - [New client contract](../../../../develop/core/api-client.skill/api-client.skill.md)
 - [Legacy client development guidance](../../../../common-workflow/develop/api-client-develop.skill.md)
 - [Legacy mocking guidance](../../../../common-workflow/develop/client-mocking.skill.md)
-- [Current Go clients](../../../go)
-- [Current .NET clients](../../../dotnet)
-- [Current Python clients](../../../python)
+- [Current Go clients](../../../implementation/service/go)
+- [Current .NET clients](../../../implementation/service/dotnet)
+- [Current Python clients](../../../implementation/service/python)
 
 Retire the two named legacy skills and their references after their old consumers have a replacement. Do not replace the new client contract or broaden the task to unrelated common-workflow skills.
 

@@ -10,7 +10,7 @@ Service is a repository family with domain behavior and selectable interfaces, s
 | [VP map](vp-map.md) | Planned/current choices, features they cover, applicable languages, spec and language status |
 | [Ordered backlog](backlog/README.md#queue) | Which task to take next, what it depends on and the context/acceptance criteria in its card |
 
-The capability hierarchy preserves the established Service reference and adds CLI to synchronous input. Common/TestConformance and storage/task guarantees are not removed because current VP delivery is incomplete. The maps describe this kind; implementation paths remain `architecture/spec` and `architecture/{stack}` for now.
+The capability hierarchy preserves the established Service reference and adds CLI to synchronous input. Common/TestConformance and storage/task guarantees are not removed because current VP delivery is incomplete. The maps describe this kind; implementation paths use `architecture/implementation/service/spec` and `architecture/implementation/service/{stack}`.
 
 ## Detailed reference
 

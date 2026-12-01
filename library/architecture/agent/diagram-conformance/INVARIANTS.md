@@ -8,7 +8,7 @@ Reconcile the published Mermaid source `library/common-workflow/mermaid-diagram.
 
 ## Invariants
 
-1. Scope is the current catalog only: `library/architecture/docs/`, `library/architecture/spec/`, `library/architecture/{dotnet,go,python}/`, plus the two shared diagram rules in `library/common-workflow/`. Old catalogs (`library/angular/`, `library/devops/`, ...) and ASCII flow/call schemes (glossary pages, ADRs) are untouched — flow diagrams stay as they are; only directory trees convert.
+1. Scope is the current catalog only: `library/architecture/docs/`, `library/architecture/implementation/service/spec/`, `library/architecture/{dotnet,go,python}/`, plus the two shared diagram rules in `library/common-workflow/`. Old catalogs (`library/angular/`, `library/devops/`, ...) and ASCII flow/call schemes (glossary pages, ADRs) are untouched — flow diagrams stay as they are; only directory trees convert.
 2. Every directory-structure illustration becomes a mermaid `treeView-beta` diagram carrying the exact `config` frontmatter block from the owner contract (`showIcons: true`, `themeVariables.treeView.labelColor '#888'`, `lineColor '#999'`). No tree remains as indented plain text anywhere in scope.
 3. Meaning is preserved one-to-one: real and placeholder paths (`{Module}`, `{api}`), brace groups (`Core/{a,b}/`), alternatives (`routes.cs | Services.cs`), and ordering stay as written. A trailing column-aligned description becomes a `## {comment}` note on the same entry; ownership annotations (copied / copied-never-edited / application-specific) are never dropped.
 4. A line naming two sibling directories (`features/  test/`) becomes two sibling entries, each carrying the shared note. A line naming an alternative pair stays one entry with the `|` separator.

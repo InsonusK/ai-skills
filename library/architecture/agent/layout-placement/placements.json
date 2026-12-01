@@ -4,7 +4,7 @@
   },
   "stacks": {
     "go": {
-      "source_root": "library/architecture/go",
+      "source_root": "library/architecture/implementation/service/go",
       "layout": "library/architecture/docs/service/layouts/go.md",
       "owners": {
         "base-plateau": {
@@ -428,8 +428,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
-            "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -440,8 +440,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
-            "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -452,8 +452,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
-            "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -464,8 +464,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
-            "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -476,8 +476,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
-            "library/architecture/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -488,8 +488,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -500,8 +500,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -512,8 +512,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -524,8 +524,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -536,8 +536,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -548,8 +548,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -560,8 +560,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -572,8 +572,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -584,16 +584,16 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
-            "library/architecture/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-grpc-client-in-go.skill/vp-grpc-client-in-go.skill.md",
+            "library/architecture/implementation/service/go/vp-http-client-in-go.skill/vp-http-client-in-go.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         }
       ],
       "alternative_contexts": [
         [
-          "library/architecture/go/vp-http-api-in-go.skill/examples",
-          "library/architecture/go/vp-http-api-in-go.skill/examples-proto"
+          "library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples",
+          "library/architecture/implementation/service/go/vp-http-api-in-go.skill/examples-proto"
         ]
       ],
       "documentation_root": "internal",
@@ -611,7 +611,7 @@
       }
     },
     "dotnet": {
-      "source_root": "library/architecture/dotnet",
+      "source_root": "library/architecture/implementation/service/dotnet",
       "layout": "library/architecture/docs/service/layouts/dotnet.md",
       "owners": {
         "base-plateau": {
@@ -1150,9 +1150,9 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1164,9 +1164,9 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1177,8 +1177,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1189,8 +1189,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1201,8 +1201,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1214,9 +1214,9 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/vp-health-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/vp-http-api-in-dotnet.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1227,8 +1227,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1239,8 +1239,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1251,8 +1251,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1263,8 +1263,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1275,8 +1275,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1287,8 +1287,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1299,16 +1299,16 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
-            "library/architecture/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/vp-grpc-client-in-dotnet.skill.md",
+            "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/vp-http-client-in-dotnet.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         }
       ],
       "alternative_contexts": [
         [
-          "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples",
-          "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto"
+          "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples",
+          "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto"
         ]
       ],
       "documentation_root": "src",
@@ -1328,7 +1328,7 @@
       }
     },
     "python": {
-      "source_root": "library/architecture/python",
+      "source_root": "library/architecture/implementation/service/python",
       "layout": "library/architecture/docs/service/layouts/python.md",
       "owners": {
         "base-plateau": {
@@ -1824,8 +1824,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
-            "library/architecture/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1836,8 +1836,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
-            "library/architecture/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1848,8 +1848,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
-            "library/architecture/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1860,8 +1860,8 @@
             "vp-http-api"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
-            "library/architecture/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-api-in-python.skill/vp-grpc-api-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1872,8 +1872,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1884,8 +1884,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1896,8 +1896,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1908,8 +1908,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1920,8 +1920,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1932,8 +1932,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1944,8 +1944,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/api-client.skill/api-client.skill.md"
           ]
         },
@@ -1956,8 +1956,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1968,8 +1968,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1980,8 +1980,8 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         },
@@ -1992,16 +1992,16 @@
             "vp-http-client"
           ],
           "evidence": [
-            "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-            "library/architecture/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
+            "library/architecture/implementation/service/python/vp-http-client-in-python.skill/vp-http-client-in-python.skill.md",
             "library/develop/core/app-api-layer.skill/app-api-layer.skill.md"
           ]
         }
       ],
       "alternative_contexts": [
         [
-          "library/architecture/python/vp-http-api-in-python.skill/examples",
-          "library/architecture/python/vp-http-api-in-python.skill/examples-proto"
+          "library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples",
+          "library/architecture/implementation/service/python/vp-http-api-in-python.skill/examples-proto"
         ]
       ],
       "documentation_root": "src/todo",

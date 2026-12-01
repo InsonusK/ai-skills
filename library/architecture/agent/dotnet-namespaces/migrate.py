@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[4]
 SAMPLE = 'TodoExampleService'
 TOKEN = '{service-namespace}'
-AREAS = ('library/architecture/dotnet', 'library/develop/dotnet')
+AREAS = ('library/architecture/implementation/service/dotnet', 'library/develop/dotnet')
 MAPPING = {
     'App.Host': 'App.Host', 'App.Migrate': 'App.Migrate',
     'BuildingBlocks': 'BuildingBlocks', 'Shared': 'Shared',
@@ -92,7 +92,7 @@ def check(files, sample_only):
     errors = []
     count = 0
     if sample_only:
-        files = [ROOT / 'library/architecture/dotnet/base-plateau-in-dotnet.skill/examples'
+        files = [ROOT / 'library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples'
                  / 'src/App/App.Host/Version/AppVersion.cs']
     for path in files:
         template = '/templates/' in str(path)
@@ -109,7 +109,7 @@ def check(files, sample_only):
             if template:
                 skill, relative = str(path).split('/templates/', 1)
                 examples = sorted(Path(skill).glob('examples*/' + relative)) or sorted(
-                    (ROOT / 'library/architecture/dotnet').glob('*.skill/examples*/' + relative))
+                    (ROOT / 'library/architecture/implementation/service/dotnet').glob('*.skill/examples*/' + relative))
                 if examples:
                     owner_source = examples[0]
             for parent in owner_source.parents:

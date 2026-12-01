@@ -8,7 +8,7 @@ Reusable architecture for repository families: capabilities describe what an app
 |---|---|
 | [authoring](authoring/README.md) | Procedures for creating kinds, feature maps, VP maps and VP deliveries |
 | [docs](docs/README.md) | Declared kinds, their capabilities, implementation state and ordered task context |
-| [spec](spec/), [Go](go/), [.NET](dotnet/), [Python](python/) | Current Service VP contracts and stack realizations |
+| [spec](implementation/service/spec), [Go](implementation/service/go), [.NET](implementation/service/dotnet), [Python](implementation/service/python) | Current Service VP contracts and stack realizations |
 
 ## Repository kinds
 
@@ -20,7 +20,7 @@ Service starts from one executable base with attachable VPs. Its capability mode
 
 ## Layout
 
-Implementation paths are currently flat. The owner has scheduled the Service move to per-kind implementation roots within the current refactoring workpackage, without waiting for a second kind. See [Go](docs/service/layouts/go.md), [.NET](docs/service/layouts/dotnet.md), [Python](docs/service/layouts/python.md) and [base capability owners](docs/service/base-capabilities.md). The [second-kind migration](docs/service/backlog/second-kind-layout.md) records that migration to implementation/service and removal of its temporary authoring instruction.
+Service specifications and stack realizations use implementation/service/{spec,go,dotnet,python}; future kinds use implementation/{kind}/{spec,stack}. See [Go](docs/service/layouts/go.md), [.NET](docs/service/layouts/dotnet.md), [Python](docs/service/layouts/python.md) and [base capability owners](docs/service/base-capabilities.md). The [migration card](docs/service/backlog/second-kind-layout.md) preserves the historical flat-root transition.
 
 ## Variation points by application type
 

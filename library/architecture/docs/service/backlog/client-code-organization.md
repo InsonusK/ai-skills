@@ -17,8 +17,8 @@ The owner selected separate sibling Client and Service boundaries. Client hides 
 - [Protocol-neutral contract](../../../../develop/core/api-client.skill/adr/protocol-neutral-client-contract.md)
 - [Entity clients and system services](../../../../develop/core/api-client.skill/adr/entity-clients-and-system-services.md)
 - [.NET sibling projects](../../../../develop/dotnet/app-layers-in-dotnet.skill/adr/client-and-service-sibling-projects.md)
-- [HTTP client](../../../dotnet/vp-http-client-in-dotnet.skill/examples/src/Client/Todo/Todo.Client/TodoClient.cs)
-- [Adapting service](../../../dotnet/vp-http-client-in-dotnet.skill/examples/src/Service/Todo/Todo.Service/RemotePlannerService.cs)
+- [HTTP client](../../../implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Client/Todo/Todo.Client/TodoClient.cs)
+- [Adapting service](../../../implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Service/Todo/Todo.Service/RemotePlannerService.cs)
 - [Per-language layouts](../base-capabilities.md)
 
 Only the new architecture catalog and its develop extensions are migrated. [Legacy retirement](legacy-client-skills.md) remains a separate task.

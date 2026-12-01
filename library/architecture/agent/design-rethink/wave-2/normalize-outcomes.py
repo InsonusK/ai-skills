@@ -5,7 +5,7 @@ import re
 ROOT=Path(__file__).resolve().parents[5]
 for stack in ('go','python','dotnet'):
  for name in ('vp-http-client','vp-grpc-client','vp-client-retry'):
-  folder=ROOT/f'library/architecture/{stack}/{name}-in-{stack}.skill'
+  folder=ROOT/f'library/architecture/implementation/service/{stack}/{name}-in-{stack}.skill'
   for p in folder.rglob('*'):
    if not p.is_file() or any(x in p.parts for x in ('bin','obj','.venv','__pycache__')):continue
    if p.suffix not in ('.go','.py','.cs'):continue

@@ -43,7 +43,7 @@ class PlacementTests(unittest.TestCase):
             placement.validate(self.model,files)
 
     def test_existing_template_requires_its_real_target(self):
-        path='library/architecture/go/vp-http-client-in-go.skill/examples/internal/client/core/httpclient/client.go'
+        path='library/architecture/implementation/service/go/vp-http-client-in-go.skill/examples/internal/client/core/httpclient/client.go'
         with self.assertRaisesRegex(placement.PlacementError,'template has no own example|missing delivered path'):
             placement.validate(self.model,self.files-{path})
 
@@ -104,7 +104,7 @@ class PlacementTests(unittest.TestCase):
 
     def assert_template_slot_collision(self,template_owners,expected):
         relative='src/Modules/Todo/Todo.Application/FixedPlacementProbe.cs'
-        prefix='library/architecture/dotnet/'
+        prefix='library/architecture/implementation/service/dotnet/'
         files=set(self.files)
         for owner in ('vp-http-client','vp-client-retry','vp-postgres','vp-unit-of-work','vp-row-version'):
             files.add(f'{prefix}{owner}-in-dotnet.skill/examples/{relative}')

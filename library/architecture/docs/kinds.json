@@ -4,11 +4,11 @@
       "id": "service",
       "title": "Service / Application",
       "docs": "service/README.md",
-      "spec": "../spec",
+      "spec": "../implementation/service/spec",
       "stacks": {
-        "go": "../go",
-        "dotnet": "../dotnet",
-        "python": "../python"
+        "go": "../implementation/service/go",
+        "dotnet": "../implementation/service/dotnet",
+        "python": "../implementation/service/python"
       }
     }
   ]

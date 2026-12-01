@@ -7,7 +7,7 @@
   "infrastructure_projects": {
     "current": [
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
         "project_name": "Client.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -21,13 +21,13 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
         "project_name": "Client.Http.Tests",
         "identity_overrides_in_project": [
           {
@@ -45,7 +45,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
         "project_name": "Client.Http",
         "identity_overrides_in_project": [
           {
@@ -63,12 +63,12 @@
           "..\\..\\..\\..\\BuildingBlocks\\BuildingBlocks.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
         "project_name": "Client.Pipeline.Tests",
         "identity_overrides_in_project": [
           {
@@ -86,7 +86,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
         "project_name": "Client.Pipeline",
         "identity_overrides_in_project": [
           {
@@ -100,13 +100,13 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj",
         "project_name": "Retry.Tests",
         "identity_overrides_in_project": [
           {
@@ -124,7 +124,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
         "project_name": "Retry",
         "identity_overrides_in_project": [
           {
@@ -142,12 +142,12 @@
           "..\\..\\..\\..\\BuildingBlocks\\BuildingBlocks.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
         "project_name": "TodoApi.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -163,12 +163,12 @@
           "..\\..\\Core\\Client.Abstractions\\Client.Abstractions.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
         "project_name": "TodoApi.Tests",
         "identity_overrides_in_project": [
           {
@@ -186,7 +186,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
         "project_name": "TodoApi",
         "identity_overrides_in_project": [
           {
@@ -204,12 +204,12 @@
           "..\\..\\Core\\Client.Http\\Client.Http.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
         "project_name": "Retry",
         "identity_overrides_in_project": [
           {
@@ -229,7 +229,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
         "project_name": "Client.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -243,12 +243,12 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
         "project_name": "Client.Grpc.Tests",
         "identity_overrides_in_project": [
           {
@@ -266,7 +266,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
         "project_name": "Client.Grpc",
         "identity_overrides_in_project": [
           {
@@ -284,12 +284,12 @@
           "..\\..\\..\\..\\BuildingBlocks\\BuildingBlocks.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
         "project_name": "Client.Pipeline.Tests",
         "identity_overrides_in_project": [
           {
@@ -307,7 +307,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
         "project_name": "Client.Pipeline",
         "identity_overrides_in_project": [
           {
@@ -321,12 +321,12 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
         "project_name": "TodoApi.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -342,12 +342,12 @@
           "..\\..\\Core\\Client.Abstractions\\Client.Abstractions.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
         "project_name": "TodoApi.Tests",
         "identity_overrides_in_project": [
           {
@@ -365,7 +365,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
         "project_name": "TodoApi",
         "identity_overrides_in_project": [
           {
@@ -383,12 +383,12 @@
           "..\\..\\Core\\Client.Grpc\\Client.Grpc.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
         "project_name": "Client.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -402,11 +402,11 @@
         "declared_service_namespace": null,
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
         "project_name": "Client.Grpc",
         "identity_overrides_in_project": [
           {
@@ -426,7 +426,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
         "project_name": "Client.Pipeline",
         "identity_overrides_in_project": [
           {
@@ -440,11 +440,11 @@
         "declared_service_namespace": null,
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj"
+          "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
         "project_name": "Client.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -458,12 +458,12 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
         "project_name": "Client.Http.Tests",
         "identity_overrides_in_project": [
           {
@@ -481,7 +481,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
         "project_name": "Client.Http",
         "identity_overrides_in_project": [
           {
@@ -499,12 +499,12 @@
           "..\\..\\..\\..\\BuildingBlocks\\BuildingBlocks.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
         "project_name": "Client.Pipeline.Tests",
         "identity_overrides_in_project": [
           {
@@ -522,7 +522,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
         "project_name": "Client.Pipeline",
         "identity_overrides_in_project": [
           {
@@ -536,12 +536,12 @@
         "declared_service_namespace": "TodoExampleService",
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
         "project_name": "TodoApi.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -557,12 +557,12 @@
           "..\\..\\Core\\Client.Abstractions\\Client.Abstractions.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
         "project_name": "TodoApi.Tests",
         "identity_overrides_in_project": [
           {
@@ -580,7 +580,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
         "project_name": "TodoApi",
         "identity_overrides_in_project": [
           {
@@ -598,12 +598,12 @@
           "..\\..\\Core\\Client.Http\\Client.Http.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
         "project_name": "Client.Abstractions",
         "identity_overrides_in_project": [
           {
@@ -617,11 +617,11 @@
         "declared_service_namespace": null,
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
         "project_name": "Client.Http",
         "identity_overrides_in_project": [
           {
@@ -641,7 +641,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
         "project_name": "Client.Pipeline",
         "identity_overrides_in_project": [
           {
@@ -655,11 +655,11 @@
         "declared_service_namespace": null,
         "project_references": [],
         "referenced_by": [
-          "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj"
+          "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
         "project_name": "Postgres.Testing",
         "identity_overrides_in_project": [
           {
@@ -675,14 +675,14 @@
           "..\\Postgres\\Postgres.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
         "project_name": "Postgres.Tests",
         "identity_overrides_in_project": [
           {
@@ -701,7 +701,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
         "project_name": "Postgres",
         "identity_overrides_in_project": [
           {
@@ -721,13 +721,13 @@
           "..\\..\\..\\Modules\\Todo\\Todo.Domain\\Todo.Domain.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
-          "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+          "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
         "project_name": "Postgres.Testing",
         "identity_overrides_in_project": [
           {
@@ -745,7 +745,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
         "project_name": "Postgres.Testing",
         "identity_overrides_in_project": [
           {
@@ -761,14 +761,14 @@
           "..\\Postgres\\Postgres.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
         "project_name": "Postgres.Tests",
         "identity_overrides_in_project": [
           {
@@ -787,7 +787,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
         "project_name": "Postgres",
         "identity_overrides_in_project": [
           {
@@ -807,13 +807,13 @@
           "..\\..\\..\\Modules\\Todo\\Todo.Domain\\Todo.Domain.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
-          "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+          "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
         "project_name": "Postgres.Testing",
         "identity_overrides_in_project": [
           {
@@ -829,14 +829,14 @@
           "..\\Postgres\\Postgres.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj"
         ]
       },
       {
-        "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
         "project_name": "Postgres.Tests",
         "identity_overrides_in_project": [
           {
@@ -855,7 +855,7 @@
         "referenced_by": []
       },
       {
-        "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
         "project_name": "Postgres",
         "identity_overrides_in_project": [
           {
@@ -876,9 +876,9 @@
           "..\\..\\..\\Modules\\Todo\\Todo.Domain\\Todo.Domain.csproj"
         ],
         "referenced_by": [
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
-          "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+          "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj"
         ]
       }
     ],
@@ -929,7 +929,7 @@
   },
   "identity_declarations": [
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -956,7 +956,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -965,7 +965,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -974,7 +974,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1010,7 +1010,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1019,7 +1019,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1028,7 +1028,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-extension-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1037,7 +1037,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1046,7 +1046,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1055,7 +1055,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1064,7 +1064,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1082,7 +1082,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1091,7 +1091,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1100,7 +1100,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1109,7 +1109,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1118,7 +1118,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1127,7 +1127,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1145,7 +1145,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/templates/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/templates/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1154,7 +1154,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/base-plateau-in-dotnet.skill/templates/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/templates/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1163,7 +1163,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1172,7 +1172,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1190,7 +1190,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1199,7 +1199,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1208,7 +1208,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1217,7 +1217,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1235,7 +1235,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1244,7 +1244,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1253,7 +1253,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1262,7 +1262,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-cli-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1271,7 +1271,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1280,7 +1280,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1289,7 +1289,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1298,7 +1298,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1307,7 +1307,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1316,7 +1316,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1325,7 +1325,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1334,7 +1334,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1343,7 +1343,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1352,7 +1352,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Retry.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1361,7 +1361,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1370,7 +1370,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1379,7 +1379,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1388,7 +1388,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1397,7 +1397,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1406,7 +1406,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1415,7 +1415,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1433,7 +1433,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1442,7 +1442,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1451,7 +1451,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1487,7 +1487,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1496,7 +1496,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1505,7 +1505,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1514,7 +1514,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1523,7 +1523,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1532,7 +1532,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1541,7 +1541,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1550,7 +1550,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1559,7 +1559,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1568,7 +1568,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1577,7 +1577,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1586,7 +1586,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1595,7 +1595,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1604,7 +1604,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1622,7 +1622,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1631,7 +1631,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Client.Grpc.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1640,7 +1640,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1649,7 +1649,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1658,7 +1658,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1667,7 +1667,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1676,7 +1676,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1685,7 +1685,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1694,7 +1694,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1703,7 +1703,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1712,7 +1712,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1721,7 +1721,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1730,7 +1730,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1739,7 +1739,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1748,7 +1748,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1757,7 +1757,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1766,7 +1766,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1775,7 +1775,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1784,7 +1784,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1793,7 +1793,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1802,7 +1802,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1811,7 +1811,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1820,7 +1820,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1829,7 +1829,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1838,7 +1838,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1847,7 +1847,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1856,7 +1856,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1865,7 +1865,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1874,7 +1874,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1883,7 +1883,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1892,7 +1892,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-health-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-health-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1901,7 +1901,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1910,7 +1910,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1919,7 +1919,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1928,7 +1928,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1937,7 +1937,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1946,7 +1946,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1955,7 +1955,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1964,7 +1964,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1973,7 +1973,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1982,7 +1982,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -1991,7 +1991,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2000,7 +2000,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2009,7 +2009,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2018,7 +2018,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2027,7 +2027,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2036,7 +2036,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2045,7 +2045,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2054,7 +2054,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2072,7 +2072,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2081,7 +2081,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2090,7 +2090,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2099,7 +2099,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2108,7 +2108,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2117,7 +2117,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2126,7 +2126,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2135,7 +2135,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2144,7 +2144,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2162,7 +2162,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Client.Http.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2171,7 +2171,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2180,7 +2180,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline.Tests/Client.Pipeline.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2189,7 +2189,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2198,7 +2198,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/TodoApi.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2207,7 +2207,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/TodoApi.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2216,7 +2216,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApi.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2225,7 +2225,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2234,7 +2234,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2243,7 +2243,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2252,7 +2252,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2261,7 +2261,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2270,7 +2270,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2279,7 +2279,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2288,7 +2288,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2297,7 +2297,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2306,7 +2306,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2315,7 +2315,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2324,7 +2324,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2333,7 +2333,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2342,7 +2342,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2351,7 +2351,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2360,7 +2360,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/MaskedLogging.Tests/MaskedLogging.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/MaskedLogging.Tests/MaskedLogging.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/MaskedLogging/MaskedLogging.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/MaskedLogging/MaskedLogging.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2378,7 +2378,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2387,7 +2387,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2396,7 +2396,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2405,7 +2405,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2414,7 +2414,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2423,7 +2423,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2432,7 +2432,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2441,7 +2441,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2450,7 +2450,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-logging-in-dotnet.skill/templates/src/MaskedLogging/MaskedLogging.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-logging-in-dotnet.skill/templates/src/MaskedLogging/MaskedLogging.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2459,7 +2459,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2468,7 +2468,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2477,7 +2477,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2486,7 +2486,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2499,7 +2499,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2508,7 +2508,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2526,7 +2526,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2535,7 +2535,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2544,7 +2544,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2553,7 +2553,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2562,7 +2562,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2571,7 +2571,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2580,7 +2580,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2589,7 +2589,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2598,7 +2598,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2607,7 +2607,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2616,7 +2616,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2625,7 +2625,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/App/App.Migrate/App.Migrate.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/App/App.Migrate/App.Migrate.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2638,7 +2638,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2647,7 +2647,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Shared.Persistence/Shared.Persistence.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2656,7 +2656,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2665,7 +2665,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2674,7 +2674,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2683,7 +2683,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2696,7 +2696,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2705,7 +2705,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2714,7 +2714,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2723,7 +2723,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2732,7 +2732,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2741,7 +2741,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2750,7 +2750,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2759,7 +2759,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2768,7 +2768,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2777,7 +2777,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2786,7 +2786,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2795,7 +2795,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2804,7 +2804,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2813,7 +2813,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2822,7 +2822,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/App.Host.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2831,7 +2831,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/App.Host.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2840,7 +2840,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/App.Migrate.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2849,7 +2849,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/App.Migrate.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2862,7 +2862,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/BuildingBlocks.Tests/BuildingBlocks.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2871,7 +2871,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/BuildingBlocks/BuildingBlocks.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2880,7 +2880,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2889,7 +2889,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Postgres.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2898,7 +2898,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2907,7 +2907,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware.Tests/Middleware.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2916,7 +2916,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2925,7 +2925,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Todo.Application.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2934,7 +2934,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2943,7 +2943,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Commands/Todo.Commands.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2952,7 +2952,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain.Tests/Todo.Domain.Tests.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2961,7 +2961,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2970,7 +2970,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -2979,7 +2979,7 @@
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared/Shared.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared/Shared.csproj",
       "declarations": [
         {
           "property": "RootNamespace",
@@ -3010,345 +3010,345 @@
       "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/App/App.Host/DependencyInjection/InfrastructureRegistration.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Core.Abstractions": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Steps/RetrySteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Steps/RetrySteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Abstractions/ITodoApi.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Core.Grpc": [
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Core.Grpc.Tests.Echo": [
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/TestApi.cs"
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/TestApi.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Core.Http": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/TestApi.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/TestApi.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/TestApi.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/TestApi.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Core.Pipeline": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Steps/RetrySteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry.Tests/Steps/RetrySteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http.Tests/Steps/ClientSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
     ],
     "TodoExampleService.Infrastructure.Client.Middleware.Retry": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs"
     ],
     "TodoExampleService.Infrastructure.Client.TodoApi": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs"
     ],
     "TodoExampleService.Infrastructure.Client.TodoApi.Abstractions": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi.Tests/Steps/TodoApiSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Services/Steps/RemotePlannerSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Services/RemotePlannerService.cs"
     ],
     "TodoExampleService.Infrastructure.Client.TodoApi.Mock": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/examples/src/Infrastructure/Client/TodoApi/TodoApi/TodoApiClient.cs"
     ],
     "TodoExampleService.Infrastructure.Database.Postgres": [
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261112223717_AddItemRowVersion.Designer.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs"
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261112223717_AddItemRowVersion.Designer.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/20261107093500_CreateListItems.Designer.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Migrations/AppDbContextModelSnapshot.cs"
     ],
     "TodoExampleService.Infrastructure.Database.Postgres.Repositories": [
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/RowVersionSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs"
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/RowVersionSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/SampleTables.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/PostgresModule.cs"
     ],
     "TodoExampleService.Infrastructure.Database.Postgres.Testing": [
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
-      "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/RowVersionSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/CompleteItemSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
-      "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/UnitOfWorkSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs"
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/RowVersionSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/CompleteItemSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/PersistenceSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Migrate.Tests/Steps/MigrateSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/InMemoryRepositorySteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/PostgresWorld.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/UnitOfWorkSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Commands/Steps/ItemListsSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application.Tests/Specifications/Steps/ItemSpecificationsSteps.cs"
     ],
     "TodoExampleService.Infrastructure.Database.Postgres.UnitOfWork": [
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
-      "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/UnitOfWorkSteps.cs"
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host.Tests/Steps/UnitOfWorkSteps.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs",
+      "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres.Tests/Steps/UnitOfWorkSteps.cs"
     ],
     "{service-namespace}.Infrastructure.Client.Core.Abstractions": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs"
     ],
     "{service-namespace}.Infrastructure.Client.Core.Pipeline": [
-      "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
-      "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
-      "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs"
+      "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
+      "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
+      "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs"
     ]
   },
   "current_infrastructure_template_identifiers": [
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/Retry.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryConfig.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryConfig.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Middleware.Retry"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-client-retry-in-dotnet.skill/templates/src/Infrastructure/Client/Middleware/Retry/RetryMiddleware.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Middleware.Retry"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/ApiOutcomes.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/ApiOutcomes.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Abstractions"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/CallInterceptor.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Grpc"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/Client.Grpc.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/EmulatorCallInvoker.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/EmulatorCallInvoker.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Grpc"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiClient.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Grpc"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiConfig.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Grpc/GrpcApiConfig.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Grpc"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/ClientPipeline.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/ClientPipeline.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Pipeline"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/ApiOutcomes.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/ApiOutcomes.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Abstractions"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Abstractions/Client.Abstractions.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/Client.Http.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiClient.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Http"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiConfig.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Http/HttpApiConfig.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Http"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/Client.Pipeline.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/ClientPipeline.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-client-in-dotnet.skill/templates/src/Infrastructure/Client/Core/Client.Pipeline/ClientPipeline.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Client.Core.Pipeline"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/InMemoryRepository.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/InMemoryRepository.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres.Testing"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/Postgres.Testing.csproj",
       "namespaces": [],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/TestDatabase.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres.Testing/TestDatabase.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres.Testing"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/AppDbContextFactory.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/AppDbContextFactory.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresConfig.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresConfig.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresFailures.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresFailures.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresMigrations.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresMigrations.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/PostgresModule.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/Repositories/PostgresRepository.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/Repositories/PostgresRepository.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres.Repositories"
       ],
       "path_identifier_tokens": []
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/UnitOfWork/PostgresUnitOfWork.cs",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/templates/src/Infrastructure/Postgres/Postgres/UnitOfWork/PostgresUnitOfWork.cs",
       "namespaces": [
         "{service-namespace}.Infrastructure.Database.Postgres.UnitOfWork"
       ],
@@ -3357,37 +3357,37 @@
   ],
   "generated_namespace_inputs": [
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/docs/integration/api/todo/todo.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/docs/integration/api/todo/todo.proto",
       "csharp_namespace": [
         "TodoExampleService.Contracts.Todo.V1"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host.Tests/Protos/test.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/examples/src/App/App.Host.Tests/Protos/test.proto",
       "csharp_namespace": [
         "TodoExampleService.App.Host.Tests.Steps.Grpc.Contract"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/docs/integration/client/todo/todo.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/docs/integration/client/todo/todo.proto",
       "csharp_namespace": [
         "TodoExampleService.Contracts.Todo.V1"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Protos/echo.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-grpc-client-in-dotnet.skill/examples/src/Infrastructure/Client/Core/Client.Grpc.Tests/Protos/echo.proto",
       "csharp_namespace": [
         "TodoExampleService.Infrastructure.Client.Core.Grpc.Tests.Echo"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/docs/integration/api/todo/todo.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/docs/integration/api/todo/todo.proto",
       "csharp_namespace": [
         "TodoExampleService.Contracts.Todo.V1"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host.Tests/Protos/test.proto",
+      "path": "library/architecture/implementation/service/dotnet/vp-http-api-in-dotnet.skill/examples-proto/src/App/App.Host.Tests/Protos/test.proto",
       "csharp_namespace": [
         "TodoExampleService.App.Host.Tests.Steps.Grpc.Contract"
       ]
@@ -3502,7 +3502,7 @@
   ],
   "shared_persistence_boundary": [
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "project_name": "Shared.Persistence",
       "identity_overrides_in_project": [
         {
@@ -3518,13 +3518,13 @@
         "..\\Shared\\Shared.csproj"
       ],
       "referenced_by": [
-        "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
-        "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
-        "library/architecture/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
+        "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+        "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-postgres-in-dotnet.skill/templates/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/templates/src/Shared.Persistence/Shared.Persistence.csproj",
       "project_name": "Shared.Persistence",
       "identity_overrides_in_project": [
         {
@@ -3542,7 +3542,7 @@
       "referenced_by": []
     },
     {
-      "path": "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "project_name": "Shared.Persistence",
       "identity_overrides_in_project": [
         {
@@ -3558,14 +3558,14 @@
         "..\\Shared\\Shared.csproj"
       ],
       "referenced_by": [
-        "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
-        "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
-        "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
-        "library/architecture/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj"
+        "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+        "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj",
+        "library/architecture/implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Todo.Domain.csproj"
       ]
     },
     {
-      "path": "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
+      "path": "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Shared.Persistence/Shared.Persistence.csproj",
       "project_name": "Shared.Persistence",
       "identity_overrides_in_project": [
         {
@@ -3581,9 +3581,9 @@
         "..\\Shared\\Shared.csproj"
       ],
       "referenced_by": [
-        "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
-        "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
-        "library/architecture/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
+        "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Infrastructure/Postgres/Postgres/Postgres.csproj",
+        "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Middleware/Middleware.csproj",
+        "library/architecture/implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/Modules/Todo/Todo.Application/Todo.Application.csproj"
       ]
     }
   ]

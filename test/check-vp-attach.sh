@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that every variation point of the architecture catalog attaches to its
-# base without editing it: for each library/architecture/*/*.skill/*.allow, the
+# base without editing it: for each library/architecture/implementation/*/*/*.skill/*.allow, the
 # example it names (`examples <dir>`, default examples/) may add any file, but
 # may change or delete a file of the base example only when the allow file
 # names it (`change <glob>`, `delete <glob>`). A skill with a second mode has a
@@ -42,7 +42,7 @@ allowed() {
 
 status=0
 declare -A first_adder=() first_allow=()
-for allow in library/architecture/*/*.skill/*.allow; do
+for allow in library/architecture/implementation/*/*/*.skill/*.allow; do
     [ -e "$allow" ] || continue
     skill=$(dirname "$allow")
     base=$(awk '$1 == "base" {print $2}' "$allow")

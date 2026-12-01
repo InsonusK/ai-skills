@@ -31,13 +31,13 @@ The report includes changed/deleted intersections and shared additions even when
 
 Inspect the exact paths under the corresponding base heading in the inventory. Representative owning sources:
 
-- [Go UoW registry](../../go/vp-unit-of-work-in-go.skill/examples/internal/command/handlers.go) and [row-version registry](../../go/vp-row-version-in-go.skill/examples/internal/command/handlers.go).
-- [Python UoW registry](../../python/vp-unit-of-work-in-python.skill/examples/src/todo/command/handlers.py) and [row-version registry](../../python/vp-row-version-in-python.skill/examples/src/todo/command/handlers.py).
-- [.NET UoW root](../../dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs) and [row-version mapping](../../dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Configurations/ItemConfiguration.cs).
+- [Go UoW registry](../../implementation/service/go/vp-unit-of-work-in-go.skill/examples/internal/command/handlers.go) and [row-version registry](../../implementation/service/go/vp-row-version-in-go.skill/examples/internal/command/handlers.go).
+- [Python UoW registry](../../implementation/service/python/vp-unit-of-work-in-python.skill/examples/src/todo/command/handlers.py) and [row-version registry](../../implementation/service/python/vp-row-version-in-python.skill/examples/src/todo/command/handlers.py).
+- [.NET UoW root](../../implementation/service/dotnet/vp-unit-of-work-in-dotnet.skill/examples/src/App/App.Host/Program.cs) and [row-version mapping](../../implementation/service/dotnet/vp-row-version-in-dotnet.skill/examples/src/Modules/Todo/Todo.Domain/Configurations/ItemConfiguration.cs).
 
 ### Ordered logic already has mechanisms
 
-The [extension contract](../../spec/base-plateau-extension.skill/base-plateau-extension.skill.md) defines ordered middleware lists, first outermost. The .NET database chain shows `Logging → StoreFailures → UnitOfWork → handler`: failures from ending a transaction must reach the failure translator, and logging must observe the translated result. The fixed API request log and answer-failures wrappers remain outside the configurable list, as their [owning ADR](../../spec/base-plateau-extension.skill/adr/fixed-middleware-inside-the-entry.md) requires. They must not be rediscovered or reordered by a stage registry.
+The [extension contract](../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md) defines ordered middleware lists, first outermost. The .NET database chain shows `Logging → StoreFailures → UnitOfWork → handler`: failures from ending a transaction must reach the failure translator, and logging must observe the translated result. The fixed API request log and answer-failures wrappers remain outside the configurable list, as their [owning ADR](../../implementation/service/spec/base-plateau-extension.skill/adr/fixed-middleware-inside-the-entry.md) requires. They must not be rediscovered or reordered by a stage registry.
 
 Construction order and call order are different. Building a wrapped nested handler before its consumer is a dependency constraint; the middleware list is the order of executing a call. Startup migration before serving entries is a lifecycle constraint; releasing a database after entries stop is another. One stage number cannot safely stand for all three relationships.
 

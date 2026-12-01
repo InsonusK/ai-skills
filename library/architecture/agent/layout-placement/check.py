@@ -164,7 +164,7 @@ def validate(model,files=None):
     files=source_files() if files is None else files
     catalog=json.loads((DOCS/'catalog.json').read_text())
     choices={v['id']:v for v in catalog['variation_points']}
-    spec_ids={p.name.removesuffix('.skill.md') for p in (ARCH/'spec').glob('*/*.skill.md')}
+    spec_ids={p.name.removesuffix('.skill.md') for p in (ARCH/'implementation/service/spec').glob('*/*.skill.md')}
     require(set(model['stacks'])=={'go','dotnet','python'},'Stack coverage mismatch')
     totals=defaultdict(int);intersections=[];contributions=[];summaries=[]
     for stack,definition in model['stacks'].items():

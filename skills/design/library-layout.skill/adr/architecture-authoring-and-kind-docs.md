@@ -32,7 +32,7 @@ Use library/architecture as this repository's catalog root. Publish architecture
 
 ### Costs
 - Local bindings and consumers must be updated when this catalog is reorganized.
-- The planned second-kind transition still requires coordinated path/tooling repair.
+- Per-kind implementation roots require coordinated registry, reference and tooling bindings. The original flat-Service transition was completed by the Service migration task.
 
 ## Put reusable authoring procedures only in local skills
 

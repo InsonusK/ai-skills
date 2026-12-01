@@ -26,7 +26,7 @@ fill() {
 }
 
 status=0 checked=0
-for templates in library/architecture/*/*.skill/templates library/develop/*/*.skill/templates; do
+for templates in library/architecture/implementation/*/*/*.skill/templates library/develop/*/*.skill/templates; do
     [ -d "$templates" ] || continue
     skill=$(dirname "$templates")
     while read -r f; do
@@ -35,7 +35,7 @@ for templates in library/architecture/*/*.skill/templates library/develop/*/*.sk
         # every example of the skill that has the file; else the first of the catalog
         examples=$(ls "$skill"/examples*/"$at" 2>/dev/null || true)
         if [ -z "$examples" ]; then
-            examples=$(ls library/architecture/*/*.skill/examples*/"$at" 2>/dev/null | head -1 || true)
+            examples=$(ls library/architecture/implementation/*/*/*.skill/examples*/"$at" 2>/dev/null | head -1 || true)
         fi
         if [ -z "$examples" ]; then
             echo "ERROR $templates/$f: no example has this file" >&2

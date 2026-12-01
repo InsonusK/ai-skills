@@ -216,13 +216,12 @@ def validate_kinds(registry=None):
             errors.append(f'{kind["id"]}: missing/misplaced kind documentation')
         if not (DOCS.parent / kind['spec']).is_dir():
             errors.append(f'{kind["id"]}: spec location does not exist')
-        if len(registry) > 1:
-            expected = ARCH / 'implementation' / kind['id']
-            if (DOCS.parent / kind['spec']).resolve() != (expected / 'spec').resolve():
-                errors.append(f'{kind["id"]}: second-kind transition requires implementation/{kind["id"]}/spec')
-            for stack,path in kind['stacks'].items():
-                if (DOCS.parent / path).resolve() != (expected / stack).resolve():
-                    errors.append(f'{kind["id"]}: second-kind transition requires implementation/{kind["id"]}/{stack}')
+        expected = ARCH / 'implementation' / kind['id']
+        if (DOCS.parent / kind['spec']).resolve() != (expected / 'spec').resolve():
+            errors.append(f'{kind["id"]}: kind implementation root must be implementation/{kind["id"]}/spec')
+        for stack,path in kind['stacks'].items():
+            if (DOCS.parent / path).resolve() != (expected / stack).resolve():
+                errors.append(f'{kind["id"]}: kind implementation root must be implementation/{kind["id"]}/{stack}')
         for stack,path in kind['stacks'].items():
             if not (DOCS.parent / path).is_dir():
                 errors.append(f'{kind["id"]}: stack location does not exist: {stack}')
