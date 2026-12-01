@@ -80,7 +80,7 @@ Name both `conformance/` folders in [conformance.copy](./conformance.copy): the 
 - [ ] A change saves under the caller's version; `ErrRowChanged` becomes `ErrConcurrentChange` with the cause; no service retries it.
 - [ ] A change with an empty version is `ErrInvalid` before the service is asked.
 - [ ] Every item the API answers carries its id and its version as text.
-- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 A completion that another caller beat, with the example's real types:

@@ -135,12 +135,12 @@ Let a middleware that applies to some commands select them by a mark the command
 ### List the changed base files in attach.allow
 Give every variation point's example an `attach.allow` file naming its base example (`base {path}`) and every base file it changes (`change {glob}`) or deletes (`delete {glob}`), and keep that list to the composition root, the build files, the readme, and the files of the commands it marks.
 - Risk: an edit of a base file that no list names makes the variation point depend on that edit, and the next variation point that attaches finds a base it does not know.
-- Fix: run the attach check of this repository (`bash test/check-vp-attach.sh`); every file it reports changed and not allowed is either moved to the variation point's directory or turned into an extension point here.
+- Fix: run the attach check of this repository (`bash library/architecture/test/check-vp-attach.sh`); every file it reports changed and not allowed is either moved to the variation point's directory or turned into an extension point here.
 
 ### Draw every variation point
 Draw each variation point as [vp-diagrams](library/common-workflow/architecture/design/vp-diagrams.skill.md) says: the concept in its spec skill, one real call with each part's class and file in each stack extension.
 - Risk: a variation point without diagrams is read rule by rule before anyone sees how it works.
-- Fix: run the diagram check of this repository (`bash test/check-vp-diagrams.sh`); it fails on a skill without its diagram and on a participant whose file is not in the example.
+- Fix: run the diagram check of this repository (`bash library/architecture/test/check-vp-diagrams.sh`); it fails on a skill without its diagram and on a participant whose file is not in the example.
 
 ### Name the per-API code a sample
 Add a file two variation points of one base both add identically, except the code an application writes per API or per use that the example only shows (an adapter of an API and the service over it), which the `attach.allow` names a sample (`sample {glob}`).
@@ -152,7 +152,7 @@ Add a file two variation points of one base both add identically, except the cod
 Run every file of this skill's [conformance/](./conformance) unchanged in each stack's example, through a copy named in the stack skill's `conformance.copy` (`make conformance-sync`), as [conformance-scenarios-copied-into-each-stack](library/architecture/implementation/service/spec/vp-logging.skill/adr/conformance-scenarios-copied-into-each-stack.md) decides.
 - Violation: a stack rewording a shared scenario or keeping its own copy of one; a scenario skipped because the stack fails it.
 - Risk: the stacks drift apart under one name: a check one stack makes and another does not is a defect found in one and left open in the others.
-- Fix: step definitions are the stack's own; a scenario of a mechanism only one stack has goes in a `{name}-in-{stack}.feature` beside the copies; `bash test/check-conformance.sh` fails while a copy is missing or differs.
+- Fix: step definitions are the stack's own; a scenario of a mechanism only one stack has goes in a `{name}-in-{stack}.feature` beside the copies; `bash library/architecture/test/check-conformance.sh` fails while a copy is missing or differs.
 
 ## SHOULD
 
@@ -162,9 +162,9 @@ Add a cross-cutting step (logging, a unit of work, a metric, an access check) as
 - Fix: one middleware per step, in its own directory.
 
 # Check list
-- [ ] Every file of `conformance/` runs unchanged in each stack's example; `bash test/check-conformance.sh` passes.
-- [ ] The variation point's example changes only the base files its `attach.allow` names, and `bash test/check-vp-attach.sh` passes.
-- [ ] The variation point is drawn per vp-diagrams, and `bash test/check-vp-diagrams.sh` passes.
+- [ ] Every file of `conformance/` runs unchanged in each stack's example; `bash library/architecture/test/check-conformance.sh` passes.
+- [ ] The variation point's example changes only the base files its `attach.allow` names, and `bash library/architecture/test/check-vp-attach.sh` passes.
+- [ ] The variation point is drawn per vp-diagrams, and `bash library/architecture/test/check-vp-diagrams.sh` passes.
 - [ ] Every handler is built and wrapped in the command registry; the composition root gives it the list of command middleware and the services.
 - [ ] A handler that runs another command gets that command's wrapped handler from the registry.
 - [ ] Every middleware lives in `middleware/{name}/` of the layer it wraps and is named `{Name}Middleware`.

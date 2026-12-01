@@ -599,7 +599,7 @@
       ],
       "description": "Cache selected external API results.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "coverage": "Catalog extension: not the Cache store kind. Composition under the no-service-to-service rule is unresolved.",
       "coverage_policy": "mapped"
@@ -636,7 +636,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -669,7 +669,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -702,7 +702,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -735,7 +735,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -768,7 +768,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -801,7 +801,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -835,7 +835,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -869,7 +869,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -903,7 +903,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -937,7 +937,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -971,7 +971,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -991,7 +991,7 @@
       "constraint": "DB capability required; current realizations use PostgreSQL; external calls are not rolled back.",
       "evidence": [
         "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#scope",
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-waiting-for-their-variation-point"
+        "roadmap-source.md#decisions-waiting-for-their-variation-point"
       ],
       "open_questions": [
         "Accepted 2026-10-17: add Go in-process notifications (the MediatR counterpart) that join the command unit of work; the current Go catalog does not yet deliver notification dispatch. This is pending work within the command/transaction capability, not an invented standalone VP."
@@ -1008,7 +1008,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1042,7 +1042,7 @@
         "python": "implemented"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1077,7 +1077,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1096,7 +1096,7 @@
       ],
       "constraint": "Table classification and exact mechanism remain planned.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "No current spec; timestamp semantics and clock/ownership contract remain open."
@@ -1113,7 +1113,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1131,7 +1131,7 @@
       ],
       "constraint": "Distinct from external row identity; exact transaction/key policy remains planned.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Transport coverage, key lifetime and transaction boundary need a VP contract."
@@ -1148,7 +1148,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1166,7 +1166,7 @@
       ],
       "constraint": "Requires Storage (persistent and/or cache). Critical task types require Persistent; NonCritical task types may use either store. Criticality is per task type, and workers require a suitable execution lifetime.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#library-candidates",
+        "roadmap-source.md#library-candidates",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
       ],
       "open_questions": [
@@ -1184,7 +1184,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#library-candidates",
+        "roadmap-source.md#library-candidates",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
       ]
     },
@@ -1203,7 +1203,7 @@
       ],
       "constraint": "Inbox requires TaskBox according to the Service feature reference; transaction/claim guarantees remain open.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
       ],
       "open_questions": [
@@ -1221,7 +1221,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
       ]
     },
@@ -1240,7 +1240,7 @@
       ],
       "constraint": "Outbox requires TaskBox and an OutboundSync protocol adapter. Guarded-write atomicity requires the same store; cache-backed and persistent-backed guarantees cannot be freely interchanged.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
       ],
       "open_questions": [
@@ -1258,7 +1258,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status",
+        "roadmap-source.md#status",
         "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
       ]
     },
@@ -1278,7 +1278,7 @@
       ],
       "constraint": "Planned replacement store; not limited to CLI. Existing DB VPs are not automatically proven compatible. The DB file is not shared between pods and needs a volume to survive container restart.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Driver/migration design, limits and compatibility of higher DB VPs remain open."
@@ -1295,7 +1295,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1314,7 +1314,7 @@
       ],
       "constraint": "Requires DB/client capabilities; earlier wrapper-service shape conflicts with current no-service-to-service rule. Cacheable methods, TTL and stale-answer behavior are application decisions; the VP supplies a mechanism.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "open_questions": [
         "Composition, key/expiry defaults and stale-data behavior remain unresolved."
@@ -1331,7 +1331,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ]
     },
     {
@@ -1350,7 +1350,7 @@
       ],
       "constraint": "Listed by application type but absent from the old execution steps.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name and service/CLI lifecycle constraints remain open."
@@ -1367,7 +1367,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1386,7 +1386,7 @@
       ],
       "constraint": "Listed by application type but absent from the old execution steps.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name and service/CLI lifecycle constraints remain open."
@@ -1403,7 +1403,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1422,7 +1422,7 @@
       ],
       "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name, service adapter and publication guarantees remain open."
@@ -1439,7 +1439,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1458,7 +1458,7 @@
       ],
       "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ],
       "open_questions": [
         "Stable VP name, service adapter and publication guarantees remain open."
@@ -1475,7 +1475,7 @@
         "python": "planned"
       },
       "status_evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#variation-points-by-application-type"
+        "roadmap-source.md#variation-points-by-application-type"
       ]
     },
     {
@@ -1554,7 +1554,7 @@
       "id": "transactional-storage",
       "title": "Transactional claim/publication contract",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -1887,7 +1887,7 @@
       ],
       "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "condition": null,
       "state": "planned"
@@ -1900,7 +1900,7 @@
       ],
       "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#status"
+        "roadmap-source.md#status"
       ],
       "condition": null,
       "state": "planned"
@@ -1913,7 +1913,7 @@
       ],
       "note": "The earlier service wrapper would call another service; no compliant replacement composition is approved.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1926,7 +1926,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1939,7 +1939,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -1952,7 +1952,7 @@
       ],
       "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ],
       "condition": null,
       "state": "unresolved"
@@ -2508,7 +2508,7 @@
       "kind": "Optional",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -2517,7 +2517,7 @@
       "kind": "Requires",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     },
     {
@@ -2526,7 +2526,7 @@
       "kind": "Requires",
       "group": null,
       "evidence": [
-        "../../agent/design-rethink/wave-3/roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
       ]
     }
   ],

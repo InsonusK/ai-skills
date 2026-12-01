@@ -13,11 +13,11 @@ Origin: the owner required the current architecture update to finish before old-
 ## Sources and scope
 
 - [Remaining-scope review](current-architecture-review.md)
-- [Requirement/evidence matrix](../current-architecture-review.md)
+- [Requirement/evidence matrix](../../../test/reports/service/current-architecture-review.md)
 - [Current catalog](../../../README.md)
 - [Authoring contract](../../../authoring/README.md)
 - [Service documentation](../README.md)
-- [Current design gates](../../../agent/design-rethink/check.py)
+- [Current design gates](../../../test/design-rethink/check.py)
 - [Service implementation-root migration](second-kind-layout.md)
 - [Catalog test/report separation](architecture-test-separation.md)
 - [Legacy transition task](legacy-architecture-retirement.md)
@@ -41,3 +41,9 @@ Run the relevant design, link/sync, backlog, diagram and changed-runtime checks.
 ## Open decisions
 
 The owner accepts the final reviewed result; required implementation decisions must already be settled by their owning tasks. Any newly found refactoring gap remains in wp-refactoring; independently owned behavior changes keep their own completion criteria.
+
+## Acceptance scope checklist
+
+Verify kind discovery remains Service-only; the capability/VP maps preserve the reference Common bundle, typed prerequisites/OR groups, explicit stack readiness and all planned gaps; each planned/spec-only delivery has contextual task ownership. Verify layer/client/service contracts, per-language layouts, placement declarations and owning ADR navigation agree with the shared authoring contract. Service roots must be implementation/service/{spec,stack}; checks and reports must be under test with explanatory docs independently navigable. Run the supported catalog and repository checks plus affected runtime checks, retaining honest skips and limitations.
+
+The diagram task records parsed treeView-beta diagrams but did not claim graphical Markdown Preview Enhanced inspection; perform the remaining graphical review as part of final acceptance. The owner accepts wp-refactoring explicitly before this card is completed. Loaded-data and deployment-port corrections, Go notifications, composition proposals and legacy retirement retain their separate package boundaries; any regression caused by refactoring remains a blocker here.

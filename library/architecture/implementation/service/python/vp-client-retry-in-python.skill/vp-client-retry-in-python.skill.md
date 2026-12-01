@@ -58,7 +58,7 @@ Set `retryable=True` on each `Operation` or `Method` of the client's list whose 
 - [ ] `src/{package}/client/middleware/retry/` is a filled copy of the templates; no placeholder is left.
 - [ ] `main.py` loads the retry settings of each API and lists the middleware in its client middleware.
 - [ ] Only operations whose repeat does what one call does are `retryable`; the contract scenario holds the marks.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

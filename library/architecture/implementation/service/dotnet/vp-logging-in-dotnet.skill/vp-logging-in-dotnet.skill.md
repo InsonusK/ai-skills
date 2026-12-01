@@ -93,7 +93,7 @@ Set `LOG_PAYLOAD=errors` in the deployment of a service whose request volume mak
 - [ ] `src/MaskedLogging/` and `src/Shared/Logging/LogMarks.cs` are copies of the templates; `App.Host` references `MaskedLogging`.
 - [ ] `Program.cs` adds only `MaskedLogProvider`, built with `MaskedLogConfig.Load()` and the configured level.
 - [ ] Every secret property is marked `[property: LogMask]` or `[debug_redact = true]`; properties not to log are `[property: LogOmit]`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` and `bash test/check-conformance.sh` in this repository pass.
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` and `bash library/architecture/test/check-conformance.sh` in this repository pass.
 - [ ] After a change to `MaskedLogging/`, the Stryker run of the [leak catalog](library/architecture/implementation/service/spec/vp-logging.skill/leak-catalog.md) leaves only the survivors it lists for dotnet.
 
 # Example

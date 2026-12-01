@@ -95,7 +95,7 @@ Name both `conformance/` folders in [conformance.copy](./conformance.copy): the 
 - [ ] `AddPostgresUnitOfWork()` follows `AddPostgres`; `UnitOfWorkMiddleware` is last in `AddCommandMiddleware`.
 - [ ] Only the middleware calls `IUnitOfWork`; nested commands go through `ISender`, one at a time.
 - [ ] Every write of a repository passes through `SaveChanges` or `WriteAsync`.
-- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One import of the example, with its real classes:

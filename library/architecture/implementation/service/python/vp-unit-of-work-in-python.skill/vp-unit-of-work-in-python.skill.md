@@ -76,7 +76,7 @@ Name both `conformance/` folders in [conformance.copy](./conformance.copy): the 
 - [ ] `attach(database)` follows `postgres.Database`; `UnitOfWorkMiddleware` is last in the command middleware.
 - [ ] Only the middleware ends a unit; nested commands are awaited one at a time through their decorated handlers.
 - [ ] Every write past the contract runs in `Statements.run` with `write=True`.
-- [ ] `make test` and `make lint` pass with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` and `make lint` pass with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One import of the example, with its real classes:

@@ -35,7 +35,7 @@ Follow-up: demonstrate two actual module consumers without coupling either to th
 
 ## Validation
 
-The three stacks' HTTP, gRPC and retry examples exercise success, unavailable and rejected calls, malformed responses, timeout/cancellation, request/log propagation, emulators and retry safety/order. The wave-2 structural gate checks that service, DTO and outcome source contracts remain identical across transport and retry variants, and that .NET Application cannot reference clients. Runtime results are recorded in [the wave audit](../../../agent/design-rethink/wave-2/STATUS.md). This is evidence for protocol substitution, not a two-module reuse demonstration.
+The three stacks' HTTP, gRPC and retry examples exercise success, unavailable and rejected calls, malformed responses, timeout/cancellation, request/log propagation, emulators and retry safety/order. The wave-2 structural gate checks that service, DTO and outcome source contracts remain identical across transport and retry variants, and that .NET Application cannot reference clients. Runtime results are recorded in [the wave audit](../../../test/design-rethink/wave-2/STATUS.md). This is evidence for protocol substitution, not a two-module reuse demonstration.
 
 ## Open decisions
 

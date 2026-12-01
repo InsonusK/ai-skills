@@ -50,7 +50,7 @@ Fill `{service-namespace}` with the application's namespace root from [the names
 ### Copy the entry point from templates
 Copy, after [namespace substitution](#fill-the-service-namespace), [ManagementConfig.cs](./templates/src/App/App.Host/Api/Management/ManagementConfig.cs) and [ManagementServer.cs](./templates/src/App/App.Host/Api/Management/ManagementServer.cs) to `src/App/App.Host/Api/Management/` and [WebHost.cs](./templates/src/App/App.Host/Api/Core/Hosting/WebHost.cs) to `Api/Core/Hosting/` unless another web entry point already put it there; in `App.Host.csproj` add `<FrameworkReference Include="Microsoft.AspNetCore.App" />` and remove the `Microsoft.Extensions.DependencyInjection` and `Microsoft.Extensions.Logging` package references the framework brings.
 - Risk: a retyped server drifts in its readiness answer or shutdown from every other dotnet service of the catalog; a second, different `WebHost.cs` breaks the HTTP or gRPC entry point it is shared with.
-- Fix: copy the files; `bash test/check-vp-attach.sh` in this repository fails when two variation points add `WebHost.cs` differently.
+- Fix: copy the files; `bash library/architecture/test/check-vp-attach.sh` in this repository fails when two variation points add `WebHost.cs` differently.
 
 ### Add the management entry in Program.cs
 Register the management entry with `services.AddManagement()` in `// [entries]` of `Program.cs`, beside the entries already there; how the list runs is the base plateau's [entry runner](library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/glossary/entry-runner.md).
@@ -94,7 +94,7 @@ Copy the example's `src/App/App.Host.Tests/features/Management/` and `Steps/Mana
 - [ ] `// [entries]` has `services.AddManagement()`; every other registration is unchanged.
 - [ ] Every readiness check is registered with `AddHealthChecks()` by the variation point that brings the dependency.
 - [ ] The deployment's probes name port 8081.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

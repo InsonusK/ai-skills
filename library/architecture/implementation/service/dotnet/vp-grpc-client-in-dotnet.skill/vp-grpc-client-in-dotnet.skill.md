@@ -95,7 +95,7 @@ Copy the example's `Client.Grpc.Tests` with the chosen service namespace: it cov
 - [ ] Each API has `{ApiName}.Client.Abstractions` with `I{ApiName}Client` and `{ApiName}.Client` with `Prefix`, `Methods`, one method per method, and `Mock/{ApiName}Mock.cs`; the contract scenario passes.
 - [ ] Service follows [Implement the adapting service for its consumer](#implement-the-adapting-service-for-its-consumer); its tests exercise DTO mapping and outcome translation through fake clients.
 - [ ] `Program.cs` loads the settings and registers the client and the service in `// [services]`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

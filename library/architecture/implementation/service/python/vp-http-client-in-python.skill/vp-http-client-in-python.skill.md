@@ -93,7 +93,7 @@ Copy the example's `httpclient/features/` and `httpclient/test/` unchanged but f
 - [ ] Each API has its package with `PREFIX`, `OPERATIONS`, `new`, a client with `aclose` and one method per operation, and `mock/{api}_mock.py`; the contract scenario passes.
 - [ ] The service maps `ApiUnavailableError`, the expected `ApiStatusError` codes, and nothing else to kinds.
 - [ ] `main.py` builds the client and the service in `# [services]` and closes the client after `run_all`.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

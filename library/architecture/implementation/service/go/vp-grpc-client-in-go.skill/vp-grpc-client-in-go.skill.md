@@ -133,7 +133,7 @@ Copy the example's `internal/client/core/grpcclient/features/` and `test/` uncha
 - [ ] The service maps `outcome.ErrUnavailable`, the expected `outcome.StatusError` codes, and nothing else to kinds; it is the same over HTTP and gRPC.
 - [ ] `main.go` builds the client middleware of each API in `// [client middleware]`; every operation of the client is in its list, `Retryable` where a repeat does what one call does.
 - [ ] `main.go` builds and closes the client and builds the service in `// [services]`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

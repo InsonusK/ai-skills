@@ -92,7 +92,7 @@ Return `grpcpipeline.Unimplemented("{Rpc} is deprecated since {version}")` from 
 - [ ] Each proto service has its own file in `endpoint/` with its `{Service}Handler` and `Service()`, a server embedding `Unsafe{Service}Server` with the interface assertion, and per method its `decode` and `encode`; `services.go` holds only `Endpoints`, `NewEndpoints`, `Services`, `Interceptor`, and `Entry`.
 - [ ] The `// [entries]` list of `main.go` has `grpcapi.Entry(handlers, logger, []grpcapi.Interceptor{...})`; `internal/api/startup/` is deleted.
 - [ ] `make test` passes with the fixed code's features, one feature per service, and the contract scenario.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

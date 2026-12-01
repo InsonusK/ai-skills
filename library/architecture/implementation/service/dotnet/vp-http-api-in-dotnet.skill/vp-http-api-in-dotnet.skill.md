@@ -152,7 +152,7 @@ Serve a further command of an existing resource by adding its route line to `Map
 - [ ] For a proto contract: every rpc has `google.api.http` and `openapiv2_operation`; `make proto-gen` leaves no diff; the routes use the generated messages through `ProtoJson` and the spec's path-parameter names; every path variable is a whole segment; a deprecated rpc answers 501 / `UNIMPLEMENTED` in both forms.
 - [ ] `// [entries]` has `services.AddHttpApi(middlewares: [...])`; `Api/Startup/` is deleted.
 - [ ] Every step text names its entry point; `make test` passes.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
 
 # Example
 One call of the example, each part with its class and file:

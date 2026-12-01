@@ -82,7 +82,7 @@ Set `LOG_PAYLOAD=errors` in the deployment of a service whose request volume mak
 - [ ] `internal/logging/masked/{config,handler,mask}.go` are filled copies of the templates; no placeholder is left.
 - [ ] `main.go` builds `masked.NewHandler` with `masked.LoadConfig(cfg.LogLevel)` in place of `logging.NewHandler`.
 - [ ] Every secret field is tagged `log:"mask"` or marked `[debug_redact = true]`; fields not to log are tagged `log:"omit"`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports the copies match.
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports the copies match.
 - [ ] After a change to `masked/`, the mutation run of the [leak catalog](library/architecture/implementation/service/spec/vp-logging.skill/leak-catalog.md) leaves only the survivors it lists for Go.
 
 # Example

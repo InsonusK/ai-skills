@@ -221,7 +221,7 @@ change README.md
 ```
 
 - Risk: a change outside the list is a hidden dependency of the variation point.
-- Fix: `bash test/check-vp-attach.sh` in this repository passes.
+- Fix: `bash library/architecture/test/check-vp-attach.sh` in this repository passes.
 
 # Check list
 - [ ] Every command is a field and a line of `internal/command/handlers.go`; `main.go` calls `command.NewHandlers` once.
@@ -231,7 +231,7 @@ change README.md
 - [ ] A filtered middleware selects by a mark interface; the marked command has the method on a value receiver in its own file.
 - [ ] `commandlogging.Middleware(logger)` is the first of the command middleware.
 - [ ] Each API's `Entry` gets its list of middleware; an HTTP middleware rejects with `answerfailures.WriteError`; no fixed middleware is in a list.
-- [ ] `attach.allow` names every changed base file; `bash test/check-vp-attach.sh` and `make test` pass.
+- [ ] `attach.allow` names every changed base file; `bash library/architecture/test/check-vp-attach.sh` and `make test` pass.
 
 # Example
 One call of the example, each part with its class and file:

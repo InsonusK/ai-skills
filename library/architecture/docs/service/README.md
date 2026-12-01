@@ -14,7 +14,7 @@ The capability hierarchy preserves the established Service reference and adds CL
 
 ## Detailed reference
 
-[Go layout](layouts/go.md), [.NET layout](layouts/dotnet.md), [Python layout](layouts/python.md), [base capabilities](base-capabilities.md), [VP dependency detail](vp-dependencies.md), [placement/ownership evidence](layout-placement.md), and [decision index](decisions.md). These are supporting views; status and feature/VP coverage are in the two maps.
+[Go layout](layouts/go.md), [.NET layout](layouts/dotnet.md), [Python layout](layouts/python.md), [base capabilities](base-capabilities.md), [VP dependency detail](vp-dependencies.md), and [decision index](decisions.md). These are supporting views; status and feature/VP coverage are in the two maps.
 
 ## Backlog
 
@@ -27,11 +27,11 @@ Apply [architecture-documentation](../../authoring/architecture-documentation.sk
 [catalog.json](catalog.json) records capabilities, feature relations, VP links, explicit readiness/applicability and evidence. Spec and stack files own their normative implementation contracts. A file appearing on disk never marks a VP implemented automatically; a readiness update requires reviewed delivery and appropriate checks. Feature status distinguishes mapped, partial and unmapped coverage rather than pretending that one sample proves the whole family.
 
 ```sh
-python3 library/architecture/agent/design-rethink/wave-3/catalog.py --write
-python3 library/architecture/agent/design-rethink/wave-3/catalog.py
-python3 library/architecture/agent/design-rethink/check.py
+python3 library/architecture/test/design-rethink/wave-3/catalog.py --write
+python3 library/architecture/test/design-rethink/wave-3/catalog.py
+python3 library/architecture/test/design-rethink/check.py
 ```
 
 Checks validate links, declared kinds, model/reference coverage, explicit status references, groups/dependencies, task cards and generated-view freshness. The placement gate validates declared introduction areas, concrete example/template evidence, physical ownership-table bindings and shared-file rules; it does not prove runtime order or automatically combine application code. Runtime changes additionally require the affected examples' executable tests.
 
-[Current completion review](current-architecture-review.md) records remaining requirements, confirmed repairs and release-scope decisions before final acceptance.
+[Final acceptance task](backlog/current-architecture-acceptance.md) owns the remaining release review; [catalog test execution and reports](../../test/README.md) provides verification evidence.

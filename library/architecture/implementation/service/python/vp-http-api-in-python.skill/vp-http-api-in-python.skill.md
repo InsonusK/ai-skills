@@ -149,7 +149,7 @@ Copy the pipeline's and rpcstatus's scenarios — the middlewares in their order
 - [ ] `docs/integration/api/{contract-name}/` holds one spec: the hand-written `openapi.json`, or, for a proto contract, the generated `{file}.swagger.json`; the contract scenario passes.
 - [ ] For a proto contract: every rpc has `google.api.http` and `openapiv2_operation`; `make proto-gen` leaves no diff; the routes use the generated messages through `proto.py` and the spec's path-parameter names; every path variable is a whole segment; a deprecated rpc answers 501 / `UNIMPLEMENTED` in both forms.
 - [ ] The `# [entries]` list of `main.py` has `http_api.entry(handlers, logger, [...])`; `api/startup/` is deleted.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
 
 # Example
 One call of the example, each part with its class and file:

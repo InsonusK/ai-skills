@@ -88,7 +88,7 @@ Copy the example's `grpcclient/features/` and `grpcclient/test/` unchanged but f
 - [ ] Each API has its package with `PREFIX`, `METHODS`, `open_api`, `new`, a client with `aclose` and one method per method, and `mock/{api}_mock.py`; both contract scenarios pass.
 - [ ] Service adapts logical API DTOs and normalized errors into the consumer model; equivalent transports preserve its contract and behavior.
 - [ ] `main.py` awaits the client, builds the service in `# [services]`, and closes the client after `run_all`.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

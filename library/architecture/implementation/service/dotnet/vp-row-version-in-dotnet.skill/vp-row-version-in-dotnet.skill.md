@@ -76,7 +76,7 @@ Name both `conformance/` folders in [conformance.copy](./conformance.copy): the 
 - [ ] A change reads the entity untracked and saves it under the caller's version; `DbUpdateConcurrencyException` is the concurrent change; no handler retries it.
 - [ ] A change with an empty version is `Invalid` before the store is asked.
 - [ ] Every item the API answers carries its id and its version as text.
-- [ ] `dotnet test` passes with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `dotnet test` passes with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 A completion that another caller beat, with the example's real types:

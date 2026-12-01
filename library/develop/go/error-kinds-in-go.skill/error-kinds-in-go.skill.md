@@ -54,7 +54,7 @@ if errors.Is(err, postgres.ErrUnavailable) {
 Fill and copy [rpcstatus.go](./templates/internal/api/core/rpcstatus/rpcstatus.go) to `internal/api/core/rpcstatus/`, with the scenarios of an API variation point's example, and answer every error with `rpcstatus.Of(err)`: over HTTP as `code.HTTPStatus()` with a `google.rpc.Status` body, over gRPC as `status.Error(codes.Code(code), message)`.
 - Violation: an entry point with its own `switch` or `map` of kinds; a second `rpcstatus.go` that differs from the first.
 - Risk: the HTTP and gRPC forms of one service answer the same kind differently.
-- Fix: the HTTP and gRPC variation points copy the same file, which answers the `Message` of the `*errorkind.Error` itself, never the text of a wrapper; `bash test/check-vp-attach.sh` in this repository fails when two variation points add it differently.
+- Fix: the HTTP and gRPC variation points copy the same file, which answers the `Message` of the `*errorkind.Error` itself, never the text of a wrapper; `bash library/architecture/test/check-vp-attach.sh` in this repository fails when two variation points add it differently.
 
 ### Log the error with logging.Error
 Write the error of a failed call with `logging.Error(err)`, which writes the `error` attribute and, for an error with a kind and a cause, the `cause` attribute beside it.

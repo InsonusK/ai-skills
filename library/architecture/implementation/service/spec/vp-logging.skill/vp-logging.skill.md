@@ -84,7 +84,7 @@ Read `LOG_PAYLOAD`, `LOG_PAYLOAD_MAX_BYTES`, and `LOG_PAYLOAD_UNMASKED` in the h
 Run every file of [conformance/](./conformance) unchanged in the stack's example — copied by `make conformance-sync`, named in the stack skill's `conformance.copy` — with step definitions of the stack's own, and add a scenario of the stack's own for every other way it hands the handler a payload (H06 of the [leak catalog](./leak-catalog.md)).
 - Violation: a stack's own rewording of a shared scenario; a copy edited in place; a scenario skipped because the stack fails it.
 - Risk: a mask that misses one form of payload leaks every secret of that form, in the one stack whose tests did not ask for it.
-- Fix: a defect found in any stack becomes a row of the leak catalog and a shared scenario first; `bash test/check-conformance.sh` fails while a copy differs from its source.
+- Fix: a defect found in any stack becomes a row of the leak catalog and a shared scenario first; `bash library/architecture/test/check-conformance.sh` fails while a copy differs from its source.
 
 ### Prove the scenarios can fail
 Run a mutation test over the stack's masking code and kill every mutant, or list the survivor in the [leak catalog](./leak-catalog.md) with the reason it cannot leak.
@@ -93,7 +93,7 @@ Run a mutation test over the stack's masking code and kill every mutant, or list
 
 # Check list
 - [ ] The composition root builds this handler in place of the base one; no part that logs changed.
-- [ ] Every file of `conformance/` runs unchanged in the stack's example; `bash test/check-conformance.sh` passes.
+- [ ] Every file of `conformance/` runs unchanged in the stack's example; `bash library/architecture/test/check-conformance.sh` passes.
 - [ ] Every other way the stack hands the handler a payload has a scenario of its own.
 - [ ] A mutation run over the masking code leaves no survivor missing from the leak catalog.
 - [ ] An unreadable body is written `<unparsed body, N bytes>` and warned about once per record message and path.

@@ -64,7 +64,7 @@ Set `Retryable: true` on each `HttpOperation` or `GrpcMethod` of the adapter's l
 - [ ] `src/Client/Middleware/Retry` is an copy of the filled templates; `App.Host` references it.
 - [ ] `Program.cs` loads the retry settings of each API and lists the middleware in its client middleware.
 - [ ] Only operations whose repeat does what one call does are `Retryable`; the contract scenario holds the marks.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

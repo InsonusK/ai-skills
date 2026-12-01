@@ -225,7 +225,7 @@ change README.md
 ```
 
 - Risk: a change outside the list is a hidden dependency of the variation point.
-- Fix: `bash test/check-vp-attach.sh` in this repository passes.
+- Fix: `bash library/architecture/test/check-vp-attach.sh` in this repository passes.
 
 # Check list
 - [ ] Every command is a field and a line of `command/handlers.py`; `main.py` calls `build_handlers` once.
@@ -235,7 +235,7 @@ change README.md
 - [ ] A filtered middleware selects by a `@runtime_checkable` protocol; the marked command has the method in its own module.
 - [ ] `LoggingMiddleware(logger)` is the first of the command middleware.
 - [ ] `http_api.entry` gets the list of API middleware; a middleware rejects by raising a `KindError`; no fixed middleware is in the list.
-- [ ] `attach.allow` names every changed base file; `bash test/check-vp-attach.sh`, `make test`, and `make lint` pass.
+- [ ] `attach.allow` names every changed base file; `bash library/architecture/test/check-vp-attach.sh`, `make test`, and `make lint` pass.
 
 # Example
 One call of the example, each part with its class and file:

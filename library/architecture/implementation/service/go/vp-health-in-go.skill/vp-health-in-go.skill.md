@@ -84,7 +84,7 @@ Fill the deployment templates of [devops-service-deploy](library/devops/core/dev
 - [ ] The `// [entries]` list of `main.go` has `management.Entry(logger, ...)`; every other entry is unchanged.
 - [ ] Every readiness check is a `management.Check` argument of `management.Entry`.
 - [ ] The deployment's probes name port 8081.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

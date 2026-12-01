@@ -151,7 +151,7 @@ Serve a further command of an existing resource by adding its field, its line of
 - [ ] The `// [entries]` list of `main.go` has `httpapi.Entry(handlers, logger, []httpapi.Middleware{...})`; `internal/api/startup/` is deleted.
 - [ ] `github.com/swaggest/swgui` is pinned at `v1.8.9`.
 - [ ] `make test` passes with the fixed code's features and one feature per resource.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow) and [attach-proto.allow](./attach-proto.allow).
 
 # Example
 One call of the example, each part with its class and file:

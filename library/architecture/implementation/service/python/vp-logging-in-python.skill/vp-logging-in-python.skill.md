@@ -81,7 +81,7 @@ Set `LOG_PAYLOAD=errors` in the deployment of a service whose request volume mak
 - [ ] `log/masked/` is a filled copy of the templates; no placeholder is left.
 - [ ] `main.py` builds `masked.new_masked_logger` with `masked.load_config(settings.log_level)` in place of `new_logger`.
 - [ ] Every secret field is marked `"log:mask"` or `[debug_redact = true]`; fields not to log are marked `"log:omit"`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports the copies match.
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports the copies match.
 - [ ] After a change to `log/masked/`, the mutation run of the [leak catalog](library/architecture/implementation/service/spec/vp-logging.skill/leak-catalog.md) leaves only the survivors it lists for Python.
 
 # Example

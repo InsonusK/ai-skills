@@ -96,7 +96,7 @@ Offer a further command of an existing resource by adding its handler, its line 
 - [ ] `api/cli/pipeline/` is a filled copy of the templates; no placeholder is left; `click==8.5.0` is a dependency.
 - [ ] Each resource has its module in `endpoint/` with its `{Resource}Handler`, `from_handlers`, and `resource()`, its actions built by `command()`, and per action its `bind`, output type, `encode`, and `text`; `commands.py` holds only `Endpoints`, `resources`, `entry`, and `run`.
 - [ ] The `# [entries]` list of `main.py` has `cli_api.entry(handlers, ..., sys.argv[1:], ...)`; `api/startup/` is deleted.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

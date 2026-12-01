@@ -109,6 +109,6 @@ for name in ('vp-http-client','vp-grpc-client','vp-client-retry'):
     if src.exists():(tests/'Steps').mkdir(exist_ok=True);shutil.copyfile(src,tests/'Steps/AssemblyInfo.cs')
 
 # The namespace checker owns the expected package-to-project mapping.
-p=Path('library/architecture/agent/dotnet-namespaces/migrate.py');s=p.read_text().replace("'Infrastructure.Client", "'Client").replace("'Todo.Domain': 'Modules.Todo.Domain',", "'Todo.Domain': 'Modules.Todo.Domain',\n    'Todo.Service': 'Service.Todo',")
+p=Path('library/architecture/test/dotnet-namespaces/migrate.py');s=p.read_text().replace("'Infrastructure.Client", "'Client").replace("'Todo.Domain': 'Modules.Todo.Domain',", "'Todo.Domain': 'Modules.Todo.Domain',\n    'Todo.Service': 'Service.Todo',")
 p.write_text(s)
 print('Client packages and logical DTO files moved in current stack examples/templates; .NET service assemblies split.')

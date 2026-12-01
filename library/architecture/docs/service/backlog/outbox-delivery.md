@@ -15,7 +15,7 @@ Origin: the retained `planned-outbox` delivery intent in the catalog model and i
 - [Catalog model](../catalog.json)
 - [VP choices/readiness](../vp-map.md)
 - [Feature coverage and dependencies](../feature-map.md)
-- [Origin evidence](../../../agent/design-rethink/wave-3/roadmap-source.md#status)
+- [Origin evidence](../roadmap-source.md#status)
 - [Origin evidence](../../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent)
 
 Requested release scope: Shared spec plus Go/.NET/Python realizations. The owner confirms the selected release before delivery; any narrower release must explicitly retain the omitted stack/variant work here.

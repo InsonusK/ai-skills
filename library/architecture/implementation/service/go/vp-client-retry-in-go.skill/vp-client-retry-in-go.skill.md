@@ -63,7 +63,7 @@ Set `Retryable: true` on each `httpclient.Operation` or `grpcclient.Method` of t
 - [ ] `internal/client/middleware/retry/{config,retry}.go` are filled copies of the templates.
 - [ ] `main.go` loads the retry settings of each API and lists the middleware in its client middleware.
 - [ ] Only operations whose repeat does what one call does are `Retryable`; the contract scenario holds the marks.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

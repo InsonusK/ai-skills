@@ -1,5 +1,5 @@
 # The shared scenarios of the logging variation point this example runs:
-# written by `make conformance-sync`, checked by test/check-conformance.sh.
+# written by `make conformance-sync`, checked by library/architecture/test/check-conformance.sh.
 vp-logging.skill/conformance/masked examples/internal/logging/masked/features
 base-plateau.skill/conformance/config examples/internal/config/features
 base-plateau.skill/conformance/entry examples/internal/api/core/entry/features

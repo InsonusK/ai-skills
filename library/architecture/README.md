@@ -7,6 +7,7 @@ Reusable architecture for repository families: capabilities describe what an app
 | Section | Purpose |
 |---|---|
 | [authoring](authoring/README.md) | Procedures for creating kinds, feature maps, VP maps and VP deliveries |
+| [test](test/README.md) | Catalog verification entry points, inputs and scoped reports |
 | [docs](docs/README.md) | Declared kinds, their capabilities, implementation state and ordered task context |
 | [spec](implementation/service/spec), [Go](implementation/service/go), [.NET](implementation/service/dotnet), [Python](implementation/service/python) | Current Service VP contracts and stack realizations |
 
@@ -32,7 +33,7 @@ Applicability and explicit language readiness are in [VP-map](docs/service/vp-ma
 
 ## Library candidates
 
-Existing candidates require [a separate review](docs/service/backlog/fixed-code-libraries.md). Their earlier list is retained as [historical evidence](agent/design-rethink/wave-3/roadmap-source.md#library-candidates).
+Existing candidates require [a separate review](docs/service/backlog/fixed-code-libraries.md). Their earlier list is retained as [historical evidence](docs/service/roadmap-source.md#library-candidates).
 
 ## Decisions already implemented
 

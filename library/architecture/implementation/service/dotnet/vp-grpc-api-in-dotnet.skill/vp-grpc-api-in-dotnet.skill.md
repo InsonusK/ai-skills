@@ -33,7 +33,7 @@ Fill `{service-namespace}` with the application's namespace root from [the names
 ### Copy the entry point from templates
 Copy, after [namespace substitution](#fill-the-service-namespace), [GrpcConfig.cs](./templates/src/App/App.Host/Api/Grpc/Pipeline/GrpcConfig.cs), [GrpcServer.cs](./templates/src/App/App.Host/Api/Grpc/Pipeline/GrpcServer.cs), and [GrpcService.cs](./templates/src/App/App.Host/Api/Grpc/Pipeline/GrpcService.cs) to `src/App/App.Host/Api/Grpc/Pipeline/`, [CallLogMiddleware.cs](./templates/src/App/App.Host/Api/Grpc/Middleware/CallLog/CallLogMiddleware.cs) and [AnswerFailuresMiddleware.cs](./templates/src/App/App.Host/Api/Grpc/Middleware/AnswerFailures/AnswerFailuresMiddleware.cs) to `src/App/App.Host/Api/Grpc/Middleware/{CallLog,AnswerFailures}/`, [WebHost.cs](./templates/src/App/App.Host/Api/Core/Hosting/WebHost.cs) to `Api/Core/Hosting/`, and `RpcStatus.cs` of [error-kinds-in-dotnet](library/develop/dotnet/error-kinds-in-dotnet.skill/error-kinds-in-dotnet.skill.md) to `Api/Core/Errors/`, unless another entry point already put the last two there.
 - Risk: a retyped server drifts in its error answers, its call log, or its shutdown from every other dotnet service of the catalog; a second, different `WebHost.cs` breaks the HTTP or management entry point it is shared with.
-- Fix: copy the files; `bash test/check-vp-attach.sh` in this repository fails when two variation points add a shared file differently.
+- Fix: copy the files; `bash library/architecture/test/check-vp-attach.sh` in this repository fails when two variation points add a shared file differently.
 
 ### Write the contract and compile it with Grpc.Tools
 Write `docs/integration/api/{contract-name}/{file}.proto` as [todo.proto](./examples/docs/integration/api/todo/todo.proto) shows — `// version:` first, `package {name}.v{major};`, `option csharp_namespace = "{service-namespace}.Contracts.{Name}.V{major}";` — per [api-develop](library/common-workflow/develop/api-develop.skill/api-develop.skill.md), and compile it in `App.Host.csproj` with `<Protobuf Include="..\..\..\docs\integration\api\{contract-name}\{file}.proto" GrpcServices="Both" Link="Api\Grpc\Contract\{file}.proto" />`, beside `Grpc.AspNetCore` and `Grpc.AspNetCore.Server.Reflection` (2.84.0 in `Directory.Packages.props`) and the `Microsoft.AspNetCore.App` framework reference. Decision recorded in [grpc-tools-at-build-time](./adr/grpc-tools-at-build-time.md).
@@ -92,7 +92,7 @@ Serve a further command of an existing service by adding its rpc and messages to
 - [ ] Each proto service is one `{Service}Handler` class in `Api/Grpc/Endpoint/` overriding every rpc with no error handling of its own; `Services.cs` holds only `GrpcEndpoints` with its constructor from `ISender`, `Services`, and `GrpcApi.AddGrpcApi`.
 - [ ] `// [entries]` has `services.AddGrpcApi(interceptors: [...])`; `Api/Startup/` is deleted.
 - [ ] Every step text names its entry point; the contract scenario holds the services and their methods; `make test` passes.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

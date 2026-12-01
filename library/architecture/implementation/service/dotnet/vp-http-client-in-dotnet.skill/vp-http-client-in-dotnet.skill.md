@@ -114,7 +114,7 @@ Copy the example's `Client.Http.Tests` with the chosen service namespace: it cov
 - [ ] Each API has `{ApiName}.Client.Abstractions` with `I{ApiName}Client` and `{ApiName}.Client` with `Prefix`, `Operations`, one method per operation, and `Mock/{ApiName}Mock.cs`; the contract scenario passes.
 - [ ] `{Module}.Application` declares the consumer interface without client references; `{ApiServiceName}.Service` references `{ApiName}.Client.Abstractions`; the service maps `ApiUnavailableException`, the expected `ApiStatusException` codes, and nothing else to kinds.
 - [ ] `Program.cs` loads the settings and registers the client and the service in `// [services]`.
-- [ ] `make test` passes; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` passes; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, with its real classes:

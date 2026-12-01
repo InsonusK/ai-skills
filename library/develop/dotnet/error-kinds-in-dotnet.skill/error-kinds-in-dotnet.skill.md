@@ -67,7 +67,7 @@ Map an exception to an answer in an entry point only by `ErrorKindException.Kind
 Copy [RpcStatus.cs](./templates/src/App/App.Host/Api/Core/Errors/RpcStatus.cs) to `src/App/App.Host/Api/Core/Errors/` with the scenarios of an API variation point's example (`features/RpcStatus.feature` and its steps), and answer every exception with `RpcStatus.Of(error)`: over HTTP as `code.HttpStatus()` with a `google.rpc.Status` body, over gRPC as `new RpcException(new Status((StatusCode)code, message))`.
 - Violation: an entry point with its own `switch` over `ErrorKind`; a second `RpcStatus.cs` that differs from the first; the message of an exception with no kind sent to a client.
 - Risk: the HTTP and gRPC forms of one service answer the same kind differently; a connection string in an exception's message reaches the client.
-- Fix: the HTTP and gRPC variation points copy the same file; `bash test/check-vp-attach.sh` in this repository fails when two variation points add it differently. `Of` answers an error with no kind `INTERNAL` "internal error", and a wrapped error with the message of the exception that carries the kind.
+- Fix: the HTTP and gRPC variation points copy the same file; `bash library/architecture/test/check-vp-attach.sh` in this repository fails when two variation points add it differently. `Of` answers an error with no kind `INTERNAL` "internal error", and a wrapped error with the message of the exception that carries the kind.
 
 # Check list
 - [ ] `src/Shared/Shared.csproj` and `src/Shared/Errors/{ErrorKind,ErrorKindException}.cs` are copies of the templates.

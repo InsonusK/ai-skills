@@ -14,7 +14,7 @@ The owner explicitly kept Postgres and Postgres.Testing during the entities work
 
 - [Current .NET catalog](../../../implementation/service/dotnet)
 - [PostgreSQL skill, examples and templates](../../../implementation/service/dotnet/vp-postgres-in-dotnet.skill)
-- [Entities decisions](../../../agent/dotnet-entities/DECISIONS.md)
+- [Entities decisions](../../../test/dotnet-entities/DECISIONS.md)
 - [.NET layer conventions](../../../../develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md)
 
 Inventory project names, AssemblyName/RootNamespace overrides, C# namespaces, references and template identifiers across current infrastructure VPs. Inventory older catalog consumers separately; do not silently migrate them too.
@@ -39,10 +39,10 @@ No decision remains open for this migration. The owner selected service-qualifie
 
 ## Investigation
 
-[Historical decision brief](../../../agent/dotnet-namespaces/REVIEW.md) compares capability names, qualified namespaces alone, and qualified project/namespace identities. Its reproducible inventory covers 43 current infrastructure project files, fixed template identifiers, namespace imports, references and the old catalog's consumers separately. Its recommendation to preserve short capability namespaces was rejected in favor of the service-qualified rule below.
+[Historical decision brief](../../../test/dotnet-namespaces/REVIEW.md) compares capability names, qualified namespaces alone, and qualified project/namespace identities. Its reproducible inventory covers 43 current infrastructure project files, fixed template identifiers, namespace imports, references and the old catalog's consumers separately. Its recommendation to preserve short capability namespaces was rejected in favor of the service-qualified rule below.
 
 ## Outcome
 
 The [owning ADR](../../../../develop/dotnet/app-layers-in-dotnet.skill/adr/service-qualified-namespaces.md) records `{ServiceName}.{Layer}.{LogicalName}`. All 14 current .NET examples use `TodoExampleService`; namespace-dependent templates fill `{service-namespace}` for each application. PostgreSQL uses `Infrastructure.Database.Postgres`, client core uses `Infrastructure.Client.Core`, and modules use `Modules.{Module}` below the service root. Project and assembly names and all folders remain unchanged.
 
-The [migration contract and evidence](../../../agent/dotnet-namespaces/MIGRATION.md) cover 920 C# files, 242 template-example comparisons, all 14 builds/test suites (1,729 passing tests), and an additional HTTP-client fixture using `HttpClientExampleService`. Database suites ran on an isolated PostgreSQL 18. The namespace guard is part of `test/test.sh`; shared structural/sync checks and the per-wave fresh-eyes audits are required before handing off the PR.
+The [migration contract and evidence](../../../test/dotnet-namespaces/MIGRATION.md) cover 920 C# files, 242 template-example comparisons, all 14 builds/test suites (1,729 passing tests), and an additional HTTP-client fixture using `HttpClientExampleService`. Database suites ran on an isolated PostgreSQL 18. The namespace guard is part of `test/test.sh`; shared structural/sync checks and the per-wave fresh-eyes audits are required before handing off the PR.

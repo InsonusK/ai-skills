@@ -39,7 +39,7 @@ Add `System.CommandLine` to the host's package references and pin version `2.0.1
 ### Copy the pipeline from templates
 Copy [Cli.cs](./templates/src/App/App.Host/Api/Cli/Pipeline/Cli.cs), [CliCommand.cs](./templates/src/App/App.Host/Api/Cli/Pipeline/CliCommand.cs), and [RunLog.cs](./templates/src/App/App.Host/Api/Cli/Pipeline/RunLog.cs) to `src/App/App.Host/Api/Cli/Pipeline/`, unchanged.
 - Risk: a retyped command line drifts in its usage errors, exit codes, or output formats from every other CLI of the catalog.
-- Fix: copy the files; `bash test/check-templates.sh` compares them with the example's.
+- Fix: copy the files; `bash library/architecture/test/check-templates.sh` compares them with the example's.
 
 ### One file per resource in Endpoint
 Write each resource in its own file `Api/Cli/Endpoint/{Resource}Handler.cs`: a `{Resource}Handler(ISender)` with its method `Resource()` returning one `CliCommand.Command<TCommand, TResult>(use, short, flags, read, handle, encode, text)` per command, and per action its output type. Keep in `Api/Cli/Commands.cs` only `CliEndpoints`, one property per resource, `Resources()`, `AddCliEntry`, and `Run`, which the scenarios call.
@@ -93,7 +93,7 @@ Offer a further command of an existing resource by adding its action line and it
 - [ ] Each resource has its own file in `Endpoint/` with its actions built by `CliCommand.Command`; `Commands.cs` holds only `CliEndpoints`, `Resources`, `AddCliEntry`, and `Run`.
 - [ ] The `// [entries]` list of `Program.cs` has `AddCliEntry("todo", AppVersion.Value, args, ...)`; `Api/Startup/` is deleted.
 - [ ] `make test` passes with the fixed code's feature and one feature per resource.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One call of the example, each part with its class and file:

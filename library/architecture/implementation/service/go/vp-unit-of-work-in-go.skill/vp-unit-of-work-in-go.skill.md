@@ -88,7 +88,7 @@ Name both `conformance/` folders in [conformance.copy](./conformance.copy): the 
 - [ ] `unitofwork.Attach(db)` follows `postgres.Open`; `commandunitofwork.Middleware` is last in the command middleware.
 - [ ] Only the middleware ends a unit; handlers pass their `ctx` on, and run nested commands one at a time through their decorated handlers.
 - [ ] Every write past the contract uses `Exec` or a write method in `Statements.Run`.
-- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One import of the example, with its real types:

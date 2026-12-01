@@ -132,7 +132,7 @@ Raise `KindError(Kind.UNIMPLEMENTED, "{Rpc} is deprecated since {version}")` fro
 - [ ] `docs/integration/api/{contract-name}/{file}.proto` is versioned per api-develop; `make proto-gen` leaves no diff; the generators are pinned dev dependencies.
 - [ ] Each proto service has its module in `endpoint/` with its `{Service}Handler`, `from_handlers`, `service()`, a servicer subclassing the generated one, and per method its `decode` and `encode`; `services.py` holds only `Endpoints`, `services`, and `entry`.
 - [ ] The `# [entries]` list of `main.py` has `grpc_api.entry(handlers, logger, [...])`; `api/startup/` is deleted.
-- [ ] `make test` and `make lint` pass; `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `make test` and `make lint` pass; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

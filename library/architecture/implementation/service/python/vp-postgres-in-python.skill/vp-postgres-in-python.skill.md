@@ -198,7 +198,7 @@ Create a database with `postgrestest.create()` in a step or fixture of each scen
 - [ ] No `KindError` carries the repository's failure in its message.
 - [ ] Every change of a row has its migration; the scenarios of `model-changes-in-python.feature` pass.
 - [ ] `todo-migrate` is the image's `/app/migrate`; `MIGRATE_ON_START` stays `false` beyond one instance.
-- [ ] `make test` and `make lint` pass with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` and `make lint` pass with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One call of the example, with its real classes:

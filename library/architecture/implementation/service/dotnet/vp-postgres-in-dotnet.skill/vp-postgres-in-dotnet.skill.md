@@ -204,7 +204,7 @@ Create a `TestDatabase` per scenario, apply `PostgresMigrations.ApplyAsync` wher
 - [ ] Every uniqueness rule has a unique index; names are snake_case.
 - [ ] Every change of the mapping has its generated migration; the scenario on `HasPendingModelChanges` passes.
 - [ ] `App.Migrate` is published as `/app/migrate`; `MIGRATE_ON_START` stays `false` beyond one instance.
-- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash test/check-conformance.sh` reports no copy changed.
+- [ ] `make test` passes with `TEST_DATABASE_DSN` set; `bash library/architecture/test/check-vp-attach.sh` in this repository reports no file changed beyond [attach.allow](./attach.allow); `bash library/architecture/test/check-conformance.sh` reports no copy changed.
 
 # Example
 One call of the example, with its real classes:

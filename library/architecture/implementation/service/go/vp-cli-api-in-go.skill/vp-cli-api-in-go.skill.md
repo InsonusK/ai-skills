@@ -92,7 +92,7 @@ Offer a further command of an existing resource by adding its field, its line of
 - [ ] The `// [entries]` list of `main.go` has `cliapi.Entry(handlers, ..., os.Args[1:], ...)`; `internal/api/startup/` is deleted.
 - [ ] `github.com/spf13/cobra` is pinned at `v1.10.2`.
 - [ ] `make test` passes with the fixed code's feature and one feature per resource.
-- [ ] `bash test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
+- [ ] `bash library/architecture/test/check-vp-attach.sh` in this repository reports no base file changed beyond [attach.allow](./attach.allow).
 
 # Example
 One call of the example, each part with its class and file:

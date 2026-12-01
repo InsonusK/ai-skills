@@ -237,7 +237,7 @@ change README.md
 ```
 
 - Risk: a change outside the list is a hidden dependency of the variation point.
-- Fix: `bash test/check-vp-attach.sh` in this repository passes.
+- Fix: `bash library/architecture/test/check-vp-attach.sh` in this repository passes.
 
 # Check list
 - [ ] Every module has its `Add{Module}Module()`; `Program.cs` has no `AddMediatR`.
@@ -249,7 +249,7 @@ change README.md
 - [ ] Every entry point is registered as an `Entry`; each API's registration gets its list of middleware; no fixed middleware is in a list.
 - [ ] No middleware keeps a field written per call; a scoped dependency comes from a scope opened through `IServiceScopeFactory`, never from `context.RequestServices`.
 - [ ] The variation point's settings are loaded with `AppConfig` and registered in `// [services]`.
-- [ ] `attach.allow` names every changed base file; `bash test/check-vp-attach.sh` and `make test` pass.
+- [ ] `attach.allow` names every changed base file; `bash library/architecture/test/check-vp-attach.sh` and `make test` pass.
 
 # Example
 One call of the example, each part with its class and file:
