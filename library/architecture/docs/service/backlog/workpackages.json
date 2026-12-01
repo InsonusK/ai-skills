@@ -6,13 +6,15 @@
       "goal": "Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities.",
       "depends_on": [],
       "start_condition": "Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope.",
-      "completion": "Its required task results are verified, diagrams and placement checks agree with the existing contracts, planned work has task context, and the owner accepts the refactoring result.",
+      "completion": "Its required task results are verified, Service implementations use per-kind roots, catalog tests and reports are separated from explanatory documentation, diagrams and placement checks agree with existing contracts, planned work has task context, and the owner accepts the refactoring result.",
       "merge_target": "develop",
       "tasks": [
         "current-architecture-review.md",
         "architecture-diagram-conformance.md",
         "layout-ownership-validation.md",
         "planned-vp-task-context.md",
+        "second-kind-layout.md",
+        "architecture-test-separation.md",
         "current-architecture-acceptance.md",
         "authoring-skills.md",
         "catalog-documentation.md",
@@ -122,20 +124,6 @@
       "merge_target": "develop",
       "tasks": [
         "fixed-code-libraries.md"
-      ]
-    },
-    {
-      "id": "wp-second-kind-layout",
-      "title": "Prepare implementation roots for an admitted second kind",
-      "goal": "Move Service roots and integrate the justified new family without breaking current consumers.",
-      "depends_on": [
-        "wp-refactoring"
-      ],
-      "start_condition": "Refactoring merged and a justified second kind is actually being admitted.",
-      "completion": "Implementation roots, registry and consumers pass migration checks; the temporary source instruction is retired according to ownership rules.",
-      "merge_target": "develop",
-      "tasks": [
-        "second-kind-layout.md"
       ]
     }
   ]
