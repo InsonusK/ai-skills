@@ -49,7 +49,7 @@ feature/
 9. Confirm each materially new or changed part (a new feature, a rename, a constraint, a common/variable verdict) with the family's owner before building further on it.
 
 ## The diagram
-Follow [[library/common-workflow/mermaid-diagram.skill.md|mermaid-diagram]]: a diagram past ~5 elements is a separate `.mmd` file under `diagrams/`, embedded via `@import "./diagrams/feature-diagram.mmd" {as="mermaid"}` — never a plain fenced ```mermaid block at this size.
+Follow [[library/design/mermaid-diagram.skill.md|mermaid-diagram]]: a diagram past ~5 elements is a separate `.mmd` file under `diagrams/`, embedded via `@import "./diagrams/feature-diagram.mmd" {as="mermaid"}` — never a plain fenced ```mermaid block at this size.
 
 - **Root**: the family's product, named explicitly (e.g. `Module`); never a variability question, never a row in the Features table.
 - **Common block**: the root plus every `Mandatory` feature in one visually distinct `subgraph Common[...]`; top-level variable features connect with edges *from the block itself* (`Common -->|Optional| X`).
@@ -129,7 +129,7 @@ Exclude a pure [[library/common-workflow/architecture/design/plateau-map/feature
 - Fix: name it explicitly in prose under the table, next to the feature(s) it belongs to.
 
 ### Follow the repo diagram convention
-Store the diagram as `diagrams/feature-diagram.mmd` and embed it via `@import`, per [[library/common-workflow/mermaid-diagram.skill.md|mermaid-diagram]], once it exceeds ~5 elements.
+Store the diagram as `diagrams/feature-diagram.mmd` and embed it via `@import`, per [[library/design/mermaid-diagram.skill.md|mermaid-diagram]], once it exceeds ~5 elements.
 - Risk: a plain fenced code block at this size violates the repository's diagram convention and won't render in the required preview tooling.
 - Fix: separate file, `diagrams/` subfolder, `@import` directive.
 

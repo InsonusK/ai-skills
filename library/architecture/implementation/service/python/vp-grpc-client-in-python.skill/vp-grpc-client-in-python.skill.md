@@ -11,7 +11,7 @@ tags:
 ---
 
 # Goal
-- **The gRPC client variation point in Python** - A Python application that keeps every property of [vp-grpc-client](library/architecture/implementation/service/spec/vp-grpc-client.skill/vp-grpc-client.skill.md) and [api-client](library/develop/core/api-client.skill/api-client.skill.md), in the packages of [app-layers-in-python](library/develop/python/app-layers-in-python.skill.md); this skill details their implementation for Python and restates none of their rules.
+- **The gRPC client variation point in Python** - A Python application that keeps every property of [vp-grpc-client](library/architecture/implementation/service/spec/vp-grpc-client.skill/vp-grpc-client.skill.md) and [api-client](library/develop/core/api-client.skill/api-client.skill.md), in the packages of [app-layers-in-python](library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md); this skill details their implementation for Python and restates none of their rules.
 - **Attached by the listed changes only** - Attaching it adds packages and files and changes only the base files [attach.allow](./attach.allow) names, which the repository's attach check verifies against [base-plateau-in-python](library/architecture/implementation/service/python/base-plateau-in-python.skill/base-plateau-in-python.skill.md)'s example.
 
 # Core Principle

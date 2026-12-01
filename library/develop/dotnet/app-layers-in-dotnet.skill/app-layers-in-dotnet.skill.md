@@ -170,14 +170,24 @@ Put the fixed code that serves several entry points and belongs to none of them 
 ### Split each entry point into pipeline, endpoint, and registration
 Lay out every entry point `App.Host/Api/{Transport}/` in three parts.
 
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    Api/{Transport}/
+        Pipeline/ ## the fixed code, copied from templates: settings, server, the generic adapter
+            ... ## one file per wrapper around every call (logging, recovery)
+        Endpoint/ ## one class per resource: {Resource}Handler (ItemsHandler), mapping its operations
+        Routes.cs ## the registration: every {Resource}Handler, and the method that runs the entry (Services.cs for gRPC, Commands.cs for CLI)
 ```
-Api/{Transport}/
-├── Pipeline/        the fixed code, copied from templates: settings, server, the generic
-│   └── ...          adapter, one file per wrapper around every call (logging, recovery)
-├── Endpoint/        one class per resource: {Resource}Handler (ItemsHandler), mapping its operations
-└── Routes.cs        the registration: every {Resource}Handler, and the method that runs the entry
-                     (Services.cs for gRPC, Commands.cs for CLI)
-```
+
 
 - Violation: a resource's routes in `Pipeline/`; a wrapper added inside the server's file.
 - Risk: application code mixed into the copied folder is lost when the templates are copied again; a wrapper hidden in another file is not seen in the list of files.

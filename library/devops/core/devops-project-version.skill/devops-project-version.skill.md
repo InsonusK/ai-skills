@@ -2,7 +2,7 @@
 name: devops-project-version
 description: How a project records its one version and exposes it to developers and CI — `make version` prints it, `make version-check` fails unless it was raised against a base ref — through a shared tools/version/ folder whose only stack-specific file is read-version.sh
 whenToUse: when a project needs its version readable by CI or a build, when you add or review `tools/version/` or the `version`/`version-check` make targets, or when a build must put the version into an artifact
-updated: 20261025
+updated: 20261128
 tags:
   - stack
   - concern/ci
@@ -39,12 +39,24 @@ Add the line `include tools/version/version.mk` to the project's `Makefile`.
 - Risk: the targets drift from the contract CI calls.
 - Fix: one `include` line; no recipe of these two targets in the `Makefile`.
 
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    tools/version/
+        version.mk ## copied from this skill: the targets version and version-check
+        version.sh ## copied from this skill: prints, validates, and compares
+        read-version.sh ## copied from the stack's extension: the one reader of the place
 ```
-tools/version/
-├── version.mk          copied from this skill: the targets version and version-check
-├── version.sh          copied from this skill: prints, validates, and compares
-└── read-version.sh     copied from the stack's extension: the one reader of the place
 
+```text
 Makefile:   include tools/version/version.mk
 
 $ make -s version

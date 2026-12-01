@@ -769,21 +769,21 @@
       ]
     },
     {
-      "skill": "library/develop/go/app-layers-in-go.skill.md",
+      "skill": "library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 0,
+      "owned_file_count": 1,
       "example_roots": []
     },
     {
-      "skill": "library/develop/python/app-layers-in-python.skill.md",
+      "skill": "library/develop/python/app-layers-in-python.skill/app-layers-in-python.skill.md",
       "state": "wave-2-review",
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 0,
+      "owned_file_count": 1,
       "example_roots": []
     },
     {

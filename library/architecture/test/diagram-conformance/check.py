@@ -19,7 +19,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 ARCH = ROOT / "library" / "architecture"
 RULES = [
-    ROOT / "library" / "common-workflow" / "mermaid-diagram.skill.md",
+    ROOT / "library" / "design" / "mermaid-diagram.skill.md",
     ROOT / "library" / "common-workflow" / "architecture" / "design" / "vp-diagrams.skill.md",
 ]
 

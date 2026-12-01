@@ -15,7 +15,7 @@ tags:
 
 # Core Principle
 - **One contract, two forms** - With a gRPC contract, the proto file is the only contract: the routes read and write its generated messages and the spec is generated from its annotations, so the HTTP and gRPC forms cannot describe different operations or shapes.
-- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, a route line, a request and a response type, and their two mappings.
+- **Copied once, written per command** - The entry point is split as [app-layers-in-go](library/develop/go/app-layers-in-go.skill/app-layers-in-go.skill.md#split-each-entry-point-into-pipeline-endpoint-and-registration) requires: `pipeline/` is copied from templates and never edited; per command the application writes, in its resource's file of `endpoint/`, a handler field, a route line, a request and a response type, and their two mappings.
 
 @import "./diagrams/file-layout.mmd" {as="mermaid"}
 

@@ -1,6 +1,7 @@
 ---
 name: ansible-architecture
 
+updated: 20261128
 description: High-level architectural concepts for Ansible projects. Defines the three execution layers: playbooks, task lists, and roles.
 
 metadata:
@@ -38,22 +39,7 @@ For concrete implementation rules see the linked specialized skills below.
 
 ## 2. Three layers of execution
 
-```
-Playbook (storybook)
-  ├── validation.yaml (global scope)
-  ├── Task Lists (workflow layer)
-  │     ├── orchestration across roles
-  │     ├── multi-host coordination
-  │     └── process pipelines
-  │
-  └── Roles (capability + state layer)
-        ├── validation.yaml
-        ├── state/
-        └── commands/
-              ├── backup.yaml
-              ├── restore.yaml
-              └── etc
-```
+@import "./diagrams/execution-layers.mmd" {as="mermaid"}
 
 ### 2.1 Playbook — orchestration entrypoint
 - **Purpose:** ONLY orchestrate execution

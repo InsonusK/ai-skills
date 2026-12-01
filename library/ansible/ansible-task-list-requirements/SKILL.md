@@ -1,6 +1,7 @@
 ---
 name: ansible-task-list-requirements
 
+updated: 20261128
 description: Architecture rules for Ansible task lists. Defines cross-role workflows, pipelines, and orchestration boundaries.
 
 metadata:
@@ -58,12 +59,22 @@ Task lists MUST perform all validation and assertions that can be done **before*
 - If validation differs per step or action, split validation into separate task files
 
 Split validation structure (example):
-```
-task_lists/
-  workflow.yaml
-  validations/
-    step1-validation.yaml
-    step2-validation.yaml
+```mermaid
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    task_lists/
+        workflow.yaml
+        validations/
+            step1-validation.yaml
+            step2-validation.yaml
 ```
 
 ---

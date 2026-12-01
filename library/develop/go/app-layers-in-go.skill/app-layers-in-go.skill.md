@@ -51,15 +51,8 @@ Place each layer of [app-layers](library/develop/core/app-layers.skill/app-layer
 ### Split each entry point into pipeline, endpoint, and registration
 Lay out every entry point `internal/api/{kind}/` (`http`, `grpc`, `cli`, later `kafka`) in three parts, and import them under these names.
 
-```
-internal/api/{kind}/
-├── pipeline/            the fixed code, copied from templates: config, server or runner,
-│   ├── ...              the generic adapter (http.Endpoint, grpc.Call, cli.Command),
-│   └── logging.go       and one file per wrapper around every call (logging.go, recover.go)
-├── endpoint/            one file per resource or service: {Resource}Handler (or listener/ for a broker)
-└── routes.go            the registration: Endpoints (one field per resource), the list, Run
-                         (services.go for gRPC, commands.go for the CLI)
-```
+@import "./diagrams/structure.mmd" {as="mermaid"}
+
 
 | Package | Imported as |
 |---|---|
