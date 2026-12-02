@@ -42,6 +42,10 @@ with tempfile.TemporaryDirectory(prefix='mermaid-independent-') as folder:
     (consumer / 'owner.md').write_text('@import "./diagrams/large.mmd" {as="mermaid"}\n')
     result = subprocess.run(['node', str(VALIDATOR), '--root', folder, 'owner.md'], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+    crlf = consumer / 'diagrams/crlf.mmd'
+    crlf.write_bytes((CONFIG + 'treeView-beta\n src/\n  file.py\n').replace('\n', '\r\n').encode('utf-8'))
+    result = subprocess.run(['node', str(VALIDATOR), '--root', folder, 'diagrams/crlf.mmd'], capture_output=True, text=True)
+    assert result.returncode == 0, ('Windows CRLF standalone treeView', result.stderr)
     (consumer / 'large.mmd').write_text('flowchart TD\n A-->B-->C-->D-->E-->F\n')
     result = subprocess.run(['node', str(VALIDATOR), '--root', folder, 'large.mmd'], capture_output=True, text=True)
     assert result.returncode != 0 and 'large standalone' in result.stderr
