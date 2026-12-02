@@ -111,10 +111,82 @@ class CleanupTests(unittest.TestCase):
             cleanup.remove(self.row(), 'origin', False)
         self.assertTrue(self.tree.exists())
 
-    def test_checkbox_toggle(self):
-        rows = [self.row(), dict(self.row(), name='second')]
-        with patch('builtins.input', side_effect=['1', '']):
-            self.assertEqual(cleanup.select(rows, False), [rows[1]])
+
+
+class Screen:
+    def __init__(self, keys, size=(14, 100)):
+        self.keys = iter(keys)
+        self.size = size
+        self.frames = []
+
+    def keypad(self, value):
+        pass
+
+    def getmaxyx(self):
+        return self.size
+
+    def erase(self):
+        self.frames.append([])
+
+    def addnstr(self, y, x, text, count, attr):
+        self.frames[-1].append((y, text[:count]))
+
+    def refresh(self):
+        pass
+
+    def getch(self):
+        return next(self.keys)
+
+
+class TuiTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = [{'name': f'branch-{i}', 'worktree': f'/tmp/tree-{i}' if i % 2 else None,
+                      'refs': {}} for i in range(30)]
+        self.c = cleanup.curses
+
+    def test_arrows_toggle_and_prune_all(self):
+        screen = Screen([self.c.KEY_DOWN, ord(' '), 9, self.c.KEY_RIGHT, 10, ord('y')])
+        chosen, only = cleanup.select(screen, self.rows)
+        self.assertFalse(only)
+        self.assertEqual(chosen, [r for i, r in enumerate(self.rows) if i != 1])
+
+    def test_prune_worktree_only(self):
+        screen = Screen([9, self.c.KEY_RIGHT, self.c.KEY_RIGHT, 10, ord('y')])
+        chosen, only = cleanup.select(screen, self.rows)
+        self.assertTrue(only)
+        self.assertEqual(chosen, [r for r in self.rows if r['worktree']])
+
+    def test_select_all_toggle_and_empty_action(self):
+        screen = Screen([9, 10, self.c.KEY_RIGHT, 10, self.c.KEY_LEFT, 10,
+                         self.c.KEY_RIGHT, 10, ord('y')])
+        self.assertEqual(cleanup.select(screen, self.rows), (self.rows, False))
+        self.assertTrue(any('Nothing selected' in text for frame in screen.frames for _, text in frame))
+
+    def test_confirmation_cancel_and_quit_button(self):
+        screen = Screen([9, self.c.KEY_RIGHT, 10, ord('n'),
+                         self.c.KEY_RIGHT, self.c.KEY_RIGHT, 10])
+        self.assertIsNone(cleanup.select(screen, self.rows))
+
+    def test_scroll_to_last_row_and_resize(self):
+        screen = Screen([self.c.KEY_END, self.c.KEY_RESIZE, ord(' '), 9,
+                         self.c.KEY_RIGHT, 10, ord('y')])
+        self.assertEqual(cleanup.select(screen, self.rows), (self.rows[:-1], False))
+        self.assertTrue(any('branch-29' in text for frame in screen.frames for _, text in frame))
+
+    def test_small_terminal_can_quit(self):
+        self.assertIsNone(cleanup.select(Screen([ord('q')], (5, 20)), self.rows))
+
+    def test_worktrees_only_cannot_prune_branches(self):
+        screen = Screen([9, self.c.KEY_RIGHT, 10, ord('y'), ord('q')])
+        self.assertIsNone(cleanup.select(screen, self.rows, True))
+        self.assertTrue(any('disabled' in text for frame in screen.frames for _, text in frame))
+
+    def test_mouse_toggle_and_button(self):
+        screen = Screen([self.c.KEY_MOUSE, self.c.KEY_MOUSE, ord('y')])
+        with patch.object(self.c, 'getmouse', side_effect=[
+                (0, 3, 3, 0, self.c.BUTTON1_CLICKED),
+                (0, 20, 10, 0, self.c.BUTTON1_CLICKED)]):
+            self.assertEqual(cleanup.select(screen, self.rows), (self.rows[1:], False))
 
 
 if __name__ == '__main__':
