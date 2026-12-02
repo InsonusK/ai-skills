@@ -1,0 +1,193 @@
+"""Integration checks use disposable repositories, including a local bare remote."""
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('cleanup', Path(__file__).with_name('cleanup-merged-branches.py'))
+cleanup = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cleanup)
+
+
+class CleanupTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.previous = Path.cwd()
+        root = Path(self.tmp.name)
+        self.remote = root / 'remote.git'
+        self.repo = root / 'repo'
+        self.tree = root / 'feature tree'
+        subprocess.run(['git', 'init', '--bare', str(self.remote)], check=True, capture_output=True)
+        subprocess.run(['git', 'init', '-b', 'develop', str(self.repo)], check=True, capture_output=True)
+        os.chdir(self.repo)
+        self.git('config', 'user.email', 'test@example.com')
+        self.git('config', 'user.name', 'Test')
+        self.git('commit', '--allow-empty', '-m', 'base')
+        self.git('branch', 'master')
+        self.git('branch', 'feature')
+        self.git('remote', 'add', 'origin', str(self.remote))
+        self.git('push', 'origin', '--all')
+        self.git('worktree', 'add', str(self.tree), 'feature')
+
+    def tearDown(self):
+        os.chdir(self.previous)
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        return cleanup.git(*args).stdout.strip()
+
+    def row(self):
+        return next(r for r in cleanup.snapshot('origin') if r['name'] == 'feature')
+
+    def test_full_cleanup(self):
+        cleanup.remove(self.row(), 'origin', False)
+        self.assertFalse(self.tree.exists())
+        self.assertEqual(self.git('branch', '--list', 'feature'), '')
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/feature'), '')
+
+    def test_worktree_only_preserves_both_branches(self):
+        cleanup.remove(self.row(), 'origin', True)
+        self.assertFalse(self.tree.exists())
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+        self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/feature'))
+
+    def test_dirty_worktree_preserves_everything(self):
+        (self.tree / 'untracked').write_text('keep me')
+        with self.assertRaises(subprocess.CalledProcessError):
+            cleanup.remove(self.row(), 'origin', False)
+        self.assertTrue(self.tree.exists())
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+        self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/feature'))
+
+    def test_unmerged_local_tip_excludes_remote_counterpart(self):
+        self.git('-C', str(self.tree), 'commit', '--allow-empty', '-m', 'unmerged')
+        self.assertNotIn('feature', [r['name'] for r in cleanup.snapshot('origin')])
+
+    def test_remote_change_rejected_by_lease(self):
+        row = self.row()
+        oid = self.git('commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-m', 'remote advance')
+        self.git('push', 'origin', oid + ':refs/heads/server-change')
+        self.git('--git-dir=' + str(self.remote), 'update-ref', 'refs/heads/feature', oid)
+        with self.assertRaises(subprocess.CalledProcessError):
+            cleanup.remove(row, 'origin', False)
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+        self.assertIn(oid, self.git('ls-remote', 'origin', 'refs/heads/feature'))
+
+    def test_changed_selection_is_rejected(self):
+        row = self.row()
+        self.git('-C', str(self.tree), 'commit', '--allow-empty', '-m', 'advance')
+        with self.assertRaises(ValueError):
+            cleanup.remove(row, 'origin', False)
+        self.assertTrue(self.tree.exists())
+
+    def test_protected_and_current_worktrees_excluded(self):
+        self.assertEqual([r['name'] for r in cleanup.snapshot('origin')], ['feature'])
+        os.chdir(self.tree)
+        self.assertEqual(cleanup.snapshot('origin'), [])
+
+    def test_local_only_and_remote_only(self):
+        self.git('branch', 'local-only')
+        self.git('push', 'origin', 'develop:refs/heads/remote-only')
+        rows = {r['name']: r for r in cleanup.snapshot('origin')}
+        cleanup.remove(rows['local-only'], 'origin', False)
+        cleanup.remove(rows['remote-only'], 'origin', False)
+        self.assertEqual(self.git('branch', '--list', 'local-only'), '')
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/remote-only'), '')
+
+    def test_merged_into_either_base(self):
+        self.git('checkout', 'master')
+        self.git('commit', '--allow-empty', '-m', 'master only')
+        self.git('branch', 'master-feature')
+        self.git('push', 'origin', 'master')
+        self.git('checkout', 'develop')
+        self.assertIn('master-feature', [r['name'] for r in cleanup.snapshot('origin')])
+
+    def test_locked_worktree_is_preserved(self):
+        self.git('worktree', 'lock', str(self.tree))
+        with self.assertRaises(subprocess.CalledProcessError):
+            cleanup.remove(self.row(), 'origin', False)
+        self.assertTrue(self.tree.exists())
+
+
+
+class Screen:
+    def __init__(self, keys, size=(14, 100)):
+        self.keys = iter(keys)
+        self.size = size
+        self.frames = []
+
+    def keypad(self, value):
+        pass
+
+    def getmaxyx(self):
+        return self.size
+
+    def erase(self):
+        self.frames.append([])
+
+    def addnstr(self, y, x, text, count, attr):
+        self.frames[-1].append((y, text[:count]))
+
+    def refresh(self):
+        pass
+
+    def getch(self):
+        return next(self.keys)
+
+
+class TuiTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = [{'name': f'branch-{i}', 'worktree': f'/tmp/tree-{i}' if i % 2 else None,
+                      'refs': {}} for i in range(30)]
+        self.c = cleanup.curses
+
+    def test_arrows_toggle_and_prune_all(self):
+        screen = Screen([self.c.KEY_DOWN, ord(' '), 9, self.c.KEY_RIGHT, 10, ord('y')])
+        chosen, only = cleanup.select(screen, self.rows)
+        self.assertFalse(only)
+        self.assertEqual(chosen, [r for i, r in enumerate(self.rows) if i != 1])
+
+    def test_prune_worktree_only(self):
+        screen = Screen([9, self.c.KEY_RIGHT, self.c.KEY_RIGHT, 10, ord('y')])
+        chosen, only = cleanup.select(screen, self.rows)
+        self.assertTrue(only)
+        self.assertEqual(chosen, [r for r in self.rows if r['worktree']])
+
+    def test_select_all_toggle_and_empty_action(self):
+        screen = Screen([9, 10, self.c.KEY_RIGHT, 10, self.c.KEY_LEFT, 10,
+                         self.c.KEY_RIGHT, 10, ord('y')])
+        self.assertEqual(cleanup.select(screen, self.rows), (self.rows, False))
+        self.assertTrue(any('Nothing selected' in text for frame in screen.frames for _, text in frame))
+
+    def test_confirmation_cancel_and_quit_button(self):
+        screen = Screen([9, self.c.KEY_RIGHT, 10, ord('n'),
+                         self.c.KEY_RIGHT, self.c.KEY_RIGHT, 10])
+        self.assertIsNone(cleanup.select(screen, self.rows))
+
+    def test_scroll_to_last_row_and_resize(self):
+        screen = Screen([self.c.KEY_END, self.c.KEY_RESIZE, ord(' '), 9,
+                         self.c.KEY_RIGHT, 10, ord('y')])
+        self.assertEqual(cleanup.select(screen, self.rows), (self.rows[:-1], False))
+        self.assertTrue(any('branch-29' in text for frame in screen.frames for _, text in frame))
+
+    def test_small_terminal_can_quit(self):
+        self.assertIsNone(cleanup.select(Screen([ord('q')], (5, 20)), self.rows))
+
+    def test_worktrees_only_cannot_prune_branches(self):
+        screen = Screen([9, self.c.KEY_RIGHT, 10, ord('y'), ord('q')])
+        self.assertIsNone(cleanup.select(screen, self.rows, True))
+        self.assertTrue(any('disabled' in text for frame in screen.frames for _, text in frame))
+
+    def test_mouse_toggle_and_button(self):
+        screen = Screen([self.c.KEY_MOUSE, self.c.KEY_MOUSE, ord('y')])
+        with patch.object(self.c, 'getmouse', side_effect=[
+                (0, 3, 3, 0, self.c.BUTTON1_CLICKED),
+                (0, 20, 10, 0, self.c.BUTTON1_CLICKED)]):
+            self.assertEqual(cleanup.select(screen, self.rows), (self.rows[1:], False))
+
+
+if __name__ == '__main__':
+    unittest.main()
