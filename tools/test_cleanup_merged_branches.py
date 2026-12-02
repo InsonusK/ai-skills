@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 spec = importlib.util.spec_from_file_location('cleanup', Path(__file__).with_name('cleanup-merged-branches.py'))
 cleanup = importlib.util.module_from_spec(spec)
@@ -116,23 +116,105 @@ class CleanupTests(unittest.TestCase):
     def test_push_timeout_kills_hook_children_and_preserves_local_branch(self):
         pid_file = Path(self.tmp.name) / 'sleep.pid'
         hook = self.repo / '.git/hooks/pre-push'
-        hook.write_text('#!/bin/sh\nsleep 60 &\necho "$!" > ' + str(pid_file) + '\nwait\n')
+        hook.write_text('#!/bin/sh\nsleep 60 &\necho "$!" >> ' + str(pid_file) + '\nwait\n')
         hook.chmod(0o755)
         row = self.row()
         started = time.monotonic()
-        with patch.object(cleanup, 'GIT_TIMEOUT', 0.5):
+        with patch.object(cleanup, 'GIT_TIMEOUT', 0.5), patch.object(cleanup, 'sleep') as sleep:
             with self.assertRaises(cleanup.GitTimeout) as caught:
                 cleanup.remove(row, 'origin', False)
+        self.assertEqual(sleep.call_count, 3)
+        self.assertEqual(sleep.call_args_list, [call(5)] * 3)
         self.assertLess(time.monotonic() - started, 5)
         self.assertIn('git push', str(caught.exception))
         self.assertFalse(self.tree.exists())
         self.assertTrue(self.git('branch', '--list', 'feature'))
         self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/feature'))
         self.assertTrue(pid_file.exists(), 'pre-push hook was not reached')
-        pid = pid_file.read_text().strip()
-        state = subprocess.run(['ps', '-p', pid, '-o', 'stat='],
-                               text=True, capture_output=True, timeout=2).stdout.strip()
-        self.assertTrue(not state or state.startswith('Z'), f'Child {pid} still running: {state}')
+        pids = pid_file.read_text().splitlines()
+        self.assertEqual(len(pids), 4)
+        for pid in pids:
+            state = subprocess.run(['ps', '-p', pid, '-o', 'stat='],
+                                   text=True, capture_output=True, timeout=2).stdout.strip()
+            self.assertTrue(not state or state.startswith('Z'), f'Child {pid} still running: {state}')
+
+    def test_remote_deleted_before_timeout_response_is_not_deleted_twice(self):
+        row = self.row()
+        real_git_once = cleanup.git_once
+
+        def lose_reply(*args, **kwargs):
+            result = real_git_once(*args, **kwargs)
+            if args[0] == 'push':
+                raise cleanup.GitTimeout('reply lost')
+            return result
+
+        with patch.object(cleanup, 'git_once', side_effect=lose_reply) as command, \
+                patch.object(cleanup, 'sleep'):
+            cleanup.remove(row, 'origin', False)
+        pushes = [c for c in command.call_args_list if c.args[0] == 'push']
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(self.git('branch', '--list', 'feature'), '')
+        self.assertEqual(self.git('ls-remote', 'origin', 'refs/heads/feature'), '')
+
+    def test_worktree_removed_before_timeout_response_is_not_removed_twice(self):
+        row = self.row()
+        real_git_once = cleanup.git_once
+
+        def lose_reply(*args, **kwargs):
+            result = real_git_once(*args, **kwargs)
+            if args[:2] == ('worktree', 'remove'):
+                raise cleanup.GitTimeout('reply lost')
+            return result
+
+        with patch.object(cleanup, 'git_once', side_effect=lose_reply) as command, \
+                patch.object(cleanup, 'sleep'):
+            cleanup.remove(row, 'origin', True)
+        removals = [c for c in command.call_args_list if c.args[:2] == ('worktree', 'remove')]
+        self.assertEqual(len(removals), 1)
+        self.assertFalse(self.tree.exists())
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+
+    def test_local_branch_deleted_before_timeout_response_is_not_deleted_twice(self):
+        row = self.row()
+        real_git_once = cleanup.git_once
+
+        def lose_reply(*args, **kwargs):
+            result = real_git_once(*args, **kwargs)
+            if args[:2] == ('update-ref', '-d'):
+                raise cleanup.GitTimeout('reply lost')
+            return result
+
+        with patch.object(cleanup, 'git_once', side_effect=lose_reply) as command, \
+                patch.object(cleanup, 'sleep'):
+            cleanup.remove(row, 'origin', False)
+        removals = [c for c in command.call_args_list if c.args[:2] == ('update-ref', '-d')]
+        self.assertEqual(len(removals), 1)
+        self.assertEqual(self.git('branch', '--list', 'feature'), '')
+
+    def test_remote_advanced_during_retry_is_preserved(self):
+        row = self.row()
+        oid = self.git('commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-m', 'remote advance')
+        self.git('push', 'origin', oid + ':refs/heads/server-change')
+        real_git_once = cleanup.git_once
+        pushes = []
+
+        def timeout_first_push(*args, **kwargs):
+            if args[0] == 'push':
+                pushes.append(args)
+                if len(pushes) == 1:
+                    raise cleanup.GitTimeout('timeout')
+            return real_git_once(*args, **kwargs)
+
+        def advance_remote(_):
+            self.git('--git-dir=' + str(self.remote), 'update-ref', 'refs/heads/feature', oid)
+
+        with patch.object(cleanup, 'git_once', side_effect=timeout_first_push), \
+                patch.object(cleanup, 'sleep', side_effect=advance_remote):
+            with self.assertRaises(subprocess.CalledProcessError):
+                cleanup.remove(row, 'origin', False)
+        self.assertEqual(len(pushes), 2)
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+        self.assertIn(oid, self.git('ls-remote', 'origin', 'refs/heads/feature'))
 
     def test_timeout_on_sixth_branch_stops_batch(self):
         rows = [dict(self.row(), name=f'branch-{i}') for i in range(8)]
@@ -221,6 +303,31 @@ class TuiTests(unittest.TestCase):
                 (0, 3, 3, 0, self.c.BUTTON1_CLICKED),
                 (0, 20, 10, 0, self.c.BUTTON1_CLICKED)]):
             self.assertEqual(cleanup.select(screen, self.rows), (self.rows[1:], False))
+
+
+class RetryTests(unittest.TestCase):
+    def test_success_after_three_retries(self):
+        result = subprocess.CompletedProcess(['git', 'fetch'], 0, 'done', '')
+        with patch.object(cleanup, 'git_once', side_effect=[cleanup.GitTimeout('timeout')] * 3 + [result]) as once, \
+                patch.object(cleanup, 'sleep') as sleep:
+            self.assertIs(cleanup.git('fetch', 'origin'), result)
+        self.assertEqual(once.call_count, 4)
+        self.assertEqual(sleep.call_args_list, [call(5)] * 3)
+
+    def test_command_error_does_not_retry(self):
+        with patch.object(cleanup, 'git_once', side_effect=subprocess.CalledProcessError(1, ['git'])) as once, \
+                patch.object(cleanup, 'sleep') as sleep:
+            with self.assertRaises(subprocess.CalledProcessError):
+                cleanup.git('fetch', 'origin')
+        self.assertEqual(once.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_cancel_during_retry_delay_does_not_start_another_attempt(self):
+        with patch.object(cleanup, 'git_once', side_effect=cleanup.GitTimeout('timeout')) as once, \
+                patch.object(cleanup, 'sleep', side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                cleanup.git('fetch', 'origin')
+        self.assertEqual(once.call_count, 1)
 
 
 class TimeoutArgumentTests(unittest.TestCase):
