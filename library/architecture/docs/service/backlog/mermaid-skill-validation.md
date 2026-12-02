@@ -1,6 +1,6 @@
 # Make Mermaid skill validation reusable and permanent
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-mermaid-validation](README.md#wp-mermaid-validation)
 
@@ -49,4 +49,8 @@ The owner approved all three deliverables and their separation from the current 
 
 ## Delivery evidence
 
-The [permanent check report](../../../../../test/mermaid/README.md) records the portable skill-owned validator, stable repository adapter, locked setup, independent positive/negative fixtures, common-runner failure propagation and fresh-eyes audit. The active scope passes 157 diagrams. The migration status is preserved as historical evidence. Graphical MPE review and architecture correctness remain separate manual checks; local Windows execution is not claimed. Ready for owner review and merge.
+The [permanent check report](../../../../../test/mermaid/README.md) records the portable skill-owned validator, stable repository adapter, locked setup, independent positive/negative fixtures, common-runner failure propagation and fresh-eyes audit. The active scope passes 157 diagrams. The migration status is preserved as historical evidence. Graphical MPE review and architecture correctness remain separate manual checks; local Windows execution is not claimed. Owner accepted the result and merged it into develop.
+
+## Owner acceptance
+
+Completed on 2026-12-02: the owner accepted the result and merged [PR #351](https://github.com/InsonusK/ai-skills/pull/351) into develop. The accepted package includes [review PR #353](https://github.com/InsonusK/ai-skills/pull/353), covering Windows CRLF input and confirmation before adding validation to existing CI/CD or test commands.

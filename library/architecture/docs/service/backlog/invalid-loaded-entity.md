@@ -1,6 +1,6 @@
 # Report invalid loaded data as a service failure
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-loaded-data-errors](README.md#wp-loaded-data-errors)
 
@@ -50,4 +50,8 @@ The current review also confirms Python PostgreSQL/UoW ItemLists.items construct
 
 ## Delivery evidence
 
-The [boundary inventory and runtime report](../../../test/loaded-data-errors/README.md) records confirmed Go/Python repairs, the EF materialization repair and inherited templates/examples, already-safe upstream paths, caller-invalid controls and real PostgreSQL/transport/CLI/emulator checks. The existing CLI diagnostic-text contract is preserved; HTTP/gRPC failures remain sanitized. Ready for owner review and merge.
+The [boundary inventory and runtime report](../../../test/loaded-data-errors/README.md) records confirmed Go/Python repairs, the EF materialization repair and inherited templates/examples, already-safe upstream paths, caller-invalid controls and real PostgreSQL/transport/CLI/emulator checks. The existing CLI diagnostic-text contract is preserved; HTTP/gRPC failures remain sanitized. Owner accepted the result and merged it into develop.
+
+## Owner acceptance
+
+Completed on 2026-12-02: the owner accepted the result and merged [PR #352](https://github.com/InsonusK/ai-skills/pull/352) into develop.
