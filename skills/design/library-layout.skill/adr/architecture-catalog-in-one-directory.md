@@ -23,7 +23,7 @@ The plateau catalogs (`library/{stack}/architecture/`, `library/common-workflow/
 **Selected.**
 
 ### Description
-`library/architecture/spec/` for stack-agnostic skills, `library/architecture/{stack}/` for `-in-{stack}` extensions. The location is final: when the new catalog replaces the old ones, only the old directories are deleted. `spec` rather than `core` because a spec skill alone cannot be applied — it says what a unit guarantees, its stack skill says how to build it.
+`library/architecture/implementation/service/spec/` for stack-agnostic skills, `library/architecture/implementation/service/{stack}/` for `-in-{stack}` extensions. The location is final: when the new catalog replaces the old ones, only the old directories are deleted. `spec` rather than `core` because a spec skill alone cannot be applied — it says what a unit guarantees, its stack skill says how to build it.
 
 ### Benefits
 - The old catalogs keep working, unchanged, for the whole rework.

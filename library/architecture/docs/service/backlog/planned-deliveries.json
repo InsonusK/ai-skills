@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "delivery_intents": {
+    "vp-external-id": "external-id-stack-delivery.md",
+    "vp-edit-timestamp": "edit-timestamp-delivery.md",
+    "vp-sqlite": "sqlite-delivery.md",
+    "vp-idempotency": "idempotency-delivery.md",
+    "planned-taskbox": "taskbox-delivery.md",
+    "planned-inbox": "inbox-delivery.md",
+    "planned-outbox": "outbox-delivery.md",
+    "planned-kafka-listener": "kafka-listener-delivery.md",
+    "planned-rabbitmq-listener": "rabbitmq-listener-delivery.md",
+    "planned-kafka-producer": "kafka-producer-delivery.md",
+    "planned-rabbitmq-producer": "rabbitmq-producer-delivery.md",
+    "vp-cache-data": "cache-data-delivery.md",
+    "planned-metrics": "metrics-delivery.md"
+  },
+  "feature_dispositions": {
+    "TestConformance": {
+      "task": "common-conformance-delivery.md",
+      "disposition": "Retained mandatory Common testing requirement; delivery not claimed."
+    },
+    "CucumberTest": {
+      "task": "common-conformance-delivery.md",
+      "disposition": "Retained mandatory Common testing requirement; delivery not claimed."
+    },
+    "CodeCoverageTest": {
+      "task": "common-conformance-delivery.md",
+      "disposition": "Retained mandatory Common testing requirement; delivery not claimed."
+    },
+    "MutationTest": {
+      "task": "common-conformance-delivery.md",
+      "disposition": "Retained mandatory Common testing requirement; delivery not claimed."
+    },
+    "TestReports": {
+      "task": "common-conformance-delivery.md",
+      "disposition": "Retained mandatory Common testing requirement; delivery not claimed."
+    },
+    "Cache": {
+      "task": "cache-storage-delivery.md",
+      "disposition": "Cache-storage admission/realization owned here; existing persistent coverage preserved."
+    },
+    "Redis": {
+      "task": "cache-storage-delivery.md",
+      "disposition": "Cache-storage admission/realization owned here; existing persistent coverage preserved."
+    },
+    "InMemory": {
+      "task": "cache-storage-delivery.md",
+      "disposition": "Cache-storage admission/realization owned here; existing persistent coverage preserved."
+    },
+    "Storage": {
+      "task": "cache-storage-delivery.md",
+      "disposition": "Cache-storage admission/realization owned here; existing persistent coverage preserved."
+    }
+  },
+  "common_disposition": "DomainLogic and AppLogging retain their existing foundation/logging owners; TestConformance remains an explicit gap with its own delivery task."
+}

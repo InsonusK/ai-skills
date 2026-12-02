@@ -1,0 +1,23 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+
+treeView-beta
+    docs/integration/client/{api-name}/ ## provider's wire contract
+    internal/client/
+        core/{outcome,pipeline,grpcclient}/ ## fixed code copied from templates
+        {api}/
+            contract/dto.go ## protocol-neutral logical API DTOs
+            {api}.go ## concrete protocol implementation
+            mock/ ## in-process emulator
+            features/ ## operation and contract scenarios
+            test/ ## operation and contract scenarios
+    internal/service/{name}.go ## consumer adaptation and error meanings
+    gen/client/{api-name}/ ## generated wire messages and stubs
+    buf.gen.client.yaml ## generator configuration

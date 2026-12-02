@@ -1,0 +1,8 @@
+# The unit of work variation point attaches to the PostgreSQL example: it adds
+# the command middleware, the unit of work over the context, and the sample
+# command ImportItems with its scenarios, and changes only these files: the
+# composition root, which registers it and lists the middleware last, and the
+# readme.
+base library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/examples
+change src/App/App.Host/Program.cs
+change README.md

@@ -33,7 +33,7 @@ tags:
 ### Costs
 - Until the move, development skills live in two folders.
 
-## Inside the architecture catalog (library/architecture/spec)
+## Inside the architecture catalog (library/architecture/implementation/service/spec)
 
 ### Description
 Next to `base-plateau`, moved out later.

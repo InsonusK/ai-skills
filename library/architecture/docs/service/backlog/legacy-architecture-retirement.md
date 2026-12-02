@@ -1,0 +1,37 @@
+# Audit and retire the old architecture catalogs
+
+Status: Deferred
+
+Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
+
+[Backlog index](README.md#queue) · [Shared execution guidance](README.md#taking-a-task)
+
+## Context
+
+Origin: the owner expects the old common-workflow and per-stack architecture sections to become obsolete after the new architecture catalog is organized. Their contents must be classified and consumers migrated before deprecation or deletion.
+
+## Sources and scope
+
+- [Old common architecture](../../../../common-workflow/architecture)
+- [Old Go architecture](../../../../go/architecture)
+- [Old .NET architecture](../../../../dotnet/architecture)
+- [Old Python architecture](../../../../python/architecture)
+- [Focused client retirement](legacy-client-skills.md)
+
+## Dependencies and start condition
+
+Start only after [wp-refactoring](README.md#wp-refactoring) is accepted and merged into develop; respect this gate for inventory, compatibility investigation and migration as well as deletion.
+
+After current-catalog acceptance, agree the retained contracts and replacement plan before migration. Required consumers without replacements block removal. The prepared audit in PR #326 is paused context, not a completed retirement or permission to resume before this gate. Resume or recreate that audit on the legacy package branch from develop; do not merge it into the refactoring branch.
+
+## Expected result
+
+Inventory library/common-workflow/architecture and every library/{stack}/architecture, including additional stacks actually present. Classify each item as retained reference, reusable procedure to migrate, superseded implementation to replace, or history to preserve. Record destination, replacement, consumer set and readiness. Reuse the established Service feature model. Update links, selections and sync inputs; deprecate/remove only after replacement and migration checks. Do not mark the whole old tree obsolete automatically.
+
+## Validation
+
+Search tracked links/config/templates and consumer selections, validate all replacements and sync, and execute tests for changed runnable deliveries. The inventory must account for every old item and unresolved consumer.
+
+## Open decisions
+
+Exact destinations and retirement timing depend on the inventory. Common foundational guidance may survive under a new owner. Coordinate the narrower client and test-location retirement tasks rather than duplicating them.

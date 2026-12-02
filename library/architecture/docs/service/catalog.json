@@ -1,0 +1,2534 @@
+{
+  "schema_version": 3,
+  "baseline_revision": "a67288b52d3d34d9e6a913bd68ffc33864479541",
+  "features": [
+    {
+      "id": "DomainLogic",
+      "title": "DomainLogic",
+      "group": "Reference",
+      "is_common": true,
+      "parent": null,
+      "realized_by": [
+        "base-plateau",
+        "base-plateau-extension"
+      ],
+      "description": "Application/domain behavior, invariants and command execution.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "The base supplies domain/command structure and composition seams; the feature is broader than one sample entity.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "AppLogging",
+      "title": "AppLogging",
+      "group": "Reference",
+      "is_common": true,
+      "parent": null,
+      "realized_by": [
+        "base-plateau",
+        "vp-logging"
+      ],
+      "description": "Application logging, with selected payload/correlation policies.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Base logging is present; vp-logging adds optional masked payload output to this common capability.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "TestConformance",
+      "title": "TestConformance",
+      "group": "Reference",
+      "is_common": true,
+      "parent": null,
+      "realized_by": [],
+      "description": "Bundled behavior, coverage, mutation and reporting contract.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means",
+        "../../../testing/core/solution-conformance-testing.skill/solution-conformance-testing.skill.md#goal"
+      ],
+      "coverage": "Required by the intended Common bundle; existing example scenarios do not prove the full coverage/mutation/report pipeline. No complete base-catalog delivery is claimed.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "CucumberTest",
+      "title": "CucumberTest",
+      "group": "Reference",
+      "is_common": true,
+      "parent": "TestConformance",
+      "realized_by": [],
+      "description": "Executable behavior/conformance scenarios.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Required by the intended Common bundle; existing example scenarios do not prove the full coverage/mutation/report pipeline. No complete base-catalog delivery is claimed.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "CodeCoverageTest",
+      "title": "CodeCoverageTest",
+      "group": "Reference",
+      "is_common": true,
+      "parent": "TestConformance",
+      "realized_by": [],
+      "description": "Measure code exercised by the conformance tests.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Required by the intended Common bundle; existing example scenarios do not prove the full coverage/mutation/report pipeline. No complete base-catalog delivery is claimed.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "MutationTest",
+      "title": "MutationTest",
+      "group": "Reference",
+      "is_common": true,
+      "parent": "TestConformance",
+      "realized_by": [],
+      "description": "Check that tests detect behavior changes.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Required by the intended Common bundle; existing example scenarios do not prove the full coverage/mutation/report pipeline. No complete base-catalog delivery is claimed.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "TestReports",
+      "title": "TestReports",
+      "group": "Reference",
+      "is_common": true,
+      "parent": "TestConformance",
+      "realized_by": [],
+      "description": "Publish readable behavior, coverage and mutation reports.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Required by the intended Common bundle; existing example scenarios do not prove the full coverage/mutation/report pipeline. No complete base-catalog delivery is claimed.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "Inbound",
+      "title": "Inbound",
+      "group": "Reference",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "vp-http-api",
+        "vp-grpc-api",
+        "vp-cli-api",
+        "planned-kafka-listener",
+        "planned-rabbitmq-listener"
+      ],
+      "description": "Application input interfaces.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Group: select synchronous input, asynchronous input, or both; no input is required for a startup/worker-only composition.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "InboundSync",
+      "title": "InboundSync",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Inbound",
+      "realized_by": [
+        "vp-http-api",
+        "vp-grpc-api",
+        "vp-cli-api",
+        "vp-idempotency"
+      ],
+      "description": "Synchronous request/response input interfaces.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "HTTP/gRPC/CLI adapters have current VPs; stored-answer idempotency is a planned input refinement, not another interface.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "HttpApi",
+      "title": "HttpApi",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "InboundSync",
+      "realized_by": [
+        "vp-http-api"
+      ],
+      "description": "HTTP input.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current HTTP VP, including its conditional proto mode.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "GrpcApi",
+      "title": "GrpcApi",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "InboundSync",
+      "realized_by": [
+        "vp-grpc-api"
+      ],
+      "description": "gRPC input.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current unary gRPC VP.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "CliApi",
+      "title": "CliApi",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "InboundSync",
+      "realized_by": [
+        "vp-cli-api"
+      ],
+      "description": "Command-line input.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current one-action CLI VP; interface selection is separate from worker/process lifecycle.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "InboundAsync",
+      "title": "InboundAsync",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Inbound",
+      "realized_by": [
+        "planned-kafka-listener",
+        "planned-rabbitmq-listener"
+      ],
+      "description": "Asynchronous input via consumers.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Consumer implementations remain planned.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "MessageConsumer",
+      "title": "MessageConsumer",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "InboundAsync",
+      "realized_by": [
+        "planned-kafka-listener",
+        "planned-rabbitmq-listener"
+      ],
+      "description": "Message-consumption capability.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Consumer protocols realize the group; Inbox is an optional refinement.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "KafkaConsumer",
+      "title": "KafkaConsumer",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "MessageConsumer",
+      "realized_by": [
+        "planned-kafka-listener"
+      ],
+      "description": "Kafka message input.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned; CLI/worker lifecycle and delivery guarantees remain open.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "RabbitMQConsumer",
+      "title": "RabbitMQConsumer",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "MessageConsumer",
+      "realized_by": [
+        "planned-rabbitmq-listener"
+      ],
+      "description": "RabbitMQ message input.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned; CLI/worker lifecycle and delivery guarantees remain open.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Inbox",
+      "title": "Inbox",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "MessageConsumer",
+      "realized_by": [
+        "planned-inbox"
+      ],
+      "description": "Inbox processing over the service work queue.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned; the feature requires TaskBox, while storage/claim transaction details remain open.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Storage",
+      "title": "Storage",
+      "group": "Reference",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "vp-postgres",
+        "vp-sqlite"
+      ],
+      "description": "Storage capability, persistent and/or cache.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Existing/planned DB VPs cover the persistent branch only; they do not cover every Storage kind.",
+      "coverage_policy": "partial"
+    },
+    {
+      "id": "Persistent",
+      "title": "Persistent",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Storage",
+      "realized_by": [
+        "vp-postgres",
+        "vp-sqlite",
+        "vp-unit-of-work",
+        "vp-row-version",
+        "vp-external-id",
+        "vp-edit-timestamp"
+      ],
+      "description": "Persistent storage.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "PostgreSQL is current; SQLite is planned. UoW, row versions, identity and edit timestamps refine storage semantics; they are not alternative engines.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "PostgreSQL",
+      "title": "PostgreSQL",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Persistent",
+      "realized_by": [
+        "vp-postgres"
+      ],
+      "description": "PostgreSQL persistent-store realization.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current own-store VP; table-specific policies attach through their own VPs.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "SQLite",
+      "title": "SQLite",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Persistent",
+      "realized_by": [
+        "vp-sqlite"
+      ],
+      "description": "SQLite persistent-store realization.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned; compatibility of higher DB VPs remains unproven.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Cache",
+      "title": "Cache",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Storage",
+      "realized_by": [],
+      "description": "Cache storage, independently selectable with persistent storage.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Redis/InMemory storage is not vp-cache-data: that VP caches external API results and may use a DB. Cache-store VP admission/realization remains a gap.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "Redis",
+      "title": "Redis",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Cache",
+      "realized_by": [],
+      "description": "Redis cache-store realization.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Reference capability; no current catalog VP mapping is established.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "InMemory",
+      "title": "InMemory",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Cache",
+      "realized_by": [],
+      "description": "In-process cache-store realization.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "An in-memory fake or sample list is not evidence of the cache-store contract.",
+      "coverage_policy": "not-mapped"
+    },
+    {
+      "id": "TaskBox",
+      "title": "TaskBox",
+      "group": "Reference",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "planned-taskbox"
+      ],
+      "description": "Tasks stored now and executed later by a worker.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned; Storage is required and criticality is selected per task type. CLI enqueueing does not run a worker automatically.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "NonCritical",
+      "title": "NonCritical",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "TaskBox",
+      "realized_by": [
+        "planned-taskbox"
+      ],
+      "description": "Task types allowed in cache or persistent storage.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Per-task-type property; can coexist with Critical task types in the same service.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Critical",
+      "title": "Critical",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "TaskBox",
+      "realized_by": [
+        "planned-taskbox"
+      ],
+      "description": "Task types requiring persistent storage.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Per-task-type property; a Critical task must use Persistent storage.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Outbound",
+      "title": "Outbound",
+      "group": "Reference",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "vp-http-client",
+        "vp-grpc-client",
+        "planned-kafka-producer",
+        "planned-rabbitmq-producer",
+        "planned-outbox"
+      ],
+      "description": "External calls and buffered dispatch.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Group: direct calls, buffered Outbox dispatch, or both.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "OutboundSync",
+      "title": "OutboundSync",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Outbound",
+      "realized_by": [
+        "vp-http-client",
+        "vp-grpc-client",
+        "vp-client-retry",
+        "planned-kafka-producer",
+        "planned-rabbitmq-producer"
+      ],
+      "description": "Direct external calls, including broker publication APIs.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Protocol adapters realize calls; retry is an optional HTTP/gRPC-client refinement. Buffering in Outbox provides asynchronous dispatch, not the broker protocol itself.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "HttpClient",
+      "title": "HttpClient",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "OutboundSync",
+      "realized_by": [
+        "vp-http-client"
+      ],
+      "description": "Direct external HTTP API calls.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current entity-focused logical client plus system-adapting service.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "GrpcClient",
+      "title": "GrpcClient",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "OutboundSync",
+      "realized_by": [
+        "vp-grpc-client"
+      ],
+      "description": "Direct external gRPC API calls.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Current unary logical client plus system-adapting service.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "KafkaProducer",
+      "title": "KafkaProducer",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "OutboundSync",
+      "realized_by": [
+        "planned-kafka-producer"
+      ],
+      "description": "Direct Kafka publication calls.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned adapter; protocol alone does not imply an Outbox.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "RabbitMQProducer",
+      "title": "RabbitMQProducer",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "OutboundSync",
+      "realized_by": [
+        "planned-rabbitmq-producer"
+      ],
+      "description": "Direct RabbitMQ publication calls.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Planned adapter; protocol alone does not imply an Outbox.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Outbox",
+      "title": "Outbox",
+      "group": "Reference",
+      "is_common": false,
+      "parent": "Outbound",
+      "realized_by": [
+        "planned-outbox"
+      ],
+      "description": "Outbound calls buffered as TaskBox tasks.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Requires TaskBox and OutboundSync. Atomic delivery guarantees depend on using the same store as the guarded write; no current realization is implied.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Metric",
+      "title": "Metric",
+      "group": "Reference",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "planned-metrics"
+      ],
+      "description": "Application/management metrics.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "coverage": "Reference stub; management hosting and dependency on health remain open.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "Health",
+      "title": "Health",
+      "group": "Catalog extension",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "vp-health"
+      ],
+      "description": "Liveness/readiness for a long-running execution context.",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#goal"
+      ],
+      "coverage": "Catalog extension: conditional on long-running hosting, not a CLI requirement.",
+      "coverage_policy": "mapped"
+    },
+    {
+      "id": "ExternalDataCache",
+      "title": "ExternalDataCache",
+      "group": "Catalog extension",
+      "is_common": false,
+      "parent": null,
+      "realized_by": [
+        "vp-cache-data"
+      ],
+      "description": "Cache selected external API results.",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ],
+      "coverage": "Catalog extension: not the Cache store kind. Composition under the no-service-to-service rule is unresolved.",
+      "coverage_policy": "mapped"
+    }
+  ],
+  "variation_points": [
+    {
+      "id": "base-plateau",
+      "title": "Startup-only application",
+      "kind": "foundation",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "What is the smallest executable family member?",
+      "choices": [
+        "One startup command, no external integration"
+      ],
+      "constraint": "Mandatory base; real API entries replace Startup.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#core-principle"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "base-plateau-extension",
+      "title": "Extension contract",
+      "kind": "foundation",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Where can capabilities join the application?",
+      "choices": [
+        "Command registry, ordered middleware, entries and composition root"
+      ],
+      "constraint": "Mandatory composition contract, not a selectable transport or sample access VP.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md#goal"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-http-api",
+      "title": "HTTP API",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service"
+      ],
+      "question": "Which HTTP contract form is served?",
+      "choices": [
+        "OpenAPI JSON",
+        "HTTP form of a proto contract, with co-hosted gRPC"
+      ],
+      "constraint": "Optional entry; proto mode has a conditional gRPC prerequisite.",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-grpc-api",
+      "title": "gRPC API",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service"
+      ],
+      "question": "Expose unary gRPC commands?",
+      "choices": [
+        "Absent",
+        "gRPC entry"
+      ],
+      "constraint": "Optional service entry; streaming is outside current scope.",
+      "evidence": [
+        "../../implementation/service/spec/vp-grpc-api.skill/vp-grpc-api.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-cli-api",
+      "title": "CLI API",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "cli"
+      ],
+      "question": "Expose a one-shot command-line interface?",
+      "choices": [
+        "Absent",
+        "CLI entry"
+      ],
+      "constraint": "Optional CLI entry; interactive shells and long-running CLI daemons are outside scope.",
+      "evidence": [
+        "../../implementation/service/spec/vp-cli-api.skill/vp-cli-api.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-health",
+      "title": "Management health",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service"
+      ],
+      "question": "How does the orchestrator probe a long-running service?",
+      "choices": [
+        "Management health for long-running service",
+        "No probes for one-shot application"
+      ],
+      "constraint": "Required when deployed as a long-running service; not part of the startup-only common baseline.",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-logging",
+      "title": "Masked payload logging",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Include masked payloads in logs?",
+      "choices": [
+        "Base handler drops payload",
+        "Attach payload logging"
+      ],
+      "constraint": "Does not require any particular entry/client transport.",
+      "evidence": [
+        "../../implementation/service/spec/vp-logging.skill/vp-logging.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-http-client",
+      "title": "HTTP API calls",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Call an external HTTP JSON API?",
+      "choices": [
+        "Absent",
+        "HTTP client with adapting service"
+      ],
+      "constraint": "Entity-focused partial contract coverage; service owns Domain Model mapping.",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-client.skill/vp-http-client.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-grpc-client",
+      "title": "gRPC API calls",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Call an external gRPC API?",
+      "choices": [
+        "Absent",
+        "gRPC client with adapting service"
+      ],
+      "constraint": "Equivalent transport swaps preserve service/DTO/outcome contracts.",
+      "evidence": [
+        "../../implementation/service/spec/vp-grpc-client.skill/vp-grpc-client.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-client-retry",
+      "title": "Safe call retry",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Repeat unavailable external API calls?",
+      "choices": [
+        "No retry middleware",
+        "Per-API retry middleware"
+      ],
+      "constraint": "Requires at least one supported client; policy is per operation/API.",
+      "evidence": [
+        "../../implementation/service/spec/vp-client-retry.skill/vp-client-retry.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-postgres",
+      "title": "PostgreSQL persistence",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Persist application data in PostgreSQL?",
+      "choices": [
+        "Absent/in-process data",
+        "PostgreSQL repository"
+      ],
+      "constraint": "Rows-form repositories in Go/Python; entities-form in .NET; classify every table.",
+      "evidence": [
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-unit-of-work",
+      "title": "Command transaction",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Make command writes atomic in one database?",
+      "choices": [
+        "No command unit of work",
+        "Command transaction middleware"
+      ],
+      "constraint": "DB capability required; current realizations use PostgreSQL; external calls are not rolled back.",
+      "evidence": [
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#scope",
+        "roadmap-source.md#decisions-waiting-for-their-variation-point"
+      ],
+      "open_questions": [
+        "Accepted 2026-10-17: add Go in-process notifications (the MediatR counterpart) that join the command unit of work; the current Go catalog does not yet deliver notification dispatch. This is pending work within the command/transaction capability, not an invented standalone VP."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-row-version",
+      "title": "Concurrent-write protection",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Can this table change after creation?",
+      "choices": [
+        "Immutable table: no version",
+        "Mutable table: row version"
+      ],
+      "constraint": "Per-table choice over PostgreSQL; independent of identity source.",
+      "evidence": [
+        "../../implementation/service/spec/vp-row-version.skill/vp-row-version.skill.md#scope"
+      ],
+      "open_questions": [],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "implemented",
+        "dotnet": "implemented",
+        "python": "implemented"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-external-id",
+      "title": "Caller-assigned identity",
+      "kind": "vp",
+      "planned": false,
+      "application_types": [
+        "service"
+      ],
+      "question": "Who assigns this table row identity?",
+      "choices": [
+        "Service-assigned bigint",
+        "Caller-assigned UUID v7"
+      ],
+      "constraint": "Per-table choice over PostgreSQL; a duplicate ID is conflict, not stored-answer idempotency.",
+      "evidence": [
+        "../../implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md#scope"
+      ],
+      "open_questions": [
+        "CLI applicability is not declared in this spec although PostgreSQL table classification also covers CLI; confirm before adding CLI support."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "implemented",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-edit-timestamp",
+      "title": "Edit timestamps",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Which table timestamps should be kept?",
+      "choices": [
+        "Absent",
+        "Timestamp metadata"
+      ],
+      "constraint": "Table classification and exact mechanism remain planned.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "open_questions": [
+        "No current spec; timestamp semantics and clock/ownership contract remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-idempotency",
+      "title": "Stored-answer idempotency",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service"
+      ],
+      "question": "How should a repeated request be answered?",
+      "choices": [
+        "Normal execution",
+        "Idempotency-key lookup and stored answer"
+      ],
+      "constraint": "Distinct from external row identity; exact transaction/key policy remains planned.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "open_questions": [
+        "Transport coverage, key lifetime and transaction boundary need a VP contract."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "planned-taskbox",
+      "title": "TaskBox",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service"
+      ],
+      "question": "How should durable deferred tasks be executed?",
+      "choices": [
+        "Absent",
+        "TaskBox capability"
+      ],
+      "constraint": "Requires Storage (persistent and/or cache). Critical task types require Persistent; NonCritical task types may use either store. Criticality is per task type, and workers require a suitable execution lifetime.",
+      "evidence": [
+        "roadmap-source.md#library-candidates",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ],
+      "open_questions": [
+        "Stable VP name, claim/UoW integration and packaging remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#library-candidates",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ]
+    },
+    {
+      "id": "planned-inbox",
+      "title": "Inbox",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service"
+      ],
+      "question": "How should incoming work be persisted and deduplicated?",
+      "choices": [
+        "Absent",
+        "Inbox capability"
+      ],
+      "constraint": "Inbox requires TaskBox according to the Service feature reference; transaction/claim guarantees remain open.",
+      "evidence": [
+        "roadmap-source.md#status",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ],
+      "open_questions": [
+        "Stable VP name and processing/claim transaction contract remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "id": "planned-outbox",
+      "title": "Outbox",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service"
+      ],
+      "question": "How should outgoing work be delivered reliably?",
+      "choices": [
+        "Absent",
+        "Outbox capability"
+      ],
+      "constraint": "Outbox requires TaskBox and an OutboundSync protocol adapter. Guarded-write atomicity requires the same store; cache-backed and persistent-backed guarantees cannot be freely interchanged.",
+      "evidence": [
+        "roadmap-source.md#status",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
+      ],
+      "open_questions": [
+        "Stable VP name, publication/claim transaction and delivery contract remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status",
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#two-things-this-baseline-exists-to-prevent"
+      ]
+    },
+    {
+      "id": "vp-sqlite",
+      "title": "SQLite persistence",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Use SQLite instead of the PostgreSQL own-store realization?",
+      "choices": [
+        "PostgreSQL",
+        "SQLite where deployment constraints fit"
+      ],
+      "constraint": "Planned replacement store; not limited to CLI. Existing DB VPs are not automatically proven compatible. The DB file is not shared between pods and needs a volume to survive container restart.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "open_questions": [
+        "Driver/migration design, limits and compatibility of higher DB VPs remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "vp-cache-data",
+      "title": "External data cache",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Which external results should be cached?",
+      "choices": [
+        "No cache",
+        "Per-method cache policy and mechanism"
+      ],
+      "constraint": "Requires DB/client capabilities; earlier wrapper-service shape conflicts with current no-service-to-service rule. Cacheable methods, TTL and stale-answer behavior are application decisions; the VP supplies a mechanism.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "open_questions": [
+        "Composition, key/expiry defaults and stale-data behavior remain unresolved."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#status"
+      ]
+    },
+    {
+      "id": "planned-kafka-listener",
+      "title": "Kafka listener",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Receive commands through Kafka?",
+      "choices": [
+        "Absent",
+        "Kafka inbound"
+      ],
+      "constraint": "Listed by application type but absent from the old execution steps.",
+      "evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ],
+      "open_questions": [
+        "Stable VP name and service/CLI lifecycle constraints remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ]
+    },
+    {
+      "id": "planned-rabbitmq-listener",
+      "title": "RabbitMQ listener",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Receive commands through RabbitMQ?",
+      "choices": [
+        "Absent",
+        "RabbitMQ inbound"
+      ],
+      "constraint": "Listed by application type but absent from the old execution steps.",
+      "evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ],
+      "open_questions": [
+        "Stable VP name and service/CLI lifecycle constraints remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ]
+    },
+    {
+      "id": "planned-kafka-producer",
+      "title": "Kafka producer",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Publish messages through Kafka?",
+      "choices": [
+        "Absent",
+        "Kafka outbound"
+      ],
+      "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
+      "evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ],
+      "open_questions": [
+        "Stable VP name, service adapter and publication guarantees remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ]
+    },
+    {
+      "id": "planned-rabbitmq-producer",
+      "title": "RabbitMQ producer",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service",
+        "cli"
+      ],
+      "question": "Publish messages through RabbitMQ?",
+      "choices": [
+        "Absent",
+        "RabbitMQ outbound"
+      ],
+      "constraint": "Listed by application type; does not imply Outbox or TaskBox.",
+      "evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ],
+      "open_questions": [
+        "Stable VP name, service adapter and publication guarantees remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "roadmap-source.md#variation-points-by-application-type"
+      ]
+    },
+    {
+      "id": "planned-metrics",
+      "title": "Management metrics",
+      "kind": "vp",
+      "planned": true,
+      "application_types": [
+        "service"
+      ],
+      "question": "Publish application metrics?",
+      "choices": [
+        "Absent",
+        "Metrics capability"
+      ],
+      "constraint": "Mentioned by health Scope but no current spec, realization or stable VP name.",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
+      ],
+      "open_questions": [
+        "Metric API, stable VP name and dependency on management hosting versus health remain open."
+      ],
+      "applicable_stacks": [
+        "go",
+        "dotnet",
+        "python"
+      ],
+      "spec_status": "planned",
+      "stack_status": {
+        "go": "planned",
+        "dotnet": "planned",
+        "python": "planned"
+      },
+      "status_evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "database-capability",
+      "title": "Own-store DB capability",
+      "evidence": [
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
+      ]
+    },
+    {
+      "id": "api-client-capability",
+      "title": "External API client capability",
+      "evidence": [
+        "../../../develop/core/api-client.skill/api-client.skill.md#goal"
+      ]
+    },
+    {
+      "id": "readiness-contract",
+      "title": "Readiness check contract",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
+      ]
+    },
+    {
+      "id": "proto-contract",
+      "title": "Served proto contract",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+      ]
+    },
+    {
+      "id": "layer-contract",
+      "title": "Layer call directions",
+      "evidence": [
+        "../../../develop/core/app-layers.skill/app-layers.skill.md#keep-each-part-in-its-layer-and-its-calls-downward"
+      ]
+    },
+    {
+      "id": "transactional-storage",
+      "title": "Transactional claim/publication contract",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ]
+    },
+    {
+      "id": "storage-capability",
+      "title": "Storage: persistent and/or cache",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#what-each-part-means"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "base-plateau-extension",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-http-api",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-grpc-api",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-cli-api",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-health",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-logging",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-http-client",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-grpc-client",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-client-retry",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-postgres",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-unit-of-work",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-row-version",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-external-id",
+      "relation": "requires",
+      "targets": [
+        "base-plateau"
+      ],
+      "note": "All current capabilities attach to the startup-only base.",
+      "evidence": [
+        "../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-client-retry",
+      "relation": "requires-any",
+      "targets": [
+        "vp-http-client",
+        "vp-grpc-client"
+      ],
+      "note": "At least one client transport; this is one OR requirement, not two mandatory clients.",
+      "evidence": [
+        "../../implementation/service/spec/vp-client-retry.skill/vp-client-retry.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-unit-of-work",
+      "relation": "requires",
+      "targets": [
+        "database-capability"
+      ],
+      "note": "DB semantics are generic; current stack examples realize them over PostgreSQL.",
+      "evidence": [
+        "../../implementation/service/spec/vp-unit-of-work.skill/vp-unit-of-work.skill.md#goal"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-row-version",
+      "relation": "requires",
+      "targets": [
+        "vp-postgres"
+      ],
+      "note": "Current shared scope attaches this capability table by table to PostgreSQL.",
+      "evidence": [
+        "../../implementation/service/spec/vp-row-version.skill/vp-row-version.skill.md#scope"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-external-id",
+      "relation": "requires",
+      "targets": [
+        "vp-postgres"
+      ],
+      "note": "Current shared scope attaches this capability table by table to PostgreSQL.",
+      "evidence": [
+        "../../implementation/service/spec/vp-external-id.skill/vp-external-id.skill.md#scope"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-postgres",
+      "relation": "requires",
+      "targets": [
+        "vp-row-version"
+      ],
+      "note": "Mutable tables take version protection; this is contextual table policy, not a build-order edge.",
+      "evidence": [
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
+      ],
+      "condition": "table rows change after creation",
+      "state": "current"
+    },
+    {
+      "source": "vp-postgres",
+      "relation": "requires",
+      "targets": [
+        "vp-external-id"
+      ],
+      "note": "Caller-created rows take external identity independently of mutable/immutable classification.",
+      "evidence": [
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#classify-every-table"
+      ],
+      "condition": "row identity assigned by an external caller",
+      "state": "current"
+    },
+    {
+      "source": "vp-http-api",
+      "relation": "requires",
+      "targets": [
+        "vp-grpc-api"
+      ],
+      "note": "The current proto mode explicitly co-hosts gRPC; OpenAPI-only HTTP has no such prerequisite.",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#scope"
+      ],
+      "condition": "HTTP contract mode is proto",
+      "state": "current"
+    },
+    {
+      "source": "vp-health",
+      "relation": "shares-contract",
+      "targets": [
+        "readiness-contract"
+      ],
+      "note": "Independent optional capabilities meet through a readiness-check interface.",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#take-the-readiness-checks-through-a-contract-no-variation-point-owns"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-postgres",
+      "relation": "shares-contract",
+      "targets": [
+        "readiness-contract"
+      ],
+      "note": "Independent optional capabilities meet through a readiness-check interface.",
+      "evidence": [
+        "../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#bring-the-readiness-check"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-http-api",
+      "relation": "shares-contract",
+      "targets": [
+        "proto-contract"
+      ],
+      "note": "Shared schema/serialization is distinct from the explicit proto-mode co-hosting condition.",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+      ],
+      "condition": "HTTP contract mode is proto",
+      "state": "current"
+    },
+    {
+      "source": "vp-grpc-api",
+      "relation": "shares-contract",
+      "targets": [
+        "proto-contract"
+      ],
+      "note": "Shared schema/serialization is distinct from the explicit proto-mode co-hosting condition.",
+      "evidence": [
+        "../../implementation/service/spec/vp-http-api.skill/vp-http-api.skill.md#serve-the-http-form-of-a-proto-contract-from-the-proto-file"
+      ],
+      "condition": null,
+      "state": "current"
+    },
+    {
+      "source": "vp-cache-data",
+      "relation": "requires",
+      "targets": [
+        "database-capability"
+      ],
+      "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "condition": null,
+      "state": "planned"
+    },
+    {
+      "source": "vp-cache-data",
+      "relation": "requires",
+      "targets": [
+        "api-client-capability"
+      ],
+      "note": "The accepted cache proposal needs storage and external API access; exact variants are not selected.",
+      "evidence": [
+        "roadmap-source.md#status"
+      ],
+      "condition": null,
+      "state": "planned"
+    },
+    {
+      "source": "vp-cache-data",
+      "relation": "unresolved",
+      "targets": [
+        "layer-contract"
+      ],
+      "note": "The earlier service wrapper would call another service; no compliant replacement composition is approved.",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ],
+      "condition": null,
+      "state": "unresolved"
+    },
+    {
+      "source": "planned-taskbox",
+      "relation": "unresolved",
+      "targets": [
+        "transactional-storage"
+      ],
+      "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ],
+      "condition": null,
+      "state": "unresolved"
+    },
+    {
+      "source": "planned-inbox",
+      "relation": "unresolved",
+      "targets": [
+        "transactional-storage"
+      ],
+      "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ],
+      "condition": null,
+      "state": "unresolved"
+    },
+    {
+      "source": "planned-outbox",
+      "relation": "unresolved",
+      "targets": [
+        "transactional-storage"
+      ],
+      "note": "Claims must own a transaction; how worker claims/publication compose with command UoW remains undecided.",
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ],
+      "condition": null,
+      "state": "unresolved"
+    },
+    {
+      "source": "planned-metrics",
+      "relation": "unresolved",
+      "targets": [
+        "vp-health"
+      ],
+      "note": "A shared management port is planned; requiring health itself versus shared hosting is not decided.",
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#scope"
+      ],
+      "condition": null,
+      "state": "unresolved"
+    },
+    {
+      "source": "planned-taskbox",
+      "relation": "requires",
+      "targets": [
+        "storage-capability"
+      ],
+      "note": "Reference-level prerequisite; does not force all tasks into a persistent DB.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ],
+      "condition": null,
+      "state": "planned"
+    },
+    {
+      "source": "planned-inbox",
+      "relation": "requires",
+      "targets": [
+        "planned-taskbox"
+      ],
+      "note": "The approved feature reference places Inbox over TaskBox.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ],
+      "condition": null,
+      "state": "planned"
+    },
+    {
+      "source": "planned-outbox",
+      "relation": "requires",
+      "targets": [
+        "planned-taskbox"
+      ],
+      "note": "Outbox buffers outbound calls as TaskBox work.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ],
+      "condition": null,
+      "state": "planned"
+    },
+    {
+      "source": "planned-outbox",
+      "relation": "requires-any",
+      "targets": [
+        "vp-http-client",
+        "vp-grpc-client",
+        "planned-kafka-producer",
+        "planned-rabbitmq-producer"
+      ],
+      "note": "One outbound protocol adapter is needed for eventual dispatch; this is one any-of group.",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ],
+      "condition": null,
+      "state": "planned"
+    }
+  ],
+  "baseline_paths": {
+    "go": [
+      "cmd/todo/main.go",
+      "internal/command",
+      "internal/domain/entity",
+      "internal/api/startup",
+      "internal/api/core/entry"
+    ],
+    "python": [
+      "src/todo/main.py",
+      "src/todo/command",
+      "src/todo/domain/entity",
+      "src/todo/api/startup",
+      "src/todo/api/core/entry"
+    ],
+    "dotnet": [
+      "src/App/App.Host/Program.cs",
+      "src/Modules/Todo/Todo.Commands",
+      "src/Modules/Todo/Todo.Application",
+      "src/Modules/Todo/Todo.Domain",
+      "src/App/App.Host/Api/Startup",
+      "src/App/App.Host/Api/Core/Entry"
+    ]
+  },
+  "questions": [
+    "Kafka/RabbitMQ CLI applicability is an allowance in the old application-type roadmap, not a lifecycle design or implementation.",
+    "Metrics is mentioned by the health scope but missing from the old execution roadmap and layout overlays; its placement is planned management hosting.",
+    "The attach rule is under review; allowlists describe current examples and are not proof of universal composition compatibility.",
+    "Cross-module integration reuse and provider configuration remain in the client-organization backlog; the maps do not settle them.",
+    "Common includes the intended TestConformance bundle. Existing sample scenarios do not prove coverage, mutation and report delivery; this remains an explicit catalog coverage gap.",
+    "Redis/InMemory cache-store capabilities are retained from the feature reference but lack a current catalog VP mapping. They are distinct from external-data caching."
+  ],
+  "feature_reference": {
+    "path": "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md",
+    "diagram": "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/diagrams/feature-diagram.mmd",
+    "aliases": {
+      "Svc": "Service",
+      "DL": "DomainLogic",
+      "LOG": "AppLogging",
+      "TC": "TestConformance",
+      "CUC": "CucumberTest",
+      "COV": "CodeCoverageTest",
+      "MUT": "MutationTest",
+      "REP": "TestReports",
+      "In": "Inbound",
+      "Out": "Outbound",
+      "Common": "Service",
+      "DomainLogic": "DomainLogic",
+      "AppLogging": "AppLogging",
+      "TestConformance": "TestConformance",
+      "CucumberTest": "CucumberTest",
+      "CodeCoverageTest": "CodeCoverageTest",
+      "MutationTest": "MutationTest",
+      "TestReports": "TestReports",
+      "Inbound": "Inbound",
+      "InboundSync": "InboundSync",
+      "HttpApi": "HttpApi",
+      "GrpcApi": "GrpcApi",
+      "CliApi": "CliApi",
+      "InboundAsync": "InboundAsync",
+      "MessageConsumer": "MessageConsumer",
+      "KafkaConsumer": "KafkaConsumer",
+      "RabbitMQConsumer": "RabbitMQConsumer",
+      "Inbox": "Inbox",
+      "Storage": "Storage",
+      "Persistent": "Persistent",
+      "PostgreSQL": "PostgreSQL",
+      "SQLite": "SQLite",
+      "Cache": "Cache",
+      "Redis": "Redis",
+      "InMemory": "InMemory",
+      "TaskBox": "TaskBox",
+      "NonCritical": "NonCritical",
+      "Critical": "Critical",
+      "Outbound": "Outbound",
+      "OutboundSync": "OutboundSync",
+      "HttpClient": "HttpClient",
+      "GrpcClient": "GrpcClient",
+      "KafkaProducer": "KafkaProducer",
+      "RabbitMQProducer": "RabbitMQProducer",
+      "Outbox": "Outbox",
+      "Metric": "Metric",
+      "Health": "Health",
+      "ExternalDataCache": "ExternalDataCache"
+    },
+    "root": "Service",
+    "root_label": "Service / Application"
+  },
+  "feature_relations": [
+    {
+      "source": "Service",
+      "target": "DomainLogic",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "AppLogging",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "TestConformance",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TestConformance",
+      "target": "CucumberTest",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TestConformance",
+      "target": "CodeCoverageTest",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TestConformance",
+      "target": "MutationTest",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TestConformance",
+      "target": "TestReports",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "Inbound",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "Metric",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "TaskBox",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "Storage",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "Outbound",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Storage",
+      "target": "Persistent",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Storage",
+      "target": "Cache",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Persistent",
+      "target": "PostgreSQL",
+      "kind": "Alternative",
+      "group": "realization",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Persistent",
+      "target": "SQLite",
+      "kind": "Alternative",
+      "group": "realization",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Cache",
+      "target": "Redis",
+      "kind": "Alternative",
+      "group": "realization",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Cache",
+      "target": "InMemory",
+      "kind": "Alternative",
+      "group": "realization",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Inbound",
+      "target": "InboundSync",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Inbound",
+      "target": "InboundAsync",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "InboundSync",
+      "target": "HttpApi",
+      "kind": "At least one",
+      "group": "interface",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "InboundSync",
+      "target": "GrpcApi",
+      "kind": "At least one",
+      "group": "interface",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "InboundSync",
+      "target": "CliApi",
+      "kind": "At least one",
+      "group": "interface",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "InboundAsync",
+      "target": "MessageConsumer",
+      "kind": "Mandatory",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "MessageConsumer",
+      "target": "KafkaConsumer",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "MessageConsumer",
+      "target": "RabbitMQConsumer",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "MessageConsumer",
+      "target": "Inbox",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TaskBox",
+      "target": "Storage",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TaskBox",
+      "target": "NonCritical",
+      "kind": "At least one",
+      "group": "criticality",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "TaskBox",
+      "target": "Critical",
+      "kind": "At least one",
+      "group": "criticality",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Inbox",
+      "target": "TaskBox",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Outbound",
+      "target": "OutboundSync",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Outbound",
+      "target": "Outbox",
+      "kind": "At least one",
+      "group": "kind",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "OutboundSync",
+      "target": "HttpClient",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "OutboundSync",
+      "target": "GrpcClient",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "OutboundSync",
+      "target": "KafkaProducer",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "OutboundSync",
+      "target": "RabbitMQProducer",
+      "kind": "At least one",
+      "group": "protocol",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Outbox",
+      "target": "TaskBox",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Outbox",
+      "target": "OutboundSync",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Critical",
+      "target": "Persistent",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "NonCritical",
+      "target": "Cache",
+      "kind": "Requires",
+      "group": "any of storage",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "NonCritical",
+      "target": "Persistent",
+      "kind": "Requires",
+      "group": "any of storage",
+      "evidence": [
+        "../../../common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/web-service-common-features/web-service-common-features.md#feature-diagram"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "Health",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "../../implementation/service/spec/vp-health.skill/vp-health.skill.md#goal"
+      ]
+    },
+    {
+      "source": "Service",
+      "target": "ExternalDataCache",
+      "kind": "Optional",
+      "group": null,
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ]
+    },
+    {
+      "source": "ExternalDataCache",
+      "target": "Storage",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ]
+    },
+    {
+      "source": "ExternalDataCache",
+      "target": "OutboundSync",
+      "kind": "Requires",
+      "group": null,
+      "evidence": [
+        "roadmap-source.md#decisions-and-open-questions-of-the-queued-vps"
+      ]
+    }
+  ],
+  "kind": "service"
+}

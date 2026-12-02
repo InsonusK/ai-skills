@@ -8,9 +8,10 @@ python3 manifest.py [skill-name-of-source ...]   (default: base-plateau)
 """
 import glob, os, sys
 ARCH = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ARCH = os.path.join(ARCH, "implementation/service")
 SPEC = f"{ARCH}/spec"
 HDR = """# The shared scenarios this example runs: written by `make conformance-sync`,
-# checked by test/check-conformance.sh. One line per unit:
+# checked by library/architecture/test/check-conformance.sh. One line per unit:
 # <spec folder> <folder of this skill it is copied into>.
 """
 sources = sys.argv[1:] or ["base-plateau"]

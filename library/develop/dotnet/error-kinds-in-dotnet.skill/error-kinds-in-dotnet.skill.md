@@ -2,7 +2,7 @@
 name: error-kinds-in-dotnet
 description: The error kinds in dotnet — an ErrorKind enum and an ErrorKindException (kind, message for the caller, inner exception as the cause for the log) declared once in the Shared project, thrown through one factory method per error in each module's errors class, read by entry points only through ErrorKindException.KindOf, with exceptions rather than Result types as the one channel of errors
 whenToUse: when a dotnet command, domain service, entity, or service raises an error a caller must act on, when a dotnet entry point turns an exception into its answer, or when you review either
-updated: 20261119
+updated: 20261201
 tags:
   - stack/dotnet
   - concern/architecture
@@ -29,7 +29,7 @@ src/App/App.Host/Api/Core/Errors/RpcStatus.cs                kind → RpcCode (g
 ```
 
 # Scope
-- Covers declaring, raising, and reading a kind, and the one table network entry points answer it by; a one-shot entry's exit code is [base-plateau-in-dotnet](library/architecture/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md)'s `EntryRunner.ExitCode`.
+- Covers declaring, raising, and reading a kind, and the one table network entry points answer it by; a one-shot entry's exit code is [base-plateau-in-dotnet](library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md)'s `EntryRunner.ExitCode`.
 
 # Rule
 
@@ -67,7 +67,7 @@ Map an exception to an answer in an entry point only by `ErrorKindException.Kind
 Copy [RpcStatus.cs](./templates/src/App/App.Host/Api/Core/Errors/RpcStatus.cs) to `src/App/App.Host/Api/Core/Errors/` with the scenarios of an API variation point's example (`features/RpcStatus.feature` and its steps), and answer every exception with `RpcStatus.Of(error)`: over HTTP as `code.HttpStatus()` with a `google.rpc.Status` body, over gRPC as `new RpcException(new Status((StatusCode)code, message))`.
 - Violation: an entry point with its own `switch` over `ErrorKind`; a second `RpcStatus.cs` that differs from the first; the message of an exception with no kind sent to a client.
 - Risk: the HTTP and gRPC forms of one service answer the same kind differently; a connection string in an exception's message reaches the client.
-- Fix: the HTTP and gRPC variation points copy the same file; `bash test/check-vp-attach.sh` in this repository fails when two variation points add it differently. `Of` answers an error with no kind `INTERNAL` "internal error", and a wrapped error with the message of the exception that carries the kind.
+- Fix: the HTTP and gRPC variation points copy the same file; `bash library/architecture/test/check-vp-attach.sh` in this repository fails when two variation points add it differently. `Of` answers an error with no kind `INTERNAL` "internal error", and a wrapped error with the message of the exception that carries the kind.
 
 # Check list
 - [ ] `src/Shared/Shared.csproj` and `src/Shared/Errors/{ErrorKind,ErrorKindException}.cs` are copies of the templates.

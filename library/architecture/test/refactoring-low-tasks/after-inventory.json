@@ -1,0 +1,508 @@
+{
+  "baseline": "74fabb38",
+  "artifacts": [
+    {
+      "source": "library/architecture/agent/attach-rule/INVENTORY.md",
+      "target": "library/architecture/test/attach-rule/INVENTORY.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/attach-rule/REVIEW.md",
+      "target": "library/architecture/test/attach-rule/REVIEW.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/attach-rule/inventory.py",
+      "target": "library/architecture/test/attach-rule/inventory.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/backlog-cards/PLAN.md",
+      "target": "library/architecture/test/backlog-cards/PLAN.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/DECISIONS.md",
+      "target": "library/architecture/test/conformance-all/DECISIONS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/INVARIANTS.md",
+      "target": "library/architecture/test/conformance-all/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/STATUS.md",
+      "target": "library/architecture/test/conformance-all/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/check.sh",
+      "target": "library/architecture/test/conformance-all/check.sh",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/clean-generated.sh",
+      "target": "library/architecture/agent/conformance-all/clean-generated.sh",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/inventory.py",
+      "target": "library/architecture/test/conformance-all/inventory.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/manifest.py",
+      "target": "library/architecture/agent/conformance-all/manifest.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/mirror.py",
+      "target": "library/architecture/agent/conformance-all/mirror.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/propagate.py",
+      "target": "library/architecture/agent/conformance-all/propagate.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/rewrite_http_steps.py",
+      "target": "library/architecture/agent/conformance-all/rewrite_http_steps.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/show.sh",
+      "target": "library/architecture/test/conformance-all/show.sh",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/template-sync.sh",
+      "target": "library/architecture/agent/conformance-all/template-sync.sh",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/conformance-all/union.py",
+      "target": "library/architecture/agent/conformance-all/union.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/INVARIANTS.md",
+      "target": "library/architecture/test/design-rethink/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/check-wave-1.py",
+      "target": "library/architecture/test/design-rethink/check-wave-1.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/check.py",
+      "target": "library/architecture/test/design-rethink/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/inventory.py",
+      "target": "library/architecture/test/design-rethink/inventory.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-1.md",
+      "target": "library/architecture/test/design-rethink/wave-1.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2-inventory.json",
+      "target": "library/architecture/test/design-rethink/wave-2-inventory.json",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2/NAMING.md",
+      "target": "library/architecture/test/design-rethink/wave-2/NAMING.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2/STATUS.md",
+      "target": "library/architecture/test/design-rethink/wave-2/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2/check.py",
+      "target": "library/architecture/test/design-rethink/wave-2/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2/migrate-layouts.py",
+      "target": "library/architecture/agent/design-rethink/wave-2/migrate-layouts.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-2/normalize-outcomes.py",
+      "target": "library/architecture/agent/design-rethink/wave-2/normalize-outcomes.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-3/REVIEW.md",
+      "target": "library/architecture/test/design-rethink/wave-3/REVIEW.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-3/STATUS.md",
+      "target": "library/architecture/test/design-rethink/wave-3/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-3/catalog.py",
+      "target": "library/architecture/test/design-rethink/wave-3/catalog.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-3/roadmap-source.md",
+      "target": "library/architecture/docs/service/roadmap-source.md",
+      "classification": "architecture-source",
+      "disposition": "Historical capability/choice provenance consumed by the catalog model; contains no verification results. Keep explanatory source outside test, with current decisions/tasks as maintained authorities."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-4/REVIEW.md",
+      "target": "library/architecture/test/design-rethink/wave-4/REVIEW.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-4/STATUS.md",
+      "target": "library/architecture/test/design-rethink/wave-4/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-4/check.py",
+      "target": "library/architecture/test/design-rethink/wave-4/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-6/STATUS.md",
+      "target": "library/architecture/test/design-rethink/wave-6/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-6/check.py",
+      "target": "library/architecture/test/design-rethink/wave-6/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/design-rethink/wave-6/review.json",
+      "target": "library/architecture/test/design-rethink/wave-6/review.json",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/diagram-conformance/DECISIONS.md",
+      "target": "library/architecture/test/diagram-conformance/DECISIONS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/diagram-conformance/INVARIANTS.md",
+      "target": "library/architecture/test/diagram-conformance/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/diagram-conformance/check.py",
+      "target": "library/architecture/test/diagram-conformance/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-entities/DECISIONS.md",
+      "target": "library/architecture/test/dotnet-entities/DECISIONS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-entities/INVARIANTS.md",
+      "target": "library/architecture/test/dotnet-entities/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-entities/STATUS.md",
+      "target": "library/architecture/test/dotnet-entities/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-entities/check.sh",
+      "target": "library/architecture/test/dotnet-entities/check.sh",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-namespaces/INVENTORY.json",
+      "target": "library/architecture/test/dotnet-namespaces/INVENTORY.json",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-namespaces/MIGRATION.md",
+      "target": "library/architecture/test/dotnet-namespaces/MIGRATION.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-namespaces/REVIEW.md",
+      "target": "library/architecture/test/dotnet-namespaces/REVIEW.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-namespaces/inventory.py",
+      "target": "library/architecture/test/dotnet-namespaces/inventory.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/dotnet-namespaces/migrate.py",
+      "target": "library/architecture/test/dotnet-namespaces/migrate.py",
+      "classification": "verification-tool",
+      "disposition": "Namespace validator used by repository checks, with explicit --write repair mode; belongs beside its verification inputs and reports."
+    },
+    {
+      "source": "library/architecture/agent/error-shape/DECISIONS.md",
+      "target": "library/architecture/test/error-shape/DECISIONS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/error-shape/INVARIANTS.md",
+      "target": "library/architecture/test/error-shape/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/error-shape/STATUS.md",
+      "target": "library/architecture/test/error-shape/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/error-shape/check.sh",
+      "target": "library/architecture/test/error-shape/check.sh",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/layout-placement/STATUS.md",
+      "target": "library/architecture/test/layout-placement/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/layout-placement/check.py",
+      "target": "library/architecture/test/layout-placement/check.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/layout-placement/placements.json",
+      "target": "library/architecture/test/layout-placement/placements.json",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/layout-placement/test_placement.py",
+      "target": "library/architecture/test/layout-placement/test_placement.py",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/markdown-line-breaks/unwrap.py",
+      "target": "library/architecture/agent/markdown-line-breaks/unwrap.py",
+      "classification": "maintenance-tool",
+      "disposition": "Retained authoring/migration utility: writes or propagates application assets rather than checking the catalog. See agent/README.md for purpose and supported roots."
+    },
+    {
+      "source": "library/architecture/agent/row-version-external-id/DECISIONS.md",
+      "target": "library/architecture/test/row-version-external-id/DECISIONS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/row-version-external-id/INVARIANTS.md",
+      "target": "library/architecture/test/row-version-external-id/INVARIANTS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/row-version-external-id/STATUS.md",
+      "target": "library/architecture/test/row-version-external-id/STATUS.md",
+      "classification": "mixed-evidence",
+      "disposition": "Audit and split contract/procedure/planning content to its owner; move verification and historical evidence here."
+    },
+    {
+      "source": "library/architecture/agent/row-version-external-id/check.sh",
+      "target": "library/architecture/test/row-version-external-id/check.sh",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/agent/row-version-external-id/metadata-classification.json",
+      "target": "library/architecture/test/row-version-external-id/metadata-classification.json",
+      "classification": "verification-support",
+      "disposition": "Move catalog check, fixture or machine verification input; confirm role during content audit."
+    },
+    {
+      "source": "library/architecture/docs/service/current-architecture-review.md",
+      "target": "library/architecture/test/reports/service/current-architecture-review.md",
+      "classification": "mixed-evidence",
+      "disposition": "Move verification; preserve requirements and task ownership in their maintained owners."
+    },
+    {
+      "source": "library/architecture/docs/service/layout-placement.md",
+      "target": "library/architecture/test/reports/service/layout-placement.md",
+      "classification": "generated-report",
+      "disposition": "Move verification; preserve requirements and task ownership in their maintained owners."
+    },
+    {
+      "source": "test/check-architecture-backlog.py",
+      "target": "library/architecture/test/check-architecture-backlog.py",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    },
+    {
+      "source": "test/check-architecture-tags.py",
+      "target": "library/architecture/test/check-architecture-tags.py",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    },
+    {
+      "source": "test/check-conformance.sh",
+      "target": "library/architecture/test/check-conformance.sh",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    },
+    {
+      "source": "test/check-templates.sh",
+      "target": "library/architecture/test/check-templates.sh",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    },
+    {
+      "source": "test/check-vp-attach.sh",
+      "target": "library/architecture/test/check-vp-attach.sh",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    },
+    {
+      "source": "test/check-vp-diagrams.sh",
+      "target": "library/architecture/test/check-vp-diagrams.sh",
+      "classification": "catalog-check",
+      "disposition": "Move implementation to the common catalog-test root; repository entry points invoke this location."
+    }
+  ],
+  "retained_groups": [
+    {
+      "root": "library/architecture/docs",
+      "classification": "explanatory-documentation-and-task-context",
+      "files": [
+        "library/architecture/docs/README.md",
+        "library/architecture/docs/catalog.md",
+        "library/architecture/docs/kinds.json",
+        "library/architecture/docs/service/README.md",
+        "library/architecture/docs/service/backlog/README.md",
+        "library/architecture/docs/service/backlog/architecture-diagram-conformance.md",
+        "library/architecture/docs/service/backlog/architecture-test-separation.md",
+        "library/architecture/docs/service/backlog/attach-rule.md",
+        "library/architecture/docs/service/backlog/authoring-skills.md",
+        "library/architecture/docs/service/backlog/catalog-documentation.md",
+        "library/architecture/docs/service/backlog/client-code-organization.md",
+        "library/architecture/docs/service/backlog/current-architecture-acceptance.md",
+        "library/architecture/docs/service/backlog/current-architecture-review.md",
+        "library/architecture/docs/service/backlog/deployment-health-port.md",
+        "library/architecture/docs/service/backlog/develop-guidance-migration.md",
+        "library/architecture/docs/service/backlog/dotnet-namespaces.md",
+        "library/architecture/docs/service/backlog/fixed-code-libraries.md",
+        "library/architecture/docs/service/backlog/go-api-route-guidance.md",
+        "library/architecture/docs/service/backlog/go-notification-uow.md",
+        "library/architecture/docs/service/backlog/invalid-loaded-entity.md",
+        "library/architecture/docs/service/backlog/layout-ownership-validation.md",
+        "library/architecture/docs/service/backlog/legacy-architecture-retirement.md",
+        "library/architecture/docs/service/backlog/legacy-client-skills.md",
+        "library/architecture/docs/service/backlog/legacy-dotnet-test-location.md",
+        "library/architecture/docs/service/backlog/markdown-line-breaks.md",
+        "library/architecture/docs/service/backlog/middleware-selection.md",
+        "library/architecture/docs/service/backlog/normalize-adr-status.md",
+        "library/architecture/docs/service/backlog/planned-vp-task-context.md",
+        "library/architecture/docs/service/backlog/second-kind-layout.md",
+        "library/architecture/docs/service/backlog/workpackages.json",
+        "library/architecture/docs/service/base-capabilities.md",
+        "library/architecture/docs/service/catalog.json",
+        "library/architecture/docs/service/decisions.md",
+        "library/architecture/docs/service/diagrams/client-service.mmd",
+        "library/architecture/docs/service/diagrams/dependencies-current.mmd",
+        "library/architecture/docs/service/diagrams/dependencies-planned.mmd",
+        "library/architecture/docs/service/diagrams/features.mmd",
+        "library/architecture/docs/service/feature-map.md",
+        "library/architecture/docs/service/layouts/diagrams/dotnet.mmd",
+        "library/architecture/docs/service/layouts/diagrams/go.mmd",
+        "library/architecture/docs/service/layouts/diagrams/python.mmd",
+        "library/architecture/docs/service/layouts/dotnet.md",
+        "library/architecture/docs/service/layouts/go.md",
+        "library/architecture/docs/service/layouts/python.md",
+        "library/architecture/docs/service/roadmap.md",
+        "library/architecture/docs/service/vp-dependencies.md",
+        "library/architecture/docs/service/vp-map.md"
+      ],
+      "disposition": "Keep kind models, explanatory maps/layouts/diagrams, decision navigation and backlog context under docs; only the two verification reports move."
+    },
+    {
+      "root": "library/architecture/authoring",
+      "classification": "exportable-authoring-procedures",
+      "disposition": "Keep procedures, owned ADRs and illustrative applications; remove only the retired temporary transition reference as required by the Service migration."
+    },
+    {
+      "root": "library/architecture/implementation/service",
+      "classification": "application-delivery-assets",
+      "disposition": "Keep executable example/template tests and shared conformance scenarios with their owning VP deliveries; migration gate checks all original assets."
+    },
+    {
+      "root": "library/architecture/diagrams",
+      "classification": "explanatory-diagram",
+      "disposition": "Keep the architecture capability illustration with the documentation that embeds it."
+    }
+  ]
+}

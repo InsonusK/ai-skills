@@ -1,0 +1,317 @@
+{
+  "workpackages": [
+    {
+      "id": "wp-refactoring",
+      "title": "Complete the architecture catalog refactoring",
+      "goal": "Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities.",
+      "depends_on": [],
+      "start_condition": "Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope.",
+      "completion": "Its required task results are verified, Service implementations use per-kind roots, catalog tests and reports are separated from explanatory documentation, diagrams and placement checks agree with existing contracts, planned work has task context, and the owner accepts the refactoring result.",
+      "merge_target": "develop",
+      "tasks": [
+        "current-architecture-review.md",
+        "architecture-diagram-conformance.md",
+        "layout-ownership-validation.md",
+        "planned-vp-task-context.md",
+        "second-kind-layout.md",
+        "architecture-test-separation.md",
+        "current-architecture-acceptance.md",
+        "authoring-skills.md",
+        "catalog-documentation.md",
+        "dotnet-namespaces.md",
+        "markdown-line-breaks.md"
+      ]
+    },
+    {
+      "id": "wp-loaded-data-errors",
+      "title": "Correct loaded-data error classification",
+      "goal": "Report rejected stored/upstream data as service failure while preserving caller validation semantics.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; reproduce confirmed Go/Python paths and inspect other stacks.",
+      "completion": "The scoped reconstruction paths and dependent templates/examples pass boundary and runtime checks with sanitized responses and useful diagnostics.",
+      "merge_target": "develop",
+      "tasks": [
+        "invalid-loaded-entity.md"
+      ]
+    },
+    {
+      "id": "wp-health-verification",
+      "title": "Correct deployment readiness verification",
+      "goal": "Make deployment guides reach readiness on the configured management or shared port.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; inspect the four existing deployment modes.",
+      "completion": "Separate-port and shared-port commands match published/forwarded ports and the documented validation passes.",
+      "merge_target": "develop",
+      "tasks": [
+        "deployment-health-port.md"
+      ]
+    },
+    {
+      "id": "wp-mermaid-validation",
+      "title": "Make Mermaid skill validation reusable and permanent",
+      "goal": "Ship a portable skill-validation script and run its repository adapter as a permanent diagram check.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged into develop; take this separately without blocking PR #310.",
+      "completion": "The Mermaid skill ships its reusable validator, the former migration harness is a general repository adapter, and test/test.sh runs it with reproducible dependencies and meaningful failure diagnostics.",
+      "merge_target": "develop",
+      "tasks": [
+        "mermaid-skill-validation.md"
+      ]
+    },
+    {
+      "id": "wp-legacy-migration",
+      "title": "Migrate and retire legacy guidance",
+      "goal": "Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources.",
+      "completion": "The agreed inventory has explicit dispositions, affected consumers and deliveries are checked, required removals are justified, surviving ADR metadata is normalized, and retained external families do not require fictitious replacements.",
+      "merge_target": "develop",
+      "tasks": [
+        "legacy-architecture-retirement.md",
+        "develop-guidance-migration.md",
+        "go-api-route-guidance.md",
+        "legacy-dotnet-test-location.md",
+        "legacy-client-skills.md",
+        "normalize-adr-status.md"
+      ]
+    },
+    {
+      "id": "wp-composition",
+      "title": "Evolve VP composition and middleware selection",
+      "goal": "Settle and implement only the adopted shared-edit and applicability-selection changes.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects the bounded composition/selection change from existing proposals.",
+      "completion": "Both proposals have explicit dispositions; adopted behavior is propagated and tested, and rejected/deferred options do not leave an ambiguous active contract.",
+      "merge_target": "develop",
+      "tasks": [
+        "attach-rule.md",
+        "middleware-selection.md"
+      ]
+    },
+    {
+      "id": "wp-go-notifications",
+      "title": "Deliver Go in-process notifications",
+      "goal": "Implement the already accepted notification dispatch behavior participating in command UoW.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; schedule this accepted capability and settle its dispatch details using the active registration contract.",
+      "completion": "Notification dispatch, ordering/failure/cancellation and transaction participation are implemented and verified in the owning Go/spec/template/example scope.",
+      "merge_target": "develop",
+      "tasks": [
+        "go-notification-uow.md"
+      ]
+    },
+    {
+      "id": "wp-client-service-reuse",
+      "title": "Resolve concrete cross-module adaptation and provider settings",
+      "goal": "Define reusable adaptation/configuration for a demonstrated set of real consumers.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged and a concrete second module or multiple provider clients trigger the question.",
+      "completion": "The bounded consumer/configuration case has an accepted contract and verified examples without changing settled Client/Service responsibilities.",
+      "merge_target": "develop",
+      "tasks": [
+        "client-code-organization.md"
+      ]
+    },
+    {
+      "id": "wp-library-extraction-review",
+      "title": "Review fixed-code library boundaries",
+      "goal": "Produce a bounded accepted/rejected/deferred extraction plan for mature mechanisms.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged and the owner confirms the relevant VP set is mature enough.",
+      "completion": "Candidate decisions and consumer/build proofs required by the review are recorded; accepted implementations get separate scoped workpackages rather than implicit publication.",
+      "merge_target": "develop",
+      "tasks": [
+        "fixed-code-libraries.md"
+      ]
+    },
+    {
+      "id": "wp-table-metadata",
+      "title": "Deliver table identity and timestamp metadata",
+      "goal": "Deliver table identity and timestamp metadata.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "external-id-stack-delivery.md",
+        "edit-timestamp-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-sqlite",
+      "title": "Deliver SQLite persistence",
+      "goal": "Deliver SQLite persistence.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "sqlite-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-request-idempotency",
+      "title": "Deliver stored-answer request idempotency",
+      "goal": "Deliver stored-answer request idempotency.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "idempotency-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-taskbox",
+      "title": "Deliver deferred task execution",
+      "goal": "Deliver deferred task execution.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "taskbox-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-inbox",
+      "title": "Deliver inbox processing",
+      "goal": "Deliver inbox processing.",
+      "depends_on": [
+        "wp-refactoring",
+        "wp-taskbox"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "inbox-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-outbox",
+      "title": "Deliver buffered outbound dispatch",
+      "goal": "Deliver buffered outbound dispatch.",
+      "depends_on": [
+        "wp-refactoring",
+        "wp-taskbox"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "outbox-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-broker-input",
+      "title": "Deliver Kafka and RabbitMQ input adapters",
+      "goal": "Deliver Kafka and RabbitMQ input adapters.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "kafka-listener-delivery.md",
+        "rabbitmq-listener-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-broker-output",
+      "title": "Deliver Kafka and RabbitMQ output adapters",
+      "goal": "Deliver Kafka and RabbitMQ output adapters.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "kafka-producer-delivery.md",
+        "rabbitmq-producer-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-external-data-cache",
+      "title": "Deliver external API result caching",
+      "goal": "Deliver external API result caching.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "cache-data-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-metrics",
+      "title": "Deliver application metrics",
+      "goal": "Deliver application metrics.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "metrics-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-common-conformance",
+      "title": "Deliver the Common test conformance bundle",
+      "goal": "Deliver the Common test conformance bundle.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "common-conformance-delivery.md"
+      ]
+    },
+    {
+      "id": "wp-cache-storage",
+      "title": "Select and deliver cache storage",
+      "goal": "Select and deliver cache storage.",
+      "depends_on": [
+        "wp-refactoring"
+      ],
+      "start_condition": "Refactoring merged; owner selects this bounded capability release and resolves its named open contracts.",
+      "completion": "Its selected spec/stack release has accepted contracts, verified examples/templates and explicit dispositions for omitted variants; readiness reflects only reviewed evidence.",
+      "merge_target": "develop",
+      "tasks": [
+        "cache-storage-delivery.md"
+      ]
+    }
+  ]
+}

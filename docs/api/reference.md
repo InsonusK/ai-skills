@@ -129,7 +129,7 @@ sources:
     type: github
     tree: master
     subpath:
-      - library/common-workflow/work-in-git-tree.skill.md
+      - library/common-workflow/work-in-git-tree.skill/work-in-git-tree.skill.md
       - library/design/mermaid-diagram.skill.md
 
 settings:
