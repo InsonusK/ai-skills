@@ -2,6 +2,10 @@
 """Interactively remove merged branches and/or their worktrees (Python 3.9+)."""
 import argparse
 import curses
+import math
+import os
+import shlex
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -10,9 +14,44 @@ import sys
 PROTECTED = {'master', 'develop', 'main'}
 
 
+GIT_TIMEOUT = 30.0
+
+
+class GitTimeout(RuntimeError):
+    pass
+
+
+def stop_process_group(process):
+    # Git can leave SSH, hooks or credential helpers holding the output pipes.
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    process.communicate()
+
+
 def git(*args, check=True):
-    return subprocess.run(['git', *args], check=check, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    command = ['git', *args]
+    if args[0] in ('fetch', 'push', 'update-ref') or args[:2] == ('worktree', 'remove'):
+        print(f'  → {shlex.join(command)} (timeout {GIT_TIMEOUT:g}s)', flush=True)
+    process = subprocess.Popen(command, text=True, stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'},
+                               start_new_session=True)
+    try:
+        stdout, stderr = process.communicate(timeout=GIT_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        stop_process_group(process)
+        raise GitTimeout(f'Таймаут {GIT_TIMEOUT:g} с: {shlex.join(command)}. '
+                         'Пакет остановлен. Результат прерванной операции может быть частичным; '
+                         'перед повторной попыткой обновите состояние через новый запуск скрипта.') from None
+    except BaseException:
+        stop_process_group(process)
+        raise
+    result = subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+    if check:
+        result.check_returncode()
+    return result
 
 
 def worktrees():
@@ -221,11 +260,39 @@ def remove(row, remote, only):
         git('update-ref', '-d', local_ref, row['refs'][local_ref])
 
 
+def prune(rows, remote, only):
+    failed = False
+    for index, row in enumerate(rows, 1):
+        print(f"[{index}/{len(rows)}] Проверка и очистка: {row['name']}", flush=True)
+        try:
+            remove(row, remote, only)
+            print(f"Готово: {row['name']}", flush=True)
+        except GitTimeout as exc:
+            print(f"Ошибка {row['name']}: {exc}", file=sys.stderr, flush=True)
+            return 1
+        except (subprocess.CalledProcessError, ValueError, OSError) as exc:
+            failed = True
+            print(f"Ошибка {row['name']}: {getattr(exc, 'stderr', None) or exc}",
+                  file=sys.stderr, flush=True)
+    return int(failed)
+
+
+def positive_timeout(value):
+    seconds = float(value)
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise argparse.ArgumentTypeError('Таймаут должен быть конечным положительным числом секунд.')
+    return seconds
+
+
 def main():
+    global GIT_TIMEOUT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--remote', default='origin', help='remote для fetch и удаления (origin)')
     parser.add_argument('--worktrees-only', action='store_true', help='удалить только worktree, сохранить все ветки')
+    parser.add_argument('--timeout', type=positive_timeout, default=30.0,
+                        metavar='SECONDS', help='таймаут каждой Git-команды в секундах (30)')
     args = parser.parse_args()
+    GIT_TIMEOUT = args.timeout
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         parser.error('Нужен интерактивный терминал для выбора и подтверждения.')
     try:
@@ -243,16 +310,8 @@ def main():
             print('Отменено.')
             return 0
         chosen, only = selection
-        failed = False
-        for row in chosen:
-            try:
-                remove(row, args.remote, only)
-                print(f"Готово: {row['name']}")
-            except (subprocess.CalledProcessError, ValueError) as exc:
-                failed = True
-                print(f"Ошибка {row['name']}: {getattr(exc, 'stderr', None) or exc}", file=sys.stderr)
-        return int(failed)
-    except (subprocess.CalledProcessError, ValueError, curses.error) as exc:
+        return prune(chosen, args.remote, only)
+    except (subprocess.CalledProcessError, ValueError, curses.error, GitTimeout, OSError) as exc:
         print(getattr(exc, 'stderr', None) or str(exc), file=sys.stderr)
         return 1
     except (KeyboardInterrupt, EOFError):
