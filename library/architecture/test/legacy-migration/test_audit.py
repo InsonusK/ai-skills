@@ -51,7 +51,12 @@ class InventorySafety(unittest.TestCase):
     def test_snapshot_tables_preserve_all_ownership_and_consumers(self):
         snapshots = {name: json.loads(text) for name, text in audit.snapshots(self.model).items()}
         index = snapshots['inventory.json']
-        paths = snapshots[index['path_table']]['paths']
+        paths = [path for table in index['path_tables'] for path in snapshots[table]['paths']]
+        for table in index['path_tables']:
+            self.assertEqual(paths[snapshots[table]['first_path_id']], snapshots[table]['paths'][0])
+        for content in audit.snapshots(self.model).values():
+            self.assertLess(len(content.encode()), 100_000)
+            self.assertLess(len(content.splitlines()), 1500)
         policies = index['policies']
         files = [row for shard in index['shards'] for row in snapshots[shard]['files']]
         units = [row for shard in index['shards'] for row in snapshots[shard]['units']]

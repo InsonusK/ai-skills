@@ -9,7 +9,7 @@ Base: develop at `4e7d63a3`, after owner acceptance of wp-refactoring and the th
 | docs/legacy-architecture.md | New | Short execution contract, retained scope, proposed destinations, invariants and real forks |
 | test/legacy-migration/audit.py | Copy and modify | Recover scanner from closed PR #326 (`5d843e32`); use current registry paths, development map and stronger integrity checks |
 | development-map.json | New | Curated source/destination/gate record for every old development skill |
-| inventory.json, paths.json, seven root shards | New derived evidence | Exact source hashes, ownership, dispositions, consumers, reference fingerprint; expanded queries remain available |
+| inventory.json, ordered path-table and root shards | New derived evidence | Exact source hashes, ownership, dispositions, consumers, reference fingerprint; expanded queries remain available |
 | README.md, test_audit.py, STATUS.md | New | Invocation, regression verification, evidence and review manifest |
 | docs/README.md, test/README.md, retirement task and queue | Modify | Discoverable audit and accurate remaining decision state |
 | Old source trees, current runtime deliveries and generated skills | Retain unchanged | Stage 1 has no migration/removal/behavior change |
@@ -21,7 +21,7 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 - D1: Include all six actual legacy architecture roots plus common-workflow/develop; no family or support asset is omitted because it lacks a Service counterpart.
 - D2: Recreate the paused audit in architecture/test, preserving PR/commit provenance, rather than revive its old refactoring branch or historical report paths.
 - D3: Use existing kind registry paths for candidate discovery. Similar names and planned rows remain comparison leads, never replacement proof.
-- D4: Keep full source/ownership/consumer-set evidence in small shared-table/root snapshots; rebuild detailed reference records with count/fingerprint verification and expanded queries. This avoids a 25,000-line generated reference dump dominating review.
+- D4: Keep full source/ownership/consumer-set evidence in small shared-table/root snapshots; rebuild detailed reference records with count/fingerprint verification and expanded queries. This avoids a 25,000-line generated reference dump dominating review. Published comparison initially omitted two large JSON patches; path tables and large-root file rows are now chunked into reviewable files.
 - D5: Record old Go route prose and logging-level guidance as semantic work before any move that would perpetuate conflicts. The vp-diagrams/treeView reconciliation is already delivered.
 - D6: Keep task cards as requirement owners; do not reopen the three completed corrective packages or advance ADR normalization before its transition gate.
 - F1 (owner review): Published-path compatibility and the first cutover policy; recommend a staged window without duplicate skill identities.
@@ -32,7 +32,7 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 
 | Stage | PR / target | Merged revision | Checked scope | Result |
 |---|---|---|---|---|
-| 1 — audit and anchor | Pending publication into wp-legacy-migration | Not merged | Seven source roots; no source changes or removals | Validation passed; anchor and F1–F3 await owner review |
+| 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration | Not merged | Seven source roots; no source changes or removals | Validation passed; anchor and F1–F3 await owner review |
 | Later implementation slices | Not created | Not merged | Proposed only; exact paths/budgets must precede implementation | Wait for anchor decisions and prerequisite stage merges |
 
 ## Verification
@@ -44,6 +44,6 @@ Verified on 2026-12-02:
 - `python3 library/architecture/test/check-architecture-backlog.py` and `python3 library/architecture/test/design-rethink/check.py` pass: 40 cards, 37 features, 26 choices, current views and authoring/layout checks remain consistent.
 - Locked Mermaid setup and full `bash test/test.sh` pass, including all repository gates and sync of 817 skills to two targets. After the last scanner-only corrections, the nine audit tests and default audit gate were repeated successfully; the independent reviewer repeated them as well. Temporary dependency/sync outputs are ignored worktree artifacts.
 - The required separate fresh-eyes audit found an old layering contract incorrectly labeled as a replacement candidate and missing quoted/commented ancestor YAML selection support. Both were corrected with regression coverage; the reviewer confirmed the fixes with no new findings.
-- The complete stage scope is 19 changed paths, all under architecture documentation/verification, within the 150-path budget. `git diff --check` passes. No old source, runtime example, template, conformance scenario or generated skill is changed.
+- The complete stage scope is 33 changed paths, all under architecture documentation/verification, within the 150-path budget. `git diff --check` passes. The final published comparison must expose every file patch before the PR leaves draft. No old source, runtime example, template, conformance scenario or generated skill is changed.
 
 Runtime builds are not required for this audit because delivered code/templates/scenarios are unchanged; no behavioral replacement is claimed. External repository selections and remote master content remain unknown, as recorded in the anchor. Full package acceptance, bulk migration, removals and ADR normalization remain pending owner review and later separately merged stages.

@@ -329,12 +329,15 @@ def snapshots(model):
     path_ids = {path: i for i, path in enumerate(paths)}
     unit_ids = {unit['id']: i for i, unit in enumerate(model['units'])}
     classes = model['classifications']
-    result = {'inventory.json': rows_json(dict(
-        schema='legacy-audit-v2', scope=model['scope'], roots=model['roots'], classifications=classes,
-        reference_count=len(model['references']), reference_sha256=digest(model['references']),
-        reference_storage='Rebuilt and fingerprinted in full; --consumers exports expanded references. This index does not store individual references.',
-        shards=[root.split('/')[1] + ('-develop' if root==DEVELOP else '') + '.json' for root in model['roots']],
-        path_table='paths.json', policies=policies)), 'paths.json': rows_json(dict(paths=paths))}
+    # Keep every generated file within GitHub's displayed diff limits.
+    chunk_size = 400
+    result = {}
+    path_tables = []
+    root_shards = []
+    for start in range(0, len(paths), chunk_size):
+        name = f'paths-{start // chunk_size + 1:02d}.json'
+        path_tables.append(name)
+        result[name] = rows_json(dict(first_path_id=start, paths=paths[start:start+chunk_size]))
     for root in model['roots']:
         units = []
         root_ids = set()
@@ -348,10 +351,19 @@ def snapshots(model):
                           [path_ids[path] for path in original['consumers']], original['retirement_ready']])
         files = [[path_ids[file['path']], unit_ids[file['owner']], file['sha256'], classes.index(file['classification'])]
                  for file in model['files'] if file['owner'] in root_ids]
-        name = root.split('/')[1] + ('-develop' if root==DEVELOP else '') + '.json'
-        result[name] = rows_json(dict(root=root, row_columns=dict(
-            units=['global unit id','path id','kind','policy id','owned files','incoming references','consumer path ids','retirement ready'],
-            files=['path id','global unit id','sha256','classification id']), units=units, files=files))
+        stem = root.split('/')[1] + ('-develop' if root==DEVELOP else '')
+        for start in range(0, len(files), chunk_size):
+            name = stem + (f'-{start // chunk_size + 1:02d}' if len(files)>chunk_size else '') + '.json'
+            root_shards.append(name)
+            result[name] = rows_json(dict(root=root, row_columns=dict(
+                units=['global unit id','path id','kind','policy id','owned files','incoming references','consumer path ids','retirement ready'],
+                files=['path id','global unit id','sha256','classification id']),
+                units=units if start==0 else [], files=files[start:start+chunk_size]))
+    result['inventory.json'] = rows_json(dict(
+        schema='legacy-audit-v2', scope=model['scope'], roots=model['roots'], classifications=classes,
+        reference_count=len(model['references']), reference_sha256=digest(model['references']),
+        reference_storage='Rebuilt and fingerprinted in full; --consumers exports expanded references. This index does not store individual references.',
+        shards=root_shards, path_tables=path_tables, policies=policies))
     return result
 
 
@@ -363,7 +375,6 @@ def main():
     parser.add_argument('--unit', metavar='SKILL_PATH', help='Print one expanded ownership/disposition record')
     args=parser.parse_args()
     model=validate(build())
-    check_report_links()
     if args.export:
         print(json.dumps(model, indent=2, ensure_ascii=False))
         return
@@ -382,6 +393,7 @@ def main():
             snapshot.write_text(content)
         elif not snapshot.is_file() or snapshot.read_text()!=content:
             raise SystemExit('Legacy inventory stale: run library/architecture/test/legacy-migration/audit.py --write (' + name + ')')
+    check_report_links()
     print(f'Legacy audit OK: {len(model["roots"])} roots, {len(model["files"])} assets, {sum(u["kind"]=="skill" for u in model["units"])} skills, {len(model["references"])} tracked references; no removal eligible.')
 
 
