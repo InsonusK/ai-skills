@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Interactively remove merged branches and/or their worktrees (Python 3.9+)."""
 import argparse
+import curses
 from pathlib import Path
 import subprocess
 import sys
@@ -56,29 +57,144 @@ def snapshot(remote):
     return rows
 
 
-def select(rows, only):
-    selected = set(range(len(rows)))
-    while True:
-        print('\nРежим: ' + ('только worktree' if only else 'worktree + remote и локальные ветки'))
-        for i, row in enumerate(rows):
-            locations = ', '.join(row['refs'])
-            print(f"{'[x]' if i in selected else '[ ]'} {i + 1}. {row['name']} ({locations})"
-                  + (f"\n    worktree: {row['worktree']}" if row['worktree'] else ''))
-        command = input('\nНомера через пробел — переключить; all/none; enter — продолжить; q — выход: ').strip()
-        if command == 'q':
-            return []
-        if not command:
-            return [row for i, row in enumerate(rows) if i in selected]
-        if command in ('all', 'none'):
-            selected = set(range(len(rows))) if command == 'all' else set()
-            continue
+BUTTONS = ('select all', 'prune all', 'prune worktree', 'quit')
+
+
+def draw_text(screen, y, x, text, attr=0):
+    height, width = screen.getmaxyx()
+    if 0 <= y < height and x < width - 1:
         try:
-            indexes = {int(n) - 1 for n in command.split()}
-            if not indexes <= set(range(len(rows))):
-                raise ValueError
-            selected ^= indexes
-        except ValueError:
-            print('Введите существующие номера веток.')
+            screen.addnstr(y, x, text, max(0, width - x - 1), attr)
+        except curses.error:
+            pass  # A resize or a wide character can hit the screen edge.
+
+
+def select(screen, rows, only=False):
+    """Return (selected rows, worktrees_only) after confirmation, or None."""
+    screen.keypad(True)
+    selected = set(range(len(rows)))
+    cursor = offset = button = 0
+    focus = 'list'
+    message = ''
+    confirming = None
+    while True:
+        height, width = screen.getmaxyx()
+        screen.erase()
+        if height < 12 or width < 72:
+            draw_text(screen, 0, 0, 'Resize terminal to at least 72x12; q: quit')
+            screen.refresh()
+            if screen.getch() in (ord('q'), 27):
+                return None
+            continue
+        visible = height - 8
+        offset = max(0, min(offset, cursor))
+        if cursor >= offset + visible:
+            offset = cursor - visible + 1
+        draw_text(screen, 0, 0, 'Merged branches — master / develop', curses.A_BOLD)
+        draw_text(screen, 1, 0, f'Selected: {len(selected)}/{len(rows)}  |  '
+                  'Arrows: move  Space: toggle  Tab: buttons  Enter: activate')
+        for index in range(offset, min(len(rows), offset + visible)):
+            row = rows[index]
+            marker = '[x]' if index in selected else '[ ]'
+            tree = f"  worktree: {row['worktree']}" if row['worktree'] else ''
+            attr = curses.A_REVERSE if focus == 'list' and index == cursor else 0
+            draw_text(screen, 3 + index - offset, 0,
+                      f"{marker} {row['name']}{tree}", attr)
+        y = height - 4
+        hits = []
+        x = 0
+        for i, label in enumerate(BUTTONS):
+            disabled = only and i == 1
+            attr = curses.A_DIM if disabled else curses.A_NORMAL
+            if focus == 'buttons' and button == i:
+                attr |= curses.A_REVERSE
+            text = f'[ {label} ]'
+            draw_text(screen, y, x, text, attr)
+            hits.append((x, x + len(text), i))
+            x += len(text) + 2
+        draw_text(screen, height - 3, 0,
+                  'prune all: branches + worktrees | prune worktree: worktrees only')
+        draw_text(screen, height - 2, 0, message)
+        if confirming is not None:
+            count = sum(1 for i in selected if not confirming or rows[i]['worktree'])
+            action = 'WORKTREES ONLY' if confirming else 'REMOTE + LOCAL BRANCHES + WORKTREES'
+            draw_text(screen, height - 1, 0,
+                      f'Delete {count}: {action}? y: confirm / n or Esc: cancel', curses.A_BOLD)
+        screen.refresh()
+        key = screen.getch()
+        if confirming is not None:
+            if key in (ord('y'), ord('Y')):
+                return ([row for i, row in enumerate(rows)
+                         if i in selected and (not confirming or row['worktree'])], confirming)
+            if key in (ord('n'), ord('N'), 27):
+                confirming = None
+            continue
+        if key in (ord('q'), 27):
+            return None
+        if key == curses.KEY_RESIZE:
+            continue
+        if key in (9, curses.KEY_BTAB):
+            focus = 'buttons' if focus == 'list' else 'list'
+            continue
+        activate = False
+        if key == curses.KEY_MOUSE:
+            try:
+                _, mx, my, _, state = curses.getmouse()
+            except curses.error:
+                continue
+            if not state & (curses.BUTTON1_CLICKED | curses.BUTTON1_PRESSED):
+                continue
+            if 3 <= my < 3 + min(visible, len(rows) - offset):
+                cursor = offset + my - 3
+                focus = 'list'
+                selected.symmetric_difference_update({cursor})
+            elif my == y:
+                for left, right, i in hits:
+                    if left <= mx < right:
+                        focus, button, activate = 'buttons', i, True
+                        break
+        elif focus == 'list':
+            if key in (curses.KEY_UP, curses.KEY_DOWN, curses.KEY_PPAGE, curses.KEY_NPAGE,
+                       curses.KEY_HOME, curses.KEY_END):
+                if key == curses.KEY_HOME:
+                    cursor = 0
+                elif key == curses.KEY_END:
+                    cursor = len(rows) - 1
+                else:
+                    step = {curses.KEY_UP: -1, curses.KEY_DOWN: 1,
+                            curses.KEY_PPAGE: -visible, curses.KEY_NPAGE: visible}[key]
+                    cursor = max(0, min(len(rows) - 1, cursor + step))
+            elif key in (ord(' '), 10, 13, curses.KEY_ENTER):
+                selected.symmetric_difference_update({cursor})
+        else:
+            if key in (curses.KEY_LEFT, curses.KEY_RIGHT):
+                button = (button + (1 if key == curses.KEY_RIGHT else -1)) % len(BUTTONS)
+            elif key == curses.KEY_UP:
+                focus = 'list'
+            elif key in (ord(' '), 10, 13, curses.KEY_ENTER):
+                activate = True
+        if activate:
+            if button == 3:
+                return None
+            if button == 0:
+                selected = set() if len(selected) == len(rows) else set(range(len(rows)))
+            elif button == 1 and only:
+                message = 'prune all disabled by --worktrees-only.'
+            elif not any(i in selected and (button == 1 or row['worktree'])
+                         for i, row in enumerate(rows)):
+                message = 'Nothing selected for this action.'
+            else:
+                confirming = button == 2
+                message = ''
+
+
+def tui(screen, rows, only):
+    try:
+        curses.curs_set(0)
+        curses.mousemask(curses.BUTTON1_CLICKED | curses.BUTTON1_PRESSED)
+    except curses.error:
+        pass
+    return select(screen, rows, only)
 
 
 def remove(row, remote, only):
@@ -110,7 +226,7 @@ def main():
     parser.add_argument('--remote', default='origin', help='remote для fetch и удаления (origin)')
     parser.add_argument('--worktrees-only', action='store_true', help='удалить только worktree, сохранить все ветки')
     args = parser.parse_args()
-    if not sys.stdin.isatty():
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
         parser.error('Нужен интерактивный терминал для выбора и подтверждения.')
     try:
         git('rev-parse', '--git-dir')
@@ -122,24 +238,21 @@ def main():
         if not rows:
             print('Подходящих влитых веток нет.')
             return 0
-        chosen = select(rows, args.worktrees_only)
-        if not chosen:
-            print('Ничего не выбрано.')
-            return 0
-        print('\nК удалению: ' + ', '.join(r['name'] for r in chosen))
-        if input('Подтвердите удаление: введите DELETE: ') != 'DELETE':
+        selection = curses.wrapper(tui, rows, args.worktrees_only)
+        if selection is None:
             print('Отменено.')
             return 0
+        chosen, only = selection
         failed = False
         for row in chosen:
             try:
-                remove(row, args.remote, args.worktrees_only)
+                remove(row, args.remote, only)
                 print(f"Готово: {row['name']}")
             except (subprocess.CalledProcessError, ValueError) as exc:
                 failed = True
                 print(f"Ошибка {row['name']}: {getattr(exc, 'stderr', None) or exc}", file=sys.stderr)
         return int(failed)
-    except (subprocess.CalledProcessError, ValueError) as exc:
+    except (subprocess.CalledProcessError, ValueError, curses.error) as exc:
         print(getattr(exc, 'stderr', None) or str(exc), file=sys.stderr)
         return 1
     except (KeyboardInterrupt, EOFError):
