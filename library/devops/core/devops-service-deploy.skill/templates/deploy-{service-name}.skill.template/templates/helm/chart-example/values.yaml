@@ -9,6 +9,10 @@ service:
   port: 80
   targetPort: 8080
 
+health:
+  # Container port serving /health/*; use 8080 when shared with the API.
+  port: {health-port}
+
 ingress:
   enabled: false
   className: nginx
