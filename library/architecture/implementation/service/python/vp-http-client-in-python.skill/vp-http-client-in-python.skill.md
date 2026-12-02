@@ -2,7 +2,7 @@
 name: vp-http-client-in-python
 description: The HTTP client variation point in Python — client/core copied from templates (outcomes.py with ApiUnavailableError, ApiStatusError, and StatusCode for every transport; httpclient with HttpConfig, load_config, and HttpClient.call on httpx2 with the timeout, JSON in and out, the call log, the request id, and the mock through MockTransport), entity-focused clients in client/{api} with its operations, its mock, and its contract scenario, the service over it in service/, and the lines of main.py that build them
 whenToUse: when a Python application built on the base plateau must call another service's HTTP API, when you call a further operation of such an API, or when you review a Python HTTP client
-updated: 20261201
+updated: 20261202
 adr:
   - adr/httpx2-and-one-outcome-module.md
 tags:

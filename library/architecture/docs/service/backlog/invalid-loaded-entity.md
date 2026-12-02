@@ -1,6 +1,6 @@
 # Report invalid loaded data as a service failure
 
-Status: Deferred
+Status: Ready
 
 Workpackage: [wp-loaded-data-errors](README.md#wp-loaded-data-errors)
 
@@ -47,3 +47,7 @@ No owner decision is required for the stated behavior. If existing contracts con
 ## Scope-review evidence
 
 The current review also confirms Python PostgreSQL/UoW ItemLists.items constructs Item(row.title) directly; row-version _kept repeats the pattern. EmptyTitleError retains Kind.INVALID through cause-aware mapping. Include these confirmed paths alongside Go; .NET still requires targeted EF/materialization verification. This evidence does not assert that every upstream conversion is defective.
+
+## Delivery evidence
+
+The [boundary inventory and runtime report](../../../test/loaded-data-errors/README.md) records confirmed Go/Python repairs, the EF materialization repair and inherited templates/examples, already-safe upstream paths, caller-invalid controls and real PostgreSQL/transport/CLI/emulator checks. The existing CLI diagnostic-text contract is preserved; HTTP/gRPC failures remain sanitized. Ready for owner review and merge.

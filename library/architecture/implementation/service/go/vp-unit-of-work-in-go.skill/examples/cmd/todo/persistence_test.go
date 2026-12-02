@@ -20,6 +20,11 @@ import (
 	"time"
 
 	"github.com/cucumber/godog"
+	"github.com/example/todo/gen/api/todo"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
 
 	"github.com/example/todo/internal/infrastructure/postgres"
 	"github.com/example/todo/internal/infrastructure/postgres/migrations"
@@ -138,6 +143,44 @@ func registerPersistenceSteps(sc *godog.ScenarioContext, a *app) {
 		}
 		return ctx, nil
 	})
+
+	sc.Step(`^a corrupt title is stored in the list "([^"]*)"$`, func(list string) error {
+		db, err := postgres.Open(a.database.Config)
+		if err != nil {
+			return err
+		}
+		defer db.Close()
+		pool, err := db.SQL()
+		if err != nil {
+			return err
+		}
+		_, err = pool.Exec("INSERT INTO list_items(list_id,title,done) VALUES ($1,$2,false)", list, strings.Repeat("private-stored-", 10))
+		return err
+	})
+	sc.Step(`^the call should fail as an internal service failure$`, func() error {
+		if a.status != 500 || !strings.Contains(a.body, "internal error") || strings.Contains(a.body, "private-stored") || strings.Contains(a.body, "corrupt-list") {
+			return fmt.Errorf("unsafe service failure: %d %s", a.status, a.body)
+		}
+		connection, err := grpc.NewClient("127.0.0.1:"+a.env["GRPC_LISTEN_PORT"], grpc.WithTransportCredentials(insecure.NewCredentials()))
+		if err != nil {
+			return err
+		}
+		defer connection.Close()
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_, err = todo.NewItemsServiceClient(connection).ListItems(ctx, &todo.ListItemsRequest{ListId: "corrupt-list"})
+		if status.Code(err) != codes.Internal || status.Convert(err).Message() != "internal error" {
+			return fmt.Errorf("unsafe gRPC failure: %v", err)
+		}
+		return nil
+	})
+	sc.Step(`^the call should be rejected as caller-invalid$`, func() error {
+		if a.status != 400 {
+			return fmt.Errorf("caller invalid: %d %s", a.status, a.body)
+		}
+		return nil
+	})
+
 	newDatabase := func(migrated bool) error {
 		db, err := postgrestest.Create(context.Background())
 		if err != nil {

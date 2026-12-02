@@ -58,7 +58,7 @@ Complete when: The scoped reconstruction paths and dependent templates/examples 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 1 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | low | Refactoring merged; start its separate corrective workpackage |
+| 1 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Ready | low | Implemented; 18-example database/transport/emulator matrix and repository gates pass; owner review/merge pending |
 
 ### wp-health-verification
 

@@ -1,3 +1,8 @@
+using TodoExampleService.Middleware.Logging;
+using TodoExampleService.Modules.Todo.Commands;
+using DomainItem = TodoExampleService.Modules.Todo.Domain.Entities.Item;
+using TodoExampleService.BuildingBlocks.Logging;
+using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -92,4 +97,25 @@ public sealed class TodoApiSteps(ITestOutputHelper output) : IDisposable
     }
 
     public void Dispose() => _server.Close();
+
+
+
+    public async Task AssertInvalidUpstreamEntityIsServiceFailure()
+    {
+        _answer = "{\"items\":[{\"title\":\"\",\"done\":false}]}";
+        var client = Client();
+        using var logs = new StringWriter();
+        using var loggers = LoggerFactory.Create(builder => builder.AddProvider(new JsonLogProvider(logs)));
+        var middleware = new LoggingMiddleware<PlanRemoteItemsCommand, IReadOnlyList<DomainItem>>(
+            loggers.CreateLogger<LoggingMiddleware<PlanRemoteItemsCommand, IReadOnlyList<DomainItem>>>());
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            middleware.Handle(new PlanRemoteItemsCommand(["valid caller input"]),
+                token => new TodoExampleService.Service.Todo.RemotePlannerService(client).PlanAsync(["valid caller input"], token), CancellationToken.None));
+        Assert.Equal(1, TodoExampleService.App.Host.Api.Core.Entry.EntryRunner.ExitCode(error));
+        Assert.Contains("command failed", logs.ToString());
+        Assert.Contains("todo service answered", logs.ToString());
+        Assert.Null(TodoExampleService.Shared.Errors.ErrorKindException.KindOf(error));
+        Assert.Null(error.InnerException);
+        Assert.Contains("todo service answered", error.Message);
+    }
 }

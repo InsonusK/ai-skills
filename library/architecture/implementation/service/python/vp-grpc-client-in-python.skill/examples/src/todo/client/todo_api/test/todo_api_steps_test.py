@@ -133,3 +133,33 @@ def the_code_is_generated_from_the_contract() -> None:
             for message_field in message.field:
                 message_field.ClearField("json_name")
     assert generated == contract, "src/todo/gen/client/todo is not generated from the copied contract; run make proto-gen"
+
+
+def test_invalid_upstream_entity_is_service_failure(world: World) -> None:
+    from todo.service.remote_planner import RemotePlanner
+    from todo.shared.errors import kind_of
+    from todo.api.core.entry import exit_code
+    from todo.command.middleware.logging import LoggingMiddleware
+    import io
+
+    async def check() -> None:
+        output = io.StringIO()
+        logger = logging.Logger("boundary")
+        logger.addHandler(logging.StreamHandler(output))
+        world.api.answer = json_format.Parse('{"items":[{"title":"","done":false}]}', todo_pb2.PlanItemsResponse())
+        server = grpc.aio.server()
+        todo_pb2_grpc.add_ItemsServiceServicer_to_server(world.api, server)
+        port = server.add_insecure_port("127.0.0.1:0")
+        await server.start()
+        api = await open_api(GrpcConfig(name="todo-api", host="127.0.0.1", port=port, timeout=timedelta(seconds=5)), logger, [])
+        async def plan(command: object) -> object:
+            return await RemotePlanner(api).plan(["valid caller input"])
+        try:
+            with pytest.raises(RuntimeError) as caught:
+                await LoggingMiddleware(logger)("RemotePlan", None, plan)
+            assert kind_of(caught.value) is None and exit_code(caught.value) == 1
+            assert "command failed" in output.getvalue() and "todo service answered" in output.getvalue()
+        finally:
+            await api.aclose()
+            await server.stop(None)
+    asyncio.run(check())

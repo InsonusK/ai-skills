@@ -2,7 +2,7 @@
 name: vp-client-retry-in-dotnet
 description: The client retry variation point in dotnet — the Retry project in src/Client/Middleware copied from templates (RetryConfig.Load reading {API}_RETRY_ATTEMPTS and {API}_RETRY_BACKOFF, RetryMiddleware repeating a retryable call on ApiUnavailableException with doubled, jittered waits that the caller's cancellation ends, and a WARN record per repeat), listed in the client middleware of an API in Program.cs
 whenToUse: when a dotnet application with a client of another service's API (vp-http-client-in-dotnet, vp-grpc-client-in-dotnet) must repeat calls the API did not answer, when you mark an operation retryable, or when you review a dotnet client retry
-updated: 20261201
+updated: 20261202
 tags:
   - stack/dotnet
   - concern/architecture

@@ -57,3 +57,19 @@ Feature: The application over its database
     When the application starts and ends
     Then the application should have exited with 1
     And the log should mention "DATABASE_DSN is required"
+
+  @category/error
+  Scenario: A rejected stored title is a service failure
+    Given a migrated database for the application
+    And a corrupt title is stored in the list "corrupt-list"
+    And the application is running
+    When I read the list "corrupt-list"
+    Then the call should fail as an internal service failure
+    And the log should mention "stored"
+
+  @category/negative
+  Scenario: A rejected caller title remains caller-invalid
+    Given a migrated database for the application
+    And the application is running
+    When I add "   " to the list "home"
+    Then the call should be rejected as caller-invalid

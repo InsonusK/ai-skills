@@ -2,7 +2,7 @@
 name: vp-grpc-client-in-dotnet
 description: The gRPC client variation point in dotnet — Client.Abstractions (the outcomes every client reports) and Client.Grpc (GrpcApiConfig, GrpcApiClient with a lazy GrpcChannel, CallInterceptor for the timeout, the x-request-id metadata, the call log, and the outcomes, EmulatorCallInvoker for the mock) copied from templates, the consumed proto compiled by Grpc.Tools into the client as internal types, entity-focused clients in Client/{ApiName} with its {ApiName}.Client.Abstractions, its mock, and its contract scenario, the adapting implementation in Service/{ApiServiceName}/{ApiServiceName}.Service, and the lines of Program.cs that build them
 whenToUse: when a dotnet application built on the base plateau must call another service's gRPC API, when you call a further method of such an API or replace its proto, or when you review a dotnet gRPC client
-updated: 20261201
+updated: 20261202
 tags:
   - stack/dotnet
   - concern/architecture

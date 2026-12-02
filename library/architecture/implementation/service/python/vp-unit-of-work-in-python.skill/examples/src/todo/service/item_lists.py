@@ -2,6 +2,8 @@
 
 from typing import Protocol
 
+from todo.shared.errors import KindError
+
 from todo.domain.entity import Item
 from todo.infrastructure.postgres import DuplicateKeyError, Selector, Specification, UnavailableError
 from todo.infrastructure.postgres.tables import ItemPosition, ItemRow, ItemsOfList
@@ -45,8 +47,12 @@ class ItemLists:
             raise ListNotFoundError(list_id)
         items: list[Item] = []
         for row in rows:
-            item = Item(row.title)
-            if row.done:
-                item.complete()
+            try:
+                item = Item(row.title)
+                if row.done:
+                    item.complete()
+            except KindError as error:
+                # Text retains diagnostics; a cause would retain caller-invalid.
+                raise RuntimeError(f"stored item {row.title!r} of list {list_id!r}: {error}") from None
             items.append(item)
         return items

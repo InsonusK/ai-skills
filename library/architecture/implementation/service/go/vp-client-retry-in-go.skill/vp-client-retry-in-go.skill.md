@@ -2,7 +2,7 @@
 name: vp-client-retry-in-go
 description: The client retry variation point in Go — internal/client/middleware/retry copied from templates (LoadConfig reading {API}_RETRY_ATTEMPTS and {API}_RETRY_BACKOFF, Middleware repeating a Retryable call on outcome.ErrUnavailable with doubled, jittered waits within the caller's deadline and a WARN record per repeat), added to the client middleware of an API in main.go
 whenToUse: when a Go application with a client of another service's API (vp-http-client-in-go, vp-grpc-client-in-go) must repeat calls the API did not answer, when you mark an operation retryable, or when you review a Go client retry
-updated: 20261201
+updated: 20261202
 tags:
   - stack/go
   - concern/architecture
