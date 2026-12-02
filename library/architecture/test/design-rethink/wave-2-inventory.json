@@ -237,7 +237,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 76,
+      "owned_file_count": 79,
       "example_roots": [
         "library/architecture/implementation/service/go/base-plateau-in-go.skill/examples",
         "library/architecture/implementation/service/go/base-plateau-in-go.skill/templates"
@@ -391,7 +391,7 @@
       "evidence": [
         "app-layers"
       ],
-      "owned_file_count": 78,
+      "owned_file_count": 79,
       "example_roots": [
         "library/architecture/implementation/service/python/base-plateau-in-python.skill/examples",
         "library/architecture/implementation/service/python/base-plateau-in-python.skill/templates"

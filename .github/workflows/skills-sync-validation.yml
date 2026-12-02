@@ -27,6 +27,15 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Set up Node for Mermaid validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install locked Mermaid dependencies
+        shell: bash
+        run: bash mermaid/setup.sh
+
       - name: Install ai-skill-manager
         run: curl -fsSL https://raw.githubusercontent.com/InsonusK/go-ai-skill-manager/master/scripts/install.sh | sh
 
@@ -54,6 +63,15 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+
+      - name: Set up Node for Mermaid validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install locked Mermaid dependencies
+        shell: bash
+        run: bash mermaid/setup.sh
 
       - name: Install ai-skill-manager
         run: |

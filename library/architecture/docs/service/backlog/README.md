@@ -70,7 +70,7 @@ Complete when: Separate-port and shared-port commands match published/forwarded 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 2 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | low | Refactoring merged; start its separate deployment-guide correction |
+| 2 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Ready | low | Implemented; eight port fixtures, Helm render/lint and repository checks pass; owner review/merge pending |
 
 ### wp-mermaid-validation
 
@@ -82,7 +82,7 @@ Complete when: The Mermaid skill ships its reusable validator, the former migrat
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 3 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Deferred | low | After wp-refactoring merges; this follow-up does not block #310 |
+| 3 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Ready | low | Portable validator, stable adapter, runner/CI wiring and checks delivered; owner review/merge pending |
 
 ### wp-legacy-migration
 

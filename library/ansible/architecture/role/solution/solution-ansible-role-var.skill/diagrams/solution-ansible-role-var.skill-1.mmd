@@ -1,0 +1,7 @@
+flowchart LR
+    D["_{{ role_name }}_defaults<br/>(defaults/main.yml)"] -->|combine, recursive=True| M1["merge step 1"]
+    G["{{ role_name }}_group<br/>(group_vars, optional)"] -->|combine, recursive=True| M1
+    M1 --> M2["merge step 2"]
+    H["{{ role_name }}<br/>(host_vars, optional)"] --> M2
+    M2 --> C["_{{ role_name }}_config<br/>(vars/main.yml)"]
+    C --> T["tasks / templates"]

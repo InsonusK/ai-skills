@@ -2,7 +2,7 @@
 name: feature-map-create
 description: Define how to build a Feature Model — a Program Family's common/mandatory baseline versus its variable feature set — as a FODA-style diagram (every edge typed) plus a Name/Description/IsCommon table, grounded in a concrete baseline project structure rather than in an existing catalog's current shape
 whenToUse: when a plateau/solution catalog (existing or brand new) needs its Feature Model made explicit before any plateau is named or any Variability Map is built, or when reviewing whether a candidate capability belongs in the common baseline or in variability
-updated: 20261128
+updated: 20261202
 tags:
   - skill/architecture/variability/design
   - stack
@@ -44,12 +44,12 @@ feature/
    - **Leaf** — no further decomposition.
    - **Group with further features** — bundled children nest in the parent's block; independently selectable children sit outside, connected by a labeled edge (see [Bundled children nest, optional children don't](#bundled-children-nest-optional-children-dont)).
 6. Identify cross-tree constraints — these become `Requires` edges (see [# Edge kind](#edge-kind)). Verify each against an existing solution/pattern when possible; flag reasoning-only ones as unconfirmed (see [Reasoning-only constraints stay provisional](#reasoning-only-constraints-stay-provisional)).
-7. Build `diagrams/feature-diagram.mmd` per [# The diagram](#the-diagram) and [# Edge kind](#edge-kind), starting from [[library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/feature-diagram.template.mmd|templates/feature-diagram.template.mmd]].
+7. Build `diagrams/feature-diagram.mmd` per [# The diagram](#the-diagram) and [# Edge kind](#edge-kind), starting from [[library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/diagrams/feature-diagram.template.mmd|templates/diagrams/feature-diagram.template.mmd]].
 8. Build `feature-model.md` from [[library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/templates/feature-model.template.md|templates/feature-model.template.md]]: the baseline structure (step 2), the root/product explanation, the `@import`ed diagram (with any OR-grouped `Requires` edges already labeled `Requires (any of {group})` per [# Edge kind](#edge-kind) — not left to prose), the Features table, a note on anything deliberately excluded from the table, any flagged/unconfirmed constraints, and the `Out of scope` section. Remove every `hint` block and the template's "How Apply this template" section before saving.
 9. Confirm each materially new or changed part (a new feature, a rename, a constraint, a common/variable verdict) with the family's owner before building further on it.
 
 ## The diagram
-Follow [[library/design/mermaid-diagram.skill.md|mermaid-diagram]]: a diagram past ~5 elements is a separate `.mmd` file under `diagrams/`, embedded via `@import "./diagrams/feature-diagram.mmd" {as="mermaid"}` — never a plain fenced ```mermaid block at this size.
+Follow [[library/design/mermaid-diagram.skill/mermaid-diagram.skill.md|mermaid-diagram]]: a diagram past ~5 elements is a separate `.mmd` file under `diagrams/`, embedded via `@import "./diagrams/feature-diagram.mmd" {as="mermaid"}` — never a plain fenced ```mermaid block at this size.
 
 - **Root**: the family's product, named explicitly (e.g. `Module`); never a variability question, never a row in the Features table.
 - **Common block**: the root plus every `Mandatory` feature in one visually distinct `subgraph Common[...]`; top-level variable features connect with edges *from the block itself* (`Common -->|Optional| X`).
@@ -129,7 +129,7 @@ Exclude a pure [[library/common-workflow/architecture/design/plateau-map/feature
 - Fix: name it explicitly in prose under the table, next to the feature(s) it belongs to.
 
 ### Follow the repo diagram convention
-Store the diagram as `diagrams/feature-diagram.mmd` and embed it via `@import`, per [[library/design/mermaid-diagram.skill.md|mermaid-diagram]], once it exceeds ~5 elements.
+Store the diagram as `diagrams/feature-diagram.mmd` and embed it via `@import`, per [[library/design/mermaid-diagram.skill/mermaid-diagram.skill.md|mermaid-diagram]], once it exceeds ~5 elements.
 - Risk: a plain fenced code block at this size violates the repository's diagram convention and won't render in the required preview tooling.
 - Fix: separate file, `diagrams/` subfolder, `@import` directive.
 

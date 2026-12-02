@@ -53,7 +53,15 @@ docker stack deploy -c docker-stack.example.yml --with-registry-auth {service-na
 docker stack services {service-name}
 docker stack ps {service-name}
 docker service logs --tail=50 {service-name}_{service-name}
-curl http://localhost:{host-port}/health/ready
+docker service ps --filter desired-state=running {service-name}_{service-name}
+```
+
+Choose a Running task from that listing and connect to its Node. On that node, with
+Docker access, run the following against a local running task (repeat on other replicas
+when verifying the whole rollout):
+```bash
+container_id=$(docker ps --filter label=com.docker.swarm.service.name={service-name}_{service-name} --filter status=running --format '{{.ID}}' | head -n 1)
+test -n "$container_id" && docker exec "$container_id" curl --fail http://127.0.0.1:{health-port}/health/ready
 ```
 
 ## Update to a new version
@@ -74,3 +82,8 @@ docker service rollback {service-name}_{service-name}
 ```bash
 docker stack rm {service-name}
 ```
+
+Readiness runs inside a task container, without publishing the management port through
+the Swarm routing mesh. For API `8080` + management `8081`, fill `{health-port}` with
+`8081`; for shared-port health use `8080`. The image must contain curl, as required by
+its liveness healthcheck. An empty container selection fails verification.

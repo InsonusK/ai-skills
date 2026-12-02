@@ -2,7 +2,7 @@
 1. Decide the glossary root first, per ["# Where the page lives"](../documentation-for-concept.skill.md#where-the-page-lives): `solution-{Name}.skill/glossary/` when the term belongs to a solution skill, or `docs/glossary/` when it belongs to project documentation.
 2. Replace `{Term}` with the exact term/library/technology/pattern name, and `{term-slug}` with its kebab-case file name.
 3. Fill every section below following its `hint` block. Use the worked example at [examples/webhook.md](../examples/webhook.md) as a model for depth and tone.
-4. Add a mermaid diagram (per [mermaid-diagram.skill.md](library/design/mermaid-diagram.skill.md)) in "How it works" or "How it is structured" when a flow or structure is easier to see than to read.
+4. Add a mermaid diagram (per [mermaid-diagram.skill.md](library/design/mermaid-diagram.skill/mermaid-diagram.skill.md)) in "How it works" or "How it is structured" when a flow or structure is easier to see than to read.
 5. Remove all `hint` and `example` blocks, and this `# How Apply this template` section, before saving as `{glossary-root}/{term-slug}.md`.
 
 # {Term}

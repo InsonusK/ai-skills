@@ -3,13 +3,10 @@
 
 Verifies, inside library/architecture and the two shared diagram rules:
   1. no directory-structure illustration remains as a plain-text fenced block;
-  2. every treeView-beta diagram (separate .mmd or inline block) carries the
-     mandatory config frontmatter block;
-  3. every @import of a diagrams/*.mmd file resolves;
-  4. the reconciled rules no longer prescribe text trees.
+  2. the architecture-specific reconciled rules no longer prescribe text trees.
 
-Exits non-zero on any failure. Mermaid parsing of changed .mmd files is run
-separately via tmp/parse-mermaid.mjs (mermaid 12.4.0) and is not duplicated here.
+Exits non-zero on any failure. Shared syntax, config and imports are checked by the skill-owned validator via
+test/mermaid/check.sh in the repository runner.
 """
 
 import pathlib
@@ -19,15 +16,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 ARCH = ROOT / "library" / "architecture"
 RULES = [
-    ROOT / "library" / "design" / "mermaid-diagram.skill.md",
+    ROOT / "library" / "design" / "mermaid-diagram.skill" / "mermaid-diagram.skill.md",
     ROOT / "library" / "common-workflow" / "architecture" / "design" / "vp-diagrams.skill.md",
 ]
 
-CONFIG_RE = re.compile(
-    r"config:\s*\n\s*treeView:\s*\n\s*showIcons:\s*true\s*\n\s*themeVariables:\s*\n\s*treeView:\s*\n"
-    r"\s*labelColor:\s*'#888'\s*\n\s*lineColor:\s*'#999'"
-)
-IMPORT_RE = re.compile(r'@import "(\./diagrams/[^"]+\.mmd)"')
 FENCE_RE = re.compile(r"```(\w*)\n(.*?)```", re.S)
 
 failures = []
@@ -67,28 +59,6 @@ def check_no_text_trees():
                 fail(f"{path.relative_to(ROOT)} still holds a plain-text directory tree")
 
 
-def check_treeview_config():
-    for path in sorted(ARCH.rglob("*.mmd")):
-        text = path.read_text()
-        if "treeView-beta" in text and not CONFIG_RE.search(text):
-            fail(f"{path.relative_to(ROOT)} lacks the mandatory config block")
-    for path in sorted(ARCH.rglob("*.md")):
-        text = path.read_text()
-        for lang, body in FENCE_RE.findall(text):
-            if lang == "mermaid" and "treeView-beta" in body and not CONFIG_RE.search(body):
-                fail(f"{path.relative_to(ROOT)} holds an inline treeView-beta without the config block")
-
-
-def check_imports_resolve():
-    for path in sorted(ARCH.rglob("*.md")):
-        text = path.read_text()
-        for target in IMPORT_RE.findall(text):
-            if "{" in target:
-                continue
-            if not (path.parent / target).is_file():
-                fail(f"{path.relative_to(ROOT)} imports missing {target}")
-
-
 def check_rules_reconciled():
     prescriptions = ("text tree in a code block", "stay text trees", "keep a text tree")
     for rule in RULES:
@@ -103,13 +73,11 @@ def check_rules_reconciled():
 
 def main():
     check_no_text_trees()
-    check_treeview_config()
-    check_imports_resolve()
     check_rules_reconciled()
     if failures:
         print(f"diagram conformance FAILED: {len(failures)} problem(s)", file=sys.stderr)
         return 1
-    print("diagram conformance ok: no text trees, config blocks present, imports resolve, rules reconciled")
+    print("diagram conformance ok: no text trees and architecture rules reconciled; shared syntax/config/import checks owned by mermaid-diagram")
     return 0
 
 

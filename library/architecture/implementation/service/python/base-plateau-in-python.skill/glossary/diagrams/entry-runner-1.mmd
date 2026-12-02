@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant M as main.py [entries]
+    participant R as run_all
+    participant H as http Entry
+    participant G as management Entry
+    M->>R: run_all(logger, stopping, http, management)
+    activate R
+    par
+        R->>H: run(stop)
+    and
+        R->>G: run(stop)
+    end
+    H-->>R: OSError: address already in use
+    R->>G: stop.set()
+    G-->>R: returns (stopped gracefully)
+    R-->>M: the http error
+    M->>M: return exit_code(error) → 1
+    deactivate R

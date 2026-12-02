@@ -21,25 +21,7 @@ It exists only in the base plateau. When an API variation point is attached, its
 
 ## How it works
 
-```mermaid
-sequenceDiagram
-    participant M as main.go (composition root)
-    participant R as entry.RunAll
-    participant S as startup.Run
-    participant H as Handler (PlanItems)
-    M->>R: RunAll(ctx, logger, startup Entry)
-    R->>S: Run(ctx, handler, PlanItemsCommand{Titles: EnvList("STARTUP_TITLES")}, stdout)
-    S->>H: Handle(ctx, cmd)
-    alt success
-        H-->>S: result
-        S-->>R: writes {"items":[...]} to stdout, returns nil
-    else error
-        H-->>S: err
-        S-->>R: returns err (nothing written)
-    end
-    R-->>M: err
-    M->>M: return entry.ExitCode(err)
-```
+@import "./diagrams/startup-entry-1.mmd" {as="mermaid"}
 
 `entry.ExitCode` maps the [error kind](./error-kind.md): `nil` → `0`, a kind other than unavailable → `2`, unavailable or no kind → `1`. Logs go to standard error, so standard output holds only the result.
 

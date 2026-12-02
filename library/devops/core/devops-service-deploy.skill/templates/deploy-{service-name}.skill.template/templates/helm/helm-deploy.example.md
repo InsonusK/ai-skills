@@ -54,8 +54,21 @@ doesn't apply to.
 helm status {service-name} -n {namespace}
 kubectl get pods -n {namespace} -l app.kubernetes.io/instance={service-name}
 kubectl logs -n {namespace} -l app.kubernetes.io/instance={service-name},role!=migrate --tail=50
-kubectl port-forward -n {namespace} svc/{service-name} {host-port}:80
-curl http://localhost:{host-port}/health/ready
+```
+
+The chart's `health.port` value must match `{health-port}` and the process configuration.
+The Deployment name is the chart name (`{service-name}` in this template), independent
+of the release name; substitute the actual name shown by `kubectl get deployments`
+if you rename the chart.
+
+In one terminal, forward a loopback-only local port directly to a pod of the Deployment;
+the Service and ingress only route the API port. Keep this command running:
+```bash
+kubectl port-forward --address 127.0.0.1 -n {namespace} deployment/{service-name} 18081:{health-port}
+```
+In another terminal:
+```bash
+curl --fail http://127.0.0.1:18081/health/ready
 ```
 
 ## Update to a new version
@@ -86,3 +99,8 @@ helm uninstall {service-name} -n {namespace}
 ```
 The Secret created in step 2 is not part of the release (it was created out-of-band) and is not
 removed by this — delete it separately if the environment itself is being decommissioned.
+
+The local port `18081` is independent of the container health port. For API `8080` and
+management `8081`, fill `{health-port}` with `8081` (forward `18081:8081`); for shared-port
+health fill it with `8080` (forward `18081:8080`). Choose another free local port in both
+commands if needed. Stop the forward with Ctrl-C after verification.

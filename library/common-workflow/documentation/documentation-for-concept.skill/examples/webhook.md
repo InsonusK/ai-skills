@@ -19,10 +19,11 @@ sequenceDiagram
     autonumber
     participant App as Your app
     participant Svc as External service
-    App->>Svc: Register webhook URL + event types
+    App->>+Svc: Register webhook URL + event types
+    Svc-->>-App: Subscription registered
     Note over Svc: Event occurs (e.g. payment succeeded)
-    Svc->>App: POST /webhooks/payments (event payload)
-    App-->>Svc: 200 OK
+    Svc->>+App: POST /webhooks/payments (event payload)
+    App-->>-Svc: 200 OK
 ```
 
 ## How it is structured

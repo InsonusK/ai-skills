@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant M as main.go (composition root)
+    participant R as entry.RunAll
+    participant S as startup.Run
+    participant H as Handler (PlanItems)
+    M->>R: RunAll(ctx, logger, startup Entry)
+    activate R
+    R->>S: Run(ctx, handler, PlanItemsCommand{Titles: EnvList("STARTUP_TITLES")}, stdout)
+    S->>H: Handle(ctx, cmd)
+    alt success
+        H-->>S: result
+        S-->>R: writes {"items":[...]} to stdout, returns nil
+    else error
+        H-->>S: err
+        S-->>R: returns err (nothing written)
+    end
+    R-->>M: err
+    M->>M: return entry.ExitCode(err)
+    deactivate R

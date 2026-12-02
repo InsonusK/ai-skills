@@ -1,6 +1,6 @@
 # Probe readiness on the published health port
 
-Status: Deferred
+Status: Ready
 
 Workpackage: [wp-health-verification](README.md#wp-health-verification)
 
@@ -35,3 +35,7 @@ Inspect/render all four guide templates for API 8080 + management 8081 and for s
 ## Open decisions
 
 No owner decision is required to correct the verification guides. If a target requires choosing a new public exposure policy, ask about that policy rather than making it a prerequisite for every other guide.
+
+## Delivery evidence
+
+The [port-matrix report](../../../test/health-verification/README.md) records all eight fixtures, real Helm render/lint and the passing repository runner. Guides use private forwarding or in-container curl; Helm probes use the configured health port. Real orchestrator deployments were not exercised. Implementation is ready for owner review and merge.
