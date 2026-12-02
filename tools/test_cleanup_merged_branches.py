@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -112,6 +113,39 @@ class CleanupTests(unittest.TestCase):
         self.assertTrue(self.tree.exists())
 
 
+    def test_push_timeout_kills_hook_children_and_preserves_local_branch(self):
+        pid_file = Path(self.tmp.name) / 'sleep.pid'
+        hook = self.repo / '.git/hooks/pre-push'
+        hook.write_text('#!/bin/sh\nsleep 60 &\necho "$!" > ' + str(pid_file) + '\nwait\n')
+        hook.chmod(0o755)
+        row = self.row()
+        started = time.monotonic()
+        with patch.object(cleanup, 'GIT_TIMEOUT', 0.5):
+            with self.assertRaises(cleanup.GitTimeout) as caught:
+                cleanup.remove(row, 'origin', False)
+        self.assertLess(time.monotonic() - started, 5)
+        self.assertIn('git push', str(caught.exception))
+        self.assertFalse(self.tree.exists())
+        self.assertTrue(self.git('branch', '--list', 'feature'))
+        self.assertTrue(self.git('ls-remote', 'origin', 'refs/heads/feature'))
+        self.assertTrue(pid_file.exists(), 'pre-push hook was not reached')
+        pid = pid_file.read_text().strip()
+        state = subprocess.run(['ps', '-p', pid, '-o', 'stat='],
+                               text=True, capture_output=True, timeout=2).stdout.strip()
+        self.assertTrue(not state or state.startswith('Z'), f'Child {pid} still running: {state}')
+
+    def test_timeout_on_sixth_branch_stops_batch(self):
+        rows = [dict(self.row(), name=f'branch-{i}') for i in range(8)]
+        with patch.object(cleanup, 'remove', side_effect=[None] * 5 + [cleanup.GitTimeout('timeout')]) as remove:
+            self.assertEqual(cleanup.prune(rows, 'origin', False), 1)
+        self.assertEqual(remove.call_count, 6)
+
+    def test_no_timeout_allows_remaining_branches_after_known_error(self):
+        rows = [self.row(), dict(self.row(), name='second')]
+        with patch.object(cleanup, 'remove', side_effect=[ValueError('dirty'), None]) as remove:
+            self.assertEqual(cleanup.prune(rows, 'origin', False), 1)
+        self.assertEqual(remove.call_count, 2)
+
 
 class Screen:
     def __init__(self, keys, size=(14, 100)):
@@ -187,6 +221,14 @@ class TuiTests(unittest.TestCase):
                 (0, 3, 3, 0, self.c.BUTTON1_CLICKED),
                 (0, 20, 10, 0, self.c.BUTTON1_CLICKED)]):
             self.assertEqual(cleanup.select(screen, self.rows), (self.rows[1:], False))
+
+
+class TimeoutArgumentTests(unittest.TestCase):
+    def test_finite_positive_timeout(self):
+        self.assertEqual(cleanup.positive_timeout('2.5'), 2.5)
+        for value in ('0', '-1', 'nan', 'inf'):
+            with self.subTest(value=value), self.assertRaises(cleanup.argparse.ArgumentTypeError):
+                cleanup.positive_timeout(value)
 
 
 if __name__ == '__main__':
