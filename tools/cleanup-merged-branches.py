@@ -9,12 +9,15 @@ import signal
 from pathlib import Path
 import subprocess
 import sys
+from time import sleep
 
 
 PROTECTED = {'master', 'develop', 'main'}
 
 
-GIT_TIMEOUT = 30.0
+GIT_TIMEOUT = 60.0
+TIMEOUT_RETRIES = 3
+RETRY_DELAY = 5
 
 
 class GitTimeout(RuntimeError):
@@ -30,7 +33,7 @@ def stop_process_group(process):
     process.communicate()
 
 
-def git(*args, check=True):
+def git_once(*args, check=True):
     command = ['git', *args]
     if args[0] in ('fetch', 'push', 'update-ref') or args[:2] == ('worktree', 'remove'):
         print(f'  → {shlex.join(command)} (timeout {GIT_TIMEOUT:g}s)', flush=True)
@@ -43,8 +46,7 @@ def git(*args, check=True):
     except subprocess.TimeoutExpired:
         stop_process_group(process)
         raise GitTimeout(f'Таймаут {GIT_TIMEOUT:g} с: {shlex.join(command)}. '
-                         'Пакет остановлен. Результат прерванной операции может быть частичным; '
-                         'перед повторной попыткой обновите состояние через новый запуск скрипта.') from None
+                         'Результат прерванной операции может быть частичным.') from None
     except BaseException:
         stop_process_group(process)
         raise
@@ -52,6 +54,23 @@ def git(*args, check=True):
     if check:
         result.check_returncode()
     return result
+
+
+def git(*args, check=True, retry_complete=None):
+    for attempt in range(TIMEOUT_RETRIES + 1):
+        try:
+            return git_once(*args, check=check)
+        except GitTimeout as exc:
+            if attempt == TIMEOUT_RETRIES:
+                raise GitTimeout(f'{exc} Исчерпаны {TIMEOUT_RETRIES} повторные попытки. '
+                                 'Пакет остановлен; обновите состояние через новый запуск скрипта.') from None
+            print(f'{exc} Повтор {attempt + 1}/{TIMEOUT_RETRIES} через {RETRY_DELAY} с.',
+                  file=sys.stderr, flush=True)
+            sleep(RETRY_DELAY)
+            # A deletion may have completed before its reply was lost.
+            if retry_complete is not None and retry_complete():
+                print('  Удаление уже выполнено; повтор не требуется.', flush=True)
+                return subprocess.CompletedProcess(['git', *args], 0, '', '')
 
 
 def worktrees():
@@ -243,7 +262,9 @@ def remove(row, remote, only):
         raise ValueError(f"Состояние {row['name']} изменилось; запустите скрипт заново.")
     if row['worktree']:
         # No --force: Git refuses dirty/locked worktrees. Never delete their branch on failure.
-        git('worktree', 'remove', '--', row['worktree'])
+        git('worktree', 'remove', '--', row['worktree'],
+            retry_complete=lambda: row['name'] not in worktrees()
+            and not os.path.lexists(row['worktree']))
     if only:
         return
     remote_ref = f"refs/remotes/{remote}/{row['name']}"
@@ -251,13 +272,17 @@ def remove(row, remote, only):
         oid = row['refs'][remote_ref]
         # Lease refuses deletion if the server branch changed since the fetch.
         git('push', f'--force-with-lease=refs/heads/{row["name"]}:{oid}',
-            remote, f':refs/heads/{row["name"]}')
+            remote, f':refs/heads/{row["name"]}',
+            retry_complete=lambda: not git('ls-remote', '--refs', remote,
+                                           f'refs/heads/{row["name"]}').stdout.strip())
     local_ref = f"refs/heads/{row['name']}"
     if local_ref in row['refs']:
         # Recheck worktree occupancy; update-ref uses an expected OID atomically.
         if row['name'] in worktrees():
             raise ValueError(f"Ветка {row['name']} снова используется в worktree.")
-        git('update-ref', '-d', local_ref, row['refs'][local_ref])
+        git('update-ref', '-d', local_ref, row['refs'][local_ref],
+            retry_complete=lambda: not git('for-each-ref', '--format=%(refname)',
+                                           local_ref).stdout.strip())
 
 
 def prune(rows, remote, only):
@@ -289,8 +314,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--remote', default='origin', help='remote для fetch и удаления (origin)')
     parser.add_argument('--worktrees-only', action='store_true', help='удалить только worktree, сохранить все ветки')
-    parser.add_argument('--timeout', type=positive_timeout, default=30.0,
-                        metavar='SECONDS', help='таймаут каждой Git-команды в секундах (30)')
+    parser.add_argument('--timeout', type=positive_timeout, default=60.0,
+                        metavar='SECONDS', help='таймаут каждой попытки Git-команды в секундах (60)')
     args = parser.parse_args()
     GIT_TIMEOUT = args.timeout
     if not sys.stdin.isatty() or not sys.stdout.isatty():
