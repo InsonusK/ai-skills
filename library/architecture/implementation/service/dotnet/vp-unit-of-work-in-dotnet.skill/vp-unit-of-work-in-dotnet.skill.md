@@ -2,7 +2,7 @@
 name: vp-unit-of-work-in-dotnet
 description: The unit of work variation point in dotnet — IUnitOfWork in Shared, UnitOfWorkMiddleware listed last in the command middleware, and PostgresUnitOfWork, a SaveChanges interceptor scoped with the command that opens the transaction on the first save, with nested commands and notification handlers joining through ScopedSender and repositories left unchanged
 whenToUse: when a dotnet application with vp-postgres-in-dotnet has a command that writes in several places, runs nested commands, or handles a notification that writes, or when you review a dotnet unit of work
-updated: 20261201
+updated: 20261202
 tags:
   - stack/dotnet
   - concern/architecture
@@ -17,6 +17,7 @@ adr:
 - **Attached by the listed changes only** - Attaching it adds files and changes only what [attach.allow](./attach.allow) names, which the repository's attach check verifies against [vp-postgres-in-dotnet](library/architecture/implementation/service/dotnet/vp-postgres-in-dotnet.skill/vp-postgres-in-dotnet.skill.md)'s example: no repository, service, or handler changes.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **The scope is the unit** - `ScopedSender` gives a command, its nested commands, and its notification handlers one scope, so one `AppDbContext` and one `PostgresUnitOfWork`.
 - **The saves open the transaction** - `PostgresUnitOfWork` watches `SaveChanges`, so a repository stays unaware of it and a command that only reads holds nothing. Decision recorded in [saves-watched-by-an-interceptor](./adr/saves-watched-by-an-interceptor.md).
 

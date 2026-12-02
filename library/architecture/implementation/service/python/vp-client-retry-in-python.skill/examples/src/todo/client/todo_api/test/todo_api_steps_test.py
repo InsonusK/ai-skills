@@ -111,3 +111,29 @@ def the_adapter_calls_exactly(datatable: list[list[str]]) -> None:
     paths = json.loads(CONTRACT.read_text())["paths"]
     for operation in OPERATIONS:
         assert operation.method.lower() in paths.get(operation.path, {}), f"{operation} is no operation of the contract"
+
+
+def test_invalid_upstream_entity_is_service_failure(world: World) -> None:
+    from todo.service.remote_planner import RemotePlanner
+    from todo.shared.errors import kind_of
+    from todo.api.core.entry import exit_code
+    from todo.command.middleware.logging import LoggingMiddleware
+    import io
+
+    async def check() -> None:
+        output = io.StringIO()
+        logger = logging.Logger("boundary")
+        logger.addHandler(logging.StreamHandler(output))
+        world.answer = '{"items":[{"title":"","done":false}]}'
+        api = world.client()
+        async def plan(command: object) -> object:
+            return await RemotePlanner(api).plan(["valid caller input"])
+        try:
+            with pytest.raises(RuntimeError) as caught:
+                await LoggingMiddleware(logger)("RemotePlan", None, plan)
+            assert kind_of(caught.value) is None and exit_code(caught.value) == 1
+            assert "command failed" in output.getvalue() and "todo service answered" in output.getvalue()
+        finally:
+            await api.aclose()
+            pass
+    asyncio.run(check())

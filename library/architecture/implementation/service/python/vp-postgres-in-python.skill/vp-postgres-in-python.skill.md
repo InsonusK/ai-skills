@@ -2,7 +2,7 @@
 name: vp-postgres-in-python
 description: The PostgreSQL variation point in Python — src/{package}/infrastructure/postgres copied from templates (Config of DATABASE_DSN and MIGRATE_ON_START, Database with its session per call and ping, the generic Repository and Projections over SQLAlchemy 2's async ORM on asyncpg with their selectors, the translation of SQLSTATE into outcomes, migrate over Alembic, postgrestest), rows and specification classes per table in tables/, Alembic migrations checked by alembic check, the job todo-migrate, and the shared scenarios at TEST_DATABASE_DSN
 whenToUse: when a Python application built on the base plateau must keep its data in PostgreSQL, when you add a table, a specification, a repository method, or a migration in Python, or when you review a Python repository or migration
-updated: 20261201
+updated: 20261202
 tags:
   - stack/python
   - concern/architecture
@@ -18,6 +18,7 @@ adr:
 - **Attached by the listed changes only** - Attaching it to [vp-http-api-in-python](library/architecture/implementation/service/python/vp-http-api-in-python.skill/vp-http-api-in-python.skill.md)'s proto example, whose lists live in the process, puts a service over the database where those lists were, so no handler changes, and changes only the files [attach.allow](./attach.allow) names, which the repository's attach check verifies.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **SQLAlchemy behind one generic repository** - SQLAlchemy maps the rows and builds the statements; `Repository[TRow]`, the selectors, and the translation of failures are ours. Decision recorded in [repository-over-sqlalchemy](./adr/repository-over-sqlalchemy.md).
 - **A write is saved when it returns** - Every call of a repository runs in a session and a transaction of its own, committed when it returns and rolled back when it raises.
 - **Migrations generated from the rows, checked against them** - Alembic writes a migration from the changed rows; a scenario runs `alembic check`. Decision recorded in [alembic-migrations-checked-against-the-rows](./adr/alembic-migrations-checked-against-the-rows.md).

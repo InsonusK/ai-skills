@@ -16,6 +16,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import asyncpg
+import grpc
+from todo.gen.api.todo import todo_pb2, todo_pb2_grpc
 import pytest
 from pytest_bdd import given, parsers, scenarios, then, when
 
@@ -253,3 +255,32 @@ def the_table_should_exist(world: World, table: str) -> None:
             await connection.close()
 
     assert asyncio.run(exists())
+
+
+@given(parsers.parse('a corrupt title is stored in the list "{list_id}"'))
+def corrupt_title_is_stored(world: World, list_id: str) -> None:
+    async def insert() -> None:
+        assert world.database is not None
+        connection = await asyncpg.connect(world.database.dsn)
+        try:
+            await connection.execute("INSERT INTO list_items(list_id,title,done) VALUES ($1,$2,false)", list_id, "private-stored-" * 10)
+        finally:
+            await connection.close()
+    asyncio.run(insert())
+
+
+@then("the call should fail as an internal service failure")
+def internal_service_failure(world: World) -> None:
+    assert world.status == 500, world.body
+    assert "internal error" in world.body
+    assert "private-stored" not in world.body and "corrupt-list" not in world.body
+    with grpc.insecure_channel("127.0.0.1:" + world.env["GRPC_LISTEN_PORT"]) as channel:
+        with pytest.raises(grpc.RpcError) as caught:
+            todo_pb2_grpc.ItemsServiceStub(channel).ListItems(todo_pb2.ListItemsRequest(list_id="corrupt-list"), timeout=5)
+        assert caught.value.code() == grpc.StatusCode.INTERNAL
+        assert caught.value.details() == "internal error"
+
+
+@then("the call should be rejected as caller-invalid")
+def caller_invalid(world: World) -> None:
+    assert world.status == 400, world.body

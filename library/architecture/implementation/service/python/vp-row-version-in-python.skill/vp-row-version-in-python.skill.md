@@ -2,7 +2,7 @@
 name: vp-row-version-in-python
 description: The row version variation point in Python — a row that changes declares version_column() (xmin, a system column read as text), the base repository of vp-postgres-in-python compares it in update, delete, and a selector's update and puts the new one on the row, a row that never changes derives from tables.NeverChanges, the service saves under the version the caller read and raises a concurrent change from RowChangedError, and every item the API answers carries its id and its version as text
 whenToUse: when a Python application with vp-postgres-in-python has a table whose rows change after they are created, when you add a command that changes such a row, or when you review how a Python service saves a change
-updated: 20261201
+updated: 20261202
 tags:
   - stack/python
   - concern/architecture
@@ -15,6 +15,7 @@ tags:
 - **Attached by the listed changes only** - Attaching it adds files and changes only what [attach.allow](./attach.allow) names, which the repository's attach check verifies against [vp-postgres-in-python](library/architecture/implementation/service/python/vp-postgres-in-python.skill/vp-postgres-in-python.skill.md)'s example: no file of `infrastructure/postgres` but `tables/` changes.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **One column declares it** - `version: Mapped[str | None] = version_column()` makes the base repository compare the version on every write of the row; nothing else of the infrastructure changes.
 - **The caller's version is the one saved** - A command reads the row to apply its rule, then saves under the version the caller sent, never under the one it just read.
 

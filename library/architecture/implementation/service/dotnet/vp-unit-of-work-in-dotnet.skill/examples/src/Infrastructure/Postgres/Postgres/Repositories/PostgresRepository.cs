@@ -4,7 +4,9 @@ using Ardalis.Specification;
 using Ardalis.Specification.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using System.Runtime.CompilerServices;
 using TodoExampleService.Shared.Persistence;
+using TodoExampleService.Shared.Errors;
 
 namespace TodoExampleService.Infrastructure.Database.Postgres.Repositories;
 
@@ -20,6 +22,54 @@ namespace TodoExampleService.Infrastructure.Database.Postgres.Repositories;
 public class PostgresRepository<TEntity>(DbContext context) : RepositoryBase<TEntity>(context), IRepository<TEntity>, IReadRepository<TEntity>
     where TEntity : class
 {
+
+    // EF may call a domain constructor while reconstructing a stored entity.
+    // Strip that validation kind at the read boundary, keeping text for the log.
+    private async Task<TResult> ReadAsync<TResult>(Func<Task<TResult>> read)
+    {
+        try { return await read(); }
+        catch (Exception error) when (ErrorKindException.KindOf(error) is not null)
+        {
+            Context.ChangeTracker.Clear();
+            // No InnerException: recursive kind inspection must not blame the caller.
+            throw new InvalidOperationException($"stored {typeof(TEntity).Name} reconstruction failed: {error}");
+        }
+    }
+
+    public override Task<TEntity?> GetByIdAsync<TId>(TId id, CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.GetByIdAsync(id, cancellationToken));
+
+    public override Task<TEntity?> FirstOrDefaultAsync(ISpecification<TEntity> specification, CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.FirstOrDefaultAsync(specification, cancellationToken));
+
+    public override Task<TResult?> FirstOrDefaultAsync<TResult>(ISpecification<TEntity, TResult> specification, CancellationToken cancellationToken = default) where TResult : default =>
+        ReadAsync(() => base.FirstOrDefaultAsync(specification, cancellationToken));
+
+    public override Task<TEntity?> SingleOrDefaultAsync(ISingleResultSpecification<TEntity> specification, CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.SingleOrDefaultAsync(specification, cancellationToken));
+
+    public override Task<TResult?> SingleOrDefaultAsync<TResult>(ISingleResultSpecification<TEntity, TResult> specification, CancellationToken cancellationToken = default) where TResult : default =>
+        ReadAsync(() => base.SingleOrDefaultAsync(specification, cancellationToken));
+
+    public override Task<List<TEntity>> ListAsync(CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.ListAsync(cancellationToken));
+
+    public override Task<List<TEntity>> ListAsync(ISpecification<TEntity> specification, CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.ListAsync(specification, cancellationToken));
+
+    public override Task<List<TResult>> ListAsync<TResult>(ISpecification<TEntity, TResult> specification, CancellationToken cancellationToken = default) =>
+        ReadAsync(() => base.ListAsync(specification, cancellationToken));
+
+    public override IAsyncEnumerable<TEntity> AsAsyncEnumerable(ISpecification<TEntity> specification) => ReadRows(specification);
+
+    private async IAsyncEnumerable<TEntity> ReadRows(ISpecification<TEntity> specification,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        await using var rows = base.AsAsyncEnumerable(specification).GetAsyncEnumerator(cancellationToken);
+        while (await ReadAsync(async () => await rows.MoveNextAsync()))
+            yield return rows.Current;
+    }
+
     private const string Savepoint = "repository_write";
 
     protected DbContext Context { get; } = context;

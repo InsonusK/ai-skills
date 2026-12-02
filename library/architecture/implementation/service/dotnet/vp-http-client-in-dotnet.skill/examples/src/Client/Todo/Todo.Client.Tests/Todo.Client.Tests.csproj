@@ -13,6 +13,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Todo.Client\Todo.Client.csproj" />
+    <ProjectReference Include="..\..\..\App\App.Host\App.Host.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- The copied contract the contract scenario reads. -->
