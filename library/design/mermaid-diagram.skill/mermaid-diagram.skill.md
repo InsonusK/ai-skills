@@ -2,7 +2,9 @@
 name: mermaid-diagram
 description: How to draw mermaid diagrams — large diagrams as separate .mmd files embedded via @import, sequence diagrams with numbered steps, directory structures as treeView diagrams
 whenToUse: when you draw a mermaid diagram in a markdown file — a flow, a sequence, or a directory structure — inline or as a separate .mmd file
-updated: 20261130
+updated: 20261202
+adr:
+  - adr/portable-validation.md
 tags:
   - stack
   - concern/documentation
@@ -17,6 +19,9 @@ tags:
 - **Inline small, file when big** - A diagram stays inline while the markdown around it still skims; past the size threshold it becomes its own `.mmd` file, embedded via `@import`.
 - **Structure is drawn, not listed** - A directory tree is a `treeView-beta` diagram, so it renders with hierarchy cues everywhere and still diffs as text.
 
+# Workflow
+Run [validate.mjs](./scripts/validate.mjs) with Node >=24 after `npm ci --prefix /path/to/mermaid-diagram.skill/scripts`; for example, `node /path/to/mermaid-diagram.skill/scripts/validate.mjs --root /path/to/project docs guide.md` checks Markdown and standalone `.mmd` recursively and reports diagram/file/failure counts with a nonzero exit on failure. Paths after `--root` resolve from that root; explicit unsupported files, unreadable imports, malformed fences and empty invocations fail. Directory scans select `.md`/`.mmd`, skipping symlinks, `.git` and `node_modules`.
+
 # Rule
 ## MUST
 
@@ -27,6 +32,11 @@ Store a sequence diagram with more than 3 lifelines, or any other diagram with m
 ```
 - Risk: a large inline mermaid block renders inconsistently across markdown viewers and buries the document's prose.
 - Fix: move the diagram source into `diagrams/{diagram-name}.mmd` and embed it via `@import ... {as="mermaid"}`.
+
+### Validate machine-checkable conventions
+Run the validator in [Workflow](#workflow) on the delivered diagrams and their Markdown owners; see [portable-validation](./adr/portable-validation.md).
+- Risk: valid-looking sources can contain broken imports, parser errors or conventions that only fail when a consumer opens them.
+- Fix: resolve every failure; the validator parses Mermaid, checks real embeds outside fences, explicit treeView config, inline flowchart/treeView/sequence size and sequence numbering plus the presence of activation/deactivation. Inline types without supported size counting fail with an extraction instruction. Other standalone types receive syntax checks with manual size semantics reported. Plain-text tree detection is conservative; review uncertain illustrations explicitly. Graphical readability, architecture correctness, real project correspondence and activation coverage per branch remain manual checks.
 
 ### Preview diagrams with Markdown Preview Enhanced
 Render previews in VS Code through the `shd101wyy.markdown-preview-enhanced` extension, opened via the `Markdown Preview Enhanced: Open Preview to the Side` command — never the built-in Markdown Preview.
@@ -55,7 +65,6 @@ treeView-beta
         App.tsx :::highlight ## main component
         utils.ts
     Dockerfile
-    notes.txt
     README.md
 ```
 - Violation: a directory tree pasted as an indented plain-text code block; a `treeView-beta` diagram without the `config` block.
@@ -63,6 +72,7 @@ treeView-beta
 - Fix: copy the `config` block from the example unchanged; add `:::highlight` and `## {comment}` only where they carry meaning.
 
 # Check list
+- [ ] The validator passes on delivered diagrams and their Markdown owners; manual limitations are reported separately.
 - [ ] A sequence diagram with more than 3 lifelines, or another diagram with more than 5 elements, lives in a separate `*.mmd` file under `diagrams/`, embedded via `@import ... {as="mermaid"}`.
 - [ ] The preview was checked via Markdown Preview Enhanced, not the built-in Markdown Preview.
 - [ ] Every sequence diagram numbers its steps (`autonumber`) and shows lifeline activation and deactivation.

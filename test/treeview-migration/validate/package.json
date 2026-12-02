@@ -1,9 +1,0 @@
-{
-  "name": "treeview-migration-validate",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "jsdom": "^27.0.0",
-    "mermaid": "12.4.0"
-  }
-}

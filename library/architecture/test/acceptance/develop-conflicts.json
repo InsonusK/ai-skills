@@ -78,7 +78,7 @@
     "library/architecture/implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md",
     "library/architecture/implementation/service/spec/base-plateau-extension.skill/diagrams/structure.mmd",
     "library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md",
-    "library/common-workflow/mermaid-diagram.skill.md",
+    "library/common-workflow/mermaid-diagram.skill/mermaid-diagram.skill.md",
     "library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md"
   ],
   "diagnostics": [
@@ -155,7 +155,7 @@
     "CONFLICT (content): Merge conflict in library/architecture/implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md",
     "CONFLICT (file location): library/architecture/spec/base-plateau-extension.skill/diagrams/structure.mmd added in origin/develop inside a directory that was renamed in HEAD, suggesting it should perhaps be moved to library/architecture/implementation/service/spec/base-plateau-extension.skill/diagrams/structure.mmd.",
     "CONFLICT (modify/delete): library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md deleted in HEAD and modified in origin/develop.  Version origin/develop of library/architecture/python/vp-grpc-client-in-python.skill/vp-grpc-client-in-python.skill.md left in tree.",
-    "CONFLICT (modify/delete): library/common-workflow/mermaid-diagram.skill.md deleted in origin/develop and modified in HEAD.  Version HEAD of library/common-workflow/mermaid-diagram.skill.md left in tree.",
+    "CONFLICT (modify/delete): library/common-workflow/mermaid-diagram.skill/mermaid-diagram.skill.md deleted in origin/develop and modified in HEAD.  Version HEAD of library/common-workflow/mermaid-diagram.skill/mermaid-diagram.skill.md left in tree.",
     "CONFLICT (content): Merge conflict in library/develop/dotnet/app-layers-in-dotnet.skill/app-layers-in-dotnet.skill.md"
   ],
   "result": "Integration is not clean. This probe does not update branches, index or working tree and is not a completed merge."

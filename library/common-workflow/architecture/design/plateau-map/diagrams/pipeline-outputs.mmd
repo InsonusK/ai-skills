@@ -1,0 +1,27 @@
+---
+config:
+  treeView:
+    showIcons: true
+  themeVariables:
+    treeView:
+      labelColor: '#888'
+      lineColor: '#999'
+---
+treeView-beta
+    {stack}/architecture/{catalog}/
+      feature/
+        feature-model.md ## step 1
+        diagrams/feature-diagram.mmd
+      variability-map.md ## step 2 (Realized by column filled by step 3)
+      registry/
+        {element-name}.md ## step 3's output, one file per intersecting element, cumulative across every plateau that touches it
+      solutions/
+        solution-{name}.skill/ ## step 3, one per Realized-by entry
+      plateau/
+        plateau-repository.md ## step 5 — the plateau↔VP matrix, recomputed on plateau/VP changes
+        plateau-{name}/
+          plateau-{name}.skill/
+            plateau-{name}.skill.md
+            examples/
+          structure/
+          adr/

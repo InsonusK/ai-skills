@@ -2,7 +2,7 @@
 name: architecture-documentation
 description: Maintain a readable architecture catalog with kind discovery, feature and VP maps, explicit implementation readiness and an ordered contextual backlog
 whenToUse: when creating, reviewing or updating documentation of an architecture catalog, including its kind index, feature/VP maps, language readiness or backlog
-updated: 20261130
+updated: 20261202
 adr:
   - adr/shared-documentation-contract.md
 tags:
@@ -59,7 +59,7 @@ Show each planned/current VP's question, alternatives or optional presence, cove
 - Fix: distinguish applicability from delivery state, mark unspecified realization identifiers and missing implementations explicitly, and separate normative dependencies from example lineage.
 
 ### Preserve dependency meaning and scope
-Record relation type, direction, any-of group, condition and supporting evidence for every architectural dependency, following [mermaid-diagram](library/design/mermaid-diagram.skill.md) when drawing it.
+Record relation type, direction, any-of group, condition and supporting evidence for every architectural dependency, following [mermaid-diagram](library/design/mermaid-diagram.skill/mermaid-diagram.skill.md) when drawing it.
 - Violation: flattening an alternative/OR group into mandatory edges or presenting contextual selection rules as unconditional build order.
 - Risk: valid compositions are rejected or unsupported combinations appear valid.
 - Fix: retain the reviewed grouping and prerequisite semantics, state which mode/table/context activates a condition, and leave unconfirmed relations visibly unresolved.

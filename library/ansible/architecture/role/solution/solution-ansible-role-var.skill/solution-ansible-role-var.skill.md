@@ -89,15 +89,7 @@ FILES:
 5. A consumer optionally sets `{{ role_name }}` in `host_vars/{{ host }}/vars.yml` to override keys for one host.
 6. At play time, Ansible resolves `_{{ role_name }}_config` by evaluating the combine chain against whichever of the three tiers are actually defined.
 
-```mermaid
-flowchart LR
-    D["_{{ role_name }}_defaults<br/>(defaults/main.yml)"] -->|combine, recursive=True| M1["merge step 1"]
-    G["{{ role_name }}_group<br/>(group_vars, optional)"] -->|combine, recursive=True| M1
-    M1 --> M2["merge step 2"]
-    H["{{ role_name }}<br/>(host_vars, optional)"] --> M2
-    M2 --> C["_{{ role_name }}_config<br/>(vars/main.yml)"]
-    C --> T["tasks / templates"]
-```
+@import "./diagrams/solution-ansible-role-var.skill-1.mmd" {as="mermaid"}
 
 ## No group or host override defined
 1. `{{ role_name }}_group` and `{{ role_name }}` are both undefined for the host being played.
@@ -118,14 +110,7 @@ flowchart LR
 5. `roles/{{ role_name }}/vars/main.yml` resolves `_{{ role_name }}_secret_config` from the decrypted values.
 6. Any task that reads `_{{ role_name }}_secret_config.*` sets `no_log: true`.
 
-```mermaid
-flowchart LR
-    GS["{{ role_name }}_group_secret<br/>(group_vars/*/secrets.sops.yaml, SOPS-encrypted)"] -->|decrypt via community.sops.sops| GSd["decrypted"]
-    HS["{{ role_name }}_secret<br/>(host_vars/*/secrets.sops.yaml, SOPS-encrypted)"] -->|decrypt via community.sops.sops| HSd["decrypted"]
-    GSd -->|combine, recursive=True| SC["_{{ role_name }}_secret_config<br/>(vars/main.yml)"]
-    HSd --> SC
-    SC -->|no_log: true| T["tasks that need the secret"]
-```
+@import "./diagrams/solution-ansible-role-var.skill-2.mmd" {as="mermaid"}
 
 ## Required secret missing
 1. Neither `{{ role_name }}_group_secret` nor `{{ role_name }}_secret` sets a key the role actually requires.

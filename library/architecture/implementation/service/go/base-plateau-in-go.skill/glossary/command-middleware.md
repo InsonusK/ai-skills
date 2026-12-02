@@ -29,23 +29,7 @@ func Middleware(logger *slog.Logger) pipeline.Middleware {
 
 Why `any`, when handlers are typed `Handler[TCommand, TResult]`? Because a Go generic function cannot be put into a slice, and the middleware must stand in one list. `pipeline.Decorate` is the adapter between the two worlds: it builds the chain around one typed handler and asserts the command and the result back to their types, so the handler and the entry points stay typed.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant E as Entry point
-    participant D as Decorate (typed → any)
-    participant L as logging.Middleware
-    participant A as access.Middleware (access VP)
-    participant H as PlanItemsHandler
-    E->>+D: Handle(ctx, PlanItemsCommand)
-    D->>+L: (ctx, "PlanItems", cmd, next)
-    L->>+A: next(ctx, cmd)
-    A->>+H: next(ctx, cmd) → Handle(ctx, cmd.(PlanItemsCommand))
-    H-->>-A: result, err
-    A-->>-L: result, err
-    L-->>-D: result, err (logged)
-    D-->>-E: result.(PlanItemsResult), err
-```
+@import "./diagrams/command-middleware-1.mmd" {as="mermaid"}
 
 A middleware that applies to some commands only asks the command for a mark — an interface the command has a method of — and passes every other command on unchanged; the three kinds are in [base-plateau-extension-in-go](library/architecture/implementation/service/go/base-plateau-extension-in-go.skill/base-plateau-extension-in-go.skill.md).
 

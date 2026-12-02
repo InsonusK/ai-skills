@@ -19,9 +19,9 @@ The context of a call is the running asyncio task's: its cancellation and its `c
 
 ```mermaid
 flowchart LR
-    E[entry point] -->|handle(command)| D0[decorate]
+    E[entry point] -->|"handle(command)"| D0[decorate]
     D0 -->|name, command, call_next| L[LoggingMiddleware]
-    L -->|call_next(command)| H[PlanItemsHandler]
+    L -->|"call_next(command)"| H[PlanItemsHandler]
     H --> D[domain]
 ```
 

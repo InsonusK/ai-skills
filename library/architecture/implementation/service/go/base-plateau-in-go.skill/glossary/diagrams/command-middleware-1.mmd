@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    participant E as Entry point
+    participant D as Decorate (typed → any)
+    participant L as logging.Middleware
+    participant A as access.Middleware (access VP)
+    participant H as PlanItemsHandler
+    E->>+D: Handle(ctx, PlanItemsCommand)
+    D->>+L: (ctx, "PlanItems", cmd, next)
+    L->>+A: next(ctx, cmd)
+    A->>+H: next(ctx, cmd) → Handle(ctx, cmd.(PlanItemsCommand))
+    H-->>-A: result, err
+    A-->>-L: result, err
+    L-->>-D: result, err (logged)
+    D-->>-E: result.(PlanItemsResult), err
