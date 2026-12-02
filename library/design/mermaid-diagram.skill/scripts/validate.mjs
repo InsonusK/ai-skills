@@ -50,6 +50,8 @@ export function blocks(text) {
   return {out, prose};
 }
 async function diagram(file, source, line, inline) {
+  // Mermaid frontmatter extraction requires LF, including on Windows checkouts.
+  source = source.replace(/\r\n?/g, '\n');
   const label = `${file}:${line}`;
   diagrams++;
   try {

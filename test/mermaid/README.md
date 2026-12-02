@@ -27,3 +27,9 @@ The Ubuntu and Windows sync workflows install Node 24 and run the locked setup b
 - Common-runner mutation proof: a temporary malformed diagram under library/design causes test/test.sh to exit nonzero before later gates; restoring it passes. A git shim that always exits 99 does not affect the adapter; missing dependency cache causes an explicit setup error.
 - Final test/test.sh passes, including the permanent adapter, portable regression fixtures, architecture gates, ADRs and sync of 817 skills. The setup was executed from the lock; no installed npm dependency is shipped inside a skill directory.
 - Owner approved the execution anchor by merging PR #348. This independent package targets develop and remains within the 150-path review budget, counting moves as deletion plus addition.
+
+## Windows checkout correction
+
+PR #351's Windows job reached the validator and reproduced a Mermaid frontmatter parse failure on CRLF standalone diagrams. Normalize diagram input to LF before parsing/config inspection; the new binary-written CRLF treeView fixture fails before the correction and passes afterward. This is a separate review correction into the package branch. Linux full-runner verification and CRLF reproduction are local; corrected native Windows CI runs after the owner merges this correction into the package branch.
+
+Correction verification: the full common runner passes and an independent active-source mirror with every Markdown/Mermaid file written as CRLF passes all 157 diagrams. Fresh-eyes audit found no remaining blocker in the three-file correction.
