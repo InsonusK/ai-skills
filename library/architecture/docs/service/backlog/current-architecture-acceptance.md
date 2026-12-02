@@ -1,6 +1,6 @@
 # Accept the completed architecture catalog refactoring
 
-Status: Ready
+Status: Completed
 
 Workpackage: [wp-refactoring](README.md#wp-refactoring)
 
@@ -48,12 +48,18 @@ Verify kind discovery remains Service-only; the capability/VP maps preserve the 
 
 The diagram task records parsed treeView-beta diagrams but did not claim graphical Markdown Preview Enhanced inspection; perform the remaining graphical review as part of final acceptance. The owner accepts wp-refactoring explicitly before this card is completed. Loaded-data and deployment-port corrections, Go notifications, composition proposals and legacy retirement retain their separate package boundaries; any regression caused by refactoring remains a blocker here.
 
-## Verification checkpoint — 2026-12-01
+## Historical verification checkpoint — 2026-12-01
 
 All preceding wp-refactoring task PRs are merged, so this task is Ready for execution, not Completed or accepted. The [verification report](../../../test/acceptance/README.md) records the current catalog checks, independent audits, reachable merged stage revisions and the develop integration probe. The report is evidence; this card continues to own acceptance requirements.
 
 The check against develop revision 7f038826 found 75 conflicting paths, including concurrent diagram/client-skill edits overlapping the relocated Service roots. Resolve that integration through reviewable changes and rerun affected checks before proposing final package acceptance. Agents do not merge branches or PRs; AGENTS.md assigns those merges to the owner. The separate graphical Markdown Preview Enhanced inspection and explicit owner acceptance are still outstanding. Keep package PR #310 draft until these obligations are satisfied; merging this verification checkpoint is not acceptance of the package.
 
-## Prepared develop integration — 2026-12-01
+## Historical integration preparation — 2026-12-01
 
 The [separate integration stage](../../../test/acceptance/integration.md) contains the owner-confirmed local integration-branch preparation, reviewed conflict resolutions and verification evidence. It leaves both target branches untouched until the owner merges its PR into rethink-architecture-design. After that merge, recheck final package readiness against the current develop revision. Graphical MPE review and explicit owner acceptance remain separate from this successful integration verification.
+
+## Outcome — 2026-12-02
+
+The owner merged [PR #310](https://github.com/InsonusK/ai-skills/pull/310) into develop at revision fb567528e7a5bb50d615ee6cf96f19ff4aa076d9 and explicitly confirmed this acceptance task is closed. All wp-refactoring task results are delivered; the workpackage is complete. The dated checkpoints above describe the earlier review state, not remaining acceptance gates.
+
+This status update records owner acceptance and the completed merge; it adds no new execution or graphical MPE inspection evidence. Existing test reports retain their actual scope and limitations. Permanent Mermaid validation remains in the separate [follow-up task](mermaid-skill-validation.md), and corrective/evolution/legacy packages keep their own boundaries.
