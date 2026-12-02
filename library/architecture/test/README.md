@@ -25,6 +25,7 @@ The repository runner includes reference direction, attach, diagram bindings, te
 | `attach-rule/` | File-delta inventory and historical investigation evidence; unaccepted alternatives belong to the backlog task |
 | `acceptance/` | Final wp-refactoring checkpoint, merged-stage manifest and develop integration findings; unresolved gates remain explicit |
 | `reports/service/` | Generated placement evidence and the historical read-only requirement review |
+| `legacy-migration/` | Proposed legacy transition inventory, consumer queries and stage-specific freshness/regression checks; see its README before refreshing |
 | `refactoring-low-tasks/` | Reviewed migration anchor, before/after artifact dispositions, current validation evidence and migration coverage gate |
 
 Regenerate placement evidence with `python3 library/architecture/test/layout-placement/check.py --write`; it writes `test/reports/service/layout-placement.md`. Regenerate the attach inventory with `python3 library/architecture/test/attach-rule/inventory.py > library/architecture/test/attach-rule/INVENTORY.md`. Regenerate derived skill-consumer inventory with `python3 library/architecture/test/design-rethink/inventory.py`. `design-rethink/wave-3/catalog.py --write` regenerates explanatory model views under docs/service; those outputs are documentation, not reports.

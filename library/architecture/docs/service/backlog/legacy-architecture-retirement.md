@@ -1,6 +1,6 @@
 # Audit and retire the old architecture catalogs
 
-Status: Deferred
+Status: Needs decision
 
 Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
@@ -35,3 +35,7 @@ Search tracked links/config/templates and consumer selections, validate all repl
 ## Open decisions
 
 Exact destinations and retirement timing depend on the inventory. Common foundational guidance may survive under a new owner. Coordinate the narrower client and test-location retirement tasks rather than duplicating them.
+
+## Resumed audit — stage 1
+
+The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. Owner review of retained scope, destinations and published-path compatibility precedes dependent implementation stages.

@@ -88,7 +88,7 @@ Complete when: The agreed inventory has explicit dispositions, affected consumer
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 1 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
+| 1 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Needs decision | high | Refactoring gate satisfied; refreshed stage-1 inventory/anchor prepared; agree retained scope, destinations and published-path compatibility before migration |
 | 2 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
 | 3 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | low | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
 | 4 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | low | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
