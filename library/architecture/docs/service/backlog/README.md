@@ -2,7 +2,7 @@
 
 A workpackage is a bounded result that can be reviewed, verified and merged into develop as a unit. It owns its tasks and acceptance criteria; unrelated workpackages do not have to finish first. A task PR or stage PR can still target its package branch, while the completed workpackage is reviewed against develop. The owner performs every merge.
 
-The current branch rethink-architecture-design delivers wp-refactoring. Service implementations now use implementation/service without admitting a second kind. Catalog validation tooling and reports use library/architecture/test; explanatory architecture documentation remains under docs, with procedures under authoring and decisions in their owning skills. Do not add runtime evolution or legacy cleanup to it merely because those tasks also concern architecture. Future workpackages start on their own branches from develop after their declared dependencies have merged; this change does not create those branches or start their work.
+The owner accepted wp-refactoring and merged rethink-architecture-design into develop in PR #310. Service implementations now use implementation/service without admitting a second kind. Catalog validation tooling and reports use library/architecture/test; explanatory architecture documentation remains under docs, with procedures under authoring and decisions in their owning skills. Runtime evolution and legacy cleanup belong to their separate workpackages. Future workpackages start on their own branches from develop after their declared dependencies have merged; this change does not create those branches or start their work.
 
 ## Workpackages
 
@@ -12,7 +12,7 @@ The current branch rethink-architecture-design delivers wp-refactoring. Service 
 
 | Workpackage | Result that can be merged | Dependencies / trigger |
 |---|---|---|
-| [wp-refactoring](#wp-refactoring) | Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities. | Current package; Current workpackage on rethink-architecture-design; complete the reviewed refactoring scope. |
+| [wp-refactoring](#wp-refactoring) | Finish the agreed catalog organization, documentation and authoring contracts without adding new runtime capabilities. | Completed; owner accepted the result and merged PR #310 into develop. |
 | [wp-loaded-data-errors](#wp-loaded-data-errors) | Report rejected stored/upstream data as service failure while preserving caller validation semantics. | wp-refactoring; Refactoring merged; reproduce confirmed Go/Python paths and inspect other stacks. |
 | [wp-health-verification](#wp-health-verification) | Make deployment guides reach readiness on the configured management or shared port. | wp-refactoring; Refactoring merged; inspect the four existing deployment modes. |
 | [wp-mermaid-validation](#wp-mermaid-validation) | Ship a portable skill-validation script and run its repository adapter as a permanent diagram check. | wp-refactoring; Refactoring merged into develop; take this separately without blocking PR #310. |
@@ -46,9 +46,7 @@ Start: Current workpackage on rethink-architecture-design; complete the reviewed
 
 Complete when: Its required task results are verified, Service implementations use per-kind roots, catalog tests and reports are separated from explanatory documentation, diagrams and placement checks agree with existing contracts, planned work has task context, and the owner accepts the refactoring result. The completed package targets develop.
 
-| Order | Task | Goal | Status | effort | Start condition |
-|---|---|---|---|---|---|
-| 1 | [Accept the completed catalog refactoring](current-architecture-acceptance.md) | Verify this workpackage and authorize its PR to develop | Ready | medium | Predecessor PRs merged; resolve develop integration and graphical review before owner acceptance |
+**Completed:** the owner merged [PR #310](https://github.com/InsonusK/ai-skills/pull/310) and confirmed final acceptance. No tasks remain in this workpackage; see the [completed acceptance task](current-architecture-acceptance.md).
 
 ### wp-loaded-data-errors
 
@@ -60,7 +58,7 @@ Complete when: The scoped reconstruction paths and dependent templates/examples 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 2 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | low | Refactoring merged; start its separate corrective workpackage |
+| 1 | [Report invalid loaded data as a service failure](invalid-loaded-entity.md) | Prevent corrupt stored/upstream data from being reported as a caller validation error | Deferred | low | Refactoring merged; start its separate corrective workpackage |
 
 ### wp-health-verification
 
@@ -72,7 +70,7 @@ Complete when: Separate-port and shared-port commands match published/forwarded 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 3 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | low | Refactoring merged; start its separate deployment-guide correction |
+| 2 | [Probe readiness on the published health port](deployment-health-port.md) | Make deployment verification reach the actual management/readiness endpoint | Deferred | low | Refactoring merged; start its separate deployment-guide correction |
 
 ### wp-mermaid-validation
 
@@ -84,7 +82,7 @@ Complete when: The Mermaid skill ships its reusable validator, the former migrat
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 4 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Deferred | low | After wp-refactoring merges; this follow-up does not block #310 |
+| 3 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Deferred | low | After wp-refactoring merges; this follow-up does not block #310 |
 
 ### wp-legacy-migration
 
@@ -96,12 +94,12 @@ Complete when: The agreed inventory has explicit dispositions, affected consumer
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 5 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
-| 6 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
-| 7 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | low | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
-| 8 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | low | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
-| 9 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
-| 10 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
+| 4 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Deferred | high | After wp-refactoring merges to develop; resume the paused audit/transition plan |
+| 5 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
+| 6 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | low | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
+| 7 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | low | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
+| 8 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
+| 9 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
 
 ### wp-composition
 
@@ -113,8 +111,8 @@ Complete when: Both proposals have explicit dispositions; adopted behavior is pr
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 11 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Refactoring merged; agree the composition workpackage scope |
-| 12 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Within wp-composition; coordinate the active attach/registration contract |
+| 10 | [Revisit the variation-point attach rule](attach-rule.md) | Settle how VPs compose shared edits while preserving detection of unintended base changes | Needs decision | high | Refactoring merged; agree the composition workpackage scope |
+| 11 | [Select applicable middleware when building the chain](middleware-selection.md) | Decide construction-time selection while preserving ordering and request-dependent checks | Needs decision | high | Within wp-composition; coordinate the active attach/registration contract |
 
 ### wp-go-notifications
 
@@ -126,7 +124,7 @@ Complete when: Notification dispatch, ordering/failure/cancellation and transact
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 13 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Deferred | high | Refactoring merged; schedule the accepted notification workpackage |
+| 12 | [Deliver accepted Go notification/UoW work](go-notification-uow.md) | Implement accepted transaction-participating notifications with explicit release scope | Deferred | high | Refactoring merged; schedule the accepted notification workpackage |
 
 ### wp-client-service-reuse
 
@@ -138,7 +136,7 @@ Complete when: The bounded consumer/configuration case has an accepted contract 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 14 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | Refactoring merged and a concrete reuse/settings consumer exists |
+| 13 | [Resolve cross-module Client/Service reuse and provider configuration](client-code-organization.md) | Share adaptation/settings only where actual consumers justify common ownership | Deferred | high | Refactoring merged and a concrete reuse/settings consumer exists |
 
 ### wp-library-extraction-review
 
@@ -150,7 +148,7 @@ Complete when: Candidate decisions and consumer/build proofs required by the rev
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 15 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Refactoring merged; owner confirms VP maturity for this review |
+| 14 | [Review extraction of fixed code into libraries](fixed-code-libraries.md) | Decide which repeated mechanisms deserve independent packages and migration plans | Deferred | high | Refactoring merged; owner confirms VP maturity for this review |
 
 ### wp-table-metadata
 
@@ -162,8 +160,8 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 16 | [Caller-assigned identity](external-id-stack-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
-| 17 | [Edit timestamps](edit-timestamp-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 15 | [Caller-assigned identity](external-id-stack-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 16 | [Edit timestamps](edit-timestamp-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-sqlite
 
@@ -175,7 +173,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 18 | [SQLite persistence](sqlite-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 17 | [SQLite persistence](sqlite-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-request-idempotency
 
@@ -187,7 +185,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 19 | [Stored-answer idempotency](idempotency-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 18 | [Stored-answer idempotency](idempotency-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-taskbox
 
@@ -199,7 +197,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 20 | [TaskBox](taskbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 19 | [TaskBox](taskbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-inbox
 
@@ -211,7 +209,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 21 | [Inbox](inbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring, wp-taskbox merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 20 | [Inbox](inbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring, wp-taskbox merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-outbox
 
@@ -223,7 +221,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 22 | [Outbox](outbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring, wp-taskbox merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 21 | [Outbox](outbox-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring, wp-taskbox merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-broker-input
 
@@ -235,8 +233,8 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 23 | [Kafka listener](kafka-listener-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
-| 24 | [RabbitMQ listener](rabbitmq-listener-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 22 | [Kafka listener](kafka-listener-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 23 | [RabbitMQ listener](rabbitmq-listener-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-broker-output
 
@@ -248,8 +246,8 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 25 | [Kafka producer](kafka-producer-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
-| 26 | [RabbitMQ producer](rabbitmq-producer-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 24 | [Kafka producer](kafka-producer-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 25 | [RabbitMQ producer](rabbitmq-producer-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-external-data-cache
 
@@ -261,7 +259,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 27 | [External data cache](cache-data-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 26 | [External data cache](cache-data-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-metrics
 
@@ -273,7 +271,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 28 | [Management metrics](metrics-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 27 | [Management metrics](metrics-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-common-conformance
 
@@ -285,7 +283,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 29 | [Deliver the Common test conformance bundle](common-conformance-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 28 | [Deliver the Common test conformance bundle](common-conformance-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ### wp-cache-storage
 
@@ -297,7 +295,7 @@ Complete when: Its selected spec/stack release has accepted contracts, verified 
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 30 | [Select and deliver cache storage](cache-storage-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
+| 29 | [Select and deliver cache storage](cache-storage-delivery.md) | Deliver the selected bounded spec/stack release | Deferred | high | After wp-refactoring merge; owner selects bounded spec/stack release and accepts open contracts before implementation. |
 
 ## Completed
 
@@ -305,6 +303,7 @@ Completed tasks retain their workpackage membership in the registry and the card
 
 | Task | Goal | Status | effort | Outcome |
 |---|---|---|---|---|
+| [Accept the completed catalog refactoring](current-architecture-acceptance.md) | Verify this workpackage and authorize its PR to develop | Completed | medium | Owner merged PR #310 into develop and explicitly confirmed closure on 2026-12-02; wp-refactoring is complete. |
 | [Separate catalog tests and reports from documentation](architecture-test-separation.md) | Put catalog verification and its reports under architecture/test; keep docs explanatory | Completed | low | Catalog checks, fixtures and reports moved to architecture/test with 72 explicit artifact dispositions; mixed planning/requirements split to owning cards, maintenance tools documented separately. Relocated and repository checks pass; Owner merged PR #334 with stage PR #335. |
 | [Move Service implementations to per-kind roots](second-kind-layout.md) | Apply implementation/service roots now and retire the temporary transition instruction | Completed | low | Service spec and Go/.NET/Python roots migrated to implementation/service; registry remains Service-only, consumers repaired and temporary transition retired. Structural, sync and baseline runtime checks pass; Owner merged PR #334 with stage PR #335. |
 | [Give planned work recoverable task context](planned-vp-task-context.md) | Assign contextual task owners and release scope to planned/spec-only and unmapped work | Completed | low | 13 delivery intents have unique task owners; Common testing and cache-storage gaps have explicit dispositions in 12 bounded future packages. Readiness unchanged; Owner merged PR #334 with stage PR #335. |
