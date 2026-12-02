@@ -12,6 +12,8 @@ tags:
 # Problem
 The guides probe the published API port even when health runs on a management port. Helm also sends its probes to the API port.
 
+Separating the public API listener from a private management listener is a security measure: health endpoints can be restricted independently of API traffic and kept off the public Service/ingress. Verification must preserve that boundary instead of publishing the management port.
+
 # Selected variant
 [[#Private readiness verification]]
 
@@ -25,6 +27,7 @@ Forward loopback port 18081 directly to a Deployment's health port for Kubernete
 
 ### Benefits
 - Works for separate and shared health listeners without opening public management ports.
+- Improves security by reducing the public attack surface: health endpoints on a separate management port stay private, and access can be restricted independently of the public API. The protection comes from that access restriction, not from using a different port number alone.
 - Keeps readiness and liveness meanings unchanged.
 
 ### Costs
