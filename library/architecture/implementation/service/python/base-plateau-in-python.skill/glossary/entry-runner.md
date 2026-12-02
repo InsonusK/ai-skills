@@ -14,24 +14,7 @@ An HTTP server serves until the process is told to stop. Awaited one after anoth
 4. It returns the first error any entry raised, or `None`, and logs each failure with the entry's name, unless the entry reports its own errors (the CLI).
 5. `exit_code(error)` turns it into the exit code by the error kind.
 
-```mermaid
-sequenceDiagram
-    participant M as main.py [entries]
-    participant R as run_all
-    participant H as http Entry
-    participant G as management Entry
-    M->>R: run_all(logger, stopping, http, management)
-    par
-        R->>H: run(stop)
-    and
-        R->>G: run(stop)
-    end
-    H-->>R: OSError: address already in use
-    R->>G: stop.set()
-    G-->>R: returns (stopped gracefully)
-    R-->>M: the http error
-    M->>M: return exit_code(error) → 1
-```
+@import "./diagrams/entry-runner-1.mmd" {as="mermaid"}
 
 | Situation | Result | Exit code |
 |---|---|:-:|

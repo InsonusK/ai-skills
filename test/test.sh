@@ -10,6 +10,8 @@ if ! command -v aism >/dev/null 2>&1; then
     exit 1
 fi
 
+bash ./mermaid/check.sh
+python3 ./mermaid/test_validator.py
 bash ./check-link-direction.sh
 bash ../library/architecture/test/check-vp-attach.sh
 bash ../library/architecture/test/check-vp-diagrams.sh

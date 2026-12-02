@@ -20,15 +20,16 @@ Today `/health/live` and `/health` differ only in the version in the body. The d
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant K as Kubernetes
     participant M as management server :8081
     participant C as readiness checks
-    K->>M: GET /health/live
-    M-->>K: 200 {"status":"ok"} (checks nothing)
-    K->>M: GET /health/ready
-    M->>C: run every check
-    C-->>M: "database" failed
-    M-->>K: 503 {"status":"unavailable","failed":["database"]}
+    K->>+M: GET /health/live
+    M-->>-K: 200 {"status":"ok"} (checks nothing)
+    K->>+M: GET /health/ready
+    M->>+C: run every check
+    C-->>-M: "database" failed
+    M-->>-K: 503 {"status":"unavailable","failed":["database"]}
     Note over K: no traffic to this replica, no restart
 ```
 

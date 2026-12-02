@@ -2,7 +2,7 @@
 name: vp-diagrams
 description: How a variation point of the architecture catalog is drawn — mermaid only for what flows or connects, the concept in its spec skill without classes or a language, one call of the example in each stack extension, each part with its real class and file, a treeView diagram for a file layout, and every diagram parsed before it is committed
 whenToUse: when you create or revise a variation point's spec or stack skill, or draw or review a diagram of one
-updated: 20261130
+updated: 20261202
 tags:
   - stack
   - concern/architecture
@@ -13,7 +13,7 @@ tags:
 - **A variation point read at a glance** - A reader sees from its diagrams how a variation point works before reading its rules: the concept in the spec skill, one real call in each stack extension, each part with the file that holds it.
 
 # Core Principle
-- **Two levels, one tool** - The spec skill shows the idea with no language in it; the stack extension shows the same idea as the example really runs it. Both are mermaid, so they read alike, diff as text, and are drawn the way [mermaid-diagram](library/design/mermaid-diagram.skill.md) says.
+- **Two levels, one tool** - The spec skill shows the idea with no language in it; the stack extension shows the same idea as the example really runs it. Both are mermaid, so they read alike, diff as text, and are drawn the way [mermaid-diagram](library/design/mermaid-diagram.skill/mermaid-diagram.skill.md) says.
 
 # Rule
 
@@ -32,7 +32,7 @@ Draw in `{stack}/{vp}-in-{stack}.skill/diagrams/example-flow.mmd` a `sequenceDia
 - Fix: one path through the parts; the outcomes are notes.
 
 ### Draw a file layout as a treeView diagram
-Draw the layout of a variation point's files as a mermaid `treeView-beta` diagram with the `config` block, as [mermaid-diagram](library/design/mermaid-diagram.skill.md) requires — inline while it has at most 5 entries, in `diagrams/file-layout.mmd` embedded via `@import` past that.
+Draw the layout of a variation point's files as a mermaid `treeView-beta` diagram with the `config` block, as [mermaid-diagram](library/design/mermaid-diagram.skill/mermaid-diagram.skill.md) requires — inline while it has at most 5 entries, in `diagrams/file-layout.mmd` embedded via `@import` past that.
 - Risk: a file tree pasted as indented plain text renders without hierarchy cues, and it contradicts the diagram contract the catalog consumes.
 - Fix: each entry keeps its `path` and its `## what it holds` note; everything that flows or connects stays a flow or sequence diagram.
 

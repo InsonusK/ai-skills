@@ -82,7 +82,7 @@ Complete when: The Mermaid skill ships its reusable validator, the former migrat
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 3 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Deferred | low | After wp-refactoring merges; this follow-up does not block #310 |
+| 3 | [Make Mermaid validation reusable and permanent](mermaid-skill-validation.md) | Add a skill-owned validator, generalize the migration adapter and run it in test/test.sh | Ready | low | Portable validator, stable adapter, runner/CI wiring and checks delivered; owner review/merge pending |
 
 ### wp-legacy-migration
 

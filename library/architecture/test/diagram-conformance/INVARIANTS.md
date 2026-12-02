@@ -7,7 +7,7 @@ Anchor document and status, 2026-11-30. Executes [architecture-diagram-conforman
 
 ## Outcome
 
-Reconcile the published Mermaid source `library/design/mermaid-diagram.skill.md` and the consumed rule `library/common-workflow/architecture/design/vp-diagrams.skill.md` with the owner-supplied installed contract (updated 20261128: directory structures are `treeView-beta` diagrams with a mandatory `config` block, never indented plain text); convert every directory-structure illustration in the current architecture catalog to that form, preserving path/ownership meaning.
+Reconcile the published Mermaid source `library/design/mermaid-diagram.skill/mermaid-diagram.skill.md` and the consumed rule `library/common-workflow/architecture/design/vp-diagrams.skill.md` with the owner-supplied installed contract (updated 20261128: directory structures are `treeView-beta` diagrams with a mandatory `config` block, never indented plain text); convert every directory-structure illustration in the current architecture catalog to that form, preserving path/ownership meaning.
 
 ## Invariants
 
