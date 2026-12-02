@@ -43,8 +43,16 @@ kubectl apply -f deploy/k8s/ingress.yml
 ```bash
 kubectl get pods -n {namespace}
 kubectl logs -n {namespace} -l app={service-name} --tail=50
-kubectl port-forward -n {namespace} svc/{service-name} {host-port}:80
-curl http://localhost:{host-port}/health/ready
+```
+
+In one terminal, forward a loopback-only local port directly to a pod of the Deployment;
+the Service and ingress only route the API port. Keep this command running:
+```bash
+kubectl port-forward --address 127.0.0.1 -n {namespace} deployment/{service-name} 18081:{health-port}
+```
+In another terminal:
+```bash
+curl --fail http://127.0.0.1:18081/health/ready
 ```
 
 ## Update to a new version
@@ -61,3 +69,8 @@ kubectl rollout status deployment/{service-name} -n {namespace}
 ```bash
 kubectl rollout undo deployment/{service-name} -n {namespace}
 ```
+
+The local port `18081` is independent of the container health port. For API `8080` and
+management `8081`, fill `{health-port}` with `8081` (forward `18081:8081`); for shared-port
+health fill it with `8080` (forward `18081:8080`). Choose another free local port in both
+commands if needed. Stop the forward with Ctrl-C after verification.
