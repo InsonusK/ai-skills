@@ -65,3 +65,5 @@ Runtime builds are not required for this audit because delivered code/templates/
 ## Owner clarification — backend implementation retirement
 
 The owner explicitly discontinued only old Go/.NET/Python implementations and confirmed Angular/Ansible remain outside that removal scope. This supersedes earlier recommendations to retain unmatched backend deliveries, maintain old test projects or require equivalence/new VP delivery before deletion. Extract only actual current/supported shared inputs; remove internal backend consumers with their trees. Stage 2a's current authoring proposal remains for review, while backend retirement itself is settled.
+
+The binding is implemented in [review correction #360](https://github.com/InsonusK/ai-skills/pull/360) into the stage-2a head #359; physical backend deletion is not performed by this policy correction.

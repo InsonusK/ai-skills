@@ -50,3 +50,5 @@ The owner rejected the backend-maintenance premise and explicitly limited implem
 The backend-only retention policy and broad creator-level asset witnesses from #359 are superseded. Shared Angular assets require a specific applicable clause/template or direct reference, not automatic inheritance of every ADR. The current TaskBox library requirement and Inbox status-key requirement are extracted as current task context, independently of obsolete implementation support.
 
 Published review initially hid three large JSON patches. Asset rows and Go/.NET evidence now use explicitly indexed smaller shards; exact coverage and consumer/source records are rechecked before final publication. No implementation source is deleted by this formatting change.
+
+[Correction PR #360](https://github.com/InsonusK/ai-skills/pull/360) targets the #359 head. Final review scope is 57 changed paths (moves count at both ends), within the 150-path limit; the published comparison exposes every file patch. Stable-address and shard round-trips preserve every decoded unit/file/consumer record and active policy. Both 10-test suites passed after the final serialization change.
