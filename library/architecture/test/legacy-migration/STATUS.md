@@ -26,6 +26,7 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 - D6: Keep task cards as requirement owners; do not reopen the three completed corrective packages or advance ADR normalization before its transition gate.
 - D7 (owner review, 2026-12-03): Replace automatic old-authoring relocation with an explicit stage 2a for per-skill/per-rule merge, rewrite, remove or retain decisions. The anchor contains an initial comparison of all 12 old design skills; the old Solution/Plateau creation pipeline is not the current Service standard. Implementation in 2b waits for accepted dispositions, owned-asset treatment and consumer/cutover evidence.
 - D8 (owner review, 2026-12-03): Split former steps 4 and 5 into independently reviewable Go-route, logging, client-consumer and retained .NET test-layout work; make steps 6 and 7 explicit removal and ADR-metadata operations under their existing cards.
+- D9 (owner request, 2026-12-03): Add explicit stage 8 for WP closure: remove execution-only files, preserve permanent contracts/checks and minimal acceptance evidence, then update actual task/package statuses and backlog; Completed requires fulfilled criteria and owner acceptance.
 - F1 (owner review): Published-path compatibility and the first cutover policy; recommend a staged window without duplicate skill identities.
 - F2 (owner review): Retained scope and proposed authoring/development owners; recommend retaining unmatched families and backend/CLI contracts rather than adding future VP delivery to this package.
 - F3 (owner review): Surviving server-owned Go consumers and any logging semantic change; preserve adopted current route/test behavior.
@@ -42,6 +43,10 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 Branch/worktree: `wp-legacy-migration-step-1-review`, based on the reviewed PR #355 head `d1e0bb28`; [correction PR #356](https://github.com/InsonusK/ai-skills/pull/356) targets `wp-legacy-migration-step-1`. The published correction comparison contains all 10 changed paths with no omitted file patches. The owner requested semantic classification before old-authoring migration and clarification of former steps 4–7. The anchor, retirement task and generated authoring policies are aligned with that request; no skill source or runnable delivery changes. Earlier 2026-12-02 results below remain historical evidence, not a claim that the revised review diff was tested then.
 
 Correction checks: the audit freshness/link gate and all nine scanner tests pass; backlog and architecture design gates pass; a source/ownership/consumer comparison confirms identical source bytes, owned-file records, consumer sets and full reference fingerprint. The initial comparison covers exactly all 12 old design skills once. Separate fresh-eyes review found no blocking issue and independently passed the nine tests plus freshness/link gate. Its note that old maps already allow planned chosen realizations is now explicit in the preliminary comparison. The corrected per-skill table is a proposal for stage 2a, not approval of individual removals or adoption of new authoring procedures.
+
+## Closure-plan addition — 2026-12-03
+
+The owner merged correction PR #356 into the stage-1 head. This addition uses `wp-legacy-migration-step-1-review-closeout` from that updated head (`9d3d211a`) and targets `wp-legacy-migration-step-1`. It adds stage 8 and cleanup/status/backlog acceptance details only; WP execution and completion remain pending. Checks: report freshness/link validation, backlog consistency and diff checks pass; separate fresh-eyes review found no issues. The addition changes two documentation files only.
 
 ## Verification
 
