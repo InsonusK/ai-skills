@@ -43,3 +43,7 @@ The start gate is satisfied on develop. The [migration anchor](../../legacy-arch
 ## Authoring review before migration
 
 Owner review on 2026-12-03 requires an explicit merge/rewrite/remove/retain decision for every old design procedure before authoring migration. The old Solution and Plateau creation procedures are obsolete for current Service authoring; live consumers and owned reference/history assets require separate treatment, not automatic preservation of the old pipeline. Stage 2a of the migration anchor owns the proposed comparison; no blanket move into architecture/authoring is authorized.
+
+## Stage 2a result for review
+
+The owner merged the execution anchor in PR #355, including #356/#357. The [authoring decision record](../../../test/legacy-migration/authoring/REVIEW.md) covers all 12 old design entry points, 145 named clauses, all 122 owned files and their tracked consumers. It proposes exact merge/rewrite/remove/retain outcomes, an explicit foundation-authoring owner, stable reference holds and a legacy-maintenance/current-selection boundary. It changes no old source or runtime delivery. Stage 2b waits for owner acceptance and merge of this decision artifact; physical removals still require the per-source consumer/asset and published-path gates.

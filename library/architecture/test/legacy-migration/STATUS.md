@@ -35,8 +35,9 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 
 | Stage | PR / target | Merged revision | Checked scope | Result |
 |---|---|---|---|---|
-| 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration | Not merged | Seven source roots; no source changes or removals | Validation passed; anchor and F1–F3 await owner review |
-| Later implementation slices | Not created | Not merged | Proposed only; exact paths/budgets must precede implementation | Wait for anchor decisions and prerequisite stage merges |
+| 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration | dc2c4b3e (including owner-merged #356/#357) | Seven source roots; no source changes or removals | Owner accepted and merged; later cutover decisions remain explicit |
+| 2a — authoring dispositions | [Decision artifact](authoring/REVIEW.md), PR pending into wp-legacy-migration | Not merged | All 12 old design skills, clauses, assets and tracked consumers | Verified proposal for owner review; no physical removal approved |
+| Later implementation slices | Not created | Not merged | Proposed only; exact paths/budgets must precede implementation | Wait for accepted dispositions, compatibility decisions and prerequisite stage merges |
 
 ## Review correction — 2026-12-03
 

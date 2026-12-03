@@ -1,0 +1,29 @@
+{
+  "schema": "authoring-evidence-v1",
+  "skills": 12,
+  "named_clauses": 145,
+  "assets": 122,
+  "references": 961,
+  "consumers": 155,
+  "reference_sha256": "001b6d699a8de7b44b4da4870dc084110b00ec19329c0fb5229954d1f28004b6",
+  "reference_shards": [
+    "references-01.json",
+    "references-02.json",
+    "references-03.json",
+    "references-04.json",
+    "references-05.json",
+    "references-06.json",
+    "references-07.json",
+    "references-08.json",
+    "references-09.json",
+    "references-10.json"
+  ],
+  "consumer_shards": [
+    "consumers-01.json",
+    "consumers-02.json",
+    "consumers-03.json",
+    "consumers-04.json"
+  ],
+  "consumer_categories": {"historical-evidence": 6, "selection-or-scope": 3, "retained-family": 34, "decision-context": 13, "mention-review": 6, "current-contract-or-document": 8, "task-context": 6, "canonical-catalog-input": 1, "executable-consumer": 5, "evidence-or-tooling": 4, "old-procedure-closure": 69},
+  "asset_actions": {"retire-entry-after-gates": 11, "retain-legacy-maintenance": 72, "retain-contract-decision": 11, "retain-stable-reference": 19, "retain-legacy-registry": 1, "closure-review": 5, "retain-contract-check": 2, "relocate-current-contract": 1}
+}

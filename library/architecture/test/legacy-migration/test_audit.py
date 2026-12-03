@@ -107,6 +107,7 @@ class ScannerDiscovery(unittest.TestCase):
                     'Path library/angular/architecture/example.skill/example.skill.md',
                 ]),
                 'nested/consumer.md': '[relative](../library/common-workflow/develop/fixture-skill.skill.md)',
+                'nested/consumer.json': '{"input":"../library/angular/architecture/example.skill/example.skill.md"}',
                 '''test/ai-skills.yaml''': '''subpath:
   - "library/angular" # quoted ancestor
   - 'library/common-workflow'
@@ -132,6 +133,7 @@ class ScannerDiscovery(unittest.TestCase):
                 for relation in ('markdown-link', 'wiki-link', 'import', 'name-mention', 'path-mention'):
                     self.assertTrue(any(r['source']=='consumer.md' and relation in r['relations'] for r in refs), relation)
                 self.assertTrue(any(r['source']=='nested/consumer.md' and r['target'].startswith(audit.DEVELOP) for r in refs))
+                self.assertTrue(any(r['source']=='nested/consumer.json' and 'json-path' in r['relations'] and r['target']=='library/angular/architecture/example.skill/example.skill.md' for r in refs))
                 for source_root in model['roots']:
                     self.assertTrue(any(r['target']==source_root and r['source']=='test/ai-skills.yaml' and 'source-selection' in r['relations'] for r in refs))
                 self.assertTrue(any(r['source']=='test/ai-skills.yaml' and r['line']==4 and r['target']=='library/angular/architecture' for r in refs))

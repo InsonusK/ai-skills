@@ -46,6 +46,8 @@ The owner identified the old Solution/Plateau creation approach as obsolete on 2
 
 Stage 2a's review artifact must give **one explicit decision per skill**: merge, rewrite, remove or retain; exact rule clauses and their normative owner; the destination or identified gap; every owned template/reference/glossary/ADR disposition; consumer repairs; and the evidence required before deleting an entry path. Where a proposed merge is already fully covered, record that fact rather than duplicate it. Review these decisions before writing revised skills. Existing consumers block physical deletion until migrated, but do not require treating an obsolete procedure as the future design.
 
+The complete [stage-2a decision record](../test/legacy-migration/authoring/REVIEW.md) now refines this initial comparison with checked clause, asset and consumer ledgers. It remains a proposal for owner review before stage 2b.
+
 ## Proposed owners and bounded stages
 
 | Stage / review question | Concrete result | Dependency and verification |

@@ -218,6 +218,12 @@ def build():
             for match in raw_pattern.finditer(line):
                 raw = match.group().rstrip('.,:;')
                 reference(source, number, raw, 'path-selection' if source_role(source)=='sync-selection' else 'path-mention')
+            # JSON source models also carry file-relative paths without Markdown links.
+            if source.endswith('.json'):
+                for token in re.findall(r'"(?:\\.|[^"\\])*"', line):
+                    ref = json.loads(token)
+                    if '/' in ref:
+                        reference(source, number, ref, 'json-path')
             # Directory source selections also load descendants even without an architecture literal.
             if source_role(source)=='sync-selection':
                 match = re.match(r'''\s*-\s+(?:"(library/[\w/-]+)"|'(library/[\w/-]+)'|(library/[\w/-]+))\s*(?:#.*)?$''', line)

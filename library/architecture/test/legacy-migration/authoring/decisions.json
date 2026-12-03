@@ -1,0 +1,1110 @@
+{
+  "schema": "legacy-authoring-dispositions-v1",
+  "status": "proposed-for-owner-review",
+  "baseline": "dc2c4b3e57574b9a37a80d94fac656cb1c00df43",
+  "scope": "library/common-workflow/architecture/design",
+  "owners": {
+    "vp": {
+      "path": "library/architecture/authoring/architecture-vp-create.skill/architecture-vp-create.skill.md",
+      "heading": "Specify observable guarantees",
+      "planned": false
+    },
+    "composition": {
+      "path": "library/architecture/authoring/architecture-vp-create.skill/architecture-vp-create.skill.md",
+      "heading": "Define ownership and composition boundaries",
+      "planned": false
+    },
+    "impact": {
+      "path": "library/architecture/authoring/architecture-vp-create.skill/architecture-vp-create.skill.md",
+      "heading": "Reassess existing realizations when guarantees change",
+      "planned": false
+    },
+    "delivery": {
+      "path": "library/architecture/authoring/architecture-vp-create.skill/architecture-vp-create.skill.md",
+      "heading": "Deliver implementation code in its proper form",
+      "planned": false
+    },
+    "scope": {
+      "path": "library/architecture/authoring/architecture-vp-create.skill/architecture-vp-create.skill.md",
+      "heading": "Resolve the admitted choice and delivery scope",
+      "planned": false
+    },
+    "feature": {
+      "path": "library/architecture/authoring/architecture-feature-map-create.skill/architecture-feature-map-create.skill.md",
+      "heading": "Admit capabilities with stable identities",
+      "planned": false
+    },
+    "baseline": {
+      "path": "library/architecture/authoring/architecture-feature-map-create.skill/architecture-feature-map-create.skill.md",
+      "heading": "Classify from the family baseline",
+      "planned": false
+    },
+    "relations": {
+      "path": "library/architecture/authoring/architecture-feature-map-create.skill/architecture-feature-map-create.skill.md",
+      "heading": "Type hierarchy and prerequisite relations",
+      "planned": false
+    },
+    "feature-impact": {
+      "path": "library/architecture/authoring/architecture-feature-map-create.skill/architecture-feature-map-create.skill.md",
+      "heading": "Propagate the admitted change",
+      "planned": false
+    },
+    "choice": {
+      "path": "library/architecture/authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md",
+      "heading": "Admit a real architectural choice",
+      "planned": false
+    },
+    "constraints": {
+      "path": "library/architecture/authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md",
+      "heading": "Derive constraints from normative evidence",
+      "planned": false
+    },
+    "readiness": {
+      "path": "library/architecture/authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md",
+      "heading": "Separate applicability from readiness",
+      "planned": false
+    },
+    "map-impact": {
+      "path": "library/architecture/authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md",
+      "heading": "Reconcile choice changes across views",
+      "planned": false
+    },
+    "docs": {
+      "path": "library/architecture/authoring/architecture-documentation.skill/architecture-documentation.skill.md",
+      "heading": "Validate documentation changes before marking them complete",
+      "planned": false
+    },
+    "docs-state": {
+      "path": "library/architecture/authoring/architecture-documentation.skill/architecture-documentation.skill.md",
+      "heading": "Record readiness from reviewed delivery evidence",
+      "planned": false
+    },
+    "format": {
+      "path": "library/design/skill-design.skill/skill-design.skill.md",
+      "heading": "This skill is the baseline",
+      "planned": false
+    },
+    "trigger": {
+      "path": "library/design/skill-design.skill/skill-design.skill.md",
+      "heading": "whenToUse names concrete triggers",
+      "planned": false
+    },
+    "date": {
+      "path": "library/design/skill-design.skill/skill-design.skill.md",
+      "heading": "Every skill carries its change date",
+      "planned": false
+    },
+    "hints": {
+      "path": "library/design/skill-content.skill/skill-content.skill.md",
+      "heading": "No leftover template hints",
+      "planned": false
+    },
+    "tags": {
+      "path": "library/design/skill-tags.skill/skill-tags.skill.md",
+      "heading": "Leave reserved and free-form tags alone",
+      "planned": false
+    },
+    "code": {
+      "path": "library/design/skill-code-delivery.skill/skill-code-delivery.skill.md",
+      "heading": "Variance test on every code unit",
+      "planned": false
+    },
+    "templates": {
+      "path": "library/design/skill-code-delivery.skill/skill-code-delivery.skill.md",
+      "heading": "Placeholders are identifiers and literals only",
+      "planned": false
+    },
+    "library": {
+      "path": "library/design/skill-code-delivery.skill/skill-code-delivery.skill.md",
+      "heading": "Ask before creating a library",
+      "planned": false
+    },
+    "split": {
+      "path": "library/design/skill-stack-split.skill/skill-stack-split.skill.md",
+      "heading": "Category skills may fix the location",
+      "planned": false
+    },
+    "adr": {
+      "path": "library/design/adr-create.skill/adr-create.skill.md",
+      "heading": "Store the ADR next to its skill, at decision time",
+      "planned": false
+    },
+    "mermaid": {
+      "path": "library/design/mermaid-diagram.skill/mermaid-diagram.skill.md",
+      "heading": "Large diagrams live in separate .mmd files",
+      "planned": false
+    },
+    "base": {
+      "path": "library/architecture/authoring/architecture-base-create.skill/architecture-base-create.skill.md",
+      "heading": null,
+      "planned": true
+    },
+    "orientation": {
+      "path": "library/architecture/authoring/README.md",
+      "heading": "Procedures",
+      "planned": false
+    },
+    "diagrams": {
+      "path": "library/common-workflow/architecture/design/vp-diagrams.skill.md",
+      "heading": null,
+      "planned": false
+    },
+    "concept": {
+      "path": "library/common-workflow/documentation/documentation-for-concept.skill/documentation-for-concept.skill.md",
+      "heading": null,
+      "planned": false
+    },
+    "feature-input": {
+      "path": "library/architecture/authoring/architecture-vp-map-create.skill/architecture-vp-map-create.skill.md",
+      "heading": "Resolve the reviewed capability model",
+      "planned": false
+    },
+    "links": {
+      "path": "library/design/skill-design.skill/skill-design.skill.md",
+      "heading": "Link what the artifact needs, not what comes after it",
+      "planned": false
+    }
+  },
+  "policies": {
+    "format": {
+      "action": "already-covered",
+      "owners": [
+        "format"
+      ],
+      "reason": "Shared skill format is owned by skill-design, independently of the obsolete catalog taxonomy.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "trigger": {
+      "action": "already-covered",
+      "owners": [
+        "trigger"
+      ],
+      "reason": "Concrete whenToUse already belongs to the shared baseline.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "hints": {
+      "action": "already-covered",
+      "owners": [
+        "hints"
+      ],
+      "reason": "Removing authoring scaffolding is already a shared prose requirement.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "adr": {
+      "action": "already-covered",
+      "owners": [
+        "adr"
+      ],
+      "reason": "Decisions stay with the contract they change; the old Solution/Plateau container is not required.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "tags": {
+      "action": "rewrite",
+      "owners": [
+        "tags"
+      ],
+      "reason": "Preserve controlled facets, not mandatory solution/component/element identities for every new artifact. Retained legacy tags remain valid for their consumers.",
+      "required_change": "Use current approved facets and preserve old vocabulary while retained catalogs still use it; do not mass-remove vocabulary rows."
+    },
+    "date": {
+      "action": "rewrite",
+      "owners": [
+        "date"
+      ],
+      "reason": "Current shared metadata uses updated; copying the old version timestamp on every generated structural skill would reintroduce obsolete structure generation.",
+      "required_change": "Use the current change-date rule; preserve meaningful published version metadata where an existing contract requires it."
+    },
+    "template": {
+      "action": "rewrite",
+      "owners": [
+        "code",
+        "templates"
+      ],
+      "reason": "Choose each real code unit delivery form from variance; a stack template and Implementation directory are not universal prerequisites.",
+      "required_change": "Use current code forms and identifier-only substitutions; assess any reusable snippet before replacing old templates."
+    },
+    "implementation": {
+      "action": "rewrite",
+      "owners": [
+        "code",
+        "delivery"
+      ],
+      "reason": "A rule-only policy can be valid without an Implementation folder; a runnable delivery must still ship its actual code.",
+      "required_change": "Remove the universal Implementation-folder requirement; require delivered code in its proper form where there is runnable content."
+    },
+    "taxonomy": {
+      "action": "retire",
+      "owners": [],
+      "reason": "The Solution/Plateau/Component identity test is obsolete for current Service authoring, although retained old families still need its maintenance interpretation.",
+      "required_change": "Remove from current procedure selection; retain the old source under a legacy maintenance hold until its required consumers have an accepted interpretation or replacement."
+    },
+    "old-assembly": {
+      "action": "retire",
+      "owners": [],
+      "reason": "Per-element structural-skill generation, created_by/Applied-solutions bookkeeping and union-of-parent plateaus are mechanisms of the old catalog model.",
+      "required_change": "Do not import this mechanism into the current base/VP model. Retained old artifacts keep their maintenance contract until migrated; preserve contribution provenance needed by them."
+    },
+    "base-contract": {
+      "action": "rewrite",
+      "owners": [
+        "base"
+      ],
+      "reason": "An executable foundation and its extension surface are not an admitted optional VP and are not family-registry admission.",
+      "required_change": "Propose architecture-base-create for create/change of a family base or selected stack realization, including baseline/extension compatibility, owned files, runnable proof and affected attached consumers. This needs owner acceptance before implementation."
+    },
+    "composition": {
+      "action": "rewrite",
+      "owners": [
+        "composition"
+      ],
+      "reason": "Keep explicit preconditions and physical ownership; do not inherit unconditional parent union, a no-dependencies Component type, or own-project-only restrictions.",
+      "required_change": "Describe actual prerequisite contracts and allowed integration edits. Validate current ownership/attach behavior; leave unadopted shared-edit/middleware selection changes in wp-composition."
+    },
+    "conflicts": {
+      "action": "rewrite",
+      "owners": [
+        "composition",
+        "adr"
+      ],
+      "reason": "Real ownership/contract conflicts need visible resolution; fixed three-axis codes and resolver Solutions are not the current solution.",
+      "required_change": "Use current context-aware ownership/attach validation and an owning ADR for a real design decision; do not impose the old classifier or registry as a universal precondition."
+    },
+    "impact": {
+      "action": "merge",
+      "owners": [
+        "impact"
+      ],
+      "reason": "The current rule reassesses stack realizations, but should explicitly cover all consumers of changed fixed support, templates and prerequisite contracts.",
+      "required_change": "Add an explicit affected-consumer inventory and propagation/check step, covering templates, current base/extensions, dependent VP deliveries, metadata/views and retained consumers. Mark unsupported claims honestly; do not implement unrequested stacks."
+    },
+    "scope": {
+      "action": "rewrite",
+      "owners": [
+        "scope",
+        "impact"
+      ],
+      "reason": "Limit unrelated edits while completing required dependency and consumer repairs; a blanket Never-change-other-skills rule blocks necessary propagation.",
+      "required_change": "Bind edits to the accepted change and its demonstrated affected consumers; do not require template permission for ordinary necessary repairs."
+    },
+    "library": {
+      "action": "rewrite",
+      "owners": [
+        "code",
+        "library"
+      ],
+      "reason": "External spec/library publication is an existing decision for specific contract VPs, not automatic extraction of every current VP.",
+      "required_change": "Preserve TaskBox/other live external contract consumers and their ADR. For new extraction use the variance/approval contract and wp-library-extraction-review; this migration publishes no libraries."
+    },
+    "split": {
+      "action": "rewrite",
+      "owners": [
+        "split"
+      ],
+      "reason": "Keep common guarantees in a spec and let stack extensions consume it; the old common-workflow and per-stack roots are superseded for current kinds.",
+      "required_change": "Use the target kind registry implementation/{kind}/{spec,stack}; do not migrate retained non-Service families into Service."
+    },
+    "glossary": {
+      "action": "already-covered",
+      "owners": [
+        "concept"
+      ],
+      "reason": "A glossary remains owned by the skill/contract that needs the concept; the old Solution directory name is not essential.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "baseline": {
+      "action": "already-covered",
+      "owners": [
+        "baseline"
+      ],
+      "reason": "A reviewed family baseline, including incomplete common capability coverage, already determines commonality in the current procedure.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "relations": {
+      "action": "already-covered",
+      "owners": [
+        "relations"
+      ],
+      "reason": "Typed hierarchy, any-of groups, conditions and cross-feature prerequisites are already explicit current requirements; keep target vocabulary.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "feature-style": {
+      "action": "retire",
+      "owners": [],
+      "reason": "The mandatory Common block root, row-matrix styling and fixed legacy relation label spelling are presentation conventions of the old diagram template.",
+      "required_change": "Preserve feature identities, relation meaning and baseline evidence; use current diagram conventions rather than require this old graph layout."
+    },
+    "feature-approval": {
+      "action": "rewrite",
+      "owners": [
+        "baseline",
+        "feature-impact"
+      ],
+      "reason": "The current reviewed capability model and accepted scope govern exclusions and changes; per-fragment confirmation is not a new unconditional workflow gate.",
+      "required_change": "Retain meaningful common features and explicitly justify model changes/exclusions. Escalate real architectural forks, not every mechanical mapping edit already authorized by the accepted change."
+    },
+    "companions": {
+      "action": "rewrite",
+      "owners": [
+        "feature"
+      ],
+      "reason": "Pure combination selectors are not independent capabilities; however always-cooccurring capabilities can still have distinct requirements.",
+      "required_change": "Clarify capability admission to exclude a selector with no own behavior, but never drop a meaningful companion capability merely because it always ships with another."
+    },
+    "feature-scope": {
+      "action": "merge",
+      "owners": [
+        "baseline",
+        "feature-impact"
+      ],
+      "reason": "The old model made exclusions, unsupported modes and intended-family versus current-catalog scope explicit.",
+      "required_change": "Make those scope/exclusion statements explicit under the current feature procedure; do not restore obsolete Component exclusion vocabulary."
+    },
+    "diagram": {
+      "action": "already-covered",
+      "owners": [
+        "mermaid"
+      ],
+      "reason": "Shared Mermaid size/import/parse conventions already own diagram mechanics, independent of old model templates.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "choice": {
+      "action": "already-covered",
+      "owners": [
+        "choice"
+      ],
+      "reason": "A VP is a real selection question; independent combinable choices and alternative variants are already modeled distinctly.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "constraints": {
+      "action": "already-covered",
+      "owners": [
+        "constraints"
+      ],
+      "reason": "Current constraints require normative evidence and preserve conditions/grouping; example lineage does not establish a universal requirement.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "map-evidence": {
+      "action": "rewrite",
+      "owners": [
+        "readiness",
+        "map-impact"
+      ],
+      "reason": "A link to a planned chosen realization is not proof of independently delivered spec and stack guarantees; the old maps do allow planned entries.",
+      "required_change": "Use the current explicit spec/per-stack readiness, covered features and evidence. Do not require authoring a draft Solution or running delta classification merely to record a planned choice."
+    },
+    "map-hierarchy": {
+      "action": "rewrite",
+      "owners": [
+        "readiness",
+        "map-impact"
+      ],
+      "reason": "Current shared-spec versus stack realization contracts replace the old all-common-VP inherited-ID/state columns; retain legacy IDs as provenance, not current identity migration.",
+      "required_change": "Preserve chosen guarantee restrictions and deliberate unsupported modes in each current realization; register real IDs without inventing delivered coverage. Do not carry every legacy common row into every unrelated kind."
+    },
+    "derived": {
+      "action": "already-covered",
+      "owners": [
+        "docs",
+        "docs-state"
+      ],
+      "reason": "Current generated map/navigation views already maintain one authoritative fact set with evidence; matrix shape is not the guarantee.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "old-registry": {
+      "action": "retire",
+      "owners": [],
+      "reason": "The old classifier axes/resolver codes, plateau combination codes and cumulative registry are bound to the superseded Solution/Plateau enumeration pipeline.",
+      "required_change": "Preserve referenced historical registry semantics for retained catalogs; do not create current registry rows or solver types from these old algorithms."
+    },
+    "double-create": {
+      "action": "rewrite",
+      "owners": [
+        "composition"
+      ],
+      "reason": "Conflicting physical ownership must be detected in its applicability context; blindly converting a .create template into .extend is not a universal fix.",
+      "required_change": "Use context-aware current placement/attach checks, preserving legitimate shared declarations and alternatives. Resolve actual ownership conflicts explicitly, without adopting new wp-composition policy."
+    },
+    "orientation": {
+      "action": "merge",
+      "owners": [
+        "orientation"
+      ],
+      "reason": "Sequence belongs in the non-skill authoring entry point, not an always-loaded skill linking every later pipeline stage.",
+      "required_change": "Keep current task triggers and add the proposed base lifecycle trigger after it is adopted; remove old fixed Solution/delta/plateau enumeration order."
+    },
+    "diagrams": {
+      "action": "retain",
+      "owners": [
+        "diagrams"
+      ],
+      "reason": "The current two-level VP diagrams contract was already reconciled and is actively consumed by current authoring and validation.",
+      "required_change": "Mechanically relocate the same identity to architecture/authoring/vp-diagrams.skill.md, repair every source/tool/sync consumer and run the permanent Mermaid and participant checks; preserve behavior."
+    },
+    "feature-input": {
+      "action": "already-covered",
+      "owners": [
+        "feature-input"
+      ],
+      "reason": "An admitted capability scope and reviewed family baseline already precede current VP-map claims; the old output path and IsCommon table format are not universal prerequisites.",
+      "required_change": "No new rule; apply the cited current owner and repair affected references."
+    },
+    "links": {
+      "action": "rewrite",
+      "owners": [
+        "links"
+      ],
+      "reason": "The current standard permits links to required inputs and applied contracts; a blanket old cross-plateau body-link prohibition is too broad.",
+      "required_change": "Keep only required input/sub-step/standard/prohibition links and put downstream pipeline sequencing in README; do not copy the old YAML-only cross-plateau rule."
+    },
+    "feature-root": {
+      "action": "rewrite",
+      "owners": [
+        "feature"
+      ],
+      "reason": "The diagram root identifies the family rather than adding a feature with no independent capability.",
+      "required_change": "Preserve that semantic distinction without forcing every family into the old Common-block layout."
+    },
+    "feature-dedup": {
+      "action": "rewrite",
+      "owners": [
+        "feature"
+      ],
+      "reason": "Two names for the same capability are duplicates, but sharing one implementation mechanism alone does not prove that two requirements are one capability.",
+      "required_change": "Compare purpose and covered guarantees, preserve the reviewed baseline and identities, and merge only true semantic duplicates with explicit alias/retirement provenance."
+    },
+    "migration-compatibility": {
+      "action": "rewrite",
+      "owners": [
+        "vp",
+        "map-impact",
+        "impact"
+      ],
+      "reason": "The old Migration flag describes whether a composed/production application can switch VP variants in place; it is unrelated to editing scope or whether a VP has changed before.",
+      "required_change": "For a changed or selectable deployed contract, state whether variant transition is supported, its data/configuration compatibility and any required rollout/backfill or explicit limitation. First delivery can state not applicable with a reason; do not infer No from absent change history. Record this at the choice/spec owner and propagate supported guarantees to affected consumers; no new runtime migration implementation is authorized."
+    },
+    "single-trigger-authority": {
+      "action": "merge",
+      "owners": [
+        "trigger"
+      ],
+      "reason": "Current skill-design requires a concrete whenToUse but does not explicitly prohibit a second triggers field. The old Never add a triggers list rule therefore is not literal existing coverage.",
+      "required_change": "Propose an explicit single applicability authority: whenToUse carries the complete trigger and a parallel competing triggers list is not added to new/reworked skills. Preserve required legacy metadata while its consumers remain; record the owning metadata decision rather than silently strip existing fields."
+    }
+  },
+  "skills": {
+    "plateau-component-create": {
+      "source": "library/common-workflow/architecture/design/plateau-component-create.skill/plateau-component-create.skill.md",
+      "source_sha256": "2e8265deff1ffa2f7f1f355cffd749ec4a19652c37af7d25cd1dc024febae3a9",
+      "decision": "merge",
+      "owners": [
+        "composition"
+      ],
+      "rationale": "Keep actual optional-capability integration guarantees in VP authoring; retire the obsolete Component creation taxonomy.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Classify the candidate first": "taxonomy",
+        "Never compose a Component into a plateau": "taxonomy",
+        "Prefer a Component over a duplicated Solution": "taxonomy",
+        "Never depend on a Solution": "composition",
+        "Keep every Implementation file in the component's own project": "composition",
+        "State the minimum built_on_plateau": "composition",
+        "Empty built_on_plateau": "composition",
+        "Strip template scaffolding": "hints",
+        "Fill the facet tags": "tags",
+        "Record decisions as ADRs": "adr"
+      },
+      "rule_sha256": {
+        "Classify the candidate first": "ec10d4f51b0bd5f341f337bf2b1f0ac20dc4f5b42a983c3b4b8c09bab1d83beb",
+        "Never compose a Component into a plateau": "0393326a9f4dc56e7c11e074a6f82f7542416cd5e0cadcf1db6cdf0bed6fd3a4",
+        "Never depend on a Solution": "f8e984750dcd86f753951d5a8070bc9fd3c573f3e828366f8651e488188440e0",
+        "Keep every Implementation file in the component's own project": "f819578c269fb782cd6d1b1455dea900fd9d384d35f834a83fae32eeeab75e5c",
+        "State the minimum built_on_plateau": "43454891d4da6fd51dc89ac9c27bf6f5b5b91d9a10c52f613d6b0947d05b1a91",
+        "Strip template scaffolding": "9808ddcb24ec144a061e9d92a2401985f5a8dd91a38fadbd5823bb4c4c3c8300",
+        "Fill the facet tags": "41f56a6b54fe4deb114b4ca410c1bda2543a4e721fe29e31d55c5731c5aa150e",
+        "Prefer a Component over a duplicated Solution": "207a5275870e7a3aeed6f14641b4bcfb6ea32e4451d18a2dc12ab1473ae49a60",
+        "Record decisions as ADRs": "64f407159961082f77fe68a749243b208c1e9e93fcfe354b82d8599797d5dcd3",
+        "Empty built_on_plateau": "d61d450d7d4675ec0bc68a49b7fb13b11a2fcc3905cf74d00955c342ea5927cb"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Solution vs Plateau vs Component": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Fields": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "plateau-create-by-solutions": {
+      "source": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md",
+      "source_sha256": "15575091593f6e22d1e54cbbcc391bbd84c600961b6160f65eb7db5a05b2c127",
+      "decision": "rewrite",
+      "owners": [
+        "base"
+      ],
+      "rationale": "Replace obsolete Solution assembly with an explicit base/extension lifecycle procedure; no one-to-one rename or family admission shortcut.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Name every element skill with the plateau prefix": "old-assembly",
+        "Recognize the solution Implementation file patterns": "old-assembly",
+        "Normalize placeholder and element names": "old-assembly",
+        "Merge .create.md and .extend.md into one skill": "old-assembly",
+        "Format every Applied solutions bullet": "old-assembly",
+        "Keep the repository skill at plateau level": "old-assembly",
+        "Include every contributing solution in created_by": "old-assembly",
+        "Build a parent_plateaus plateau as union plus delta": "old-assembly",
+        "Set standalone explicitly": "old-assembly",
+        "Never use the singular parent_plateau field": "old-assembly",
+        "Never compose a Plateau Component": "old-assembly",
+        "Ask when a solution has no content": "old-assembly",
+        "Write concrete whenToUse for every skill": "trigger",
+        "Detect the stack before choosing templates": "template",
+        "Resolve solution conflicts with a plateau-level ADR": "conflicts",
+        "Resolve parent conflicts before merging": "conflicts",
+        "Record every plateau-level decision as an ADR": "adr",
+        "Place the plateau root skill inside its skill folder": "format",
+        "Create a runnable example that evolves the parent": "base-contract",
+        "Follow the template and strip its scaffolding": "hints",
+        "Never change other skills": "scope"
+      },
+      "rule_sha256": {
+        "Name every element skill with the plateau prefix": "91804ebe4ef758553bc947a5fbe000be770cddfeea6928892640c4bea2cab149",
+        "Write concrete whenToUse for every skill": "c332f0061c97ab3abb6454473dd4a1dac40cb2096d4c1c9d104097d89eb734b7",
+        "Recognize the solution Implementation file patterns": "030f208c2966167fd94368fbfb0a196f6f98eb563c1042dcfcd26abe35400120",
+        "Detect the stack before choosing templates": "473b46b5e7bda8e4794c25aae070140a1fcbc8990a7ba95dfeef263607db30bb",
+        "Normalize placeholder and element names": "03c0f5fbcdd6851a1a2e18fa8113f7d6a476717a76ab92debc4ce8439a2772a5",
+        "Merge .create.md and .extend.md into one skill": "a1663585fc8287e77725fe11dafd6e436e0f07c9fd5b2db9daa20ee0286dd9a3",
+        "Format every Applied solutions bullet": "edfb7f0564514b55a5305b3efb84f88dbd450964dc06837187e65a53c8df4371",
+        "Keep the repository skill at plateau level": "c5cb357ecb04904f7bca72d9aa40044c59cbffe3b70430b1028b98dad8576a53",
+        "Include every contributing solution in created_by": "22a52198aaaff0e1babda2238d68eabb2c0f14b20f9a252ee4db20342e8b0598",
+        "Resolve solution conflicts with a plateau-level ADR": "7acc8b8c601071011021a57218baec38175e7150940e2318e29989cd1cad6be3",
+        "Build a parent_plateaus plateau as union plus delta": "4b01480bf7c1cc30714485ec0b77768d2d5ef353a380efd67a339fd687882b99",
+        "Resolve parent conflicts before merging": "336cc7fc7408d21fce8a5a82cc440208d185ea1ad92786e7a20b3dd51274f0a7",
+        "Set standalone explicitly": "c75883170366ce0d77204750759d33c4bef805e1f07c71246250698264d8ade1",
+        "Record every plateau-level decision as an ADR": "6f00f2e8f87ac7882b06ad86a86417edfaedd23c1a12f39e0c8c05751731d648",
+        "Place the plateau root skill inside its skill folder": "dd6df077a06fab9711eb281a4c56fff5d8f32246453edd4438aaeb0edf3e276e",
+        "Create a runnable example that evolves the parent": "2277aca8cc011f522c47b6db130ffe5452b50f892ffeb82faf12a859fe22ca3f",
+        "Follow the template and strip its scaffolding": "d73ac9104b95c0f54c7d156d93efb6e685ba4b1d66b4b0b1d7848b1c34dfc742",
+        "Never change other skills": "8918b46182a077468768c2b8c62a34900d15638e3664f592355b578111837356",
+        "Never use the singular parent_plateau field": "a2844173c98c0810d98b210165180a5b40c75589e224876d0a6b99a03061edc2",
+        "Never compose a Plateau Component": "9777a2d117de11ee08151584cf8699273da78554a89d344efb814ab8c93b544a",
+        "Ask when a solution has no content": "c24619f92c171cc592cbb8ae5a557dc0a8c1c20dfcfa0bdfb193b35223e318c3"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Scope": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Example": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "delta-conflict-detection": {
+      "source": "library/common-workflow/architecture/design/plateau-map/delta-conflict-detection.skill/delta-conflict-detection.skill.md",
+      "source_sha256": "2e8af48b7a0f188a3c2f8781f545d137556fb5a735d225d3c0ea1ec6adec1ca9",
+      "decision": "rewrite",
+      "owners": [
+        "composition"
+      ],
+      "rationale": "Retain meaningful ownership/collision checks using current contracts, without importing fixed classifier codes, resolver Solutions or old registry topology.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Every VP gets a Realized by entry": "map-evidence",
+        "The classifier is fixed input": "old-registry",
+        "Only three codes need a resolver": "old-registry",
+        "Resolvers are separate solutions": "old-registry",
+        "Iterate to a fixed point": "old-registry",
+        "One file at the catalog root, never one per plateau": "old-registry",
+        "N≥3 carries an architectural-signal note": "old-registry",
+        "Prefer collections over Composite for FDC": "old-registry",
+        "Cross-check degenerate TD- cases": "old-registry",
+        "Skipping -N- entries": "old-registry",
+        "Double-create is a design error": "double-create",
+        "Follow the skill-design baseline": "format"
+      },
+      "rule_sha256": {
+        "Every VP gets a Realized by entry": "cf3b69db1cc51d2e437bd91e0432a2be413e2cf4545427cb5618a8c33da23d04",
+        "The classifier is fixed input": "330f002ab342a9c39c6b6dc0796dcf8e0fee818ce643f4d69428accb8bb5d476",
+        "Only three codes need a resolver": "d8def3779fa145193bf04108bbb3242e4f1a689afaba8bab83f822089eff0ddf",
+        "Resolvers are separate solutions": "fd4e878a9435ae9d9f25472a378319a0f4909fd6cf67fa93a0d6734a8ff69b1a",
+        "Iterate to a fixed point": "0a5ff856c86400b7c87254da6699dfe63a87bfae7921d0fa541012e147cc7c15",
+        "One file at the catalog root, never one per plateau": "0ca92d05c075970a5aec154dfbf84962f05962805c412169c4cd02dd23f585b9",
+        "Double-create is a design error": "823367848a49a0e88272568a93b8d200b70b827af13c3a2392dbe6a0a9563185",
+        "N≥3 carries an architectural-signal note": "3436abd29019cad5e0a2472ced43a0bea3d985e4b7d918918b8184c14f7b8bfe",
+        "Follow the skill-design baseline": "8d631753b8fb70230554f1ad6ac53dcd604aa25f92189de7205f0bfe5ee7ba95",
+        "Prefer collections over Composite for FDC": "4fd3bd03e624b891fd8eae364535d0d017284f2d5e99cc1e9e52d5ab7151646f",
+        "Cross-check degenerate TD- cases": "9ed94b994ca0f2e1d578ecca830f7565a5c77ac90625f97824176a91fcb280dd",
+        "Skipping -N- entries": "537588451c157e3041b21e89ded870f15689c5b9a4353168e84004bfa664c7af"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "The classifier": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "feature-map-create": {
+      "source": "library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md",
+      "source_sha256": "4d738306358d2627f6a5f235f66e735c450dcdaf7eb45577c083d9e496dd4910",
+      "decision": "merge",
+      "owners": [
+        "feature",
+        "baseline",
+        "relations"
+      ],
+      "rationale": "Reuse current feature authoring; add only identified omissions and move the reviewed reference bundle independently of old procedure retirement.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Baseline before commonality verdicts": "baseline",
+        "The root is product, not feature": "feature-root",
+        "One source for variable edges": "feature-style",
+        "Avoid long vertical stacks": "feature-style",
+        "No self-invented synonyms": "relations",
+        "Exactly-one-of-N may not apply yet": "relations",
+        "No unlabeled edges": "relations",
+        "Mark OR-grouped Requires edges, never leave them to prose alone": "relations",
+        "Bundled children nest, optional children don't": "relations",
+        "One mechanism, one feature": "feature-dedup",
+        "Drop duplicates kept for history": "feature-dedup",
+        "Infrastructure is the owner's call": "feature-approval",
+        "One change at a time": "feature-approval",
+        "Reasoning-only constraints stay provisional": "constraints",
+        "Selectors and companions get prose, not rows": "companions",
+        "Follow the repo diagram convention": "diagram",
+        "Out of scope covers every limitation": "feature-scope",
+        "Follow the skill-design baseline": "format"
+      },
+      "rule_sha256": {
+        "Baseline before commonality verdicts": "2f8b3f99387846cf23f8751cc1a1d69e966a05b7ffe0ea6080259c2cb03697d0",
+        "The root is product, not feature": "237969bd9a960b55ba3bd961d3a90318d4b0d6ffe6dd7edc134961dab6a77c68",
+        "One source for variable edges": "bb58ddb41f446bc0729ae1d1cede03e23c427c8a9d15b92dd6b4486063ac6474",
+        "Avoid long vertical stacks": "cbf17cb9a06bd79c12a2db25417e04ccfb22cbde8a0e6d5cda03ac3f03e840d5",
+        "No unlabeled edges": "0e401e2b6cb5047ef65c458d33c26b835a4b835a6c98ad443b0f0b13f3dccec3",
+        "Mark OR-grouped Requires edges, never leave them to prose alone": "832f7b91c5719ce47f4ba404e9796713762d2421928f3d21a6c8a11d39d26967",
+        "One mechanism, one feature": "c53625a76c711583df70174d81cbb5545b13998ef3995fd7812d12c7ba6d5996",
+        "Infrastructure is the owner's call": "8c51c4a90865104c1872a3b2ec10f3c6fb45227ce8bf1ce6e6d7f7c3ce3fb588",
+        "Reasoning-only constraints stay provisional": "726623c3f0d4768e7f274c517f017909456ddc050c7f513690aea6b01c7f3b05",
+        "Bundled children nest, optional children don't": "2c94d7103de1d4c9e429716a4a23e8c97ab075413451824629867c06a212b20a",
+        "Selectors and companions get prose, not rows": "8acd0c295c45cc5ff227c5ed7eed2a5bc501ccfc0e0caa617b3b09495f0c4cfc",
+        "Follow the repo diagram convention": "93a33d3e216af7832b94f318320d079341fc00d045c1ed4634eb719b3c21502c",
+        "Out of scope covers every limitation": "492ff9630322f9fcc20b468c02aa4d3b7830f3d6c9150c990fd826d6603bc2f9",
+        "One change at a time": "31f114ad20f3cf68bfb8537f513a917b57b89eb869ca879d5ee603a5dc20fa34",
+        "Follow the skill-design baseline": "df662ea32331e634a951e29863f2695a59a30b4dd8cb3d35a80ea5b7b5ae926b",
+        "Drop duplicates kept for history": "e219bf1ff2631e711d78229de2121e2faabf9146d18277232e499d207ccb424d",
+        "No self-invented synonyms": "456da3461ed5715ea81dfeab03ec1208f4bc98a4b04617b7e682dbdb08239e4f",
+        "Exactly-one-of-N may not apply yet": "15a882c50bb9668406b84c0cded824cf79b3d1a2486f0c1e0527c42ee7143f61"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "plateau-map-create": {
+      "source": "library/common-workflow/architecture/design/plateau-map/plateau-map-create.skill/plateau-map-create.skill.md",
+      "source_sha256": "2ce81a649857b6831bc406a30051cd2536d140f79e738cea9333fe0fbb1371fb",
+      "decision": "remove",
+      "owners": [
+        "docs"
+      ],
+      "rationale": "Retire combinatorial plateau enumeration/coding; retain current derived-state and constraint validation with their existing owners.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Precondition: a fully-filled map": "old-registry",
+        "Every plateau and every VP present": "old-registry",
+        "Cumulative consistency with the lineage": "old-registry",
+        "Code every plateau": "old-registry",
+        "Recode when the combination changes": "old-registry",
+        "Keep registry statuses current": "old-registry",
+        "Precondition: plateaus are self-contained, never cross-plateau links": "links",
+        "Follow the skill-design baseline": "format",
+        "Derived from the map, never restating it": "derived",
+        "Both triggers covered": "derived",
+        "Legend over naked IDs": "derived",
+        "Mark special VP shapes": "derived",
+        "Extra views allowed": "derived",
+        "Constraint check on every update": "constraints"
+      },
+      "rule_sha256": {
+        "Precondition: a fully-filled map": "6138cb97345b2a87246cbf95409c586baf4a9e30efcb31d3199492937c41fb45",
+        "Precondition: plateaus are self-contained, never cross-plateau links": "cc45db80a4947b26333fa9ee7d5f2406e1f562e5adf9f8002a792a816ecbdebf",
+        "Derived from the map, never restating it": "e60219e5e48bd04312f98a7358e9dc5b441f50a3ecf7e6d5e4b11873ed3900fc",
+        "Every plateau and every VP present": "a508e835e60c1e04b98c07c0f1b3df8f49c021c53b1cfc721560c7f7d33fccb6",
+        "Cumulative consistency with the lineage": "e1cf38589d4a19e09320f966cb32fdbafa40e0b2d9d8a02ee9399a65fe4c920b",
+        "Constraint check on every update": "54e43007b230afcc23a8ee197722c02c29005815d355a13e7f4ccc2247d8a749",
+        "Code every plateau": "6c5f90ea2626ca7efb7e4c22dd4dc274856918f02e6e817ecf3a5cf38974a697",
+        "Recode when the combination changes": "bd85d442537660a5514fd9e5ed0579aa2f4cea9b6c6cff0534576cf655420519",
+        "Keep registry statuses current": "9786cb17c6c4482cf4c68b9c2e7c3f6eec8b3ec25c114e6f7f98d9f61f119cc3",
+        "Both triggers covered": "fbbc057100794f9e5f74fccc1eac488b7cc2f7e53476a43ccc80d5e4feb03d8b",
+        "Follow the skill-design baseline": "91ab65075c8801904970bf6f9daea42eded8927eff8757e3ab2dfb063b962e80",
+        "Legend over naked IDs": "a24bd9ad89ce4afa17a0e3500c7e9131cf233188d5e339babaca180c54937753",
+        "Mark special VP shapes": "abd2f083d51ef191f6cc7917625de05023d793ce093e196c9e380125892a7f48",
+        "Extra views allowed": "5f5a131f86a478faf881a73eb0cc1c951cc97eff57ecce404a94ef469ec545ea"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "plateau-map-creation-workflow": {
+      "source": "library/common-workflow/architecture/design/plateau-map/plateau-map-creation-workflow.skill.md",
+      "source_sha256": "51d0b8cd6876ea3a0ea0788970723f707f720d725669be08484965929aefaa5f",
+      "decision": "remove",
+      "owners": [
+        "orientation"
+      ],
+      "rationale": "Current README provides artifact-oriented entry points; remove the loaded skill and fixed obsolete pipeline after consumer repair.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Follow the fixed order": "orientation",
+        "State no stage's content here": "orientation",
+        "Follow the skill-design baseline": "format"
+      },
+      "rule_sha256": {
+        "Follow the fixed order": "8149bc57e80076899c61d2fb68b1733c800b8c06d1eb3d5848c6c0536cdf6b8d",
+        "State no stage's content here": "eb4fdb0680da441166a334c40eecac34abc5cadee4ab89463d01b89978f77c60",
+        "Follow the skill-design baseline": "5f628b058e0b99060d6dd042a051ebdff4e0746dc96e43970a1fea8cd0bdcd5d"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Scope": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "variability-map-create": {
+      "source": "library/common-workflow/architecture/design/plateau-map/variability-map-create.skill/variability-map-create.skill.md",
+      "source_sha256": "81a6ab0af94a0719df069710dddca16a9fd1ccd0f00ae5f85c0d5f7e514da4a8",
+      "decision": "merge",
+      "owners": [
+        "choice",
+        "constraints",
+        "readiness",
+        "map-impact"
+      ],
+      "rationale": "Merge useful modeling details into current VP-map authoring while preserving legacy common-contract references as scoped inputs.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Precondition: a finished Feature Model": "feature-input",
+        "Constraints from evidence only": "constraints",
+        "A row only for a real decision": "choice",
+        "Alternatives share a VP, combinables split": "choice",
+        "Reuse a near-duplicate VP first": "choice",
+        "Realized by links, never copies": "map-evidence",
+        "Realized by is filled by the delta-conflict-detection step": "map-evidence",
+        "Track VP status": "map-evidence",
+        "Give every common row a State": "map-evidence",
+        "depends_on stays a plain list": "old-registry",
+        "No plateau view in the map": "old-registry",
+        "Carry every common VP": "map-hierarchy",
+        "Restate nothing the common map owns": "map-hierarchy",
+        "Narrow, never widen": "map-hierarchy",
+        "Admit a common VP through the common map": "map-hierarchy",
+        "Common IDs are permanent": "map-hierarchy",
+        "Follow the skill-design baseline": "format",
+        "Prefer a module realization": "composition",
+        "Migration defaults to No": "migration-compatibility"
+      },
+      "rule_sha256": {
+        "Precondition: a finished Feature Model": "4ce5315ce9a21214c4308ca896b6895e924b716d72a5ce6bb1f28c56c75ec468",
+        "A row only for a real decision": "e3d9b2c39fffb961cfbc134342ecf78ffdb583b2378b40efd44003f95d731a75",
+        "Realized by links, never copies": "65ad6e1f0ee808c52a09f9b643f94b065ff950a01c532449461195a127ca7c68",
+        "Realized by is filled by the delta-conflict-detection step": "c119a816a9d3c2b01affc3f4b6fad69ae0c0c0f10706e25bc8c2508cf5b0388f",
+        "Constraints from evidence only": "ae1b47b09fe8c3ad0ecaea6b9f5b395c4393cd5e5b5ce0153f98011702103747",
+        "depends_on stays a plain list": "2285235c12a135aafef1a0f3acd4318e49c5af2016ec2ff14d36671ed2571836",
+        "No plateau view in the map": "de0042ce4ca0299d72d289e7a2ee197ad5dbd017b1af09361dcb8b9becfb3e64",
+        "Track VP status": "fe2d60b898fca85a1d83af9320ac3af972522cdf895e769073ca7a610c18ffdf",
+        "Carry every common VP": "3ee21e9a4e2e6a9ad7b8d3cf655e020acee4ffeb9ead86544f149b3178537aad",
+        "Give every common row a State": "3bfd3b12bdb93de0623e55869a71acafc49b502bf16070631ce383070fb3fe87",
+        "Restate nothing the common map owns": "40fbb4bef10ffea414af16c2b037e88e6149502d67d371e188ca2eb33b037ab8",
+        "Narrow, never widen": "64494a73970eda7c419621e94e6acec4f65b99da1b8f92d799f6c9b7051a147b",
+        "Admit a common VP through the common map": "e963194052205bdb1c263427c43c080d620326f6afbf043b8f932b1786b7f38e",
+        "Common IDs are permanent": "21f5247266097668353c7a847f9a9cae7e80d38603f5ad4d2708dbea1e57509d",
+        "Follow the skill-design baseline": "1e5e83386454f82944c12eb0693b6da549a1652d444774b8099e7f4b1ddaeada",
+        "Alternatives share a VP, combinables split": "a065e4dfa3f25c143604a2659dc1d12a2bfbe1e5b52fc212d6f3df476dd43d80",
+        "Reuse a near-duplicate VP first": "ae94ce7f4d722f21c713b0fe54cce52371c16572efe135ef2ddf6a69745b485f",
+        "Prefer a module realization": "d45e6dcfd91df6a39f4aa94db9abfd89ef253fad7845af0d900111fe146893f0",
+        "Migration defaults to No": "c09bfb46f1809f38e08463a0a66a0f450ecd47a94c18a6a56ee173f8602634f2"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "plateau-update-by-solutions": {
+      "source": "library/common-workflow/architecture/design/plateau-update-by-solutions.skill/plateau-update-by-solutions.skill.md",
+      "source_sha256": "a1bd6a65498e8b45115ab65251609e3d894d668b2545a13eced09f36505f4e18",
+      "decision": "rewrite",
+      "owners": [
+        "base",
+        "impact"
+      ],
+      "rationale": "Update executable base/extension contracts and their real attached consumers; remove old child-plateau/created_by propagation machinery.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Confirm the input is a Solution, not a Component": "taxonomy",
+        "Apply the plateau-create-by-solutions mapping": "old-assembly",
+        "Maintain created_by": "old-assembly",
+        "Never remove other solutions from created_by": "old-assembly",
+        "Update the plateau root skill on every change": "base-contract",
+        "Create or extend each affected structural skill": "base-contract",
+        "Remove solution content cleanly": "base-contract",
+        "Bump version on every changed skill": "date",
+        "Propagate through child plateaus": "impact",
+        "Record plateau-level decisions as ADRs": "adr",
+        "Strip template scaffolding": "hints"
+      },
+      "rule_sha256": {
+        "Confirm the input is a Solution, not a Component": "0189479b0b707c93bd1caf7d5bff50ead8759228d3de7f092e007e60a8b17b02",
+        "Apply the plateau-create-by-solutions mapping": "f3613993adba6b9cc450da1faad3900fdea690e0953c43fded6ab1468e94dfe7",
+        "Update the plateau root skill on every change": "70a92ef7faf7ad8aa76e62acbb5c0783388aefaf2c7b9a9719fc805b88cdd7dd",
+        "Create or extend each affected structural skill": "3d3927c659161cf7730e4782968ae5eaed00468bc53c4a78120639af4bc952da",
+        "Maintain created_by": "aa8cc2813ae4dcfe2989d7670235ea922ecccc269012389aa257cd27d7135a66",
+        "Never remove other solutions from created_by": "d5e488ea63cd5df9b501c7e34220142713dd61472d608caf2f3e2282c8335432",
+        "Bump version on every changed skill": "a9990e940e4036b5a26310f7fe23fc734a23451160cdd6b9ae3d4e1d655cc6b7",
+        "Propagate through child plateaus": "6fb2704c59e63889fad53bbdcf5fd83de0bd568513b61b2528b3fd88cdfe4c34",
+        "Remove solution content cleanly": "4147cd994e12e6dd3e2957d120411999c73f078a41903545cd710efba7faf3b1",
+        "Record plateau-level decisions as ADRs": "e0ae90466d6dd2ef3b03afc07c30c159f3a80e27aa5334dee2b26a6733b1ca48",
+        "Strip template scaffolding": "680b03072b8c20788b161a52907b8a9903ecf746cddaf2bfb9e5874976be1ee5"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Example": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "solution-create": {
+      "source": "library/common-workflow/architecture/design/solution-create.skill/solution-create.skill.md",
+      "source_sha256": "ec5eea0763b5f9af674fc7eeb1653c7baa4dd9d00ff6ad7e53739ce65ee44442",
+      "decision": "remove",
+      "owners": [
+        "vp",
+        "delivery"
+      ],
+      "rationale": "Current VP/spec/stack and shared design/code-delivery owners replace Solution creation; do not force every contract into the old template.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Confirm the candidate is a Solution, not a Component": "taxonomy",
+        "Select the matching stack template": "template",
+        "Follow the template's How-Apply rules": "template",
+        "Write one concrete whenToUse sentence": "trigger",
+        "Strip template scaffolding": "hints",
+        "Always provide an Implementation folder": "implementation",
+        "Never leave the Implementation folder empty": "implementation",
+        "State applied and skipped dependency solutions": "composition",
+        "Declare a whole-plateau assumption via built_on_plateau": "composition",
+        "Show AS IS and TO BE when built_on_plateau is set": "composition",
+        "State unimplemented assumptions in Boundaries": "composition",
+        "Record decisions as ADRs": "adr",
+        "Document unfamiliar terms in glossary": "glossary",
+        "Fill the facet tags": "tags",
+        "Never change other skills": "scope",
+        "Never add a triggers list": "single-trigger-authority",
+        "Deliver a contract VP as libraries": "library",
+        "Multi-stack solutions: base in common-workflow, extension per stack": "split"
+      },
+      "rule_sha256": {
+        "Confirm the candidate is a Solution, not a Component": "e4b3c507142877ca8c33ef87274502c0ad019b02f3da4b7d683b1f8ae003e365",
+        "Select the matching stack template": "020854efba53aa25b56c2190c1edadf022ded0d7e078caa725ca624e5e55e2a3",
+        "Follow the template's How-Apply rules": "97aa9a830a744126be134a384e74860b054caab3f25a8baf94f980e38c53273d",
+        "Write one concrete whenToUse sentence": "be53750ff2cd23878f159f2e1a19725db2b1bebd88f46c526528eb0e9e18e9a9",
+        "Strip template scaffolding": "c7360303e7f4c6f1930e5daa403ed85826c2e0bcf114ed2ae72191f325762c28",
+        "Always provide an Implementation folder": "43689e0abe14942f09074aafb70d333ef52c37937dc58209a3fa0b3210ec841c",
+        "State applied and skipped dependency solutions": "8447f39fa186311dd86daee17cc7f1bb2ed0f87fd301b9ed895c15ca57974fb6",
+        "Declare a whole-plateau assumption via built_on_plateau": "00c3069f72c7c0e6aa66fdd8c695d4009ef3a3176c3fd35e0a22ea59ce8fa0d2",
+        "Show AS IS and TO BE when built_on_plateau is set": "c58b735e823a427341a9301da1b1035a834536b5295e68dcd315ad58ff123041",
+        "State unimplemented assumptions in Boundaries": "86c8da779b56ce1ca959e0c962fd785fb8f74096e4b0b29bf9953d385c791eaf",
+        "Record decisions as ADRs": "108cd9471360ee5bd277a8af8d87bbb2da480d33854b083ca890ba5eab55b3e9",
+        "Document unfamiliar terms in glossary": "0ea6336ebd9b9ddf04b6c128cc5bddd06f0d1a9248f1cab849121a82f20cc632",
+        "Fill the facet tags": "a2bd7ac98789b21d42edeae69ee2f6377087af7403a694739f16d04bc70c5009",
+        "Never change other skills": "cd879231a2f51301a1439c05358f4537fca309fbe1031a14df7c5769f95e29fb",
+        "Never leave the Implementation folder empty": "9b1a0a2da5525d72e66ce44b4ddcb8cf4fc02b29fb998c611d735c2c11eb8515",
+        "Never add a triggers list": "e7473a7e731fe386ec435dc3cc6f8b24d15a168c12c3a86fd72c7e4d95cde080",
+        "Deliver a contract VP as libraries": "d3de485fdf0689bdce2b9305534b8570c13735349b7a9f66a677fad8a742977e",
+        "Multi-stack solutions: base in common-workflow, extension per stack": "f72b782bd1cd2f2bb9da392e1cf56f3eb327f4e11eb0f8bf7ab8da765c8c3670"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "solution-plateau-hierarchy": {
+      "source": "library/common-workflow/architecture/design/solution-plateau-hierarchy.skill.md",
+      "source_sha256": "650232632b8f4a0f54d7adfc715397e0fa6e9616ca8bdbc419ad01cf0e242439",
+      "decision": "remove",
+      "owners": [
+        "composition",
+        "choice",
+        "base"
+      ],
+      "rationale": "Current family/foundation/choice/spec/realization roles replace the old taxonomy; preserve interpretation for retained old artifacts, not its authority over current Service.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Union by default for parent_plateaus": "old-assembly",
+        "State standalone explicitly": "old-assembly",
+        "At most one built_on_plateau per solution": "old-assembly",
+        "Prefix every plateau name with plateau-": "old-assembly",
+        "Stop and ADR on a composition conflict": "conflicts",
+        "Declare a whole-plateau dependency via built_on_plateau": "composition",
+        "Compose an existing plateau over re-deriving it": "composition",
+        "Rule out a Plateau Component first": "taxonomy",
+        "Empty parent_plateaus for the foundation": "base-contract"
+      },
+      "rule_sha256": {
+        "Union by default for parent_plateaus": "67115193770e7ceb9adf10fec2565e605e0e360d2d466edcfe1711a7705f5c9c",
+        "Stop and ADR on a composition conflict": "3c4a7935c2f8c843e4bc65e52e9bd010b898459102b346d7e3216e03f433a672",
+        "Declare a whole-plateau dependency via built_on_plateau": "1a38c53a53299506ed03f1f27111e77b151cbed8d4d9e8171fa4e95db5b92d2d",
+        "State standalone explicitly": "0f80a9f7206de19f6da3f08dfa7f661a21128a402c56de1919366b8bda264e4d",
+        "At most one built_on_plateau per solution": "90f7887a7b6038cd5f5047fcead0fc7dfed1f107b5586a9d9b0fc975e489beec",
+        "Rule out a Plateau Component first": "23ade7fc876c37072a9a272cbb75586c0e42e8a0764f7b80a5343f584b5259b1",
+        "Compose an existing plateau over re-deriving it": "1446d1a48cb856064f391f257935d9790de5b5813f40554de2cac868ec2c415b",
+        "Prefix every plateau name with plateau-": "2e47f460682c196bf656267845807cfc22e7f2fc5862b6b722678935f35eef2a",
+        "Empty parent_plateaus for the foundation": "40b96b2c9f18acd9150190310053bd1f6e45f7a4fdc34212c23a8afc24ec3ceb"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "solution-update": {
+      "source": "library/common-workflow/architecture/design/solution-update.skill/solution-update.skill.md",
+      "source_sha256": "d4e37e70b8f672878fdef0554a6f1e5c042476bc479abf60a68c0b6b00e080f8",
+      "decision": "merge",
+      "owners": [
+        "impact"
+      ],
+      "rationale": "Make current VP change propagation explicit for templates/dependencies/consumers; remove the obsolete Solution update entry point.",
+      "old_entry_after_migration": "retire-after-consumer-and-asset-gates",
+      "retirement_ready": false,
+      "rules": {
+        "Record the change as an ADR": "adr",
+        "Keep the skill and Implementation consistent": "implementation",
+        "Update every dependent solution": "impact",
+        "Refresh every plateau applying a changed solution": "impact",
+        "Bump version on every touched skill": "date",
+        "Never touch unrelated skills": "scope"
+      },
+      "rule_sha256": {
+        "Record the change as an ADR": "39062de64ea0a98365dc60d48f64c805d4df75b3808afce41d0aee841203e88c",
+        "Keep the skill and Implementation consistent": "d127ad4170ffe8ef270dad36333fd75194b2db5f17d4568d37d920a50f689502",
+        "Update every dependent solution": "19e8e673d11ef15c3b38992862eb556b47fd97bcbbb37dbd0232110dc48e8456",
+        "Refresh every plateau applying a changed solution": "c6d4299b2270eb2f20ed5fddfe0b476baa52c0c8dff5ae99183adbe8029b31e9",
+        "Bump version on every touched skill": "bc79dd77b5372541cad8bae5f5ae4ca4a96f1433360b173e7db1697b5ab792d7",
+        "Never touch unrelated skills": "87d1862fe56430932b7135af65fbdf61f989b9a15be4158721b4b12e4aceeea2"
+      },
+      "non_rule_sections": {
+        "Goal": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Core Principle": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
+        "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    },
+    "vp-diagrams": {
+      "source": "library/common-workflow/architecture/design/vp-diagrams.skill.md",
+      "source_sha256": "207990e77000f2282f5498d3b3b4222bd0c95f8ab38f7baa8289476cd28d535c",
+      "decision": "retain",
+      "owners": [
+        "diagrams"
+      ],
+      "rationale": "Keep the modern, actively consumed two-level diagram contract and identity; move it only as a checked mechanical slice.",
+      "old_entry_after_migration": "relocate",
+      "retirement_ready": false,
+      "rules": {
+        "Draw the concept in the spec skill": "diagrams",
+        "Draw one call of the example in each stack extension": "diagrams",
+        "Draw a file layout as a treeView diagram": "diagrams",
+        "Parse every diagram before committing it": "diagrams"
+      },
+      "rule_sha256": {
+        "Draw the concept in the spec skill": "17725dee9b2a525bbfafe8e5685de136cf728236eaa91fd55c8958c2d3e22e06",
+        "Draw one call of the example in each stack extension": "2ed2cec143ff52d04b25bd7ac9048ede61b248746f3e4ef7ab3ee0a33b092dea",
+        "Draw a file layout as a treeView diagram": "08311f6636057a402a01c9d7e19c496f162fa890c77a69a9383d401cac2fab65",
+        "Parse every diagram before committing it": "867a9307d11783832ff03d3f10e2675bcf8a3b0af93312d83f5da6815fe2adbd"
+      },
+      "non_rule_sections": {
+        "Goal": "retain current diagram intent and examples contract",
+        "Core Principle": "retain current diagram intent and examples contract",
+        "Check list": "retain current diagram intent and examples contract"
+      },
+      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
+      "initial_physical_action": "checked relocation of the current contract",
+      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+    }
+  },
+  "decisions": {
+    "G1": {
+      "proposal": "Add architecture-base-create as a distinct procedure for creating/changing an admitted family foundation and its extension surface, including selected stack realizations.",
+      "alternative": "Extend kind admission or treat a foundation as a selectable VP.",
+      "reason": "A base can change or gain a stack without admitting a family or selecting an optional capability. Both alternatives introduce a false trigger/precondition.",
+      "boundary": "Resolve guarantees from the target family; a library-artifact family must not inherit Service startup/command-registry requirements. Preserve current attach semantics; wp-composition owns unresolved shared-edit/middleware policy.",
+      "implementation": "Stage 2b semantic PR; own ADR and runnable family/stack evidence required. No planned owner is declared delivered by this proposal."
+    },
+    "G2": {
+      "proposal": "Keep the canonical Service feature reference and its accepted stability ADR at their existing paths during this workpackage unless a separately reviewed superseding path decision is accepted.",
+      "alternative": "Move the full old procedure folder mechanically to a new owner.",
+      "reason": "The accepted service-reference-with-cli ADR explicitly keeps the old reference path stable. catalog.json, the generator and decision discovery still consume it.",
+      "implementation": "Merge missing feature-authoring rules into the current procedure, but retain the old reference/owner closure and do not claim the old physical entry is removable while this constraint or other consumers remain."
+    },
+    "G3": {
+      "proposal": "Retire obsolete procedures from current Service authoring selection while retaining required old procedures/templates/contracts under an explicit legacy-maintenance-only scope.",
+      "alternative": "Delete old entry points now, or redirect retained Angular/old backend generation to current Service VP procedures.",
+      "reason": "Retained families and dynamic template selection remain real consumers; current Service guarantees are not equivalent authoring contracts for them.",
+      "implementation": "First scope retained procedures and fix this repository current authoring selections. Preserve existing published paths until a concrete release/cutover is owner-approved; no duplicate skill identities or unsolicited expansion into Angular migration. A physical removal requires an empty required-consumer/asset closure and approved path cutover. A published selection changes only after the chosen source revision contains its destinations; local sync evidence is not proof that remote master already ships them."
+    }
+  }
+}
