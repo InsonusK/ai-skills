@@ -21,4 +21,6 @@ This is a stage-specific migration gate, outside the permanent repository runner
 
 ## Stage 2a — authoring decisions
 
-The [authoring review](authoring/REVIEW.md) records exact proposed clause/asset dispositions and source-specific consumer treatment before stage 2b. Run `python3 library/architecture/test/legacy-migration/authoring/check.py` and its `test_check.py` for coverage, source/owner validity, fresh evidence and negative probes. Its ledgers are stage-specific review material, not permanent replacement contracts or permission to remove old sources.
+The [authoring review](authoring/REVIEW.md) records exact proposed clause/asset dispositions and source-specific consumer treatment before stage 2b. Run `python3 library/architecture/test/legacy-migration/authoring/check.py` and its `test_check.py` for coverage, source/owner validity, fresh evidence and negative probes. Its ledgers are stage-specific review material, not permanent replacement contracts or deletion-slice manifests; backend retirement scope is already owner-authorized.
+
+The owner discontinued old Go/.NET/Python implementations. Parent inventory class `implementation-to-retire` records this scope; only surviving current/supported dependencies require repair. Angular/Ansible are outside removal. No old test maintenance, equivalent replacement or backend compatibility profile is required.

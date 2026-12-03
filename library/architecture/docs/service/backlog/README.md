@@ -16,7 +16,7 @@ The owner accepted wp-refactoring and merged rethink-architecture-design into de
 | [wp-loaded-data-errors](#wp-loaded-data-errors) | Report rejected stored/upstream data as service failure while preserving caller validation semantics. | Completed; owner accepted the result and merged PR #352 into develop. |
 | [wp-health-verification](#wp-health-verification) | Make deployment guides reach readiness on the configured management or shared port. | Completed; owner accepted the result and merged PR #349 into develop. |
 | [wp-mermaid-validation](#wp-mermaid-validation) | Ship a portable skill-validation script and run its repository adapter as a permanent diagram check. | Completed; owner accepted the result and merged PR #351 into develop. |
-| [wp-legacy-migration](#wp-legacy-migration) | Migrate the agreed retained contracts and consumers, then retire only verified redundant sources. | wp-refactoring; Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources. |
+| [wp-legacy-migration](#wp-legacy-migration) | Migrate current shared inputs and remove unsupported Go/.NET/Python catalogs. | wp-refactoring complete; backend retirement owner-authorized; Angular/Ansible outside removal scope. |
 | [wp-composition](#wp-composition) | Settle and implement only the adopted shared-edit and applicability-selection changes. | wp-refactoring; Refactoring merged; owner selects the bounded composition/selection change from existing proposals. |
 | [wp-go-notifications](#wp-go-notifications) | Implement the already accepted notification dispatch behavior participating in command UoW. | wp-refactoring; Refactoring merged; schedule this accepted capability and settle its dispatch details using the active registration contract. |
 | [wp-client-service-reuse](#wp-client-service-reuse) | Define reusable adaptation/configuration for a demonstrated set of real consumers. | wp-refactoring; Refactoring merged and a concrete second module or multiple provider clients trigger the question. |
@@ -80,19 +80,19 @@ Complete when: The Mermaid skill ships its reusable validator, the former migrat
 
 ### wp-legacy-migration
 
-**Migrate and retire legacy guidance.** Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.
+**Migrate and retire legacy guidance.** Migrate surviving shared contracts and current consumers, then remove the unsupported Go/.NET/Python architecture catalogs and obsolete guidance.
 
-Start: Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources.
+Start: Refactoring merged; the owner discontinued the old Go/.NET/Python implementations. Repair surviving dependencies before bounded removal; Angular/Ansible are outside that retirement scope.
 
-Complete when: The agreed inventory has explicit dispositions, affected consumers and deliveries are checked, required removals are justified, surviving ADR metadata is normalized, and retained external families do not require fictitious replacements. The completed package targets develop.
+Complete when: The three unsupported backend trees and backend-only support are removed, surviving current/supported dependencies and selections are valid, obsolete guidance and execution-only files are cleaned, surviving accepted ADR metadata is normalized, and the owner accepts the result. The completed package targets develop.
 
 | Order | Task | Goal | Status | effort | Start condition |
 |---|---|---|---|---|---|
-| 1 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Classify old contracts, migrate required consumers and retire only proven replacements | Needs decision | high | Stage-1 anchor accepted in PR #355; review stage-2a authoring clause/asset decisions and legacy holds before stage 2b |
+| 1 | [Audit and retire the old architecture catalogs](legacy-architecture-retirement.md) | Extract current shared inputs and remove the unsupported backend catalogs | Needs decision | high | Stage 2a updated for owner-authorized backend retirement; review current/shared extraction and authoring changes before stage 2b |
 | 2 | [Move common development guidance to develop catalogs](develop-guidance-migration.md) | Give surviving development rules one owner without conflicting instructions | Deferred | medium | After wp-refactoring merges to develop; agree inventory and per-skill destinations |
 | 3 | [Align Go API guidance with endpoint-owned routes](go-api-route-guidance.md) | Stop old route-registration instructions from contradicting the current HTTP VP | Deferred | low | After wp-refactoring merges to develop; route-skill ownership and legacy consumers identified |
-| 4 | [Align surviving legacy .NET test projects](legacy-dotnet-test-location.md) | Put retained test projects beside production projects with valid build references | Deferred | low | After wp-refactoring merges to develop; choose which old artifacts survive retirement |
-| 5 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock instructions after their consumers adopt the new contract | Deferred | medium | After wp-refactoring merges to develop; all required old client consumers migrated |
+| 4 | [Retire old .NET test artifacts](legacy-dotnet-test-location.md) | Remove old test projects with the unsupported .NET catalog | Deferred | low | No old .NET artifacts survive; close with catalog removal and stale-reference evidence, without test relocation |
+| 5 | [Retire legacy client guidance](legacy-client-skills.md) | Remove obsolete client/mock guidance after surviving consumer repair | Deferred | medium | Retiring backend consumers are removed; repair only surviving current/supported inputs |
 | 6 | [Normalize accepted ADR status](normalize-adr-status.md) | Make surviving accepted decisions explicit after migration, preserving historical status | Deferred | low | After wp-refactoring merges to develop; legacy workpackage transition completed and surviving decisions confirmed accepted |
 
 ### wp-composition

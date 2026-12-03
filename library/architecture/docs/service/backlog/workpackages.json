@@ -67,12 +67,12 @@
     {
       "id": "wp-legacy-migration",
       "title": "Migrate and retire legacy guidance",
-      "goal": "Migrate the agreed retained contracts and consumers, then retire only verified redundant sources.",
+      "goal": "Migrate surviving shared contracts and current consumers, then remove the unsupported Go/.NET/Python architecture catalogs and obsolete guidance.",
       "depends_on": [
         "wp-refactoring"
       ],
-      "start_condition": "Refactoring merged; agree retained/migrated scope and published-path compatibility before changing old sources.",
-      "completion": "The agreed inventory has explicit dispositions, affected consumers and deliveries are checked, required removals are justified, surviving ADR metadata is normalized, and retained external families do not require fictitious replacements.",
+      "start_condition": "Refactoring merged; the owner discontinued the old Go/.NET/Python implementations. Repair surviving dependencies before bounded removal; Angular/Ansible are outside that retirement scope.",
+      "completion": "The three unsupported backend trees and backend-only support are removed, surviving current/supported dependencies and selections are valid, obsolete guidance and execution-only files are cleaned, surviving accepted ADR metadata is normalized, and the owner accepts the result.",
       "merge_target": "develop",
       "tasks": [
         "legacy-architecture-retirement.md",

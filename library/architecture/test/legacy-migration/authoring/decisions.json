@@ -203,7 +203,7 @@
       "owners": [
         "tags"
       ],
-      "reason": "Preserve controlled facets, not mandatory solution/component/element identities for every new artifact. Retained legacy tags remain valid for their consumers.",
+      "reason": "Preserve controlled facets needed by current sources or supported Angular/Ansible; retired backend tags are not a reason to maintain old implementations.",
       "required_change": "Use current approved facets and preserve old vocabulary while retained catalogs still use it; do not mass-remove vocabulary rows."
     },
     "date": {
@@ -235,14 +235,14 @@
     "taxonomy": {
       "action": "retire",
       "owners": [],
-      "reason": "The Solution/Plateau/Component identity test is obsolete for current Service authoring, although retained old families still need its maintenance interpretation.",
-      "required_change": "Remove from current procedure selection; retain the old source under a legacy maintenance hold until its required consumers have an accepted interpretation or replacement."
+      "reason": "The old identity test is obsolete for current Service authoring. A shared procedure may still need a scoped use by supported Angular, but retired backend consumers create no maintenance obligation.",
+      "required_change": "Remove from current Service procedure selection; delete backend-only dependencies with the retired trees. Any supported-family hold must name an actual Angular/Ansible consumer and must not preserve old Go/.NET/Python implementations."
     },
     "old-assembly": {
       "action": "retire",
       "owners": [],
       "reason": "Per-element structural-skill generation, created_by/Applied-solutions bookkeeping and union-of-parent plateaus are mechanisms of the old catalog model.",
-      "required_change": "Do not import this mechanism into the current base/VP model. Retained old artifacts keep their maintenance contract until migrated; preserve contribution provenance needed by them."
+      "required_change": "Do not import the old mechanism into the current base/VP model. Remove backend-generated structures and their provenance trailers with the retired trees; retain shared assembly material only for actual supported Angular consumers until its separate authoring disposition is implemented."
     },
     "base-contract": {
       "action": "rewrite",
@@ -275,7 +275,7 @@
         "impact"
       ],
       "reason": "The current rule reassesses stack realizations, but should explicitly cover all consumers of changed fixed support, templates and prerequisite contracts.",
-      "required_change": "Add an explicit affected-consumer inventory and propagation/check step, covering templates, current base/extensions, dependent VP deliveries, metadata/views and retained consumers. Mark unsupported claims honestly; do not implement unrequested stacks."
+      "required_change": "Inventory and repair only surviving consumers of changed fixed support, templates and prerequisite contracts. Consumers inside retired backend trees are removed with their bundles; do not migrate them into the current implementation or implement unrequested stacks."
     },
     "scope": {
       "action": "rewrite",
@@ -293,7 +293,7 @@
         "library"
       ],
       "reason": "External spec/library publication is an existing decision for specific contract VPs, not automatic extraction of every current VP.",
-      "required_change": "Preserve TaskBox/other live external contract consumers and their ADR. For new extraction use the variance/approval contract and wp-library-extraction-review; this migration publishes no libraries."
+      "required_change": "Choose code forms for current delivery under the existing standards. The old backend TaskBox pointer alone is not a retention reason; extract an accepted current contract/decision only if current sources still need it. Publish no library or replacement VP merely to justify retirement."
     },
     "split": {
       "action": "rewrite",
@@ -414,7 +414,7 @@
       "action": "retire",
       "owners": [],
       "reason": "The old classifier axes/resolver codes, plateau combination codes and cumulative registry are bound to the superseded Solution/Plateau enumeration pipeline.",
-      "required_change": "Preserve referenced historical registry semantics for retained catalogs; do not create current registry rows or solver types from these old algorithms."
+      "required_change": "Do not create current registry rows or solver types from the old algorithm. Delete backend-only registries/lineage with the retired trees. Preserve or rehome only a dependency of the current catalog or a supported family; Git history preserves obsolete provenance."
     },
     "double-create": {
       "action": "rewrite",
@@ -534,9 +534,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "plateau-create-by-solutions": {
       "source": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md",
@@ -602,9 +602,9 @@
         "Example": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "delta-conflict-detection": {
       "source": "library/common-workflow/architecture/design/plateau-map/delta-conflict-detection.skill/delta-conflict-detection.skill.md",
@@ -651,9 +651,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "feature-map-create": {
       "source": "library/common-workflow/architecture/design/plateau-map/feature-map-create.skill/feature-map-create.skill.md",
@@ -713,9 +713,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "plateau-map-create": {
       "source": "library/common-workflow/architecture/design/plateau-map/plateau-map-create.skill/plateau-map-create.skill.md",
@@ -765,9 +765,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "plateau-map-creation-workflow": {
       "source": "library/common-workflow/architecture/design/plateau-map/plateau-map-creation-workflow.skill.md",
@@ -796,9 +796,9 @@
         "Scope": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "variability-map-create": {
       "source": "library/common-workflow/architecture/design/plateau-map/variability-map-create.skill/variability-map-create.skill.md",
@@ -861,9 +861,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "plateau-update-by-solutions": {
       "source": "library/common-workflow/architecture/design/plateau-update-by-solutions.skill/plateau-update-by-solutions.skill.md",
@@ -909,9 +909,9 @@
         "Example": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "solution-create": {
       "source": "library/common-workflow/architecture/design/solution-create.skill/solution-create.skill.md",
@@ -970,9 +970,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "solution-plateau-hierarchy": {
       "source": "library/common-workflow/architecture/design/solution-plateau-hierarchy.skill.md",
@@ -1014,9 +1014,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "solution-update": {
       "source": "library/common-workflow/architecture/design/solution-update.skill/solution-update.skill.md",
@@ -1050,9 +1050,9 @@
         "Workflow": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions.",
         "Check list": "Replace obsolete procedure workflow/output/checklist with the selected owners; preserve live guarantees and owned evidence according to the clause and asset decisions."
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
-      "initial_physical_action": "retain with explicit legacy-maintenance scope while the removal gates remain open",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "initial_physical_action": "remove obsolete backend-only material after current dependency repair; retain a shared dependency only for an explicitly identified current or supported Angular/Ansible consumer",
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     },
     "vp-diagrams": {
       "source": "library/common-workflow/architecture/design/vp-diagrams.skill.md",
@@ -1081,9 +1081,9 @@
         "Core Principle": "retain current diagram intent and examples contract",
         "Check list": "retain current diagram intent and examples contract"
       },
-      "legacy_hold": "Physical deletion is blocked until required current/retained consumers and owned assets have valid destinations and published-path cutover is approved. Retained old generation must not be blindly redirected to Service VP authoring.",
       "initial_physical_action": "checked relocation of the current contract",
-      "scope_of_decision": "Current Service authoring responsibility; this does not assert physical replacement of retained non-Service or old composition families."
+      "scope_of_decision": "Current authoring and retirement of unsupported Go/.NET/Python implementations; Angular/Ansible implementations remain outside this retirement scope.",
+      "removal_gate": "Repair/extract surviving current or supported-family dependencies; consumers inside retired Go/.NET/Python trees are deleted with those bundles and do not require replacement/equivalence proof. Any shared-template hold must name a supported Angular dependency."
     }
   },
   "decisions": {
@@ -1098,13 +1098,24 @@
       "proposal": "Keep the canonical Service feature reference and its accepted stability ADR at their existing paths during this workpackage unless a separately reviewed superseding path decision is accepted.",
       "alternative": "Move the full old procedure folder mechanically to a new owner.",
       "reason": "The accepted service-reference-with-cli ADR explicitly keeps the old reference path stable. catalog.json, the generator and decision discovery still consume it.",
-      "implementation": "Merge missing feature-authoring rules into the current procedure, but retain the old reference/owner closure and do not claim the old physical entry is removable while this constraint or other consumers remain."
+      "implementation": "Preserve this still-valid current model/reference independently of rejected backend code. Existing stable-path requirements apply until a separately reviewed rehome decision repairs the current generator/model/index and assigns a valid owner. This is not a reason to retain old backend implementations."
     },
     "G3": {
-      "proposal": "Retire obsolete procedures from current Service authoring selection while retaining required old procedures/templates/contracts under an explicit legacy-maintenance-only scope.",
-      "alternative": "Delete old entry points now, or redirect retained Angular/old backend generation to current Service VP procedures.",
-      "reason": "Retained families and dynamic template selection remain real consumers; current Service guarantees are not equivalent authoring contracts for them.",
-      "implementation": "First scope retained procedures and fix this repository current authoring selections. Preserve existing published paths until a concrete release/cutover is owner-approved; no duplicate skill identities or unsolicited expansion into Angular migration. A physical removal requires an empty required-consumer/asset closure and approved path cutover. A published selection changes only after the chosen source revision contains its destinations; local sync evidence is not proof that remote master already ships them."
+      "proposal": "Retire the unsupported Go/.NET/Python implementation trees; exclude Angular and Ansible from that removal scope.",
+      "alternative": "Keep unsupported backend implementations/templates/tests under a maintenance or compatibility profile.",
+      "reason": "The owner explicitly rejected the old backend implementations and authorized their removal. Missing current capabilities are planned work, not a reason to maintain rejected implementations.",
+      "implementation": "Delete internal backend consumers with their bundles. Repair/extract only surviving current and supported-family consumers and update active selections before bounded deletion slices. Keep a shared authoring/template dependency only when a specific current or Angular/Ansible consumer still requires it; do not generalize that to backend maintenance. Unknown external consumers do not impose an unapproved support window for retired implementations."
     }
+  },
+  "scope_change": {
+    "date": "2026-12-03",
+    "authority": "Owner discontinued only the old Go/.NET/Python implementations and confirmed Angular/Ansible are outside that removal scope.",
+    "supported_implementation_root": "library/architecture/implementation",
+    "retired_backend_roots": [
+      "library/go/architecture",
+      "library/dotnet/architecture",
+      "library/python/architecture"
+    ],
+    "retirement_policy": "Remove unsupported backend trees and their private support; migrate only surviving current/supported dependencies. No equivalence proof, legacy maintenance branch or old test-project relocation."
   }
 }

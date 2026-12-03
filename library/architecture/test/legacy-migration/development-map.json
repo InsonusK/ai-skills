@@ -1,15 +1,15 @@
 {
-  "scope": "Proposal for every source skill in library/common-workflow/develop; no source relocation/removal authorized by this map.",
+  "scope": "Proposal for surviving current/supported development guidance. Old Go/.NET/Python consumers are retired, not migrated or maintained.",
   "skills": {
     "api-develop": {
       "classification": "procedure-to-migrate",
       "action": "relocate-with-owned-support",
       "destination": "library/develop/core/api-develop.skill/api-develop.skill.md",
-      "reason": "Stack-neutral publishing/versioning contract remains consumed by current and legacy APIs.",
+      "reason": "Stack-neutral publishing/versioning remains a current contract; old backend implementations do not require maintenance.",
       "existing_targets": [],
       "gates": [
         "Preserve all five owned ADRs and contract-version/docs/prefix rules.",
-        "Repair current/legacy consumers and published selections in the same relocation stage."
+        "Repair surviving current/supported consumers and published selections in the same relocation stage."
       ]
     },
     "api-develop-in-go": {
@@ -21,7 +21,7 @@
         "library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md"
       ],
       "gates": [
-        "Inventory surviving server-owned legacy consumers before choosing separate compatibility guidance.",
+        "Remove server-owned recipes used only by the discontinued Go catalog; repair actual current/supported consumers, with no backend compatibility recipe.",
         "Repair snippets, examples and checklist against endpoint Routes; keep docs/management outside business operations.",
         "Verify both route/spec drift and a simultaneous change rejected by the unchanged native operation pin.",
         "Keep behavioral repair separate from the mechanical move; preserve owned assets and ADRs."
@@ -31,14 +31,14 @@
       "classification": "implementation-to-replace",
       "action": "adapt-consumers-before-retirement",
       "destination": "library/develop/core/api-client.skill/api-client.skill.md",
-      "reason": "Current api-client owns connection groups and consumed contracts, but legacy layering consumers require adaptation.",
+      "reason": "Current api-client owns connection groups and consumed contracts; only surviving current/supported layering consumers need adaptation.",
       "existing_targets": [
         "library/develop/core/api-client.skill/api-client.skill.md"
       ],
       "gates": [
-        "Account for every consumer including legacy solution-integration-client-layering responsibility changes.",
+        "Classify consumers: remove discontinued backend users with their trees; adapt only actual surviving current/supported inputs.",
         "Preserve API-specific settings, consumed-contract bytes and protocol-specific requirements.",
-        "Do not remove the published path before the compatibility policy is accepted."
+        "Repair surviving selections at removal; unknown users of discontinued backend paths do not create an implicit support window."
       ]
     },
     "client-mocking": {
@@ -50,9 +50,9 @@
         "library/develop/core/api-client.skill/api-client.skill.md"
       ],
       "gates": [
-        "Migrate all required consumers to api-client and their HTTP/gRPC stack VP.",
+        "Migrate only surviving current/supported consumers; remove old backend users with their implementations.",
         "Preserve timeouts and emulator-based tests; run each changed stack example.",
-        "Retain the source while any required old consumer remains."
+        "Retain only until an actual surviving current/supported dependency is handled; retiring backend references do not block deletion."
       ]
     },
     "logging-principle": {
@@ -67,7 +67,7 @@
       "gates": [
         "Compare severity/error rules with error-kinds, base logger and vp-logging before adopting a unified rule.",
         "Record any semantic change with its owning ADR; a path-only stage must preserve behavior.",
-        "Repair every surviving legacy logging consumer and keep one normative severity rule."
+        "Repair surviving current/supported logging consumers and keep one normative severity rule."
       ]
     },
     "solid-decomposition": {

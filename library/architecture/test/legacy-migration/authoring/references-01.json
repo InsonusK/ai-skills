@@ -1,8 +1,7 @@
 {
   "rows": [
     {"line": 52, "relations": ["path-mention"], "source": "library/architecture/README.md", "source_role": "source-or-documentation", "target": "library/common-workflow/architecture"},
-    {"line": 15, "relations": ["markdown-link"], "source": "library/architecture/docs/service/backlog/legacy-architecture-retirement.md", "source_role": "source-or-documentation", "target": "library/common-workflow/architecture"},
-    {"line": 29, "relations": ["path-mention"], "source": "library/architecture/docs/service/backlog/legacy-architecture-retirement.md", "source_role": "source-or-documentation", "target": "library/common-workflow/architecture"},
+    {"line": 16, "relations": ["markdown-link"], "source": "library/architecture/docs/service/backlog/legacy-architecture-retirement.md", "source_role": "source-or-documentation", "target": "library/common-workflow/architecture"},
     {"line": 8, "relations": ["source-selection"], "source": "test/ai-skills.yaml", "source_role": "sync-selection", "target": "library/common-workflow/architecture"},
     {"line": 7, "relations": ["path-selection"], "source": "ai-skills.yaml", "source_role": "sync-selection", "target": "library/common-workflow/architecture/design"},
     {"line": 62, "relations": ["path-mention"], "source": "skills/design/library-layout.skill/library-layout.skill.md", "source_role": "skill-contract", "target": "library/common-workflow/architecture/design"},
@@ -99,6 +98,7 @@
     {"line": 81, "relations": ["name-mention", "path-mention", "wiki-link"], "source": "library/common-workflow/architecture/design/solution-plateau-hierarchy.skill.md", "source_role": "skill-contract", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"},
     {"line": 109, "relations": ["name-mention", "path-mention", "wiki-link"], "source": "library/common-workflow/architecture/design/solution-plateau-hierarchy.skill.md", "source_role": "skill-contract", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"},
     {"line": 57, "relations": ["name-mention"], "source": "library/design/skill-tags.skill/skill-tags.skill.md", "source_role": "skill-contract", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"},
-    {"line": 95, "relations": ["name-mention"], "source": "library/dotnet/architecture/agent/INVARIANTS.md", "source_role": "history-or-audit-tooling", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"}
+    {"line": 95, "relations": ["name-mention"], "source": "library/dotnet/architecture/agent/INVARIANTS.md", "source_role": "history-or-audit-tooling", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"},
+    {"line": 4, "relations": ["name-mention"], "source": "library/dotnet/architecture/agent/logs/solutions-plan.md", "source_role": "history-or-audit-tooling", "target": "library/common-workflow/architecture/design/plateau-create-by-solutions.skill/plateau-create-by-solutions.skill.md"}
   ]
 }

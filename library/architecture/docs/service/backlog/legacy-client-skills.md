@@ -8,7 +8,7 @@ Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
 ## Context
 
-New architecture clients follow the shared api-client contract: an API-specific configuration group, timeout and an in-process emulator for tests. The older api-client-develop and client-mocking skills are retained for old catalogs. Removing them before their consumers move would leave those catalogs without applicable guidance.
+New architecture clients follow the shared api-client contract: an API-specific configuration group, timeout and an in-process emulator for tests. The owner discontinued old Go/.NET/Python catalogs. Their client consumers are removed with those trees; only surviving current or supported-family consumers need guidance repair before obsolete shared files retire.
 
 ## Sources and scope
 
@@ -19,24 +19,24 @@ New architecture clients follow the shared api-client contract: an API-specific 
 - [Current .NET clients](../../../implementation/service/dotnet)
 - [Current Python clients](../../../implementation/service/python)
 
-Retire the two named legacy skills and their references after their old consumers have a replacement. Do not replace the new client contract or broaden the task to unrelated common-workflow skills.
+Retire the two named legacy skills after surviving current/supported consumers have valid guidance; delete unsupported backend consumers with their trees. Do not replace the new client contract or broaden the task to unrelated common-workflow skills.
 
 ## Dependencies and start condition
 
 Start only after [wp-refactoring](README.md#wp-refactoring) is accepted and merged into develop; respect this gate for inventory, compatibility investigation and migration as well as deletion.
 
-Start retirement when the owner confirms the old catalogs are being replaced. First inventory every reference, including source imports, YAML skill selections and template text. Coordinate with [develop migration](develop-guidance-migration.md).
+Backend retirement is owner-authorized; no maintenance window or equivalent implementation is required for discontinued consumers. First inventory every reference, including source imports, YAML skill selections and template text. Coordinate with [develop migration](develop-guidance-migration.md).
 
 ## Expected result
 
-1. Record each remaining consumer and its replacement before deleting either legacy skill; unresolved consumers keep the deletion blocked.
-2. Update migrated consumers to the new contract and stack implementation.
-3. Remove the old files only when there are no required old consumers; repair all links and skill selections. Update the catalog status and this card.
+1. Classify each consumer as surviving current/supported or retiring backend; repair only the surviving inputs before deleting shared guidance.
+2. Update surviving consumers to applicable current contracts; do not convert discontinued backend projects.
+3. Remove old shared files after current/supported dependencies are handled; retiring backend references are not live-dependency blockers; repair all links and skill selections. Update the catalog status and this card.
 
 ## Validation
 
-Search all tracked source/config/template files for both old skill names; classify every remaining hit as historical or repair it. Run sync and link checks. Run HTTP/gRPC client examples in every stack whose behavior or templates change; preserve timeout settings and emulator-based testing.
+Search all tracked source/config/template files for both old skill names; classify every remaining hit as historical or repair it. Run sync and link checks. Run current HTTP/gRPC client examples in every supported stack whose behavior or templates change; preserve timeout settings and emulator-based testing.
 
 ## Open decisions
 
-Owner confirmation is needed for retirement timing and compatibility policy for external consumers. No approval to remove the old catalogs is implied by this card.
+The owner authorized retirement of old Go/.NET/Python implementations. Only exact surviving shared-guidance dependencies and removal slices remain to be resolved; do not infer continued support from unknown external users of discontinued paths.

@@ -42,6 +42,15 @@ class InventorySafety(unittest.TestCase):
         self.rejected(lambda m: m['files'][0].update(sha256='0'*64))
         self.rejected(lambda m: m['roots'].pop())
 
+    def test_retirement_scope_is_only_old_backends(self):
+        for root in audit.RETIRED_BACKEND_ROOTS:
+            for tail in ('example.skill/example.skill.md','agent/check.sh','adr/superseded/old.md'):
+                unit=audit.classify(root+'/'+tail)
+                self.assertEqual(unit['classification'],'implementation-to-retire')
+                self.assertEqual(unit['replacement_candidates'],[])
+        for root in ('library/angular/architecture','library/ansible/architecture'):
+            self.assertEqual(audit.classify(root+'/example.skill/example.skill.md')['classification'],'retained-reference')
+
     def test_kind_registry_candidates(self):
         candidates = audit.candidate('vp-grpc-api')
         self.assertIn('library/architecture/implementation/service/spec/vp-grpc-api.skill/vp-grpc-api.skill.md', candidates)
@@ -96,6 +105,8 @@ class ScannerDiscovery(unittest.TestCase):
             sources = {
                 'library/angular/architecture/example.skill/example.skill.md': '---\nname: angular-example\n---\n',
                 'library/angular/architecture/example.skill/adr/superseded/old.md': 'History\n',
+                'library/angular/architecture/example.skill/adr/active-choice.md': 'Decision\n',
+                'decision-consumer.md': 'Keep the active-choice requirement.\n',
                 'library/angular/architecture/consumer.md': 'Use angular-example.\n',
                 'library/common-workflow/develop/fixture-skill.skill.md': '---\nname: fixture-skill\n---\n',
                 'library/architecture/docs/kinds.json': '{"kinds": []}',
@@ -133,6 +144,7 @@ class ScannerDiscovery(unittest.TestCase):
                 for relation in ('markdown-link', 'wiki-link', 'import', 'name-mention', 'path-mention'):
                     self.assertTrue(any(r['source']=='consumer.md' and relation in r['relations'] for r in refs), relation)
                 self.assertTrue(any(r['source']=='nested/consumer.md' and r['target'].startswith(audit.DEVELOP) for r in refs))
+                self.assertTrue(any(r['source']=='decision-consumer.md' and r['target'].endswith('/adr/active-choice.md') and 'name-mention' in r['relations'] for r in refs))
                 self.assertTrue(any(r['source']=='nested/consumer.json' and 'json-path' in r['relations'] and r['target']=='library/angular/architecture/example.skill/example.skill.md' for r in refs))
                 for source_root in model['roots']:
                     self.assertTrue(any(r['target']==source_root and r['source']=='test/ai-skills.yaml' and 'source-selection' in r['relations'] for r in refs))

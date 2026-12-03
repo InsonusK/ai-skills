@@ -52,15 +52,34 @@ class DecisionSafety(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):
                 check.load(path)
 
-    def test_high_risk_assets_are_explicit_holds(self):
+    def test_backend_templates_retire_while_current_inputs_survive(self):
         actions={row['path']:row['action'] for row in self.assets['files']}
-        self.assertTrue(any('/templates/angular/' in path and action=='retain-legacy-maintenance' for path,action in actions.items()))
-        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/service-reference-with-cli.md')),'retain-stable-reference')
-        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/contract-vp-realized-by-libraries.md')),'retain-contract-decision')
-        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/inbox-status-key-not-task-id.md')),'retain-contract-decision')
+        self.assertTrue(any('/templates/angular/' in path and action=='supported-family-dependency' for path,action in actions.items()))
         for path,action in actions.items():
-            if '/web-service-common-variability-map/agent/' in path and path.endswith('check.sh'):
-                self.assertEqual(action,'retain-contract-check')
+            if any('/templates/'+stack+'/' in path for stack in ('go','dotnet','python')):
+                self.assertEqual(action,'remove-obsolete-support')
+            if '/web-service-common-variability-map/agent/' in path:
+                self.assertEqual(action,'remove-obsolete-support')
+        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/service-reference-with-cli.md')),'retain-current-reference')
+        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/inbox-status-key-not-task-id.md')),'extract-current-dependency')
+        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/contract-vp-realized-by-libraries.md')),'extract-current-dependency')
+        self.assertEqual(next(action for path,action in actions.items() if path.endswith('/adr/multi-stack-solution-location.md')),'remove-obsolete-support')
+
+    def test_supported_asset_requires_nonretiring_witness(self):
+        def invalid(plan,assets):
+            row=next(row for row in assets['files'] if row['action']=='supported-family-dependency')
+            row['supported_consumers']=[]
+        self.reject(invalid)
+        def backend(plan,assets):
+            row=next(row for row in assets['files'] if row['action']=='supported-family-dependency')
+            row['supported_consumers']=['library/go/architecture/agent/README.md']
+        self.reject(backend)
+
+    def test_retiring_role_does_not_restore_script_or_adr_maintenance(self):
+        for root in check.audit.RETIRED_BACKEND_ROOTS:
+            for tail in ('agent/check.sh','skill/adr/choice.md','agent/data.json'):
+                self.assertEqual(check.consumer_policy(root+'/'+tail,['wiki-link'])[0],'retiring-backend-consumer')
+        self.assertEqual(check.consumer_policy('library/angular/architecture/README.md',['wiki-link'])[0],'supported-family')
 
 
 class ConsumerEvidence(unittest.TestCase):
@@ -80,7 +99,7 @@ class ConsumerEvidence(unittest.TestCase):
         self.assertEqual(sum(row['reference_count'] for row in consumers),len(expected))
         self.assertTrue(all(row['category'] and row['treatment'] and row['source_sha256'] for row in consumers))
         self.assertTrue(any(row['category']=='selection-or-scope' for row in consumers))
-        self.assertTrue(any(row['category']=='retained-family' and row['source'].startswith('library/angular/') for row in consumers))
+        self.assertTrue(any(row['category']=='supported-family' and row['source'].startswith('library/angular/') for row in consumers))
         self.assertTrue(any('name-mention' in row['relations'] for row in refs))
         self.assertTrue(any('source-selection' in row['relations'] for row in refs))
         catalog=next(row for row in consumers if row['source']=='library/architecture/docs/service/catalog.json')

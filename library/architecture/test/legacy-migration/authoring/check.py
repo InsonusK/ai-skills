@@ -62,8 +62,8 @@ def validate(plan, assets):
             raise ValueError(f'Missing/stale clause decision: {name}')
         if unit['decision'] not in {'merge','rewrite','remove','retain'}:
             raise ValueError(f'Invalid skill decision: {name}')
-        if unit['retirement_ready'] or not unit['legacy_hold']:
-            raise ValueError(f'Unproved retirement or missing legacy hold: {name}')
+        if unit['retirement_ready'] or not unit['removal_gate']:
+            raise ValueError(f'Unproved retirement or missing current-consumer gate: {name}')
         sections = set(re.findall(r'^# ([^\n]+)$', path.read_text(), re.M)) - {'Rule'}
         if set(unit['non_rule_sections']) != sections:
             raise ValueError(f'Unclassified non-rule section: {name}')
@@ -96,10 +96,24 @@ def validate(plan, assets):
     for row in rows:
         if row['owner'] not in units or sha((ROOT/row['path']).read_bytes()) != row['sha256']:
             raise ValueError(f'Missing owner/stale asset: {row["path"]}')
-        if row['action'] not in {'retire-entry-after-gates','relocate-current-contract','retain-legacy-maintenance','retain-stable-reference','retain-contract-decision','retain-contract-check','retain-legacy-registry','closure-review'} or not row['reason'] or not row['destination'] or row['removal_ready']:
+        if row['action'] not in {'retire-entry-after-gates','relocate-current-contract','remove-obsolete-support','extract-current-dependency','supported-family-dependency','retain-current-reference','closure-review'} or not row['reason'] or not row['destination'] or row['removal_ready']:
             raise ValueError('Incomplete/unproved asset disposition')
         if not row['destination'].startswith('library/'):
             raise ValueError('Non-catalog asset destination')
+        if row['action']=='supported-family-dependency':
+            witnesses=row.get('supported_consumers',[])
+            if not witnesses or not row.get('support_basis'):
+                raise ValueError('Missing supported-family asset evidence')
+            if any(not source.startswith(('library/angular/architecture/','library/ansible/architecture/')) or not (ROOT/source).is_file() for source in witnesses):
+                raise ValueError('Unsupported or retiring asset witness')
+            if '/adr/' in row['path']:
+                basis=row['support_basis']
+                if basis['kind']=='direct-asset-reference':
+                    if not basis.get('references') or any(r['target']!=row['path'] or r['source'] not in witnesses for r in basis['references']):
+                        raise ValueError('Unbound direct ADR witness')
+                elif basis['kind']!='applicable-shared-clause' or not basis.get('clause'):
+                    raise ValueError('Creator mention alone does not retain an ADR')
+
     return plan, assets
 
 
@@ -108,6 +122,8 @@ def references(model):
 
 
 def consumer_policy(source, relations):
+    if any(source.startswith(root+'/') for root in audit.RETIRED_BACKEND_ROOTS):
+        return 'retiring-backend-consumer', 'Remove with its unsupported backend bundle. This internal reference is not a reason to migrate, maintain, build or prove an equivalent replacement for the old implementation.'
     if source == 'library/architecture/docs/service/catalog.json':
         return 'canonical-catalog-input', 'Preserve the accepted feature reference path/diagram and model semantics; these JSON bindings are live generator inputs, not merely skill-name mentions. G2 governs any later cutover.'
     if source == 'test/mermaid/scope.txt' or source.startswith('.validation/') or source.endswith('.json') and '/test/' in source:
@@ -118,10 +134,10 @@ def consumer_policy(source, relations):
         return 'executable-consumer', 'Inspect the exact input/invocation; retain tested reference bytes and adapt path/code checks atomically. An agent/test directory is not proof of inactivity.'
     if '/adr/' in source:
         return 'decision-context', 'Inspect active input versus historical variant/context; retain selected meaning and provenance, repairing links only with the owning decision/history rules.'
-    if source.startswith(('library/angular/architecture/', 'library/dotnet/architecture/', 'library/go/architecture/', 'library/python/architecture/')):
-        return 'retained-family', 'Keep required legacy procedures/templates/contracts under an explicit maintenance-only scope until the same family has an accepted replacement; never redirect Angular or legacy assembly to Service VP authoring blindly.'
+    if source.startswith(('library/angular/architecture/', 'library/ansible/architecture/')):
+        return 'supported-family', 'Outside backend retirement scope. Repair or retain its actual shared dependency without preserving rejected backend implementations or redirecting it blindly to Service VP authoring.'
     if source.startswith(SCOPE):
-        return 'old-procedure-closure', 'Handle with the owning entry/asset decision and its transitive closure. Internal links and dynamic template selection remain obligations until the legacy bundle retires.'
+        return 'old-procedure-closure', 'Extract only still-valid current rules and explicit supported-family dependencies. Remove backend-only examples/templates and references with obsolete sources; internal retiring links do not create a maintenance hold.'
     if source.startswith(('library/architecture/test/', 'library/testing/agent/', 'test/treeview-migration/')):
         return 'evidence-or-tooling', 'Inspect executable uses separately; preserve historical context and repair only live links/check inputs required by retained evidence.'
     if source.startswith('library/architecture/docs/service/backlog/'):
@@ -202,7 +218,7 @@ def main():
         elif not path.exists() or path.read_text()!=content:
             raise ValueError('Stale authoring evidence; run check.py --write: '+name)
     report_links()
-    print(f'Authoring decisions OK: {len(plan["skills"])} skills, {sum(len(u["rules"]) for u in plan["skills"].values())} named clauses, {len(assets["files"])} assets; source/owner/consumer evidence fresh. No source retirement approved.')
+    print(f'Authoring decisions OK: {len(plan["skills"])} skills, {sum(len(u["rules"]) for u in plan["skills"].values())} named clauses, {len(assets["files"])} assets; source/owner/consumer evidence fresh. Backend retirement scope is settled; no deletion slice is implemented by this proposal.')
 
 
 if __name__=='__main__':

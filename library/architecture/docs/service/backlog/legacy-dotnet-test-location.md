@@ -1,4 +1,4 @@
-# Align legacy .NET test projects with the location ADR
+# Retire old .NET test artifacts with the unsupported catalog
 
 Status: Deferred
 
@@ -8,32 +8,26 @@ Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
 ## Context
 
-The current testing convention places each .Tests project beside the production project. The old .NET architecture catalog still describes a root tests/ tree, including project-creation templates. The owner chose the sibling layout on 2026-10-21; the unresolved part is when and how much legacy content to migrate, not the preferred layout.
+The sibling test-project convention remains valid for current .NET development. On 2026-12-03 the owner discontinued the entire old .NET architecture implementation. None of its projects are to be maintained or relocated, so the former legacy test-layout migration is superseded by catalog retirement.
 
 ## Sources and scope
 
-- [Authoritative test-location decision](../../../../testing/dotnet/cucumber-testing-in-dotnet.skill/adr/test-location.md)
-- [Legacy plateaus, solutions and templates](../../../../dotnet/architecture)
-- [Current catalog as a comparison](../../../implementation/service/dotnet)
-
-Inventory legacy examples, *.Tests.csproj.create.md instructions, solution entries, relative ProjectReference paths, test commands, CI paths and docs. Do not rework the current catalog or move unrelated test assets.
+- [Current test-location convention](../../../../testing/dotnet/cucumber-testing-in-dotnet.skill/adr/test-location.md).
+- [Unsupported old .NET catalog](../../../../dotnet/architecture), including test projects, solution entries, creation templates and commands.
+- [Supported current .NET implementation](../../../implementation/service/dotnet).
 
 ## Dependencies and start condition
 
-Start only after [wp-refactoring](README.md#wp-refactoring) is accepted and merged into develop; respect this gate for inventory, compatibility investigation and migration as well as deletion.
-
-Start when the owner chooses to maintain/migrate the old catalog during its replacement. If a legacy artifact will be retired, confirm that before spending work relocating it.
+Close this card with the verified old-catalog removal slices under the owning retirement task. Do not start a sibling relocation or old-solution maintenance pass. Current implementation test locations are outside this card.
 
 ## Expected result
 
-1. Agree which legacy artifacts survive and migrate only that set.
-2. Put each surviving test project in the same parent folder as its production project; update all references and creation instructions together.
-3. Keep each solution buildable and tests discoverable from its documented commands. Document any approved retirement rather than treating deletion as successful relocation.
+Remove the old test artifacts with their production tree and repair any surviving references. Record the outcome explicitly as retirement by the owner's scope decision, not as successful project relocation. Keep the card open until the relevant removal/reference evidence is available.
 
 ## Validation
 
-Create representative solutions from changed templates, restore/build and run their tests. Check every solution/project reference resolves and search for active references to the former root tests/ layout. Run shared link/sync checks; explicitly distinguish historical ADR discussion from executable instructions.
+Check scoped file removals and surviving source/selection references; run current gates and affected current delivery checks when changed. No restore/build/run of discontinued .NET test projects is required.
 
 ## Open decisions
 
-The destination layout is decided. Owner agreement is needed for the migration window and which legacy artifacts are maintained versus retired.
+No old .NET artifacts survive. Only the exact bounded removal slices and their evidence remain; the existing current test convention is unchanged.

@@ -1,39 +1,42 @@
-# Stage 2a — decide old authoring contracts
+# Stage 2a — current authoring and backend retirement
 
-The owner accepted the execution anchor in PR #355, including the semantic-review correction #356 and closure step #357. This is the required decision artifact before stage 2b implements changes. Review the recommendations below, then query any exact clause or source consumer in the checked ledgers. **All decisions remain proposed; no old source is deletion-ready.**
+The owner clarified the implementation boundary on 2026-12-03: **old Go/.NET/Python implementations are discontinued and will be removed. Angular and Ansible are outside that removal scope.** The earlier proposal to maintain the old backend implementations or prove equivalent replacements is withdrawn. The supported Service authority is library/architecture/implementation, currently implementation/service/{spec,go,dotnet,python}; worktree paths are local checkouts, not published architecture paths.
 
-## Recommended outcomes
+## What the clarification changes
 
-| Old skill | Current authoring decision | Physical treatment and surviving responsibility |
+- Delete library/go/architecture, library/dotnet/architecture and library/python/architecture with their examples, templates, tests, registries and private tooling. Their mutual references disappear with the bundles and do not require consumer migration.
+- Migrate only actual surviving dependencies of the current catalog and other supported sources. A current feature-model reference, useful shared rule or accepted requirement is distinct from an old implementation; extract/rehome it under a current owner as needed.
+- Do not maintain a backend legacy profile, relocate old .NET test projects, build old solutions or require new VPs to match unsupported implementations before deletion. Missing current capabilities remain in their separate delivery workpackages.
+- Preserve Angular/Ansible independently. A shared procedure/template kept for Angular must have a concrete supported consumer or dynamic selection obligation; it is not a reason to preserve backend templates or implementations. A mere name mention remains a review lead.
+- Repair active sync/validation inputs and surviving links before bounded deletion slices. Keep obsolete implementation history in Git rather than a live compatibility tree; no implicit external support window or shim is introduced.
+
+## Authoring decisions
+
+The [clause map](decisions.json) still covers all 12 old design skills and 145 named clauses. It proposes current owners and exact merge/rewrite/remove/retain outcomes; the implementation-retirement decision does not restore the old Solution/Plateau authoring model.
+
+| Old source | Current authoring outcome | Removal/extraction rule |
 |---|---|---|
-| solution-create | Remove obsolete procedure from current Service authoring | Use architecture-vp-create and shared design/code-delivery owners. Hold old entry/templates for required legacy generation and the live external contract-VP ADR. |
-| solution-update | Merge the explicit consumer-propagation obligation into architecture-vp-create, retire the old current-authoring entry | Trace changed fixed support, templates, prerequisites and dependents; do not reproduce the old generated structural-skill chain. Legacy holds still apply. |
-| plateau-create-by-solutions | Rewrite required foundation authoring as proposed architecture-base-create | Create/change a family's executable baseline and extension surface; do not translate old Solution assembly, parent union or per-element structure skills into the new model. |
-| plateau-update-by-solutions | Rewrite base/extension lifecycle and impact checks under the same proposed base owner | Include attached consumers, templates and contract scenarios; retain old maintenance closure while it remains required. |
-| plateau-component-create | Merge real optional-capability integration guarantees into current VP authoring | Remove the separate Component taxonomy and blanket own-project/no-Solution-dependency restrictions from current guidance; use actual prerequisites and ownership. |
-| solution-plateau-hierarchy | Remove the old current-authoring identity test | Explain current kind/foundation/choice/spec/realization roles through their owners; keep old metadata interpretation only for retained artifacts. |
-| feature-map-create | Merge only missing scope/selector/semantic-deduplication details into architecture-feature-map-create | Keep reviewed family capabilities; retain canonical reference paths and their accepted ADR until a separate path decision permits a move. |
-| variability-map-create | Merge/rewrite useful choice, shared-guarantee and evidence rules into architecture-vp-map-create | Retain common reference contracts. Old maps allow planned chosen realizations; preserve today's independent spec/stack readiness without the old mandatory draft-Solution/delta pass. Rewrite the old Migration flag as explicit deployed variant-transition/data/configuration compatibility, not editing scope or an automatic No. |
-| delta-conflict-detection | Rewrite useful ownership/collision checks under current VP integration and validation owners | Drop fixed classifier/resolver-Solution/registry machinery from current authoring. Preserve existing attach behavior and defer unadopted policy to wp-composition. |
-| plateau-map-create | Remove current combinatorial enumeration/coding procedure | Current documentation validation owns derived consistency. Retained old code registries and lineage still explain their legacy consumers. |
-| plateau-map-creation-workflow | Remove the always-loaded orientation skill; merge useful entry-point guidance into current authoring README | Do not require the old feature → Solution/delta → plateau enumeration pipeline for new work. Hold its old maintenance references until migrated. |
-| vp-diagrams | Retain the current contract and identity; mechanically relocate after consumer repair | The current concept/example/real-file/treeView contract is already adopted. Run permanent Mermaid, participant and sync checks with the move. |
+| solution-create, solution-plateau-hierarchy | Replace obsolete backend authoring with current VP/design owners | Remove backend-only templates and uses. Inspect any actual shared Angular dependency separately; do not create a backend maintenance profile. |
+| solution-update | Merge explicit surviving-consumer propagation into current VP authoring | Retiring backend consumers are deleted, not migrated. |
+| plateau-create-by-solutions, plateau-update-by-solutions | Proposed architecture-base-create for current foundation/extension lifecycle | Do not reconstruct old Solution assembly, parent-union generation or structural skills. Delete backend artifacts with their trees. |
+| plateau-component-create | Merge real optional-capability integration guarantees into current VP authoring | No current Component taxonomy or blanket project/dependency restrictions; supported Angular references need their own applicable interpretation. |
+| feature-map-create | Merge missing current modeling rules | Preserve the live canonical feature reference/ADR independently of rejected backend code; repair or rehome its transitive inputs. |
+| variability-map-create | Merge/rewrite useful current choice, readiness and transition rules | Old backend common-map support is not kept merely because retiring maps reference it. Preserve only specifically needed current requirements. |
+| delta-conflict-detection | Rewrite useful current ownership/collision checks | No fixed classifier/resolver machinery for current Service. Retain a shared Angular dependency only on its own evidence. |
+| plateau-map-create, plateau-map-creation-workflow | Drop obsolete current enumeration/coding/pipeline guidance | Backend-only codes, lineage, examples and workflow inputs can retire together. Any actual supported Angular dependency is a separate scope. |
+| vp-diagrams | Retain and mechanically relocate the modern current contract | Repair current authoring/validation consumers and run current Mermaid/participant checks. |
 
-The checked proposal covers 12 old skills, 145 named clauses, all 122 files, 961 reference records and 155 files with consumer/reference hits; those hits include historical and name-only evidence, not 155 proved runtime dependencies.
+## Remaining authoring proposal and existing constraints
 
-The complete [clause map](decisions.json) assigns every old named rule a current owner or an explicit retirement reason. `already-covered` requires no copied rule; `merge` adds a specific missing obligation; `rewrite` changes representation/scope with a stated intent; `retire` drops obsolete current policy; `retain` preserves the modern diagram contract. Every clause is fingerprinted against the actual source, and non-rule sections are explicitly tied to the selected outcome. The [asset ledger](assets.json) independently classifies every old file rather than treating an obsolete entry point as permission to delete its folder.
+**G1 — proposed base lifecycle owner.** architecture-base-create would create/change an admitted family's foundation and extension surface, including selected stack realizations, ownership, runnable proof and impact checks. Kind admission and selectable-VP delivery have different triggers. Keep generic family bindings; Service startup/registry guarantees stay in the Service base, not every family. This new skill and its owning ADR are not yet authored.
 
-## Three decisions to accept with this stage
+**G2 — live shared inputs.** The canonical feature reference and service-reference-with-cli ADR are current model/generator/index inputs, with an accepted path-stability requirement. Preserve their current meaning/path or separately justify and repair a rehome; none of that requires retaining a Go/.NET/Python implementation. The asset ledger separates current inputs, extractable requirement context, supported-family dependencies and obsolete support. The current roadmap retains the prior TaskBox library decision, so extract that boundary/provenance without retaining old delivery code or requiring extraction of other mechanisms. The Inbox status-key decision can be preserved as current planned-task requirement context without preserving an old Inbox delivery or claiming implementation readiness.
 
-**G1 — a distinct base lifecycle procedure.** Recommend architecture-base-create for creating/changing an already admitted family's foundation and extension surface, including selected stack realizations. It owns observable baseline guarantees, composition/extension boundaries, owned files, runnable proof and affected attached consumers. Kind admission manages the registry/maps; VP delivery consumes an admitted selectable choice. Extending either as the universal base owner would introduce a false trigger or precondition. A library-artifact family must not inherit Service startup commands, runners or command registries. The new skill is a proposed destination, not an existing delivered contract; its own ADR and examples belong to a later semantic PR.
+**G3 — settled backend scope.** The owner has authorized retirement of the three old backend trees, not Angular/Ansible. This is a scope binding, not another request to approve backend retirement. Only surviving current/supported dependencies need extraction or repair. No replacement/equivalence proof or old test-project maintenance is required.
 
-**G2 — stable reference ownership before relocation.** Recommend retaining the canonical feature reference and accepted service-reference-with-cli ADR at their current paths during this WP. That ADR explicitly keeps the historical reference path stable; catalog.json, the generator and decision discovery consume it. A future move needs an explicitly reviewed superseding ownership/path decision and consumer repair. The current feature procedure can absorb missing modeling rules without silently overriding that decision. Keep common TaskBox/Inbox/Outbox contracts, the Inbox status-key security ADR and the active external contract-VP library decision; planned current VPs do not supersede them.
+## Checked ledgers and commands
 
-**G3 — current authoring versus physical legacy holds.** Recommend replacing this repository's current authoring selection with the accepted current owners, while restricting retained obsolete procedures/support to legacy maintenance only. Angular/old backend catalogs and dynamic stack-template selection are real consumers. Do not delete those dependencies or redirect them to a Service-only authoring contract. First implement the scoped maintenance/current-selection boundary and prove sync; defer physical removal until every required consumer/owned asset has an accepted replacement or retention owner and a concrete published-path cutover is approved. Change a published selection only after its chosen source revision contains the destinations; local sync does not prove remote master has them. Existing external selection paths remain unknown; this stage neither approves a breaking cutover nor creates duplicate skill identities. Removing all old creators immediately would require a separately agreed migration of retained families.
-
-## Exact consumer and asset obligations
-
-Run from the repository root:
+[Assets](assets.json) give an explicit action, destination and source hash for every one of the 122 design files. The [evidence index](evidence.json) declares all reference/consumer shards and their fingerprint. Consumers inside retiring backend roots are classified for removal even when their old role is script, ADR or historical log. Current catalog.json bindings are explicit; the frozen Mermaid migration manifest remains historical evidence. References and name-only mentions are not all runtime dependencies.
 
 ```sh
 python3 library/architecture/test/legacy-migration/authoring/check.py
@@ -41,17 +44,13 @@ python3 library/architecture/test/legacy-migration/authoring/test_check.py
 python3 library/architecture/test/legacy-migration/authoring/check.py --skill solution-create
 ```
 
-[Evidence index](evidence.json) declares all reference and consumer shards, counts and the full reference fingerprint. Relative JSON paths are resolved as well as Markdown/wiki/import references; catalog.json explicitly records both canonical feature_reference bindings, and the frozen Mermaid migration manifest remains historical evidence. Each reference keeps its target, source line and syntax; every consumer file has a source fingerprint and explicit treatment category. A mention is a review lead, not proof of executable use. Ancestor directory sync selections and internal legacy links are included. Dynamic template selection is covered by the exact asset ledger and the retained entry-point obligations even when no literal direct link exists.
+Regenerate derived shards with --write only after reviewed source/consumer changes. Coverage/owner/link checks do not prove semantic equivalence; this WP no longer requires equivalence for rejected implementations. This stage remains a decision/check artifact, not the deletion wave itself; per-slice readiness still verifies exact paths and surviving dependencies.
 
-The consumer categories require distinct actions: repair actual current inputs and script paths; migrate selection/scope inputs at the agreed version cutover; keep retained-family and old-procedure closure; inspect decision context instead of rewriting history; and distinguish historical data/name-only mentions from active instructions. A frozen snapshot is not silently rewritten into a claim that the original run consumed new paths. Scripts under agent/test can still validate a surviving contract and therefore cannot be classified as temporary from their directory alone.
+## Bounded implementation
 
-## Bounded implementation after owner acceptance
+1. Implement approved current authoring changes and the proposed base lifecycle owner with owning ADRs and meaningful current-family fixtures.
+2. Extract/repair surviving current and supported-family inputs; remove unsupported roots from active selections. Do not repair obsolete backend test layouts or keep server-owned route recipes for discontinued Go examples.
+3. Delete the scoped backend trees and backend-only support in separately reviewed slices below 150 changed paths, validating the supported tree and actual remaining links/selections. Internal retiring references are not live-dependency blockers.
+4. Normalize surviving accepted ADR metadata, then execute stage 8: remove execution-only files, check the cleaned tree and update actual task/WP/backlog acceptance.
 
-1. Establish the proposed base lifecycle owner and the exact missing current-rule corrections in semantic PRs, with owning ADRs and meaningful generic-family/Service fixtures. Do not resolve wp-composition or implement missing runtime VPs.
-2. Implement the accepted legacy-maintenance/current-selection boundary and prove consumer closure. Record exact paths and compatibility inputs before authoring; split independently valid slices below the 150-path budget.
-3. Repair/rehome the modern diagram contract and actual current consumer inputs in a separate mechanical slice. Stable feature reference relocation is excluded unless G2 is explicitly superseded.
-4. Perform only individually cleared source removals later. Keep stage-8 temporary-file cleanup, actual task/WP status updates and final acceptance distinct from this proposal.
-
-Refresh derived shards with `check.py --write` only after a reviewed source/consumer change; curated source/clause hashes and decisions are not automatically accepted or rewritten. Mechanical coverage and resolved owners do not prove semantic equivalence, which the separate review must assess.
-
-The [stage record](STATUS.md) owns validation and the merged-stage manifest. The existing [retirement task](../../../docs/service/backlog/legacy-architecture-retirement.md) owns requirements. The [execution anchor](../../../docs/legacy-architecture.md) remains the package contract; this artifact makes stage 2a's decisions concrete without declaring stage 2b or the WP complete.
+The [stage record](STATUS.md), [retirement task](../../../docs/service/backlog/legacy-architecture-retirement.md) and [execution anchor](../../../docs/legacy-architecture.md) record the current scope. Historical evidence remains dated; its earlier backend-retention recommendations are superseded by this owner clarification.

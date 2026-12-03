@@ -16,7 +16,9 @@ EXCLUDE = HERE.relative_to(ROOT).as_posix() + '/'
 SUMMARY = ROOT / 'library/architecture/docs/legacy-architecture.md'
 DEVELOP = 'library/common-workflow/develop'
 PLAN = HERE / 'development-map.json'
-ROLES = {'retained-reference', 'procedure-to-migrate', 'implementation-to-replace', 'history-to-preserve'}
+ROLES = {'retained-reference', 'procedure-to-migrate', 'implementation-to-replace', 'implementation-to-retire', 'history-to-preserve'}
+CLASS_ORDER = ['history-to-preserve', 'implementation-to-replace', 'procedure-to-migrate', 'retained-reference', 'implementation-to-retire']
+RETIRED_BACKEND_ROOTS = ('library/go/architecture', 'library/dotnet/architecture', 'library/python/architecture')
 
 
 def tracked():
@@ -58,11 +60,16 @@ def classify(path, name=None):
                     destination_proposal=entry['destination'], reason=entry['reason'],
                     replacement_candidates=entry['existing_targets'], gaps=entry['gates'])
     stack = root.split('/')[1]
+    if root in RETIRED_BACKEND_ROOTS:
+        return dict(classification='implementation-to-retire', action='remove-unsupported-backend-catalog',
+                    destination_proposal='Remove this old backend implementation and its owned examples/templates/tests/tooling; the supported implementation authority is library/architecture/implementation.',
+                    reason='The owner discontinued the old Go/.NET/Python implementations. Retirement is intentional even where no equivalent current VP is delivered; no legacy maintenance track is authorized.',
+                    replacement_candidates=[], gaps=['Repair or extract dependencies of the current catalog and other supported sources before the affected deletion slice.', 'References between retiring backend assets disappear with their source bundles and do not require migration or compatibility maintenance.', 'Remove obsolete sync/validation selections and use bounded deletion manifests; do not build, relocate tests or prove feature equivalence for unsupported deliveries.'])
     if '/agent/' in path or '/adr/superseded/' in path:
         return dict(classification='history-to-preserve', action='preserve-with-owner',
-                    destination_proposal='Keep owned audit/tooling/history assets with the surviving bundle.',
-                    reason='Execution evidence or explicitly archived decision; incoming tooling consumers still block removal.',
-                    replacement_candidates=[], gaps=['Preserve provenance and any active tooling use.'])
+                    destination_proposal='Preserve only required current/supported provenance; obsolete execution evidence can remain in Git or a minimal closure record.',
+                    reason='History does not require a live unsupported backend copy; inspect actual surviving current/supported uses before extraction or cleanup.',
+                    replacement_candidates=[], gaps=['Separate surviving contract validation from obsolete backend tooling; do not retain retired bundles merely for history.'])
     if stack in ('angular', 'ansible'):
         return dict(classification='retained-reference', action='retain-active-contract',
                     destination_proposal='Unchanged until family/contract ownership is decided; no Service destination assumed.',
@@ -88,11 +95,11 @@ def classify(path, name=None):
             return dict(classification='implementation-to-replace', action='adapt-consumers-before-retirement',
                         destination_proposal='Use api-client and the matching stack VP only after consumer adaptation; preserve owning decision history.',
                         reason='Legacy Integration/Client naming assigns responsibilities differently from current Client/Service.',
-                        replacement_candidates=candidate('api-client'), gaps=['Not a literal rename: adapt callers, model mapping and ownership.', 'Coordinate legacy-client-skills and develop-guidance-migration cards.', 'No consumer equivalence evidence recorded.'])
-        return dict(classification='retained-reference', action='retain-external-taskbox-contract',
-                    destination_proposal='Keep external TaskBox pointer/guarantees until the planned catalog TaskBox has an owned delivery.',
-                    reason='Current TaskBox is planned; a pointer to another implementation is not superseded by a planned row.',
-                    replacement_candidates=[], gaps=['TaskBox spec/realizations remain planned.', 'Preserve external contract and reference provenance.'])
+                        replacement_candidates=candidate('api-client'), gaps=['Not a literal rename: adapt callers, model mapping and ownership.', 'Coordinate legacy-client-skills and develop-guidance-migration cards.', 'Repair only surviving current/supported contracts; retiring backend consumers are removed, not migrated or compared for equivalence.'])
+        return dict(classification='implementation-to-replace', action='extract-current-context-or-retire-pointer',
+                    destination_proposal='Extract a specifically needed current requirement/decision under its current owner, or remove the old pointer with backend-only consumers.',
+                    reason='A planned new TaskBox delivery is not a reason to maintain an old backend implementation/pointer. External repositories are outside this deletion scope.',
+                    replacement_candidates=[], gaps=['Identify any actual surviving current/supported requirement; absence of a new delivered VP is not a retirement blocker.', 'Remove retiring backend consumers with their trees; do not publish or implement a replacement merely to justify deletion.'])
     if stack not in ('go', 'dotnet', 'python'):
         raise ValueError('No reviewed disposition policy for legacy root: '+root)
     candidates = []
@@ -168,9 +175,11 @@ def build():
         files.append(dict(path=path, owner=owned[path], sha256=hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),
                           classification=classify(path).get('classification') if legacy_root(path) != DEVELOP and ('/agent/' in path or '/adr/superseded/' in path or '/feature-map-create.skill/templates/web-service-common-features/' in path) else units[owned[path]]['classification']))
     known = set(paths)
+    legacy_directories = {parent.as_posix() for path in legacy for parent in Path(path).parents if parent.as_posix() != '.'}
     names = defaultdict(list)
-    for main in mains:
-        aliases = {Path(main).name.removesuffix('.skill.md')}
+    alias_files = mains + [path for path in legacy if '/adr/' in path and path.endswith('.md')]
+    for main in alias_files:
+        aliases = {Path(main).name.removesuffix('.skill.md') if main.endswith('.skill.md') else Path(main).stem}
         header = (ROOT/main).read_text().split('---',2)
         match = re.search(r'^name:\s*(.+)$', header[1] if len(header)>2 else '', re.M)
         if match:
@@ -197,7 +206,7 @@ def build():
         target = posixpath.normpath(raw if raw.startswith('library/') else posixpath.join(posixpath.dirname(source), raw))
         options = [target, target+'.md', target+'.skill.md']
         target = next((p for p in options if p in known), target)
-        matched = target in owned or any(p.startswith(target.rstrip('/') + '/') for p in legacy)
+        matched = target in owned or target.rstrip('/') in legacy_directories
         if not matched:
             return
         incoming.add((target, source, line, kind, source_role(source)))
@@ -255,7 +264,7 @@ def build():
         unit['incoming_reference_count'] = len(applicable)
         unit['consumers'] = sorted({r['source'] for r in applicable if owned.get(r['source']) != unit['id']})
     return dict(scope='Tracked local assets/consumers only; remote master content and external selections are unknown, not presumed absent.',
-                classifications=sorted(ROLES), roots=roots, units=sorted(units.values(), key=lambda x:x['id']), files=files, references=references)
+                classifications=CLASS_ORDER, roots=roots, units=sorted(units.values(), key=lambda x:x['id']), files=files, references=references)
 
 
 def validate(model):
@@ -269,7 +278,7 @@ def validate(model):
             raise ValueError(f'Unowned/unclassified asset: {file["path"]}')
     for unit in units.values():
         if unit['retirement_ready'] or not unit['reason'] or not unit['gaps']:
-            raise ValueError('No equivalence/consumer migration has been proved in this audit')
+            raise ValueError('Deletion-slice readiness is not established by this policy artifact')
         for candidate_path in unit['replacement_candidates']:
             if not (ROOT/candidate_path).is_file():
                 raise ValueError(f'Invented replacement candidate: {candidate_path}')
@@ -282,7 +291,7 @@ def validate(model):
         raise ValueError('Empty or missing ownership unit')
     if model['roots'] != sorted({legacy_root(p) for p in expected}):
         raise ValueError('Legacy root coverage mismatch')
-    if model['classifications'] != sorted(ROLES):
+    if model['classifications'] != CLASS_ORDER or set(CLASS_ORDER) != ROLES:
         raise ValueError('Classification vocabulary mismatch')
     for file in model['files']:
         if file['sha256'] != hashlib.sha256((ROOT/file['path']).read_bytes()).hexdigest():
@@ -400,7 +409,7 @@ def main():
         elif not snapshot.is_file() or snapshot.read_text()!=content:
             raise SystemExit('Legacy inventory stale: run library/architecture/test/legacy-migration/audit.py --write (' + name + ')')
     check_report_links()
-    print(f'Legacy audit OK: {len(model["roots"])} roots, {len(model["files"])} assets, {sum(u["kind"]=="skill" for u in model["units"])} skills, {len(model["references"])} tracked references; no removal eligible.')
+    print(f'Legacy audit OK: {len(model["roots"])} roots, {len(model["files"])} assets, {sum(u["kind"]=="skill" for u in model["units"])} skills, {len(model["references"])} tracked references; deletion-slice readiness is separate from owner-authorized backend retirement.')
 
 
 if __name__=='__main__':

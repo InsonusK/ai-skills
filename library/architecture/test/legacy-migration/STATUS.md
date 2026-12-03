@@ -61,3 +61,7 @@ Verified on 2026-12-02:
 - The complete stage scope is 33 changed paths, all under architecture documentation/verification, within the 150-path budget. `git diff --check` passes. The published GitHub comparison exposes all 33 file patches with none omitted; path/root chunking is covered by size and exact-coverage assertions. The independent reviewer additionally verified a complete round-trip of all 3259 file records and 720 unit records after chunking. No old source, runtime example, template, conformance scenario or generated skill is changed.
 
 Runtime builds are not required for this audit because delivered code/templates/scenarios are unchanged; no behavioral replacement is claimed. External repository selections and remote master content remain unknown, as recorded in the anchor. Full package acceptance, bulk migration, removals and ADR normalization remain pending owner review and later separately merged stages.
+
+## Owner clarification — backend implementation retirement
+
+The owner explicitly discontinued only old Go/.NET/Python implementations and confirmed Angular/Ansible remain outside that removal scope. This supersedes earlier recommendations to retain unmatched backend deliveries, maintain old test projects or require equivalence/new VP delivery before deletion. Extract only actual current/supported shared inputs; remove internal backend consumers with their trees. Stage 2a's current authoring proposal remains for review, while backend retirement itself is settled.
