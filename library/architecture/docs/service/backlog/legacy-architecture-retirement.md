@@ -8,7 +8,7 @@ Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
 ## Context
 
-Origin: the owner is replacing old Go/.NET/Python architecture implementations with the current VP catalog. Review each solution or small coherent group: preserve useful work for future VPs, retire verified transferred/improved replacements, and investigate missing requirements before deciding their owner. Preserved source is reference, not continued legacy-runtime support. Review common architecture procedures by the same focused method; Angular/Ansible are outside this backend retirement scope.
+Origin: the owner is replacing old Go/.NET/Python architecture implementations with the current VP catalog. Review related solutions by architectural direction across Go, Python and .NET: preserve useful work for future VPs, retire verified transferred/improved replacements, and investigate missing requirements before deciding their owner. Preserved source is reference, not continued legacy-runtime support. Review common architecture procedures by the same focused method; Angular/Ansible are outside this backend retirement scope.
 
 ## Sources and scope
 
@@ -26,7 +26,7 @@ After current-catalog acceptance, agree the retained contracts and replacement p
 
 ## Expected result
 
-Use the accepted inventory of library/common-workflow/architecture and every library/{stack}/architecture to review one solution/skill or small coherent group at a time, each in a separate PR with clear reasons, requirement comparisons, changes and checks. Read owned templates/ADRs and relevant example behavior as well as entry skills. Preserve not-yet-reimplemented useful work with a future VP/task owner. Remove proven unchanged or improved replacements after consumer/support treatment. For absent requirements in existing VPs, assess value and decide extension, composable VP or reasoned rejection before deleting their only source. Reuse the established Service feature model and keep readiness honest. Update links, selections and sync inputs for actual changes; do not blanket retain or delete a backend tree.
+Use the accepted inventory of library/common-workflow/architecture and every library/{stack}/architecture to review one architectural direction at a time across Go, Python and .NET, each in a separate PR with clear reasons, requirement comparisons, changes and checks. Identify the source or absence of a counterpart for every stack, compare common and stack-specific requirements, and record a separate disposition for each source. Read owned templates/ADRs and relevant example behavior as well as entry skills. Preserve not-yet-reimplemented useful work with a future VP/task owner. Remove proven unchanged or improved replacements after consumer/support treatment. For absent requirements in existing VPs, assess value and decide extension, composable VP or reasoned rejection before deleting their only source. Reuse the established Service feature model and keep readiness honest. Update links, selections and sync inputs for actual changes; do not blanket retain or delete a backend tree.
 
 ## Validation
 
@@ -46,4 +46,4 @@ The old Solution/Plateau authoring approach is obsolete; inspect it for useful m
 
 ## Focused review in progress
 
-The [Go cache review](../../../test/legacy-migration/reviews/go-cache.md) is the first bounded group. It preserves useful input for future cache-storage and external-data-cache work, records source inconsistencies and coverage limits, and changes no old implementation or current VP. This task and the WP remain open.
+The [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) is the first bounded group. It compares Go's implementation, .NET's planned choices and Python's absence of a counterpart; preserves useful input for the existing cache tasks; and records source/coverage limits. It changes no old implementation or current VP. This task and the WP remain open.

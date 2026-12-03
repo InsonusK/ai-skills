@@ -1,34 +1,42 @@
 # wp-legacy-migration — review record
 
+## Current method — architectural directions across stacks
 
-## Current method — owner clarification, 2026-12-03
+The owner clarified the review unit on 2026-12-03: group solutions with the same architectural responsibility across **Go, Python and .NET**, rather than review each stack independently. Each bounded direction gets one comparison and its own PR, with common requirements, stack differences and an explicit source disposition for every stack. Record absence of an old counterpart; do not invent one. Narrow an oversized direction by capability/contract while preserving the cross-stack comparison. Shared authoring procedures remain separate focused review groups.
 
-The owner requires substantive review of each old solution/skill or small coherent group in a separate PR. Preserve useful work for capabilities not yet implemented; remove verified unchanged/improved replacements; investigate missing requirements before deciding whether to extend a VP, add a composable VP or decline the behavior. Preserved work is reference, not a supported legacy backend. Old Solution/Plateau authoring procedures are obsolete; inspect useful checks, compare feature/VP modeling guidance, and assess other helpers' actual use. The [anchor](../../docs/legacy-architecture.md) now records this method; it supersedes the global 2a/2b and whole-tree retention proposals below. The package remains open, including closure step 8.
+Preserve useful work for capabilities not yet implemented; retire verified unchanged/improved replacements; investigate missing requirements before deciding whether to extend a VP, add a composable VP or decline the behavior. Preserved work is reference, not a supported legacy backend. Old Solution/Plateau authoring procedures are obsolete; inspect useful checks, compare feature/VP modeling guidance, and assess other helpers' actual use. The [anchor](../../docs/legacy-architecture.md) records this method; it supersedes global 2a/2b, whole-tree retention and stack-by-stack proposals below. The package remains open, including closure step 8.
 
-PRs #359 and #360 were closed without merging because their blanket treatment contradicted this scope. They are rejected proposals, not prerequisites or accepted evidence. New focused branch `wp-legacy-migration-go-cache-review` starts from the owner-merged package at `dc2c4b3e57574b9a37a80d94fac656cb1c00df43`.
+PRs #359 and #360 were closed without merging and are not prerequisites. Initial [PR #361](https://github.com/InsonusK/ai-skills/pull/361) started from accepted stage 1 at `dc2c4b3e57574b9a37a80d94fac656cb1c00df43`. Its Go-only proposal is now expanded through a review correction from its head `8ee19a99793927401fdb71e40e20193802ed8975`, branch/worktree `wp-legacy-migration-go-cache-review-review`, targeting `wp-legacy-migration-go-cache-review`. The branch name is historical; the resulting comparison covers the cache direction across all three stacks. [Review correction #362](https://github.com/InsonusK/ai-skills/pull/362) targets #361's head. The owner merges #362 into #361, then #361 into the package. The published correction comparison exposes seven complete patches (eight paths counting the rename twice), with no omissions or truncation.
 
-### First focused group — Go cache
+## First direction — cache
 
-| Exact changed path | Treatment / review purpose |
+| Exact changed path in this review correction | Treatment / purpose |
 |---|---|
-| `library/architecture/docs/legacy-architecture.md` | Replace superseded blanket proposals with the owner's per-group method; retain scope and closure gates |
-| `library/architecture/test/legacy-migration/reviews/go-cache.md` | New source-backed review of one eight-file solution and relevant example behavior; preserve input for two future cache tasks |
-| `library/architecture/docs/service/backlog/cache-storage-delivery.md` | Link preserved storage input to its future owner |
-| `library/architecture/docs/service/backlog/cache-data-delivery.md` | Link preserved cache-aside behavior and composition questions to its future owner |
-| `library/architecture/docs/service/backlog/legacy-architecture-retirement.md` | Replace the global authoring-decision prerequisite with per-group review requirements |
-| `library/architecture/docs/service/backlog/README.md` | Expose the ongoing review method in the existing WP queue |
-| `library/architecture/test/legacy-migration/STATUS.md` | Current method, decisions, checks and stage acceptance record |
+| `library/architecture/docs/legacy-architecture.md` | Define the cross-stack review unit and bounded direction rule |
+| `library/architecture/test/legacy-migration/reviews/go-cache.md` | Remove the former stack-specific report path; findings move into the shared report |
+| `library/architecture/test/legacy-migration/reviews/cache.md` | Add the shared comparison: Go implementation, .NET planning evidence and Python absence of a counterpart; retain detailed Go evidence |
+| `library/architecture/docs/service/backlog/cache-storage-delivery.md` | Route Go implementation and .NET design input to the future storage task |
+| `library/architecture/docs/service/backlog/cache-data-delivery.md` | Route Go cache-aside behavior and explicit stack gaps to the future policy/composition task |
+| `library/architecture/docs/service/backlog/legacy-architecture-retirement.md` | Require three-stack comparison and per-source dispositions |
+| `library/architecture/docs/service/backlog/README.md` | Expose the cross-stack direction method in the existing WP queue |
+| `library/architecture/test/legacy-migration/STATUS.md` | Record the review correction, decisions, checks and acceptance |
 
-Scope: seven documentation paths, within the 150-path limit; no old source, template, example, current VP or readiness change. The source/consumer inventory stays unchanged because the new report is audit evidence, excluded from executable-consumer discovery. The two task backlinks point to that evidence, not to legacy skills.
+Scope: eight changed paths against #361's head, counting the report rename as delete + add, within the 150-path limit. The resulting aggregate still has seven documentation paths against the package. Old source/template/example bytes, current VP contracts and readiness remain unchanged; report links are audit evidence rather than new executable consumers. The inventory baseline must remain fresh.
 
-Decisions:
+### Decisions
 
-- D10 (owner direction): Retire the blanket keep/delete approaches. Per-group findings and useful source preservation replace F1/F2's universal compatibility/support proposals; apply cutover analysis only to actual moves/removals. Angular/Ansible stay outside Go/.NET/Python retirement.
-- D11: Preserve the Go cache solution unchanged as reference: cache storage has no mapped VP and external-data cache remains planned. Route adapter/contract input to cache storage and cache-aside behavior to external-data cache. Do not repair its old runtime or infer that its entire plateau/dependencies have been reviewed.
-- D12: Record source inconsistencies and missing coverage explicitly rather than import old claims as proven guarantees. Current construction/interface/layer owners already cover general structural responsibilities.
-- F4 (existing future-task fork): Cache composition and storage admission/variant selection remain with the two existing cache tasks. This PR adopts no attachment API and changes no current VP.
+- D10 (owner direction): Retire blanket keep/delete approaches. Apply preservation, requirement comparison and cutover decisions to actual sources; Angular/Ansible stay outside Go/.NET/Python retirement.
+- D11: Preserve Go's eight-file cache solution and relevant example input for the existing cache-storage and external-data-cache tasks. Do not repair its old runtime or infer that the entire plateau/dependencies have been reviewed.
+- D12: Record source ambiguities, limits and missing coverage explicitly. Current construction/interface/layer owners already cover general structural responsibilities.
+- D13 (owner direction): Review by architectural responsibility across Go, Python and .NET, with shared requirements, stack differences and separate source dispositions in one group. An absent counterpart is a finding, not a failed obligation to find three identically named skills.
+- D14: Preserve .NET's planned Redis/InMemory typed-port and loss-tolerance rationale as future cache-storage input. Re-evaluate the broad engine-API rationale against selected requirements. Empty infrastructure scaffolding, HTTP “cacheable” wording and test engine tags are not delivered cache mechanisms. Python has no cache source to retire; its CLI/packaging disposition is outside this direction.
+- F4 (existing future-task fork): Cache composition and storage admission/variant selection remain with the two existing cache tasks. This review adopts no attachment API and changes no current VP.
 
-Verification on 2026-12-03: `audit.py` passes with the unchanged 3259 source hashes and 17667-reference snapshot; all nine `test_audit.py` tests pass. Backlog, architecture design/model, library-link direction and diff checks pass. The existing example passes all 11 domain-service scenarios (50 steps), using `-count=1` with Go 1.26.11; Redis itself is not exercised. The existing report-link checker also passes when run with `SUMMARY` set to the new focused review, validating every source/task link there. Separate fresh-eyes review checked all eight sources and the selected example against current contracts; one overstrong miss-wording claim was corrected, with no remaining findings. The reviewer independently passed report links/anchors, snapshot freshness, backlog/diff checks and the example's domain scenarios using `-mod=readonly`. Detailed runtime/coverage limits are in the [focused review](reviews/go-cache.md). [PR #361](https://github.com/InsonusK/ai-skills/pull/361) publishes this seven-path group; the GitHub comparison exposes all seven patches without omissions. Preservation acceptance and merge remain with the owner.
+### Verification and acceptance
+
+The initial Go proposal passed all 11 existing domain-service scenarios (50 steps), using `-count=1` with Go 1.26.11; the independent reviewer repeated them with `-mod=readonly`. They use in-memory fakes and do not test Redis or failure-policy/TTL conformance. The Go cache adapters repeated in three plateaus have identical source hashes. No old .NET/Python cache example exists to run; unrelated runtime builds would not validate this capability.
+
+Expanded checks on 2026-12-03 pass: unchanged snapshot freshness (3259 assets / 17667 local references), all nine audit regressions, backlog/design/library-link gates, diff checks and the shared report's source links/anchors. Fresh-eyes audit found no remaining issues: the reviewer checked all eight correction paths, independently confirmed the three-stack discovery, planned-versus-implemented distinction, duplicate Go adapter hashes, shared-report links and unchanged runtime/VP sources, and independently passed snapshot freshness plus all nine regressions. See the [shared cache review](reviews/cache.md). The group and WP await owner acceptance.
 
 ## Historical stage-1 record
 
@@ -68,7 +76,7 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 | Stage | PR / target | Merged revision | Checked scope | Result |
 |---|---|---|---|---|
 | 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration, including [#356](https://github.com/InsonusK/ai-skills/pull/356) / [#357](https://github.com/InsonusK/ai-skills/pull/357) | `dc2c4b3e57574b9a37a80d94fac656cb1c00df43` | Seven source roots; no source changes or removals | Owner merged; execution method subsequently clarified above |
-| Go cache — preserve future work | [PR #361](https://github.com/InsonusK/ai-skills/pull/361) into wp-legacy-migration | Not merged | Seven documentation paths listed above; eight-file solution unchanged | Validated and independently reviewed; preservation disposition awaits owner acceptance |
+| Cache direction — Go, Python, .NET | [PR #361](https://github.com/InsonusK/ai-skills/pull/361) into wp-legacy-migration; [review correction #362](https://github.com/InsonusK/ai-skills/pull/362) into its head | Not merged | Seven aggregate documentation paths; eight correction paths listed above; old sources unchanged | Validated cross-stack comparison; independent review clean; owner acceptance pending |
 
 ## Review correction — 2026-12-03
 

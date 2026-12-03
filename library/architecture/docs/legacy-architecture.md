@@ -2,9 +2,11 @@
 
 This is the execution contract for [wp-legacy-migration](service/backlog/README.md#wp-legacy-migration). The owner's clarification on 2026-12-03 supersedes both blanket retention as supported backend deliveries and blanket deletion of the old Go/.NET/Python trees. [PR #359](https://github.com/InsonusK/ai-skills/pull/359) and [PR #360](https://github.com/InsonusK/ai-skills/pull/360) were closed without merging. Accepted stage 1 remains the inventory baseline; its generated policies are comparison leads, not per-solution decisions.
 
-## Review one solution or coherent group at a time
+## Review one architecture direction across all three stacks
 
-Read the source skill, its owned templates/ADRs and relevant executable examples. Compare requirements and behavior with the current `architecture/implementation/service/{spec,stack}` contracts, templates and tests. A similar name, a planned VP or a link count proves no equivalence.
+Group old solutions by architectural responsibility across **Go, Python and .NET**, rather than review one stack at a time. Examples of directions are caching, persistence, transactions, outbound clients, HTTP/gRPC entry points, logging, messaging and CLI/packaging. Name the capability boundary before reviewing; neighboring mechanisms need not be put into one oversized group. For every direction identify the corresponding solutions, planning references or explicit absence of a counterpart in each of the three stacks.
+
+Read the source skills, their owned templates/ADRs and relevant executable examples. Compare requirements and behavior with the current `architecture/implementation/service/{spec,stack}` contracts, templates and tests. A similar name, a planned VP or a link count proves no equivalence.
 
 | Finding | Disposition to explain in that group's PR |
 |---|---|
@@ -15,7 +17,7 @@ Read the source skill, its owned templates/ADRs and relevant executable examples
 
 A solution may span several rows. Classify its requirements separately rather than hiding a missing feature behind a general replacement label. Preserve enough source and decision evidence to use the work later; preserving references does not require maintaining or modernizing old runtimes. Do not repair an old backend only to keep a catalog scheduled for retirement operational.
 
-Each solution/skill or small coherent group gets a separate PR explaining **why this disposition, what changes, what was checked, and what remains**. Include source and destination evidence, owned-support treatment and consumer repairs. Do not collect the whole catalog into another global disposition PR. A bounded group can combine its analysis and resulting change; a genuine fork is reviewed before dependent implementation. Dependent groups start only after the owner merges their prerequisites.
+Each bounded direction gets one comparison and a separate PR covering all three stacks, explaining **why this disposition, what changes, what was checked, and what remains**. Include source and destination evidence, owned-support treatment and consumer repairs. Do not collect the whole catalog into another global disposition PR. Common requirements, stack-specific differences and the disposition of each source remain explicit; similar direction does not imply identical fate. A missing counterpart is a recorded finding, not a reason to invent a legacy implementation. A bounded group can combine its analysis and resulting change; a genuine fork is reviewed before dependent implementation. Dependent groups start only after the owner merges their prerequisites.
 
 ## Inventory and scope
 
@@ -39,20 +41,20 @@ The reproducible stage-1 inventory covers **3259 files, 680 skill entry points a
 | `feature-map-create`, `variability-map-create`, `delta-conflict-detection`, `plateau-map-create`, `plateau-map-creation-workflow` | Compare modeling, constraints, conflict and derived-view rules with current authoring skills. Merge only still-useful missing rules; otherwise retire redundant procedures. Inspect canonical feature/VP references, glossary and provenance separately from the obsolete algorithms. |
 | `vp-diagrams`, `workflow-consistency-design`, `solution-integration-client-layering`, `solution-taskbox` | Inspect actual current use and remaining value separately. Reuse an existing owner where sufficient; preserve a justified gap or future capability; remove only after evidence and consumer repair. The external TaskBox contract has no fictitious current Service replacement. |
 
-These are review groups, not pre-approved group-wide outcomes or a relocation list. A focused PR may take one member. Before any move, state which skills are merged, reworked or removed and why; a mechanical move is justified only for a still-needed independent skill.
+These are review groups, not pre-approved group-wide outcomes or a relocation list. These shared authoring procedures can be reviewed in focused groups of their own; the three-stack grouping applies to implementation solutions. Before any move, state which skills are merged, reworked or removed and why; a mechanical move is justified only for a still-needed independent skill.
 
 ## Invariants for every group
 
 1. Preserve the established Service feature model, declared kinds and honest spec/stack readiness. Record future implementation in its owning task rather than silently adding all missing VPs to this migration.
 2. Record requirements, source/destination evidence, limitations and a reasoned disposition. Owned references/templates/ADRs and still-required consumers need explicit treatment before deletion; historical references and executable dependencies are different.
-3. Keep mechanical moves, semantic changes, test reorganization and ADR normalization independently reviewable. Each PR stays within **150 changed paths**, counting a move as deletion plus addition and including repairs. Follow the normal skill-design/content/tags and library-layout rules when changing skills; edit published sources only.
+3. Keep mechanical moves, semantic changes, test reorganization and ADR normalization independently reviewable. Each PR stays within **150 changed paths**, counting a move as deletion plus addition and including repairs. If a direction is too broad, narrow it by capability or contract while preserving the three-stack comparison; split later implementation stages as necessary rather than start three isolated stack audits. Follow the normal skill-design/content/tags and library-layout rules when changing skills; edit published sources only.
 4. Check tracked consumers and selections and state published-path consequences for each actual removal/move. Zero local links does not prove zero external users; unknown external usage does not imply indefinite support of abandoned backend implementations. Resolve that group's cutover in its PR rather than mandate compatibility copies for the whole tree.
 5. Run objective checks for the affected artifact; distinguish existing test evidence from missing coverage. Fresh-eyes review checks the source comparison as well as the proposed change.
 6. Normalize only confirmed accepted surviving ADRs after the agreed transition. Preserve historical status; do not accept architecture decisions through metadata cleanup.
 
 ## Delivery and closure
 
-Stage 1 is merged via [PR #355](https://github.com/InsonusK/ai-skills/pull/355), including its owner-merged corrections. Subsequent work uses the per-group method above, replacing the former global stages 2a/2b and whole-tree preservation proposals. The first focused review is [Go cache work to preserve](../test/legacy-migration/reviews/go-cache.md). The [stage manifest and decisions log](../test/legacy-migration/STATUS.md) record acceptance and checks. The WP remains open.
+Stage 1 is merged via [PR #355](https://github.com/InsonusK/ai-skills/pull/355), including its owner-merged corrections. Subsequent work uses the per-group method above, replacing the former global stages 2a/2b and whole-tree preservation proposals. The first direction review is [cache work across Go, Python and .NET](../test/legacy-migration/reviews/cache.md). The [stage manifest and decisions log](../test/legacy-migration/STATUS.md) record acceptance and checks. The WP remains open.
 
 Existing cards retain responsibility for [development migration](service/backlog/develop-guidance-migration.md), [Go route guidance](service/backlog/go-api-route-guidance.md), [client retirement](service/backlog/legacy-client-skills.md), [surviving .NET test locations](service/backlog/legacy-dotnet-test-location.md) and [ADR normalization](service/backlog/normalize-adr-status.md). Re-evaluate the need for old-runtime repairs against each group's reference/retirement outcome; none of those cards requires modernizing a retired implementation just to delete it later.
 
