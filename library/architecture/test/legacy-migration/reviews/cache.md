@@ -1,14 +1,36 @@
-# Go cache — preserve work for future VPs
+# Cache across Go, Python and .NET — preserve work for future VPs
 
 ## Decision and boundary
 
-**Preserve as future-VP reference.** No delivered current cache-storage VP or external-result-cache VP replaces this solution. Keep its eight source files and ADR unchanged, with the specific reusable behavior and limitations below discoverable from the two future task cards. This does not continue support of the old Go runtime or authorize its use as current architecture guidance. No new VP, ready status, legacy repair or deletion is delivered by this review.
+**Preserve useful work for future VPs, with an explicit finding for each stack.** Go has a Redis solution and example; .NET has planned variants and design rationale but no cache realization; Python has no cache solution in its old architecture catalog. Current cache storage is unmapped and external-data caching is planned across all three stacks. Keep the Go source and useful .NET planning input reachable from the two future tasks. Reference preservation does not continue support of old runtimes. This review delivers no new VP, readiness change, legacy repair or deletion.
 
-Reviewed base: `dc2c4b3e57574b9a37a80d94fac656cb1c00df43` on `wp-legacy-migration`, 2026-12-03. Scope is **one solution**, plus the relevant cache behavior of its composed example. The example's whole plateau and the solution's domain-port/persistent-store/external-integration dependencies are not thereby reviewed or permanently retained.
+Source baseline: `dc2c4b3e57574b9a37a80d94fac656cb1c00df43` on `wp-legacy-migration`, 2026-12-03. The owner expanded the initial Go-only review in PR #361 to the **cache direction across Go, Python and .NET**; its review correction starts from `8ee19a99793927401fdb71e40e20193802ed8975`. Stack findings below distinguish delivered code, planned design input and absence of an old counterpart. A common direction does not require the same disposition for every stack. The Go example's whole plateau and the surrounding infrastructure/domain/persistence solutions are not thereby fully reviewed or permanently retained.
 
-## Sources read
+## Cross-stack discovery and disposition
 
-All eight solution files were read, rather than classified from the entry skill's name:
+Discovery covered all tracked files under the three old architecture roots, not just filenames containing `cache`: Go **564 files / 15 solution entry points**, .NET **767 / 32**, Python **30 / 2**. Search terms included cache/caching, Redis, Memcached, `IMemoryCache`/`IDistributedCache`, memoization, LRU, TTL and expiration; matches were read as leads and separated from unrelated words, build caches and testing vocabulary. The stack maps and candidate skill scopes/templates were then inspected. These are local-source findings, not claims about external projects.
+
+| Stack | Old work found | Disposition and current comparison |
+|---|---|---|
+| Go | Eight-file `solution-cached-db`, its Redis adapter and cache-aside example; InMemory remains planned in the old map | Preserve concrete contracts/example behavior for the two future cache tasks. General construction/interface responsibilities already have current owners; adapt the old topology when delivering. The detailed requirement comparison below is Go evidence, not proof that other stacks implement those guarantees. |
+| .NET | [TransientStore planning](../../../../dotnet/architecture/variability-map.md): planned `StackExchange.Redis` and `IMemoryCache` behind business-named ports. The [plateau repository](../../../../dotnet/architecture/plateau/plateau-repository.md) explicitly says Redis/InMemory are not realized. | Preserve this design input for **cache storage**: storage loss tolerance, typed boundary, and the rationale for choosing an engine API. There is no delivered .NET cache implementation to classify as transferred, improved, lost or redundant. Keep the useful rationale in this record or its future task before retiring a broader planning map; this does not preserve that whole map indefinitely. Re-evaluate the library choice against selected requirements rather than adopt the old plan as an accepted current decision. |
+| Python | [Default CLI](../../../../python/architecture/solutions/solution-default-cli.skill/solution-default-cli.skill.md) and [CLI packaging](../../../../python/architecture/solutions/solution-cli-packaging.skill/solution-cli-packaging.skill.md) are the only old solution entries; their declared scope/templates and the 30-file content survey expose no cache realization or cache design bundle. | Record **no old counterpart found** for this direction. Nothing cache-specific to preserve, delete or declare lost in this stack. Future Python delivery remains in the existing cache tasks. This does not decide the fate of the unrelated CLI/packaging skills. |
+
+### .NET evidence and limits
+
+The planned Redis row rejects `IDistributedCache` in favor of a richer engine API; the planned InMemory row identifies `IMemoryCache` and tolerance of eviction/loss. Preserve the underlying questions: does the selected capability need only cached values, or Redis data structures/transactions/streams, and is losing stored data acceptable? The broad TransientStore rationale must not automatically forbid a simpler cache interface for external-result caching or make every Redis feature mandatory. TaskBox's separate planned Redis transaction/Lua work is an adjacent requirement, not a delivered cache mechanism or automatic scope for this group.
+
+The [infrastructure entry skill](../../../../dotnet/architecture/solutions/solution-infrastructure-project.skill/solution-infrastructure-project.skill.md), [empty project template](../../../../dotnet/architecture/solutions/solution-infrastructure-project.skill/Implementation/App.Infrastructure.csproj.create.md) and [host registration template](../../../../dotnet/architecture/solutions/solution-infrastructure-project.skill/Implementation/App.Host.csproj.extend.md) were read: they explicitly exclude concern-specific code and supply an empty registration extension. They do not implement Redis, cache hits/misses, TTL or failure policy. Current composition-root/attach contracts already own the general responsibility; the fate of the whole infrastructure solution belongs to its own direction review, not this cache disposition.
+
+Other .NET matches are not hidden cache implementations: the feature model mentions a hypothetical caching Component, example test tags enumerate Redis as an engine label, and the [addressable-property controller](../../../../dotnet/architecture/solutions/solution-http-api-publication.skill/Implementation/{Module}.Api.csproj.extend/Single{Entity}{Property}Controller.cs.create.md) calls a property “cacheable” without implementing storage. These remain inputs to their modeling, testing or API groups; this review does not retire them.
+
+### Go duplicate examples
+
+The Redis `store.go` files in [the cached plateau](../../../../go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/infrastructure/reputationcache/store.go), [the persistent plateau](../../../../go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/internal/infrastructure/reputationcache/store.go) and [gw009-001](../../../../go/architecture/plateau/gw009-001/plateau-gw009-001.skill/examples/internal/infrastructure/reputationcache/store.go) are byte-identical (SHA-256 `dc56d5de34f741d924b145c393e4057120a2f64940e70318668128cd189ca029`). One representative is used below; this does not prove equivalence of the surrounding applications. Other solution matches describe shared ports, persistence independence or TaskBox restrictions, not another cache-store realization.
+
+## Go sources read
+
+All eight Go solution files were read, rather than classified from the entry skill's name:
 
 | Source | Evidence inspected |
 |---|---|
@@ -25,7 +47,7 @@ The representative example's [port](../../../../go/architecture/plateau/plateau-
 
 Comparison sources: current [feature coverage](../../../docs/service/feature-map.md), [VP map](../../../docs/service/vp-map.md), [base](../../../implementation/service/spec/base-plateau.skill/base-plateau.skill.md), [attach contract](../../../implementation/service/spec/base-plateau-extension.skill/base-plateau-extension.skill.md), [PostgreSQL](../../../implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md), [layer map](../../../../develop/core/app-layers.skill/app-layers.skill.md) and [API client](../../../../develop/core/api-client.skill/api-client.skill.md).
 
-## Requirement comparison and receiving owners
+## Go requirement comparison and receiving owners
 
 | Old requirement or behavior | Current coverage / gap | Treatment and future owner |
 |---|---|---|
@@ -39,7 +61,7 @@ Comparison sources: current [feature coverage](../../../docs/service/feature-map
 
 This is the owner's “capability not implemented yet” case, with some general structural responsibilities already covered by current skills. It is **not evidence of a lost requirement in an existing cache VP**, because no such VP is delivered. Do not modify PostgreSQL or invent a new selectable VP merely to give the old source a replacement label.
 
-## Limits to carry forward, not copy blindly
+## Go limits to carry forward, not copy blindly
 
 - **No expiration policy:** both the adapter template and concrete example call `Set(..., raw, 0)`. They provide no configurable TTL, invalidation, stale-answer policy or eviction contract. The [old variability map](../../../../go/architecture/variability-map.md) describes an InMemory option with per-entry TTL as **planned**; this Redis example does not deliver it.
 - **Old topology:** the domain service directly depends on infrastructure ports under `internal/domain/interfaces`. Current app-layers uses a service boundary over infrastructure (apart from its own-store repository exception), and api-client separates client from API adaptation. Rebuild on those boundaries. A cached service wrapping another service would conflict with the current no-service-to-service rule.
@@ -50,7 +72,7 @@ This is the owner's “capability not implemented yet” case, with some general
 
 ## Follow-up and architectural choice
 
-[Cache storage](../../../docs/service/backlog/cache-storage-delivery.md) owns Redis/InMemory selection, storage guarantees, key/serialization, settings/lifetime and cache-store failure/miss outcomes. [External data cache](../../../docs/service/backlog/cache-data-delivery.md) owns per-operation eligibility, hit/miss flow, fail-open policy, TTL/stale behavior and composition with clients. Preserve these source inputs until those tasks have used or explicitly declined them; an eventual removal must account for both owners, not just Redis delivery.
+[Cache storage](../../../docs/service/backlog/cache-storage-delivery.md) owns Redis/InMemory selection, storage guarantees, key/serialization, settings/lifetime and cache-store failure/miss outcomes. [External data cache](../../../docs/service/backlog/cache-data-delivery.md) owns per-operation eligibility, hit/miss flow, fail-open policy, TTL/stale behavior and composition with clients. Preserve the Go source and the useful .NET planning rationale until those tasks have used or explicitly declined them; an eventual removal must account for both owners, not just Redis delivery. Keep planned .NET choices separate from Go's executable evidence; there is no old Python cache implementation to migrate.
 
 **Open composition choice, deferred to the existing external-data-cache task:** a mechanism at an allowed client/service boundary or orchestration by a command/domain service may preserve the useful behavior; a wrapper service calling another service does not. Evaluate API-DTO versus consumer-result caching and cache-key inputs before choosing. This review recommends the existing two task owners over a PostgreSQL change; it does not select a new attachment API or settle whether storage variants need one or several VPs.
 
@@ -58,6 +80,6 @@ This is the owner's “capability not implemented yet” case, with some general
 
 The old variability map still selects this solution for Redis; the composed [cached plateau](../../../../go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/plateau-cached-service.skill.md) and its structure carry its behavior. This PR changes none of them and does not certify the other plateau features. Retention in place keeps those historical references reachable; their eventual retirement needs a separate consumer decision. If another group retires the plateau before the cache tasks consume this work, preserve or rehome its useful cache-specific example/scenario evidence, or explicitly decline it; this does not require keeping the whole plateau. Stage-1 reference inventory is local evidence only; external published selections are unknown.
 
-Ground truth: from the example root, `go test -count=1 -v ./internal/domain/services/test` passes all 11 existing scenarios (50 steps) against in-memory fakes with Go 1.26.11. This confirms the inspected hit/population example; it is not Redis runtime, current-VP equivalence, or failure-policy conformance evidence. No Redis server was exercised. Source/template/runtime files remain byte-for-byte unchanged.
+Ground truth is available only for the Go realization in this group: from its example root, `go test -count=1 -v ./internal/domain/services/test` passes all 11 existing scenarios (50 steps) against in-memory fakes with Go 1.26.11. This confirms the inspected hit/population example; it is not Redis runtime, current-VP equivalence, or failure-policy conformance evidence. No Redis server was exercised. There is no old .NET/Python cache example to run; tests of unrelated .NET/CLI applications would not prove cache behavior. Source/template/runtime files remain byte-for-byte unchanged.
 
 This record is useful input for future VP delivery, not execution-only scratch. At WP closure retain or rehome it with its task backlinks. The migration WP remains open; this focused group's preservation disposition awaits owner review in its own PR.
