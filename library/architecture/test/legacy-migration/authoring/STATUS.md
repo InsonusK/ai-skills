@@ -28,7 +28,7 @@ Every source remains unchanged. This proposal does not create architecture-base-
 | Stage | PR/target | Accepted revision | Result |
 |---|---|---|---|
 | 1 — execution anchor | PR #355 into wp-legacy-migration, with owner-merged corrections #356/#357 | dc2c4b3e | Accepted prerequisite; source inventory retained |
-| 2a — disposition decisions | Pending publication into wp-legacy-migration | Not merged | Checks and fresh-eyes review passed; G1–G3 and concrete clause/asset decisions await owner review |
+| 2a — disposition decisions | [PR #359](https://github.com/InsonusK/ai-skills/pull/359) into wp-legacy-migration | Not merged | Checks and fresh-eyes review passed; G1–G3 and concrete clause/asset decisions await owner review |
 
 ## Verification
 
@@ -37,6 +37,7 @@ Verified on 2026-12-03:
 - Stage-2a check.py passes exact coverage and freshness: 12 skills, 145 named clauses, 122 assets, 961 reference records and 155 consumer/reference files. Source bytes and all old entry/asset paths remain unchanged.
 - The parent audit's nine regression tests and this stage's eight negative/round-trip tests pass. They reject missing/stale skills/clauses/assets, dynamic-template loss, nonexistent owners/anchors, duplicate keys and unproved acceptance/removal; consumer serialization preserves every reference, actual catalog bindings and historical-manifest treatment.
 - The parent freshness gate passes with 18330 references across its full seven-root scope after adding JSON path discovery. Original stage-1 reference counts remain historical evidence, not silently rewritten claims about that earlier run.
+- The local and published stage comparison contains 31 changed paths, all under architecture documentation/verification, within the accepted 150-path budget. Every GitHub file patch is present.
 - Backlog, architecture design, link-direction and diff gates pass. Locked Mermaid setup and full test/test.sh pass, including sync of 817 skills. After the final audit-scanner/ledger corrections, both targeted suites and freshness gates were rerun successfully; no runnable delivery changed.
 - Separate fresh-eyes architecture and conformance reviews passed. Confirmed findings corrected: production Migration semantics were given their own compatibility policy; the parallel triggers prohibition is an explicit merge rather than falsely claimed baseline coverage; the frozen Mermaid migration manifest is historical; relative JSON canonical-reference bindings are now discovered and explicitly classified. The reviewer independently repeated all 17 tests and both freshness gates with no new issue.
 
