@@ -36,3 +36,7 @@ Run backlog ownership/link checks, model/view checks, reference/sync and affecte
 ## Open decisions
 
 Composition, key/expiry defaults and stale-data behavior remain unresolved. Stable names for planned-* records are not selected here. The owner selects release scope; investigate and settle these choices before dependent implementation.
+
+## Reviewed legacy input
+
+The [focused Go cache review](../../../test/legacy-migration/reviews/go-cache.md) preserves the old cache-aside hit/miss flow, optional-cache failure policy and representative scenarios as future-design input. Its old topology is not directly compatible with current layer/attach rules; cache failures and expiration lack executable coverage. Evaluate those behaviors and composition alternatives here, separately from cache-store realization. This reference neither selects an attachment API nor marks the planned VP delivered.

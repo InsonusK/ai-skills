@@ -8,7 +8,7 @@ Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
 ## Context
 
-Origin: the owner expects the old common-workflow and per-stack architecture sections to become obsolete after the new architecture catalog is organized. Their contents must be classified and consumers migrated before deprecation or deletion.
+Origin: the owner is replacing old Go/.NET/Python architecture implementations with the current VP catalog. Review each solution or small coherent group: preserve useful work for future VPs, retire verified transferred/improved replacements, and investigate missing requirements before deciding their owner. Preserved source is reference, not continued legacy-runtime support. Review common architecture procedures by the same focused method; Angular/Ansible are outside this backend retirement scope.
 
 ## Sources and scope
 
@@ -26,7 +26,7 @@ After current-catalog acceptance, agree the retained contracts and replacement p
 
 ## Expected result
 
-Inventory library/common-workflow/architecture and every library/{stack}/architecture, including additional stacks actually present. Classify each item as retained reference, reusable procedure to migrate, superseded implementation to replace, or history to preserve. Record destination, replacement, consumer set and readiness. Reuse the established Service feature model. Update links, selections and sync inputs; deprecate/remove only after replacement and migration checks. Do not mark the whole old tree obsolete automatically.
+Use the accepted inventory of library/common-workflow/architecture and every library/{stack}/architecture to review one solution/skill or small coherent group at a time, each in a separate PR with clear reasons, requirement comparisons, changes and checks. Read owned templates/ADRs and relevant example behavior as well as entry skills. Preserve not-yet-reimplemented useful work with a future VP/task owner. Remove proven unchanged or improved replacements after consumer/support treatment. For absent requirements in existing VPs, assess value and decide extension, composable VP or reasoned rejection before deleting their only source. Reuse the established Service feature model and keep readiness honest. Update links, selections and sync inputs for actual changes; do not blanket retain or delete a backend tree.
 
 ## Validation
 
@@ -38,8 +38,12 @@ Exact destinations and retirement timing depend on the inventory. Common foundat
 
 ## Resumed audit — stage 1
 
-The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. Owner review of retained scope, destinations and published-path compatibility precedes dependent implementation stages.
+The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. The owner merged stage 1 in PR #355, including #356/#357; the later clarification in the anchor governs focused execution. Each group resolves its own source preservation, consumer and cutover consequences before dependent changes.
 
 ## Authoring review before migration
 
-Owner review on 2026-12-03 requires an explicit merge/rewrite/remove/retain decision for every old design procedure before authoring migration. The old Solution and Plateau creation procedures are obsolete for current Service authoring; live consumers and owned reference/history assets require separate treatment, not automatic preservation of the old pipeline. Stage 2a of the migration anchor owns the proposed comparison; no blanket move into architecture/authoring is authorized.
+The old Solution/Plateau authoring approach is obsolete; inspect it for useful missing verification checks. Compare feature/VP modeling procedures with current authoring owners before deciding whether to merge or retire them. Assess other helpers by actual use and remaining value. Each skill or coherent group gets its own PR, including owned reference/history assets and consumer treatment. No blanket move into architecture/authoring or catalog-wide disposition PR is authorized.
+
+## Focused review in progress
+
+The [Go cache review](../../../test/legacy-migration/reviews/go-cache.md) is the first bounded group. It preserves useful input for future cache-storage and external-data-cache work, records source inconsistencies and coverage limits, and changes no old implementation or current VP. This task and the WP remain open.
