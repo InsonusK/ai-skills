@@ -1,6 +1,6 @@
 # Move common development guidance to develop catalogs
 
-Status: Deferred
+Status: Needs decision
 
 Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
@@ -38,3 +38,11 @@ Check every mapped destination exists and every removal has no unresolved consum
 ## Open decisions
 
 The mapping for overlapping guidance and policy for external users of old paths require owner agreement. Simple file location does not authorize deleting or merging a contract.
+
+## Logging direction — reviewed inputs and decisions
+
+The [application-logging comparison](../../../test/legacy-migration/reviews/logging.md) covers the related implementations and shared policy across all three stacks. Most responsibilities are already reworked into the current base and payload-logging owner. Do not copy catch-based Critical severity, global/module logger recipes, or unconditional logging of every function into the current development catalog.
+
+Preserve the useful category-configuration and stable-event/context requirements from that comparison. Standard .NET category filters and explicit event attributes already work; a runtime-configurable category map and an automatic native event bridge are not published guarantees. Recommendation: use current composition/attributes, and extend the existing base contract only if a real consumer needs a reusable control. A new payload VP or restoration of the old host/provider is not justified by this evidence. Mark/omit sensitive fields with the existing payload mechanism rather than assume automatic classification of all personal data.
+
+Owner review of those dispositions precedes policy migration/removal. Inspect and repair shared-policy consumers and provenance before deleting its entry path; the Python CLI's other responsibilities need their own direction review. This card now needs decisions for the scoped logging work, and remains open for all other development sources. It does not silently schedule a new runtime logging release.
