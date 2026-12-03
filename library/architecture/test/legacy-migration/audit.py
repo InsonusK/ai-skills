@@ -72,13 +72,13 @@ def classify(path, name=None):
         if '/design/' in path:
             if '/feature-map-create.skill/templates/web-service-common-features/' in path:
                 return dict(classification='retained-reference', action='retain-reviewed-feature-reference',
-                            destination_proposal='Preserve this reference bundle with its owning feature-map procedure during any relocation.',
+                            destination_proposal='Preserve this reviewed reference bundle under an explicit surviving owner independently of the old feature-map procedure.',
                             reason='The reviewed Service feature model and catalog generator consume this canonical reference.',
                             replacement_candidates=[], gaps=['Relocate only with owner, references and semantic preservation checks.'])
-            return dict(classification='procedure-to-migrate', action='propose-authoring-relocation',
-                        destination_proposal=('library/architecture/authoring/' + (name + '.skill/' + name + '.skill.md' if name and Path(path).parent.name.endswith('.skill') else Path(path).name)) if name else 'Retain support bundle with its authoring owner; preserve relative links.',
-                        reason='Reusable solution/plateau authoring or VP diagram guidance still has live consumers; new kind/map/VP procedures do not replace the whole pipeline.',
-                        replacement_candidates=[], gaps=['Resolve published subpath compatibility and repair consumers.', 'Preserve old pipeline semantics and reviewed reference assets.', 'Preserve the already reconciled vp-diagrams treeView contract.'])
+            return dict(classification='procedure-to-migrate', action='review-authoring-semantics-before-disposition',
+                        destination_proposal='Stage 2a must choose merge into a current owner, rewrite a missing responsibility, retire obsolete instructions, or retain a justified contract; no automatic relocation or identity preservation.',
+                        reason='The old Solution/Plateau authoring approach is obsolete for current Service work; live consumers require a migration plan, not preservation of the whole old pipeline.',
+                        replacement_candidates=[], gaps=['Compare each old skill and rule with current kind/feature-map/VP-map/VP-delivery and design owners.', 'Agree an explicit per-skill disposition, destination or genuine replacement gap before stage 2b.', 'Assign owned references, templates, glossary and ADR provenance separately from the obsolete procedure.', 'Migrate required consumers and settle published-path compatibility before deletion.', 'Preserve the canonical Service feature reference and already reconciled vp-diagrams contract where still applicable.'])
         if '/workflow-consistency-design.skill/' in path:
             return dict(classification='procedure-to-migrate', action='propose-foundational-contract-relocation',
                         destination_proposal='library/develop/core/workflow-consistency-design.skill/workflow-consistency-design.skill.md',

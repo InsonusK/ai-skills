@@ -39,3 +39,7 @@ Exact destinations and retirement timing depend on the inventory. Common foundat
 ## Resumed audit — stage 1
 
 The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. Owner review of retained scope, destinations and published-path compatibility precedes dependent implementation stages.
+
+## Authoring review before migration
+
+Owner review on 2026-12-03 requires an explicit merge/rewrite/remove/retain decision for every old design procedure before authoring migration. The old Solution and Plateau creation procedures are obsolete for current Service authoring; live consumers and owned reference/history assets require separate treatment, not automatic preservation of the old pipeline. Stage 2a of the migration anchor owns the proposed comparison; no blanket move into architecture/authoring is authorized.
