@@ -1,0 +1,24 @@
+{
+  "root": "library/ansible/architecture",
+  "row_columns": {"units": ["global unit id", "path id", "kind", "policy id", "owned files", "incoming references", "consumer path ids", "retirement ready"], "files": ["path id", "global unit id", "sha256", "classification id"]},
+  "units": [
+    [326, 1791, "skill", 0, 15, 87, [0, 1, 2, 3429], false]
+  ],
+  "files": [
+    [1777, 326, "eb89e5f6ba89bef03c496911e2040910a9dca0389e1013d580a24332a9c66942", 3],
+    [1778, 326, "7d18f8278fc17553115f49a3a3d0323fce641b24d4c5992326b6d65726f4cfbb", 3],
+    [1779, 326, "ea09717f6b74631c378466373b8641683ff777e4bef30bb5fa742f75a9273be1", 3],
+    [1780, 326, "39dd684cf86240488284b3624a97dd3a64778701973dca5cc5caf5aa397890ca", 3],
+    [1781, 326, "d600cc555bd307f2b07bd74513ee9e9f56f40249b9c1f1f6ec3df5a0fd4bce3e", 3],
+    [1782, 326, "55c69e3b2b1b7bb98c455c51b58bd9fc6087137fcbadd34bb95d1fdf3a212e48", 3],
+    [1783, 326, "749e7e13fca08050fe1d09ba159b059aba1e06934f13361ba6a73ceedb8b6b16", 3],
+    [1784, 326, "034f303fa2ca71334c8c207972fedaebe35cab46e37588fd97880b6fb94b508a", 3],
+    [1785, 326, "39e9647f089bb820bd11e9b170e420b0c5b943b1ee732e80c55dd040e683e201", 3],
+    [1786, 326, "c98ca91799651782b8104d8164b1c2f443e88568a516574fb3519308141d18f0", 3],
+    [1787, 326, "0fee6c6c5025d73c2af82ac6048c6ad266cb3c1afb6c606482fb61670e561ce3", 3],
+    [1788, 326, "5bba40c0200c3e58b5e47b85d8d2e64317db930ecf8b2274e3a81d9127ed3cad", 3],
+    [1789, 326, "0710b5ddcce184c5859fef3c4647163b5bfcb913e73e6437f939d936853194c7", 3],
+    [1790, 326, "0bc4c4b5b6ae3a4f85eb3a8095ac4983e8bbb3f036f363b04a9ff02db83a470b", 3],
+    [1791, 326, "04a729c76bcd192716332316927c9a9b10a19ddb3701237d45b7d46a1f617e82", 3]
+  ]
+}
