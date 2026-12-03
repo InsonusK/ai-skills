@@ -32,6 +32,16 @@ def load(path):
     return json.loads(path.read_text(), object_pairs_hook=unique)
 
 
+def load_assets():
+    index=load(HERE/'assets.json')
+    files=[]
+    for name in index['shards']:
+        if not re.fullmatch(r'assets-[0-9]{2}\.json',name):
+            raise ValueError('Invalid asset shard')
+        files.extend(load(HERE/name)['files'])
+    return {**index,'files':files}
+
+
 def clauses(path):
     content = path.read_text()
     block = re.search(r'^# Rule\n(.*?)(?=^# |\Z)', content, re.M | re.S)
@@ -202,7 +212,7 @@ def main():
     parser.add_argument('--write',action='store_true')
     parser.add_argument('--skill',help='Print one skill with expanded clause dispositions')
     args=parser.parse_args()
-    plan,assets=validate(load(HERE/'decisions.json'), load(HERE/'assets.json'))
+    plan,assets=validate(load(HERE/'decisions.json'), load_assets())
     if args.skill:
         unit=plan['skills'][args.skill]
         print(json.dumps({**unit, 'rules':{h:plan['policies'][p] for h,p in unit['rules'].items()}},indent=2,ensure_ascii=False))

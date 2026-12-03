@@ -12,7 +12,7 @@ class DecisionSafety(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plan=check.load(check.HERE/'decisions.json')
-        cls.assets=check.load(check.HERE/'assets.json')
+        cls.assets=check.load_assets()
         check.validate(cls.plan,cls.assets)
 
     def reject(self, mutate):
@@ -85,7 +85,7 @@ class DecisionSafety(unittest.TestCase):
 class ConsumerEvidence(unittest.TestCase):
     def test_complete_references_and_consumer_treatments_roundtrip(self):
         plan=check.load(check.HERE/'decisions.json')
-        assets=check.load(check.HERE/'assets.json')
+        assets=check.load_assets()
         model=check.audit.validate(check.audit.build())
         outputs=check.evidence(plan,assets,model)
         decoded={name:json.loads(text) for name,text in outputs.items()}

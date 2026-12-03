@@ -36,7 +36,7 @@ The [clause map](decisions.json) still covers all 12 old design skills and 145 n
 
 ## Checked ledgers and commands
 
-[Assets](assets.json) give an explicit action, destination and source hash for every one of the 122 design files. The [evidence index](evidence.json) declares all reference/consumer shards and their fingerprint. Consumers inside retiring backend roots are classified for removal even when their old role is script, ADR or historical log. Current catalog.json bindings are explicit; the frozen Mermaid migration manifest remains historical evidence. References and name-only mentions are not all runtime dependencies.
+[The asset index and its named shards](assets.json) give an explicit action, destination and source hash for every one of the 122 design files. The [evidence index](evidence.json) declares all reference/consumer shards and their fingerprint. Consumers inside retiring backend roots are classified for removal even when their old role is script, ADR or historical log. Current catalog.json bindings are explicit; the frozen Mermaid migration manifest remains historical evidence. References and name-only mentions are not all runtime dependencies.
 
 ```sh
 python3 library/architecture/test/legacy-migration/authoring/check.py

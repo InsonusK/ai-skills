@@ -1,0 +1,6 @@
+{
+  "files": [
+    {"path": "library/common-workflow/architecture/design/solution-update.skill/solution-update.skill.md", "owner": "solution-update", "sha256": "d4e37e70b8f672878fdef0554a6f1e5c042476bc479abf60a68c0b6b00e080f8", "action": "supported-family-dependency", "destination": "library/common-workflow/architecture/design/solution-update.skill/solution-update.skill.md", "reason": "Supported Angular references this shared procedure; stack-template selection can be dynamic. Assess/repair only the actual shared dependency. No Go/.NET/Python implementation, backend template or test-maintenance obligation follows.", "removal_ready": false, "supported_consumers": ["library/angular/architecture/agent/DECISIONS.md"], "support_basis": {"kind": "shared-clause", "detail": "A supported Angular reference to the shared entry requires applicability review of this specific non-backend asset; no backend support follows."}},
+    {"path": "library/common-workflow/architecture/design/vp-diagrams.skill.md", "owner": "vp-diagrams", "sha256": "207990e77000f2282f5498d3b3b4222bd0c95f8ab38f7baa8289476cd28d535c", "action": "relocate-current-contract", "destination": "library/architecture/authoring/vp-diagrams.skill.md", "reason": "Actively consumed current diagram contract; relocate with current consumer/validator repair, preserving behavior.", "removal_ready": false}
+  ]
+}

@@ -367,6 +367,17 @@ def snapshots(model):
         files = [[path_ids[file['path']], unit_ids[file['owner']], file['sha256'], classes.index(file['classification'])]
                  for file in model['files'] if file['owner'] in root_ids]
         stem = root.split('/')[1] + ('-develop' if root==DEVELOP else '')
+        if stem in ('go','dotnet'):
+            columns=dict(units=['global unit id','path id','kind','policy id','owned files','incoming references','consumer path ids','retirement ready'],
+                         files=['path id','global unit id','sha256','classification id'])
+            name=stem+'-units.json'
+            root_shards.append(name)
+            result[name]=rows_json(dict(root=root,row_columns=columns,units=units,files=[]))
+            for start in range(0,len(files),200):
+                name=f'{stem}-files-{start//200+1:02d}.json'
+                root_shards.append(name)
+                result[name]=rows_json(dict(root=root,row_columns=columns,units=[],files=files[start:start+200]))
+            continue
         for start in range(0, len(files), chunk_size):
             name = stem + (f'-{start // chunk_size + 1:02d}' if len(files)>chunk_size else '') + '.json'
             root_shards.append(name)
