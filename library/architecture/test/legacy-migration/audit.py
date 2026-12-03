@@ -340,7 +340,22 @@ def snapshots(model):
         policy = {key: unit[key] for key in policy_keys}
         if policy not in policies:
             policies.append(policy)
-    paths = sorted(all_paths)
+    # Keep serialization addresses stable across policy changes so review diffs stay visible.
+    seed_path = HERE/'inventory.json'
+    seed = json.loads(seed_path.read_text()) if seed_path.exists() else {}
+    prior_paths = []
+    for name in seed.get('path_tables', []):
+        prior_paths.extend(json.loads((HERE/name).read_text())['paths'])
+    if len(prior_paths) != len(set(prior_paths)):
+        raise ValueError('Duplicate seeded path address')
+    paths = prior_paths + sorted(all_paths-set(prior_paths))
+    desired_policies = policies
+    policies = seed.get('policies', [])[:]
+    for policy in desired_policies:
+        if policy not in policies:
+            policies.append(policy)
+    used_policy_ids = {policies.index(policy) for policy in desired_policies}
+    policies = [policy if index in used_policy_ids else None for index,policy in enumerate(policies)]
     path_ids = {path: i for i, path in enumerate(paths)}
     unit_ids = {unit['id']: i for i, unit in enumerate(model['units'])}
     classes = model['classifications']
@@ -386,10 +401,10 @@ def snapshots(model):
                 files=['path id','global unit id','sha256','classification id']),
                 units=units if start==0 else [], files=files[start:start+chunk_size]))
     result['inventory.json'] = rows_json(dict(
-        schema='legacy-audit-v2', scope=model['scope'], roots=model['roots'], classifications=classes,
+        schema='legacy-audit-v3', scope=model['scope'], roots=model['roots'], classifications=classes,
         reference_count=len(model['references']), reference_sha256=digest(model['references']),
         reference_storage='Rebuilt and fingerprinted in full; --consumers exports expanded references. This index does not store individual references.',
-        shards=root_shards, path_tables=path_tables, policies=policies))
+        shards=root_shards, path_tables=path_tables, policy_slot_note='Path addresses append without compaction; inactive policy slots are null and are never referenced by a current unit.', policies=policies))
     return result
 
 

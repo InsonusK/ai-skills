@@ -1,6 +1,22 @@
 {
   "first_path_id": 3200,
   "paths": [
+    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--repo-integrated-service.skill.md",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/.gitignore",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/Makefile",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/README.md",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/buf.gen.client.yaml",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/buf.gen.yaml",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/buf.lock",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/buf.yaml",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/cmd/linkcheck/main.go",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/docs/integration/api/linkcheck/embed.go",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/docs/integration/api/linkcheck/linkcheck.proto",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/docs/integration/api/linkcheck/linkcheck.swagger.json",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/docs/integration/client/reputation/reputation.proto",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/gen/api/linkcheck/linkcheck.pb.go",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/gen/api/linkcheck/linkcheck_grpc.pb.go",
+    "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/gen/client/reputation/reputation.pb.go",
     "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/gen/client/reputation/reputation_grpc.pb.go",
     "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/go.mod",
     "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/go.sum",
@@ -216,6 +232,7 @@
     "test/check-adr-conformance.py",
     "test/mermaid/scope.txt",
     "test/treeview-migration/STATUS.md",
-    "validation-config.yaml"
+    "validation-config.yaml",
+    "library/architecture/docs/service/roadmap-source.md"
   ]
 }
