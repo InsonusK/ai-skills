@@ -36,3 +36,7 @@ Run backlog ownership/link checks, model/view checks, reference/sync and affecte
 ## Open decisions
 
 Composition, key/expiry defaults and stale-data behavior remain unresolved. Stable names for planned-* records are not selected here. The owner selects release scope; investigate and settle these choices before dependent implementation.
+
+## Reviewed legacy input
+
+The [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) compares all three stacks and preserves Go's old cache-aside hit/miss flow, optional-cache failure policy and representative scenarios as future-design input. The .NET cache variants were only planned; Python has no old cache counterpart. Go's old topology is not directly compatible with current layer/attach rules; cache failures and expiration lack executable coverage. Evaluate those behaviors and composition alternatives here, separately from cache-store realization. This reference neither selects an attachment API nor marks the planned VP delivered.
