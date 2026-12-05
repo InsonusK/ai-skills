@@ -32,7 +32,7 @@ Compare one behavior, requirement or architectural decision per row. Name the ol
 
 Prefer paired examples where the interfaces or behavior differ. Mark illustrative snippets as illustrations of real APIs, and distinguish implemented behavior from prose requirements, planned work and untested claims. For a setting, show old/new settings and their effect; for a logging contract, show a call/output distinction rather than only package names. Keep detailed source/test evidence below the three tables.
 
-Classify each delta as covered unchanged, reworked/improved, missing in the current delivery, not delivered in the old source, or obsolete/conflicting. If useful behavior is missing, recommend extending a named existing skill, introducing a justified separately composable VP, preserving it for a named future task, or declining it with a reason. Do not equate missing configuration with a missing underlying library mechanism.
+Classify each delta as covered unchanged, reworked/improved, missing in the current delivery, not delivered in the old source, or obsolete/conflicting. If useful behavior is missing, recommend extending a named existing skill, introducing a justified separately composable VP, preserving it for a named future task, or declining it with a reason. Do not equate missing configuration with a missing underlying library mechanism. Compare managed contracts (named declarations, ownership, uniqueness and stability) separately from serialization primitives: writing an ID value does not deliver its registry.
 
 ## Decisions and evidence after the comparison
 
