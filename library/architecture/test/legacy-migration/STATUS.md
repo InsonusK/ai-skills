@@ -8,6 +8,21 @@ Preserve useful work for capabilities not yet implemented; retire verified uncha
 
 PRs #359 and #360 were closed without merging and are not prerequisites. Initial [PR #361](https://github.com/InsonusK/ai-skills/pull/361) started from accepted stage 1 at `dc2c4b3e57574b9a37a80d94fac656cb1c00df43`. Its Go-only proposal is now expanded through a review correction from its head `8ee19a99793927401fdb71e40e20193802ed8975`, branch/worktree `wp-legacy-migration-go-cache-review-review`, targeting `wp-legacy-migration-go-cache-review`. The branch name is historical; the resulting comparison covers the cache direction across all three stacks. [Review correction #362](https://github.com/InsonusK/ai-skills/pull/362) targets #361's head. The owner merged #362 at `33619a202442a3f027daf7544be6960d05850f60`, then #361 into the package at `d828e26ec725cc0c7268c2e06e4929cab6ab418a`. The published correction comparison exposes seven complete patches (eight paths counting the rename twice), with no omissions or truncation.
 
+## Русский язык и понятность разбора — 2026-12-05
+
+Пользователь подтвердил слияние #366 в #363: коммит `3771d9c644093ee62db88b4632aea316e219a41e`. Новая review-ветка `wp-legacy-migration-logging-review-review-russian` создана от этого коммита и направлена в `wp-legacy-migration-logging-review`. Отложенная локальная правка шаблона перенесена после закрытия предыдущего review.
+
+| Изменяемый файл | Действие |
+|---|---|
+| `library/architecture/test/legacy-migration/review-template.md` | Русский шаблон и требование писать по-русски, объясняя решения и различия человеку, впервые открывшему репозиторий |
+| `library/architecture/test/legacy-migration/reviews/logging.md` | Применить требование к текущему разбору: русский текст, пояснения терминов; сохранить решения, примеры, ссылки и ограничения доказательств |
+| `library/architecture/docs/service/backlog/develop-guidance-migration.md` | Обновить ссылку на переведённый заголовок реестра |
+| `library/architecture/test/legacy-migration/STATUS.md` | Зафиксировать принятие #366, границы правки, проверки и публикацию |
+
+Четыре документа. Реализации, исходные скилы, статусы задач и готовность VP не меняются. D21 (требование пользователя): подготовительный разбор пишется на русском и объясняет решения, различия и выводы простыми словами без знания истории переписки или устройства репозитория. Имена скилов, код и пути сохраняют исходное написание. Уже принятый разбор кеширования в этой коррекции не переводится. Сохранение реестра O2 остаётся обязательным требованием; предлагаемое размещение в общей базе и реализациях трёх стеков не превращается в выполненную доработку.
+
+Проверки 2026-12-05 прошли: все ссылки, включая русский заголовок; сохранены набор исходных URL, все примеры в кодовых фрагментах и JSON-результат; 4 старых / 10 текущих скилов, 13 строк сравнения и пять кодов реестра. Инвентарь свежий: 3259 файлов / 17667 ссылок; backlog, модель, направление ссылок и diff чистые. Независимое чтение подтвердило смысл, границы предложений и доказательств. Уточнения о коде события сбоя и защите тел запросов и ответов исправлены; оставшихся замечаний нет. Прежние результаты запуска кода остаются доказательствами предыдущего этапа; runtime/masking ради перевода не запускались повторно.
+
 ## O2 event-registry correction — 2026-12-05
 
 The owner merged preparation-format PR #365 into #363 at `ab248101b965b64119d2dc92324fd87d39978821`. Follow-up feedback identifies a substantive O2 requirement missed by the earlier recommendation: a named, governed event registry is not replaced by the ability to write a numeric attribute. Branch/worktree `wp-legacy-migration-logging-review-review-events` starts from that accepted head and targets `wp-legacy-migration-logging-review` as the next isolated review correction; no earlier correction is stacked unmerged.
@@ -134,7 +149,8 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 | Cache direction — Go, Python, .NET | [PR #361](https://github.com/InsonusK/ai-skills/pull/361) into wp-legacy-migration; [review correction #362](https://github.com/InsonusK/ai-skills/pull/362) into its head | `d828e26ec725cc0c7268c2e06e4929cab6ab418a` (#361), including `33619a202442a3f027daf7544be6960d05850f60` (#362) | Seven aggregate documentation paths; eight correction paths listed above; old sources unchanged | Owner accepted and merged; future cache input remains discoverable |
 | Application logging — Go, Python, .NET | [PR #363](https://github.com/InsonusK/ai-skills/pull/363) into wp-legacy-migration | Not merged | Seven initial documentation paths; eight after the format correction; 17 source files/portions compared | Validated and independently audited; owner acceptance pending |
 | Preparation format — logging correction | [Review PR #365](https://github.com/InsonusK/ai-skills/pull/365) into #363 head | `ab248101b965b64119d2dc92324fd87d39978821` | Four format-correction paths; 4 old/10 current skill entries and 12 original comparison rows | Owner merged #365; registry findings revised in the next correction |
-| O2 registry governance correction | [Review PR #366](https://github.com/InsonusK/ai-skills/pull/366) into #363 head | Not merged | Four documentation paths, 13 delta rows, five legacy named event IDs preserved | Validated and independently audited; owner acceptance pending |
+| O2 registry governance correction | [Review PR #366](https://github.com/InsonusK/ai-skills/pull/366) into #363 head | `3771d9c644093ee62db88b4632aea316e219a41e` | Four documentation paths, 13 delta rows, five legacy named event IDs preserved | Owner merged #366; registry requirement retained |
+| Русский язык и понятность | Отдельный review PR в ветку #363; ссылка после публикации | Не влит | Четыре документа: шаблон, текущий разбор, ссылка на русский заголовок и журнал | Перевод проверен и независимо прочитан; ожидается принятие |
 
 ## Review correction — 2026-12-03
 
