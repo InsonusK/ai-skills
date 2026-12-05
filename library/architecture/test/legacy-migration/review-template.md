@@ -1,41 +1,53 @@
-# Preparation review template
+# Шаблон подготовительного разбора
 
-Use this format for one bounded architectural direction across Go, Python and .NET. State the source revision, reviewed scope and preparation status in a short introduction. Distinguish proposed actions from accepted decisions. Use the logging review as the worked example: [application logging](reviews/logging.md).
+Разбирай одно ограниченное архитектурное направление сразу в Go, Python и .NET. В начале укажи исходный коммит, границы разбора и статус подготовки. Разделяй предложенные действия и уже принятые решения. Пример заполнения: [разбор логирования](reviews/logging.md).
 
-## 1. Old skills and action plan
+Здесь скилл — набор инструкций и сопутствующих материалов для агента. PR (pull request) — набор изменений, переданный на проверку перед слиянием.
 
-List exact linked skill names and paths, not only responsibilities such as “Go logging.” Assign a local identifier to each entry for use in the comparison. Include shared dependencies when their semantics are being judged. State the reviewed portion explicitly when the whole skill is not in scope; record absence of a counterpart for a stack.
+## Язык и понятность
 
-| Old ID / stack | Exact old skill — link to source | Reviewed scope | Proposed action and destination | Prerequisite / decision status |
+- Пиши подготовительный документ на русском языке: заголовки, пояснения, таблицы, различия и выводы. Сохраняй исходное написание имён скилов, путей, программных интерфейсов (API), настроек и кода.
+- Объясняй решения и различия предельно просто — для человека, который впервые открыл этот репозиторий. Документ должен быть понятен самостоятельно, без истории переписки и предварительного знания устройства каталога.
+- При первом упоминании поясняй назначение скилла и необходимый термин или сокращение простыми словами. Не заменяй объяснение перечнем внутренних названий, идентификаторов или ссылок.
+- Для каждого различия ответь: как было раньше, как работает сейчас, что это меняет на практике и почему предлагается выбранное действие. Подкрепляй существенное различие коротким примером.
+- Делай вывод конкретным: что нужно сохранить, удалить или изменить, в каком скилле и почему. До технических подробностей дай объяснение смысла решения; доказательства и результаты проверок размести ниже.
+
+## 1. Старые скилы и план действий
+
+Перечисли точные имена и пути скилов со ссылками. Формулировки вроде «логирование в Go» недостаточно. Дай каждому старому скиллу обозначение O1, O2 и далее для ссылок в сравнении. Включи общие зависимости, если оцениваешь их правила. Явно укажи, разбирается весь скилл или только его часть. Если в стеке нет соответствующего старого скилла, запиши это.
+
+| Обозначение / стек | Точный старый скилл — ссылка | Что разобрано | Предлагаемое действие и место сохранения полезного | Условия / статус решения |
 |---|---|---|---|---|
-| O-number / stack or shared | Actual skill name and path | Whole skill with owned assets, or named sections/templates only | Retain reference, merge useful content into a named owner, rewrite, or retire; say where useful requirements/provenance survive | Concrete consumer/history repair or unresolved decision; proposed/accepted/deferred |
+| O1 / стек или общий | Имя скилла и путь | Весь скилл с шаблонами и другими файлами либо перечисленные части | Сохранить как справочный материал, перенести полезное в названный скилл, переработать или удалить; указать, где останутся нужные требования и история решений | Конкретные ссылки и зависимости, которые нужно исправить, либо открытое решение; предложено / принято / отложено |
 
-A plan names the affected source, resulting action and receiving owner or retained evidence. “Investigate,” “superseded,” or “remove later” alone is not an action plan. Explain mixed outcomes within a skill; review of a logging section cannot retire the whole CLI skill.
+План называет исходный скилл, действие и получателя полезного содержания либо место его сохранения. Одного слова «изучить», «заменён» или «удалить позже» недостаточно. Если разные части скилла требуют разных действий, перечисли их отдельно. Разбор логирования внутри CLI (интерфейса командной строки) не позволяет удалить весь CLI-скилл.
 
-## 2. Current skills with overlapping responsibilities
+## 2. Текущие скилы с пересекающимися обязанностями
 
-List exact linked current skill names and paths, including shared specifications and their applicable stack extensions. These are existing comparison owners, not necessarily skills created or edited by this PR. Give each a local identifier and identify supporting constraints separately from implementations.
+Перечисли точные имена и пути текущих скилов со ссылками: общие требования и реализации для нужных стеков. Это уже существующие участники сравнения; их присутствие в таблице не означает, что этот PR их создаёт или меняет. Дай каждому обозначение N1, N2 и далее. Отделяй реализацию функции от скилла, который задаёт только связанные ограничения.
 
-| Current ID / stack | Exact current skill — link to source | Existing overlapping responsibility | Related old IDs / role |
+| Обозначение / стек | Точный текущий скилл — ссылка | Что он уже покрывает | С какими старыми скилами связан и как |
 |---|---|---|---|
-| N-number / stack or shared | Actual skill name and path | What is already delivered or specified here | Old IDs; realization, shared contract or supporting constraint |
+| N1 / стек или общий | Имя скилла и путь | Уже реализованная возможность или явно описанное требование | Обозначения O; реализация, общее требование либо связанное ограничение |
 
-A planned VP is labeled planned, not a delivered replacement. If no current owner exists, say so and identify the future task or proposed owner; do not manufacture a skill path. A similar name is not evidence of equivalent behavior.
+VP (точка вариативности) — место, где архитектура допускает выбор реализации. Запланированный VP помечай как запланированный: готовой замены пока нет. Если текущего скилла с нужной обязанностью нет, укажи это и назови будущую задачу или предлагаемого получателя. Не придумывай путь к несуществующему скиллу. Похожее название само по себе не доказывает одинаковое поведение.
 
-## 3. Old decisions, current decisions and conclusions from the delta
+## 3. Старые решения, текущие решения и выводы из различий
 
-Compare one behavior, requirement or architectural decision per row. Name the old and current IDs from the two inventories so every conclusion is traceable. Every old entry and every current entry must participate in the comparison or have an explicit scoped-out explanation.
+В каждой строке сравнивай одну возможность, требование или архитектурное решение. Указывай обозначения O и N из двух списков выше, чтобы было понятно, откуда взят вывод. Каждый перечисленный старый и текущий скилл должен участвовать в сравнении либо иметь явное объяснение, почему он исключён из этой части разбора.
 
-| Old decision — topic, source ID(s) and example | Current decision — owner ID(s) and example | Delta → conclusion and next action |
+| Старое решение — тема, исходный скилл и пример | Текущее решение — скилл и пример | Различие → вывод и следующее действие |
 |---|---|---|
-| One concrete responsibility: actual contract/behavior and a short call, setting or output example | Actual contract/behavior and a comparable example; state absence when applicable | Classify the difference, explain its value, recommend a concrete action and name its target |
+| Одна конкретная обязанность: как было устроено и короткий пример вызова, настройки или результата | Как устроено сейчас и сопоставимый пример; если возможности нет, написать это прямо | Что изменилось, почему это важно, что предлагается сделать и в каком скилле |
 
-Prefer paired examples where the interfaces or behavior differ. Mark illustrative snippets as illustrations of real APIs, and distinguish implemented behavior from prose requirements, planned work and untested claims. For a setting, show old/new settings and their effect; for a logging contract, show a call/output distinction rather than only package names. Keep detailed source/test evidence below the three tables.
+Показывай парные примеры, когда отличаются интерфейсы или поведение. Поясняй, что иллюстративный код показывает реальные API, и отделяй работающую реализацию от требования в тексте, плана и непроверенного утверждения. Для настройки покажи старое и новое значение и их эффект; для логирования — вызов или запись в логе, а не только названия пакетов. Подробные ссылки на исходники и проверки размещай после трёх таблиц.
 
-Classify each delta as covered unchanged, reworked/improved, missing in the current delivery, not delivered in the old source, or obsolete/conflicting. If useful behavior is missing, recommend extending a named existing skill, introducing a justified separately composable VP, preserving it for a named future task, or declining it with a reason. Do not equate missing configuration with a missing underlying library mechanism. Compare managed contracts (named declarations, ownership, uniqueness and stability) separately from serialization primitives: writing an ID value does not deliver its registry.
+Для каждого различия выбери понятный итог: покрыто без изменений; переработано или улучшено; отсутствует в текущей реализации; не было реализовано и в старом решении; устарело или противоречит принятому подходу. Если полезной возможности нет, предложи доработать названный текущий скилл, добавить обоснованный отдельный VP, сохранить наработку для названной будущей задачи либо отказаться от неё с объяснением.
 
-## Decisions and evidence after the comparison
+Отсутствие готовой настройки не означает отсутствия механизма в библиотеке. Отдельно сравнивай правила управления данными — именованные объявления, владельца, уникальность и стабильность — и способ записи значений. Например, возможность записать числовой ID в лог не заменяет реестр событий, где определены его имя, смысл и неизменяемый код.
 
-Summarize what the owner is asked to accept: per-source outcomes, useful requirements to preserve, and follow-up choices. Record a named owner/task and decision status; a proposed extension is not a delivered capability or an automatically approved implementation stage. Include required consumers, owned support/ADR treatment and cutover prerequisites before any deletion.
+## Решения и доказательства после сравнения
 
-Then provide source/template/ADR links, runtime/test evidence and its limits, mechanical checks, reviewed revision and the stage/PR record. Evidence must support the table rather than substitute for naming the old/current skills. A preparation PR states whether it changes only review documents or also implements an accepted action. Completion of a comparison does not imply completion of migration, removal or the WP.
+Кратко перечисли, что предлагается принять: судьбу каждого старого скилла, требования для сохранения и открытые варианты дальнейших действий. Назови ответственный скилл или задачу и статус решения. Предложенная доработка ещё не является готовой возможностью или автоматически согласованным этапом реализации. Перед удалением укажи, какие зависимости, ссылки, вспомогательные файлы и записи об архитектурных решениях нужно сохранить или перенести.
+
+Затем приведи ссылки на исходники, шаблоны и ADR — записи об архитектурных решениях; результаты запуска примеров и тестов с их ограничениями; механические проверки; проверенный коммит; этап и PR. Доказательства подтверждают таблицы, а не заменяют явное перечисление старых и текущих скилов. Укажи, PR меняет только подготовительный разбор или также выполняет уже принятое действие. Завершение сравнения не означает завершения переноса, удаления или всего пакета работ.
