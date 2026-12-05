@@ -46,4 +46,6 @@ The old Solution/Plateau authoring approach is obsolete; inspect it for useful m
 
 ## Focused review in progress
 
-The [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) is the first bounded group. It compares Go's implementation, .NET's planned choices and Python's absence of a counterpart; preserves useful input for the existing cache tasks; and records source/coverage limits. It changes no old implementation or current VP. This task and the WP remain open.
+The owner accepted the [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) through #361/#362 as the first bounded group. It compares Go's implementation, .NET's planned choices and Python's absence of a counterpart; preserves useful input for the existing cache tasks; and records source/coverage limits. It changes no old implementation or current VP. This task and the WP remain open.
+
+The next [application-logging review](../../../test/legacy-migration/reviews/logging.md) compares the three stacks and shared policy, distinguishes reworked guarantees from useful control differences, and records recommendations plus consumer/removal prerequisites. The existing development-migration card owns policy/control disposition; no old backend maintenance or new runtime capability is added here.

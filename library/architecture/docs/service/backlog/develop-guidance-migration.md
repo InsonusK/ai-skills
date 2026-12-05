@@ -1,6 +1,6 @@
 # Move common development guidance to develop catalogs
 
-Status: Deferred
+Status: Needs decision
 
 Workpackage: [wp-legacy-migration](README.md#wp-legacy-migration)
 
@@ -38,3 +38,13 @@ Check every mapped destination exists and every removal has no unresolved consum
 ## Open decisions
 
 The mapping for overlapping guidance and policy for external users of old paths require owner agreement. Simple file location does not authorize deleting or merging a contract.
+
+## Logging direction — reviewed inputs and decisions
+
+The [application-logging comparison](../../../test/legacy-migration/reviews/logging.md) covers the related implementations and shared policy across all three stacks. Most responsibilities are already reworked into the current base and payload-logging owner. Do not copy catch-based Critical severity, global/module logger recipes, or unconditional logging of every function into the current development catalog.
+
+Preserve the [named log-event registry and its governance](../../../test/legacy-migration/reviews/logging.md#registry-contract-to-carry-forward): symbolic declarations/call-site references, unique stable IDs, no renumbering/reuse, and existing published ID/name/range meaning. The current ability to serialize an event_id value does not deliver that registry. Propose the shared requirement in the existing base contract with Go/.NET/Python realizations; retain useful old registry source/provenance until the governed counterpart is delivered or rehomed. These are log-event identities, including lifecycle and failure events, separately from business/public error codes and error kinds.
+
+Standard .NET category filters and explicit attribute encoding work. A runtime-configurable category map and automatic native EventId bridge are separate optional follow-ups; neither substitutes for the registry. A new payload VP or restoration of the old host/provider is not justified by this evidence. Mark/omit sensitive fields with the existing payload mechanism rather than assume automatic classification of all personal data.
+
+Owner review of those dispositions precedes policy migration/removal. Inspect and repair shared-policy consumers and provenance before deleting its entry path; the Python CLI's other responsibilities need their own direction review. This card now needs decisions for the scoped logging work, and remains open for all other development sources. It does not silently schedule a new runtime logging release.
