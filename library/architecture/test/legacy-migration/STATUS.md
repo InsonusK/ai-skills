@@ -1,5 +1,35 @@
 # wp-legacy-migration — review record
 
+## Текущий этап — защита от одновременного изменения записей
+
+Исходный коммит: `3f0f62525c1177208a14402534e376e89a5dfbff` в `wp-legacy-migration`, после принятия #363 и #369. Ветка и рабочее дерево: `wp-legacy-migration-concurrency-review`; целевая ветка PR — `wp-legacy-migration`.
+
+План ограничен шестью документами (новый разбор и пять обновлений), существенно меньше предела 150 путей. Старые источники, текущие скилы и рабочий код не меняются. Три обязательные таблицы и простой русский язык задаёт [принятый шаблон](review-template.md).
+
+| Точный путь | Действие | Назначение |
+|---|---|---|
+| `library/architecture/test/legacy-migration/reviews/concurrency.md` | Новый документ | Сравнить версии строк, предварительную проверку связанных записей и HTTP-заголовки в трёх стеках; сохранить полезные требования и ограничения |
+| `library/architecture/test/legacy-migration/reviews/logging.md` | Обновление статуса | Записать принятие #363/#369, не выдавая согласование разбора за реализацию реестра событий |
+| `library/architecture/test/legacy-migration/STATUS.md` | Обновление | План, решения, доказательства, независимое чтение и PR этого этапа |
+| `library/architecture/docs/legacy-architecture.md` | Обновление | Ссылка на новый разбор и фактическое принятие логирования |
+| `library/architecture/docs/service/backlog/legacy-architecture-retirement.md` | Обновление | Сделать сохранённые требования и границу последующих решений доступными из задачи |
+| `library/architecture/docs/service/backlog/README.md` | Обновление | Отразить принятый разбор логирования и следующий ограниченный разбор |
+
+Проверки перед публикацией: ссылки и охват участников сравнения, свежесть инвентаризации, согласованность backlog и модели, направление библиотечных ссылок, отсутствие изменений исходников и `git diff --check`. Доказательства поведения: существующие проверки текущих трёх реализаций на отдельном PostgreSQL; точечная проверка старого шаблона кодирования ETag. Независимое чтение проверяет смысл сравнения и его понятность. Удаление источников и реализация новых возможностей в этот этап не входят.
+
+### Решения этого этапа
+
+- D22 (предложено): обычные версии строк из O1 и правила изменяемости из O2 покрыты переработанным текущим контрактом; не восстанавливать предварительное чтение/поиск сервисов проверки.
+- D23 (предложено): сохранить в новом разборе полезные требования нескольких клиентских версий и HTTP-условия, их примеры и ограничения; O1 пока остаётся справочным источником. Это не готовая общая функция и не согласованный новый VP.
+- D24 (граница разбора): O2 и O3 рассмотрены частично; Python не имеет старого аналога. Удаление их остальных обязанностей не обосновано этим этапом.
+- Дальнейший выбор: составную проверку N1 оставляет проекту; общая возможность поверх N1/N6 или HTTP-помощник требуют конкретного потребителя, ограниченного проекта решения и отдельного принятия перед реализацией/удалением единственного источника. В этом подготовительном PR такой выбор не принят.
+
+### Проверки этого этапа
+
+2026-12-05: текущие примеры на отдельном PostgreSQL 18 прошли: Go — три пакета; .NET — 62 + 16 + 85 тестов; Python — 46 тестов. Начальный Python-запуск выявил неподходящий параметр локального DSN (`sslmode`), повтор с адресом для asyncpg успешен, исходники не менялись. Проба точного старого кодировщика: Base64 без кавычек принимается, выданное шаблоном значение в кавычках — нет, пустая карта принимается; это проверка шаблона, не реального HTTP-сервиса. Подробные команды и ограничения — в [разборе](reviews/concurrency.md).
+
+Механические проверки прошли: 3 старых / 7 текущих скилов, 15 строк сравнения, все ссылки; инвентаризация свежая (3259 файлов / 680 скилов / 17667 ссылок), все девять регрессий аудитора, backlog, модель, направление библиотечных ссылок и diff. Новых исходных зависимостей разбор не добавляет. Независимый проверяющий повторил ссылки всех шести документов, охват таблиц, поиск по трём каталогам, числа потребителей, свежесть инвентаризации, девять регрессий и diff. Результаты runtime сверены с журналами, повторно проверяющим не запускались. Исправлены два замечания: верхний статус принятого логирования и пример изменения TimeLog вместо создания, не входившего в старый scope. Оставшихся замечаний нет. [PR #370](https://github.com/InsonusK/ai-skills/pull/370) опубликован в `wp-legacy-migration`: все шесть файлов показаны полностью, число строк каждого patch совпадает с заявленными добавлениями/удалениями. Отдельная временная БД остановлена и удалена; пробная программа, промежуточный инвентарь и локальные журналы удалены после сохранения результатов здесь и в разборе. Разбор ожидает принятия; WP остаётся открыт.
+
 ## Current method — architectural directions across stacks
 
 The owner clarified the review unit on 2026-12-03: group solutions with the same architectural responsibility across **Go, Python and .NET**, rather than review each stack independently. Each bounded direction gets one comparison and its own PR, with common requirements, stack differences and an explicit source disposition for every stack. Record absence of an old counterpart; do not invent one. Narrow an oversized direction by capability/contract while preserving the cross-stack comparison. Shared authoring procedures remain separate focused review groups.
@@ -53,7 +83,7 @@ Scope: four documentation paths against #363's head, within 150. Old sources, sk
 
 Checks on 2026-12-05 pass: template/report/anchor/manifest links, full O/N coverage (4 old, 10 current, 12 three-column comparison rows), unchanged snapshot freshness (3259 assets / 17667 references), backlog, design/model, library-link direction and diff checks. Independent audit corrected one over-specific attribution to app-command-layer: it supplies naming/nested-pipeline constraints, while base/stack implementations own record formats and severity. No remaining findings; the reviewer independently confirmed traceability, examples, verbatim retained evidence/limits, source links, fresh snapshot and four-path scope. No new runtime behavior is introduced; earlier logging test/probe results remain dated evidence, and runtime/masking suites were not rerun for this formatting correction. [PR #365](https://github.com/InsonusK/ai-skills/pull/365) publishes all four correction patches without omissions or truncation.
 
-## Current direction — application logging
+## Accepted preparation — application logging
 
 Branch/worktree `wp-legacy-migration-logging-review` starts from accepted cache stage `d828e26ec725cc0c7268c2e06e4929cab6ab418a`. Review Go and .NET logging solutions, Python CLI logging portions and the coordinated shared policy together. The full Python CLI solution is not classified through its logging subset.
 
@@ -147,10 +177,11 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 |---|---|---|---|---|
 | 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration, including [#356](https://github.com/InsonusK/ai-skills/pull/356) / [#357](https://github.com/InsonusK/ai-skills/pull/357) | `dc2c4b3e57574b9a37a80d94fac656cb1c00df43` | Seven source roots; no source changes or removals | Owner merged; execution method subsequently clarified above |
 | Cache direction — Go, Python, .NET | [PR #361](https://github.com/InsonusK/ai-skills/pull/361) into wp-legacy-migration; [review correction #362](https://github.com/InsonusK/ai-skills/pull/362) into its head | `d828e26ec725cc0c7268c2e06e4929cab6ab418a` (#361), including `33619a202442a3f027daf7544be6960d05850f60` (#362) | Seven aggregate documentation paths; eight correction paths listed above; old sources unchanged | Owner accepted and merged; future cache input remains discoverable |
-| Application logging — Go, Python, .NET | [PR #363](https://github.com/InsonusK/ai-skills/pull/363) into wp-legacy-migration | Not merged | Seven initial documentation paths; eight after the format correction; 17 source files/portions compared | Validated and independently audited; owner acceptance pending |
+| Application logging — Go, Python, .NET | [PR #363](https://github.com/InsonusK/ai-skills/pull/363) into wp-legacy-migration | `3f0f62525c1177208a14402534e376e89a5dfbff` | Seven initial documentation paths; eight after the format correction; 17 source files/portions compared | Owner accepted and merged #363; registry transfer remains pending |
 | Preparation format — logging correction | [Review PR #365](https://github.com/InsonusK/ai-skills/pull/365) into #363 head | `ab248101b965b64119d2dc92324fd87d39978821` | Four format-correction paths; 4 old/10 current skill entries and 12 original comparison rows | Owner merged #365; registry findings revised in the next correction |
 | O2 registry governance correction | [Review PR #366](https://github.com/InsonusK/ai-skills/pull/366) into #363 head | `3771d9c644093ee62db88b4632aea316e219a41e` | Four documentation paths, 13 delta rows, five legacy named event IDs preserved | Owner merged #366; registry requirement retained |
-| Русский язык и понятность | [PR #369](https://github.com/InsonusK/ai-skills/pull/369) в ветку #363 | Не влит | Четыре документа: шаблон, текущий разбор, ссылка на русский заголовок и журнал | Перевод проверен и независимо прочитан; ожидается принятие |
+| Русский язык и понятность | [PR #369](https://github.com/InsonusK/ai-skills/pull/369) в ветку #363 | `5301a9923733cf1a9606779bd54c0be9ef5cf32b` | Четыре документа: шаблон, текущий разбор, ссылка на русский заголовок и журнал | Владелец принял и влил #369; затем #363 |
+| Защита от одновременного изменения — Go, Python, .NET | [PR #370](https://github.com/InsonusK/ai-skills/pull/370) в `wp-legacy-migration` | Не влит | Шесть документов, 3 старых / 7 текущих скилов, 15 сравнений; исходники не меняются | Проверено и независимо прочитано; предложено к принятию |
 
 ## Review correction — 2026-12-03
 
