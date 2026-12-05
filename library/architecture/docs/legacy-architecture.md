@@ -19,6 +19,16 @@ A solution may span several rows. Classify its requirements separately rather th
 
 Each bounded direction gets one comparison and a separate PR covering all three stacks, explaining **why this disposition, what changes, what was checked, and what remains**. Include source and destination evidence, owned-support treatment and consumer repairs. Do not collect the whole catalog into another global disposition PR. Common requirements, stack-specific differences and the disposition of each source remain explicit; similar direction does not imply identical fate. A missing counterpart is a recorded finding, not a reason to invent a legacy implementation. A bounded group can combine its analysis and resulting change; a genuine fork is reviewed before dependent implementation. Dependent groups start only after the owner merges their prerequisites.
 
+## Preparation document format
+
+Use the [preparation template](../test/legacy-migration/review-template.md) for each direction. The review-facing document starts with three explicit sections, before detailed inventories and test logs:
+
+1. **Old skills and action plan:** exact linked skill names/paths, stack, reviewed scope, proposed action, destination for useful requirements/history and concrete prerequisites. A partial review does not retire the whole skill.
+2. **Current skills with overlapping responsibilities:** exact linked names/paths of shared contracts and stack realizations, what each already covers and which old entries it intersects. Identify supporting constraints, planned owners and absent counterparts honestly.
+3. **Old decision / current decision / delta conclusion:** one responsibility per row, referring to the two skill lists, with paired examples of calls/settings/output when behavior differs; explain the difference and recommend a specific action and target. Classify unchanged, reworked, missing, old planned-only or obsolete behavior rather than infer equivalence from names.
+
+Every scoped old/current entry participates in the comparison or has an explicit exclusion reason. Distinguish recommendations, owner-accepted decisions and delivered changes. List unresolved choices and removal prerequisites after the comparison, then provide source/ADR/test evidence. A reader must be able to identify the affected skills, existing coverage, behavioral differences and resulting plan without decoding a machine inventory. The [logging preparation](../test/legacy-migration/reviews/logging.md) is the worked example. Preparation approval records dispositions and selected follow-up; it does not silently implement optional features or authorize unrelated source deletion.
+
 ## Inventory and scope
 
 | Source root | Files | Skills | Treatment |

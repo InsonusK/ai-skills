@@ -8,6 +8,21 @@ Preserve useful work for capabilities not yet implemented; retire verified uncha
 
 PRs #359 and #360 were closed without merging and are not prerequisites. Initial [PR #361](https://github.com/InsonusK/ai-skills/pull/361) started from accepted stage 1 at `dc2c4b3e57574b9a37a80d94fac656cb1c00df43`. Its Go-only proposal is now expanded through a review correction from its head `8ee19a99793927401fdb71e40e20193802ed8975`, branch/worktree `wp-legacy-migration-go-cache-review-review`, targeting `wp-legacy-migration-go-cache-review`. The branch name is historical; the resulting comparison covers the cache direction across all three stacks. [Review correction #362](https://github.com/InsonusK/ai-skills/pull/362) targets #361's head. The owner merged #362 at `33619a202442a3f027daf7544be6960d05850f60`, then #361 into the package at `d828e26ec725cc0c7268c2e06e4929cab6ab418a`. The published correction comparison exposes seven complete patches (eight paths counting the rename twice), with no omissions or truncation.
 
+## Preparation-format review correction — 2026-12-05
+
+Owner feedback on #363 requires the preparation document to show exact old skills and their action plans, exact overlapping current skills, and an old-decision/current-decision/delta conclusion table with examples. The correction uses branch/worktree `wp-legacy-migration-logging-review-review` from #363 head `764195e8565fcb8e2002fb62a50ac46012be2b3d`, targeting `wp-legacy-migration-logging-review`. Recommendations remain proposals until accepted; reformatting does not approve any runtime change or source deletion.
+
+| Exact correction path | Treatment / purpose |
+|---|---|
+| `library/architecture/docs/legacy-architecture.md` | Require the three preparation sections and a clear per-skill action/result for every direction |
+| `library/architecture/test/legacy-migration/review-template.md` | New reusable preparation template, including old/current inventories, source-backed delta/examples and decision status |
+| `library/architecture/test/legacy-migration/reviews/logging.md` | Apply that format to the logging comparison, keeping its evidence and limitations |
+| `library/architecture/test/legacy-migration/STATUS.md` | Record this correction, decisions, checks and review manifest |
+
+Scope: four documentation paths against #363's head, within 150. Old sources, skill identities, runtime/VP contracts, backlog states and readiness remain unchanged. The accepted cache report is not retroactively changed in this correction. Source/consumer inventory must remain fresh. D18 (owner format direction): identify each old skill and its reviewed scope/action, each actual overlapping current skill and role, and compare concrete decisions with examples before recommending retention, migration, deletion or a current-contract extension. Evidence is subordinate to those three review-facing sections; opaque inventory counts alone do not satisfy them.
+
+Checks on 2026-12-05 pass: template/report/anchor/manifest links, full O/N coverage (4 old, 10 current, 12 three-column comparison rows), unchanged snapshot freshness (3259 assets / 17667 references), backlog, design/model, library-link direction and diff checks. Independent audit corrected one over-specific attribution to app-command-layer: it supplies naming/nested-pipeline constraints, while base/stack implementations own record formats and severity. No remaining findings; the reviewer independently confirmed traceability, examples, verbatim retained evidence/limits, source links, fresh snapshot and four-path scope. No new runtime behavior is introduced; earlier logging test/probe results remain dated evidence, and runtime/masking suites were not rerun for this formatting correction.
+
 ## Current direction — application logging
 
 Branch/worktree `wp-legacy-migration-logging-review` starts from accepted cache stage `d828e26ec725cc0c7268c2e06e4929cab6ab418a`. Review Go and .NET logging solutions, Python CLI logging portions and the coordinated shared policy together. The full Python CLI solution is not classified through its logging subset.
@@ -22,7 +37,7 @@ Branch/worktree `wp-legacy-migration-logging-review` starts from accepted cache 
 | `library/architecture/docs/service/backlog/develop-guidance-migration.md` | Own shared logging-policy dispositions and preserved control/configuration questions |
 | `library/architecture/docs/service/backlog/README.md` | Reflect the active logging decision work without marking the WP complete |
 
-Scope is seven documentation paths, within 150; no old skill/template/runtime, current VP or readiness change. Consumer/source snapshots should remain fresh. This comparison does not authorize deleting still-referenced old sources or modernizing old backends. Runtime follow-up for an accepted missing capability is separate from preservation/removal decisions.
+Initial logging-stage scope is seven documentation paths; the format correction adds the template, so the resulting aggregate will contain eight when merged. Both stay within 150; no old skill/template/runtime, current VP or readiness change. Consumer/source snapshots should remain fresh. This comparison does not authorize deleting still-referenced old sources or modernizing old backends. Runtime follow-up for an accepted missing capability is separate from preservation/removal decisions.
 
 The [logging comparison](reviews/logging.md) records 17 source files/portions, a requirement table and per-source outcomes.
 
@@ -102,7 +117,8 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 |---|---|---|---|---|
 | 1 — audit and anchor | [PR #355](https://github.com/InsonusK/ai-skills/pull/355) into wp-legacy-migration, including [#356](https://github.com/InsonusK/ai-skills/pull/356) / [#357](https://github.com/InsonusK/ai-skills/pull/357) | `dc2c4b3e57574b9a37a80d94fac656cb1c00df43` | Seven source roots; no source changes or removals | Owner merged; execution method subsequently clarified above |
 | Cache direction — Go, Python, .NET | [PR #361](https://github.com/InsonusK/ai-skills/pull/361) into wp-legacy-migration; [review correction #362](https://github.com/InsonusK/ai-skills/pull/362) into its head | `d828e26ec725cc0c7268c2e06e4929cab6ab418a` (#361), including `33619a202442a3f027daf7544be6960d05850f60` (#362) | Seven aggregate documentation paths; eight correction paths listed above; old sources unchanged | Owner accepted and merged; future cache input remains discoverable |
-| Application logging — Go, Python, .NET | [PR #363](https://github.com/InsonusK/ai-skills/pull/363) into wp-legacy-migration | Not merged | Seven documentation paths listed above; 17 source files/portions compared | Validated and independently audited; owner acceptance pending |
+| Application logging — Go, Python, .NET | [PR #363](https://github.com/InsonusK/ai-skills/pull/363) into wp-legacy-migration | Not merged | Seven initial documentation paths; eight after the format correction; 17 source files/portions compared | Validated and independently audited; owner acceptance pending |
+| Preparation format — logging correction | Separate review PR into #363 head; pending publication | Not merged | Four documentation paths listed above; 4 old/10 current skill entries and 12 comparison rows | Validated and independently audited; owner acceptance pending |
 
 ## Review correction — 2026-12-03
 
