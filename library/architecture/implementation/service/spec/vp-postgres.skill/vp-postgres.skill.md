@@ -2,7 +2,7 @@
 name: vp-postgres
 description: The PostgreSQL variation point — one database behind a repository in one of two forms (rows under a service with one contract of insert, update, delete, SelectBy and a selector, in Go and Python; the domain's entities mapped and reached by the handler through Ardalis's repository, in dotnet), named specifications, every table classified by who sets its identity and whether its rows change, the outcomes (duplicate key, missing reference, row changed, unavailable) told as error kinds, DATABASE_DSN that no log prints, migrations applied by a one-shot job or behind MIGRATE_ON_START, a readiness check, and shared scenarios on the real engine at TEST_DATABASE_DSN
 whenToUse: when an application built on the base plateau must keep its data between runs in PostgreSQL, when you add a table, a specification, a repository method, or a migration, when you replace an in-memory store with a database, or when you review database code
-updated: 20261201
+updated: 20261202
 tags:
   - stack
   - concern/architecture
@@ -14,6 +14,7 @@ adr:
   - adr/order-and-page-on-the-selector.md
   - adr/a-selector-is-no-snapshot.md
   - adr/two-forms-rows-and-entities.md
+  - adr/rejected-loaded-data-is-service-failure.md
 ---
 
 # Goal
@@ -41,6 +42,11 @@ The diagram shows the rows form; in the entities form the command takes the repo
 # Rule
 
 ## MUST
+
+### Report rejected reconstructed entities as service failure
+Remove a constructor's caller-validation kind at the stored-data reconstruction boundary while retaining diagnostic text for logs, as decided in [rejected-loaded-data-is-service-failure](./adr/rejected-loaded-data-is-service-failure.md).
+- Risk: recursive kind inspection otherwise blames a reader for corrupt stored data and can disclose rejected values in a validation response.
+- Fix: use an unkinded error without a kind-bearing cause; keep direct caller input, driver outcomes and public transport mappings unchanged, and exercise corrupt rows plus caller-invalid controls through the real application.
 
 ### Classify every table
 Decide for every table who sets the identity of its rows and whether they change, and attach the variation points the answer asks for.

@@ -2,7 +2,7 @@
 name: vp-postgres-in-go
 description: The PostgreSQL variation point in Go — internal/infrastructure/postgres copied from templates (Config of DATABASE_DSN and MIGRATE_ON_START, Database with Ping, the generic Repository and Projections over GORM with their selectors, the translation of pgx's codes into outcomes, Migrate over goose, postgrestest), rows and specification types per table in package tables, SQL migrations embedded by package migrations and checked against the rows, the job cmd/migrate, and the shared scenarios at TEST_DATABASE_DSN
 whenToUse: when a Go application built on the base plateau must keep its data in PostgreSQL, when you add a table, a specification, a repository method, or a migration in Go, or when you review a Go repository or migration
-updated: 20261201
+updated: 20261202
 tags:
   - stack/go
   - concern/architecture
@@ -19,6 +19,7 @@ adr:
 - **Attached by the listed changes only** - Attaching it to [vp-http-api-in-go](library/architecture/implementation/service/go/vp-http-api-in-go.skill/vp-http-api-in-go.skill.md)'s proto example, whose lists live in the process, puts a service over the database where those lists were, so no handler changes, and changes only the files [attach.allow](./attach.allow) names, which the repository's attach check verifies.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **GORM behind one generic repository** - GORM maps the rows and builds the statements; `Repository[TRow]`, the selectors, and the translation of failures are ours. Decision recorded in [repository-over-gorm](./adr/repository-over-gorm.md).
 - **A write is saved when it returns** - No transaction of its own, no session state: GORM's default transaction is off, and the next call starts on a clean statement.
 - **Migrations are SQL, checked against the rows** - goose applies the embedded files; a scenario compares their schema with the rows. Decision recorded in [goose-migrations-checked-against-the-rows](./adr/goose-migrations-checked-against-the-rows.md).

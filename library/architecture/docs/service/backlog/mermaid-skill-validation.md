@@ -1,6 +1,6 @@
 # Make Mermaid skill validation reusable and permanent
 
-Status: Deferred
+Status: Completed
 
 Workpackage: [wp-mermaid-validation](README.md#wp-mermaid-validation)
 
@@ -14,10 +14,10 @@ The existing migration harness is not called by test/test.sh. Its selection depe
 
 ## Sources and scope
 
-- [Mermaid skill and current rules](../../../../design/mermaid-diagram.skill.md)
-- [Existing migration check](../../../../../test/treeview-migration/check.sh)
-- [Existing textual checks](../../../../../test/treeview-migration/check.py)
-- [Existing parser and locked dependencies](../../../../../test/treeview-migration/validate)
+- [Mermaid skill and current rules](../../../../design/mermaid-diagram.skill/mermaid-diagram.skill.md)
+- [Permanent repository adapter](../../../../../test/mermaid/check.sh)
+- [Portable validator regression checks](../../../../../test/mermaid/test_validator.py)
+- [Portable parser and locked dependencies](../../../../design/mermaid-diagram.skill/scripts)
 - [Repository test runner](../../../../../test/test.sh)
 - [Architecture diagram checks](../../../test/diagram-conformance/check.py)
 - [Architecture participant-file checks](../../../test/check-vp-diagrams.sh)
@@ -46,3 +46,11 @@ Run the repository adapter without origin/develop, then the full test/test.sh. D
 ## Open decisions
 
 The owner approved all three deliverables and their separation from the current merge. Exact script/runtime details are routine implementation choices under the existing Mermaid and skill-delivery standards. If a rule cannot be checked reliably, report the limitation or missing definition rather than silently weakening the skill or inventing a new architecture requirement.
+
+## Delivery evidence
+
+The [permanent check report](../../../../../test/mermaid/README.md) records the portable skill-owned validator, stable repository adapter, locked setup, independent positive/negative fixtures, common-runner failure propagation and fresh-eyes audit. The active scope passes 157 diagrams. The migration status is preserved as historical evidence. Graphical MPE review and architecture correctness remain separate manual checks; local Windows execution is not claimed. Owner accepted the result and merged it into develop.
+
+## Owner acceptance
+
+Completed on 2026-12-02: the owner accepted the result and merged [PR #351](https://github.com/InsonusK/ai-skills/pull/351) into develop. The accepted package includes [review PR #353](https://github.com/InsonusK/ai-skills/pull/353), covering Windows CRLF input and confirmation before adding validation to existing CI/CD or test commands.

@@ -2,7 +2,7 @@
 name: vp-client-retry-in-python
 description: The client retry variation point in Python — client/middleware/retry copied from templates (load_config reading {API}_RETRY_ATTEMPTS and {API}_RETRY_BACKOFF, RetryMiddleware repeating a retryable call on ApiUnavailableError with doubled, jittered waits and a WARN record per repeat, the caller's cancellation passing through), listed in the client middleware of an API in main.py
 whenToUse: when a Python application with a client of another service's API (vp-http-client-in-python, vp-grpc-client-in-python) must repeat calls the API did not answer, when you mark an operation retryable, or when you review a Python client retry
-updated: 20261201
+updated: 20261202
 tags:
   - stack/python
   - concern/architecture

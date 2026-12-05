@@ -174,6 +174,31 @@ public sealed class PersistenceSteps(ITestOutputHelper output)
     [Then("the log should not mention {string}")]
     public void ThenTheLogShouldNotMention(string text) => Assert.DoesNotContain(text, _stderr.ToString());
 
+    [Given("a corrupt title is stored in the list {string}")]
+    public async Task CorruptTitleIsStored(string listId)
+    {
+        await using var connection = new Npgsql.NpgsqlConnection(_database!.Dsn);
+        await connection.OpenAsync();
+        await using var command = new Npgsql.NpgsqlCommand("INSERT INTO list_items(list_id,title,done) VALUES ($1,$2,false)", connection);
+        command.Parameters.AddWithValue(listId);
+        command.Parameters.AddWithValue(string.Concat(Enumerable.Repeat("private-stored-", 10)));
+        await command.ExecuteNonQueryAsync();
+    }
+
+    [Then("the call should fail as an internal service failure")]
+    public void InternalServiceFailure()
+    {
+        Assert.Equal(1, _exitCode);
+        Assert.Empty(_answer);
+        // CLI deliberately prints handler diagnostics under its existing contract;
+        // service failure is exit 1, while invalid caller input is exit 2.
+        var line = _callError.Split('\n').Single(value => value.StartsWith("Error:"));
+        Assert.StartsWith("Error: stored Item reconstruction failed:", line.Trim());
+    }
+
+    [Then("the call should be rejected as caller-invalid")]
+    public void CallerInvalid() => Assert.Equal(2, _exitCode);
+
     [AfterScenario]
     public async Task StopTheApplication()
     {

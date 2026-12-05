@@ -12,3 +12,7 @@ conformance-sync:
 
 test-lib:
 	bash ./test/test.sh
+
+.PHONY: git-prune
+git-prune:
+	python3 tools/cleanup-merged-branches.py

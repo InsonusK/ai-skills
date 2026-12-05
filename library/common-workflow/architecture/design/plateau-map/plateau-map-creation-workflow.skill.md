@@ -2,7 +2,7 @@
 name: plateau-map-creation-workflow
 description: Orientation for the plateau-map pipeline — the fixed order in which feature-map-create, variability-map-create, delta-conflict-detection, plateau assembly, and plateau-map-create turn a Program Family's common/variable split into named, buildable plateaus, so an agent knows where to start instead of inferring it from cross-links scattered across the skill files
 whenToUse: when starting work on a new plateau/solution catalog from scratch and unsure which skill to run first, when asked what the plateau-map pipeline is or what this directory contains, or when reviewing whether a catalog change skipped a required earlier or later stage
-updated: 20261128
+updated: 20261202
 tags:
   - skill/architecture/variability/design
   - stack
@@ -28,25 +28,7 @@ tags:
 5. **[[library/common-workflow/architecture/design/plateau-map/plateau-map-create.skill/plateau-map-create.skill.md|plateau-map-create]]** — maintain the plateau↔VP view: recompute `{catalog}/plateau/plateau-repository.md` (the Plateau × VP matrix and lineage) whenever a plateau changes (step 4) or a VP changes (step 2), cross-checking every plateau's VP set against the map's Constraints. Assumes a fully-filled `variability-map.md`. Output: `{catalog}/plateau/plateau-repository.md`.
 
 ## Where each stage's output lives, per catalog
-```
-{stack}/architecture/{catalog}/
-  feature/
-    feature-model.md          ← step 1
-    diagrams/feature-diagram.mmd
-  variability-map.md          ← step 2 (Realized by column filled by step 3)
-  registry/
-    {element-name}.md          ← step 3's output, one file per intersecting element, cumulative across every plateau that touches it
-  solutions/
-    solution-{name}.skill/    ← step 3, one per Realized-by entry
-  plateau/
-    plateau-repository.md      ← step 5 — the plateau↔VP matrix, recomputed on plateau/VP changes
-    plateau-{name}/
-      plateau-{name}.skill/
-        plateau-{name}.skill.md
-        examples/
-      structure/
-      adr/
-```
+@import "./diagrams/pipeline-outputs.mmd" {as="mermaid"}
 
 # Scope
 

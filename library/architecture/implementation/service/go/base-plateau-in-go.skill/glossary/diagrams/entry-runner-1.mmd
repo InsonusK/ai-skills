@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant M as main.go [entries]
+    participant R as entry.RunAll
+    participant H as http Entry
+    participant G as management Entry
+    M->>R: RunAll(ctx, logger, http, management)
+    activate R
+    par
+        R->>H: Run(ctx)
+    and
+        R->>G: Run(ctx)
+    end
+    H-->>R: error: address already in use
+    R->>G: cancel ctx
+    G-->>R: nil (stopped gracefully)
+    R-->>M: the http error
+    M->>M: return entry.ExitCode(err) → 1
+    deactivate R

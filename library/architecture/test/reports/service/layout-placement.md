@@ -4,7 +4,7 @@ This view is derived from [placements.json](../../layout-placement/placements.js
 
 ## Coverage
 
-42 example contexts (including three bases), 1188 introduced-file claims, 208 template placements and 309 permitted base change/deletion contributions were checked.
+42 example contexts (including three bases), 1195 introduced-file claims, 208 template placements and 309 permitted base change/deletion contributions were checked.
 
 | Stack | Contract owner | State | Contexts | Required concrete paths |
 |---|---|---|---:|---:|
@@ -73,6 +73,7 @@ A fixed alias must be explicitly declared with its providers/evidence and remain
 | dotnet | `src/Client/Todo/Todo.Client.Abstractions/ITodoClient.cs` | application-contributors | vp-grpc-client, vp-http-client |
 | dotnet | `src/Client/Todo/Todo.Client.Abstractions/Todo.Client.Abstractions.csproj` | application-contributors | vp-grpc-client, vp-http-client |
 | dotnet | `src/Client/Todo/Todo.Client.Abstractions/TodoItemDto.cs` | application-contributors | vp-grpc-client, vp-http-client |
+| dotnet | `src/Client/Todo/Todo.Client.Tests/LoadedDataTests.cs` | application-contributors | vp-grpc-client, vp-http-client |
 | dotnet | `src/Client/Todo/Todo.Client.Tests/Steps/TodoApiSteps.cs` | application-contributors | vp-grpc-client, vp-http-client |
 | dotnet | `src/Client/Todo/Todo.Client.Tests/Todo.Client.Tests.csproj` | application-contributors | vp-grpc-client, vp-http-client |
 | dotnet | `src/Client/Todo/Todo.Client.Tests/features/contract.feature` | application-contributors | vp-grpc-client, vp-http-client |
@@ -112,6 +113,7 @@ A fixed alias must be explicitly declared with its providers/evidence and remain
 | go | `internal/client/todoapi/features/contract.feature` | application-contributors | vp-grpc-client, vp-http-client |
 | go | `internal/client/todoapi/features/plan-items.feature` | application-contributors | vp-grpc-client, vp-http-client |
 | go | `internal/client/todoapi/mock/todoapi_mock.go` | application-contributors | vp-grpc-client, vp-http-client |
+| go | `internal/client/todoapi/test/loaded_data_test.go` | application-contributors | vp-grpc-client, vp-http-client |
 | go | `internal/client/todoapi/test/runner_test.go` | application-contributors | vp-grpc-client, vp-http-client |
 | go | `internal/client/todoapi/test/world_test.go` | application-contributors | vp-grpc-client, vp-http-client |
 | go | `internal/client/todoapi/todoapi.go` | application-contributors | vp-grpc-client, vp-http-client |

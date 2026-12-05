@@ -2,7 +2,7 @@
 name: vp-http-client-in-go
 description: The HTTP client variation point in Go — internal/client/core/httpclient and core/outcome copied from templates (the {API} settings, Client.Call with the timeout, JSON in and out, outcome.ErrUnavailable and outcome.StatusError, the call log, the request id, the mock against an emulator), entity-focused clients in internal/client/{api} with its operations, its mock, and its contract scenario, the service over it in internal/service, and the lines of main.go that build them
 whenToUse: when a Go application built on the base plateau must call another service's HTTP API, when you call a further operation of such an API, or when you review a Go HTTP client
-updated: 20261201
+updated: 20261202
 tags:
   - stack/go
   - concern/architecture

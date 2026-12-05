@@ -26,7 +26,7 @@ needed; unlike Docker Stack and Kubernetes, Compose enforces this ordering nativ
 ```bash
 docker compose ps
 docker compose logs --tail=50 {service-name}
-curl http://localhost:{host-port}/health/ready
+docker compose exec -T {service-name} curl --fail http://127.0.0.1:{health-port}/health/ready
 ```
 
 ## Update to a new version
@@ -39,3 +39,7 @@ docker compose up -d {service-name}
 ```bash
 docker compose down
 ```
+
+Readiness runs inside the service container; the management port need not be published.
+For API `8080` + management `8081`, fill `{health-port}` with `8081`; for shared-port
+health use `8080`. The image must contain curl, as required by its healthcheck.

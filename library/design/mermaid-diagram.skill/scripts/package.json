@@ -1,0 +1,14 @@
+{
+  "name": "mermaid-skill-validator",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "dompurify": "3.5.0",
+    "jsdom": "27.4.0",
+    "mermaid": "12.4.0",
+    "yaml": "2.8.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

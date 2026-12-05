@@ -21,24 +21,7 @@ Starting both needs goroutines, and stopping the others when one fails. Written 
 4. It returns the first error any entry returned, or `nil`.
 5. `ExitCode(err)` turns it into the exit code by the [error kind](./error-kind.md).
 
-```mermaid
-sequenceDiagram
-    participant M as main.go [entries]
-    participant R as entry.RunAll
-    participant H as http Entry
-    participant G as management Entry
-    M->>R: RunAll(ctx, logger, http, management)
-    par
-        R->>H: Run(ctx)
-    and
-        R->>G: Run(ctx)
-    end
-    H-->>R: error: address already in use
-    R->>G: cancel ctx
-    G-->>R: nil (stopped gracefully)
-    R-->>M: the http error
-    M->>M: return entry.ExitCode(err) → 1
-```
+@import "./diagrams/entry-runner-1.mmd" {as="mermaid"}
 
 | Situation | Result | Exit code |
 |---|---|:-:|

@@ -2,7 +2,7 @@
 name: vp-unit-of-work-in-go
 description: The unit of work variation point in Go — package unitofwork of internal/infrastructure/postgres, a GORM plugin added by Attach through Database.Use that opens the transaction on a begun unit's first write, behind a savepoint per write, and commandunitofwork.Middleware listed last in the command middleware, which begins the unit in the command's context and ends it; nested commands join through the context, repositories left unchanged
 whenToUse: when a Go application with vp-postgres-in-go has a command that writes in several places or runs nested commands, or when you review a Go unit of work
-updated: 20261201
+updated: 20261202
 tags:
   - stack/go
   - concern/architecture
@@ -17,6 +17,7 @@ adr:
 - **Attached by the listed changes only** - Attaching it adds files and changes only what [attach.allow](./attach.allow) names, which the repository's attach check verifies against [vp-postgres-in-go](library/architecture/implementation/service/go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md)'s example: no repository, service, or handler changes.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **The context is the unit** - `Begin` puts the unit into the command's `context.Context`. Every nested command, service, and repository called with that context joins it.
 - **The plugin routes the statements** - GORM's callbacks put a write of a begun unit into its transaction, and a read once the transaction is open, so a repository stays unaware of it. Decision recorded in [statements-routed-by-a-gorm-plugin](./adr/statements-routed-by-a-gorm-plugin.md).
 

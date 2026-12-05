@@ -2,7 +2,7 @@
 name: vp-unit-of-work-in-python
 description: The unit of work variation point in Python — package unit_of_work of infrastructure/postgres, the router of the database's connections added by attach through Database.use, which opens the transaction on a begun unit's first write with a savepoint per call, and UnitOfWorkMiddleware listed last in the command middleware, which begins the unit in a context variable and ends it shielded from cancellation; nested commands join through the context, repositories left unchanged
 whenToUse: when a Python application with vp-postgres-in-python has a command that writes in several places or runs nested commands, or when you review a Python unit of work
-updated: 20261201
+updated: 20261202
 tags:
   - stack/python
   - concern/architecture
@@ -17,6 +17,7 @@ adr:
 - **Attached by the listed changes only** - Attaching it adds files and changes only what [attach.allow](./attach.allow) names, which the repository's attach check verifies against [vp-postgres-in-python](library/architecture/implementation/service/python/vp-postgres-in-python.skill/vp-postgres-in-python.skill.md)'s example: no repository, service, or handler changes.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **The context is the unit** - `begin` puts the unit into a context variable of the command's task. Every nested command, service, and repository awaited there joins it, and so does a task the handler starts.
 - **The router gives the connection** - `UnitOfWork` is the database's `ConnectionRouter`. A write of a begun unit gets the unit's connection and opens its transaction; a read gets it once the transaction is open. So a repository stays unaware of it. Decision recorded in [calls-routed-by-a-context-variable](./adr/calls-routed-by-a-context-variable.md).
 

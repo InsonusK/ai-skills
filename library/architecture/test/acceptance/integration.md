@@ -12,7 +12,7 @@ The complete source-integration diff is 68 changed paths with rename detection d
 |---|---|
 | Current per-kind Service skills versus upstream flat-root tree conversions | Keep current implementation/service roots, source contracts and file-layout diagrams. An independent audit compared all 39 conflicting Service skill upstream deltas: they only change tree presentation/imports and flat layer links, not substantive requirements |
 | Extra upstream structure.mmd copies under moved Service roots | Omit duplicates illustrating the earlier infrastructure/client layout; current file-layout diagrams already express the reviewed structure |
-| Mermaid rule relocated on develop | Use library/design/mermaid-diagram.skill.md and repair active links/check paths; preserve the current rule content, which matches develop except its newer date |
+| Mermaid rule relocated on develop | Use library/design/mermaid-diagram.skill/mermaid-diagram.skill.md and repair active links/check paths; preserve the current rule content, which matches develop except its newer date |
 | Worktree and Go/Python layer-skill relocations | Preserve the incoming directories/ADRs and repair consumer references, validation-log paths and generated consumer inventory |
 | .NET app-layers | Preserve current layer/client/service requirements and port the upstream pipeline/endpoint tree conversion |
 | Other changes outside conflict paths | Preserve the automatic three-way result rather than selecting one whole branch |

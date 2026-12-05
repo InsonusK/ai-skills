@@ -2,6 +2,8 @@
 
 from typing import Protocol
 
+from todo.shared.errors import KindError
+
 from todo.domain.entity import Item, KeptItem
 from todo.infrastructure.postgres import DuplicateKeyError, RowChangedError, Selector, Specification, UnavailableError
 from todo.infrastructure.postgres.tables import ItemOfList, ItemPosition, ItemRow, ItemsOfList
@@ -87,7 +89,11 @@ class ItemLists:
 
 def _kept(row: ItemRow) -> KeptItem:
     """The entity of a row, its rules checked again, with its id and version."""
-    item = Item(row.title)
-    if row.done:
-        item.complete()
+    try:
+        item = Item(row.title)
+        if row.done:
+            item.complete()
+    except KindError as error:
+        # Do not chain a caller-invalid cause from rejected stored data.
+        raise RuntimeError(f"stored item {row.id} of list {row.list_id!r}: {error}") from None
     return KeptItem(id=row.id, version=row.version or "", item=item)

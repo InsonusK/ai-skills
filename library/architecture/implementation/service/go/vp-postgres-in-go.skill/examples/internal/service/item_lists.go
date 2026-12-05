@@ -67,7 +67,8 @@ func (s *ItemLists) Items(ctx context.Context, listID string) ([]entity.Item, er
 	for i, row := range rows {
 		item, err := entity.NewItem(row.Title)
 		if err != nil {
-			return nil, fmt.Errorf("stored item %q of list %q: %w", row.Title, listID, err)
+			// A rejected stored value is service failure; do not retain its caller-invalid kind.
+			return nil, fmt.Errorf("stored item %q of list %q: %v", row.Title, listID, err)
 		}
 		if row.Done {
 			if err := item.Complete(); err != nil {

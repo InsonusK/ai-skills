@@ -1,6 +1,6 @@
 # How Apply this template
 1. Replace `{catalog-name}` and fill every section with real content, following [../feature-map-create.skill.md](../feature-map-create.skill.md)'s "How to build a Feature Model".
-2. Build [feature-diagram.template.mmd](./feature-diagram.template.mmd) first — the table below should mirror its nodes exactly.
+2. Build [feature-diagram.template.mmd](./diagrams/feature-diagram.template.mmd) first — the table below should mirror its nodes exactly.
 3. Remove this `# How Apply this template` section and every `hint` block before saving as `{output}/feature/feature-model.md`.
 
 # {catalog-name} Feature Model
@@ -15,7 +15,7 @@ Name the diagram's root explicitly (the family's product) and state that it is g
 
 ## Feature diagram
 
-@import "./feature-diagram.template.mmd" {as="mermaid"}
+@import "./diagrams/feature-diagram.template.mmd" {as="mermaid"}
 
 ## Features
 

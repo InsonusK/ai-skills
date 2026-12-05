@@ -1,0 +1,6 @@
+flowchart LR
+    GS["{{ role_name }}_group_secret<br/>(group_vars/*/secrets.sops.yaml, SOPS-encrypted)"] -->|decrypt via community.sops.sops| GSd["decrypted"]
+    HS["{{ role_name }}_secret<br/>(host_vars/*/secrets.sops.yaml, SOPS-encrypted)"] -->|decrypt via community.sops.sops| HSd["decrypted"]
+    GSd -->|combine, recursive=True| SC["_{{ role_name }}_secret_config<br/>(vars/main.yml)"]
+    HSd --> SC
+    SC -->|no_log: true| T["tasks that need the secret"]

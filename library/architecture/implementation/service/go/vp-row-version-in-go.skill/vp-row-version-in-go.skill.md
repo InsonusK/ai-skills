@@ -2,7 +2,7 @@
 name: vp-row-version-in-go
 description: The row version variation point in Go — a row that changes declares postgres.Version on xmin (read-only, no migration), the base repository of vp-postgres-in-go compares it in Update, Delete, and a selector's Update and puts the new one on the row, a row that never changes is a tables.NeverChanges, the service saves under the version the caller read and turns ErrRowChanged into ErrConcurrentChange, and every item the API answers carries its id and its version as text
 whenToUse: when a Go application with vp-postgres-in-go has a table whose rows change after they are created, when you add a command that changes such a row, or when you review how a Go service saves a change
-updated: 20261201
+updated: 20261202
 tags:
   - stack/go
   - concern/architecture
@@ -15,6 +15,7 @@ tags:
 - **Attached by the listed changes only** - Attaching it adds files and changes only what [attach.allow](./attach.allow) names, which the repository's attach check verifies against [vp-postgres-in-go](library/architecture/implementation/service/go/vp-postgres-in-go.skill/vp-postgres-in-go.skill.md)'s example: the fixed store mechanism stays unchanged; the application's table declarations change.
 
 # Core Principle
+- **Loaded data failures** - Apply [the stored-data reconstruction contract](library/architecture/implementation/service/spec/vp-postgres.skill/vp-postgres.skill.md#report-rejected-reconstructed-entities-as-service-failure) to inherited reads; the example tests pair corrupt rows with caller-invalid controls.
 - **One field declares it** - `Version postgres.Version` on the `xmin` column makes the base repository compare the version on every write of the row; nothing else of the infrastructure changes.
 - **The caller's version is the one saved** - A command reads the row to apply its rule, then saves under the version the caller sent, never under the one it just read.
 

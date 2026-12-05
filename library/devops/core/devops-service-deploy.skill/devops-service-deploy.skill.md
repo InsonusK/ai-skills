@@ -2,7 +2,7 @@
 name: devops-service-deploy
 description: What a service repository must contain so that the service can be deployed by anyone — its own deploy skill with filled Docker Compose, Docker Stack, and Kubernetes or Helm examples, liveness and readiness endpoints, secrets suppliable as files, and a documented configuration contract
 whenToUse: when you create a service or change anything its deployment depends on — image, ports, environment variables, secrets, dependencies, migrations — and when you review a service repository's deploy skill
-updated: 20261011
+updated: 20261202
 tags:
   - stack
   - app-type/service
@@ -15,6 +15,7 @@ adr:
   - adr/use-concern-devops-tag.md
   - adr/separate-liveness-and-readiness-endpoints.md
   - adr/stack-healthcheck-probes-liveness.md
+  - adr/private-readiness-verification.md
 ---
 
 # Goal
@@ -89,6 +90,11 @@ Implement the HTTP endpoints of this table, each answering 200 on success and 50
 - Violation: a manifest that starts the service with no health check; one endpoint behind both Kubernetes probes; a `/health/live` that queries the database; a Stack `healthcheck` on `/health/ready`.
 - Risk: an orchestrator cannot tell a hung process from a healthy one, and a rolling update routes traffic to a replica that never became ready; a liveness check that fails with a dependency makes Kubernetes and Swarm restart every replica during a database outage, which repairs nothing and, once Swarm's `restart_policy.max_attempts` is used up, leaves the service down after the database is back.
 - Fix: add the endpoints; keep the probes of the templates.
+
+### Verify readiness through a reachable private endpoint
+Use the guides' Deployment port-forward for Kubernetes/Helm or in-container curl for Compose/Stack, filling `{health-port}` from the process configuration and the chart's `health.port` from the same value; see [[./adr/private-readiness-verification.md|private-readiness-verification]].
+- Risk: curling the published API port misses a separate health listener; publishing management publicly just for verification exposes an unnecessary endpoint.
+- Fix: keep the API Service/publication unchanged and use the explicit local/private commands in each guide for separate-port and shared-port health.
 
 ### Apply migrations in exactly one mode
 When the service has a schema migration, apply it either as a one-shot job that finishes before the service starts, or at the service's own startup behind a flag — the second only for a deployment that can never have more than one instance.
