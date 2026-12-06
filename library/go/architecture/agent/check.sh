@@ -79,11 +79,11 @@ if [ -s /tmp/go_deps.txt ]; then fail=1; note "unresolved depends_on (HARD):"; s
 section "7. Feature / VP coverage (WARNING only — expected incomplete mid-build)"
 : > /tmp/go_cov.txt
 for s in go-repository-structure go-domain-ports go-domain-logic go-http-api go-app-logging \
-         go-conformance-testing grpc-api external-integration cached-db persistent-db \
+         go-conformance-testing grpc-api external-integration persistent-db \
          go-messaging-infrastructure go-kafka-producer go-kafka-consumer go-transactional-outbox; do
   [ -d "$SOL/solution-$s.skill" ] || echo "    not yet: solution-$s" >> /tmp/go_cov.txt
 done
-if [ -s /tmp/go_cov.txt ]; then cat /tmp/go_cov.txt; else note "ok — all 14 catalog solutions present"; fi
+if [ -s /tmp/go_cov.txt ]; then cat /tmp/go_cov.txt; else note "ok — remaining catalog solutions present (cached-db retired to reference)"; fi
 
 section "8. Plateau skills — relative links resolve, forbidden headings, name triple"
 PLA="$CAT/plateau"

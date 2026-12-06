@@ -1,0 +1,597 @@
+{
+  "baseline": "7e8fcbc34eefe7f9bd4148b00e22936ad9a754e6",
+  "accepted_review_prs": [
+    361,
+    362
+  ],
+  "source_skill": "solution-cached-db",
+  "removed_root": "library/go/architecture/solutions/solution-cached-db.skill",
+  "assets": [
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/cmd/{service}/main.go.extend.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt",
+      "sha256": "16c4b291142925af6b5da05c390cf2e1ffcaac13acaefe222e5063c78c0af8bd",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/config/config.go.extend.md.txt",
+      "sha256": "34f821d4a0eec2378f04a38130cfcddaaba9201f15df2268dd9e8d2b6f0dc33e",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/interfaces/{cache-port}.go.create.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt",
+      "sha256": "a0cdf8ab5533fe79092cac10b22af0228d25cc95b7e68360ba4f6a43d889201e",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/services/{service}.go.extend.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt",
+      "sha256": "d78a74f6cf5ac38c4678c65e85bb2ea021b350d3ec90b0742850ed99a698828c",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt",
+      "sha256": "b38d5c1597c4e015b1285418087a1cc41beee6686ded410001d0d527ab863f0a",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt",
+      "sha256": "627a4cc1c9e1e06d6b18572ac718f404aefa05c5e626f5b2524058b9276e4d38",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/adr/business-named-port-not-generic-cache.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/adr/business-named-port-not-generic-cache.md.txt",
+      "sha256": "09ed3ebb47c46c5877c7f52cd3df0c1a820c54b0b8d1a0c203f50298f1bae0ee",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md",
+      "archive": "library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt",
+      "sha256": "ee528067c8a9f70a75a255af271b61fbc0db828227a65e091be9e4a63277be66",
+      "action": "move"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/interfaces/reputation_cache.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/interfaces/reputation_cache.go.txt",
+      "action": "copy-reference",
+      "sha256": "ea32da39a4c51832ba2824eed4e39d6eb67f854b175cd6560fb1c3adbeb90fc6"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/interfaces/reputation.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/interfaces/reputation.go.txt",
+      "action": "copy-reference",
+      "sha256": "7e312e74bb8a855e38eacd2735380d608768636b4dcf0941d656cb7722c06d9d"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/linkcheck.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/services/linkcheck.go.txt",
+      "action": "copy-reference",
+      "sha256": "8973bc823df557d8c411bcf81cc65c1433d7e86ba2b541303b6e3ec537ea5b30"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/infrastructure/reputationcache/store.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/infrastructure/reputationcache/store.go.txt",
+      "action": "copy-reference",
+      "sha256": "dc56d5de34f741d924b145c393e4057120a2f64940e70318668128cd189ca029"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/features/check.feature",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/services/features/check.feature.txt",
+      "action": "copy-reference",
+      "sha256": "308303e590301055ec30ee2f259339bf77f107f979828e72aae16a5dea65c078"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/check_steps_test.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/check_steps_test.go.txt",
+      "action": "copy-reference",
+      "sha256": "7bf6885bdab9c331bb22042b7f771d3e862c3e3cb342d55d9e916f1e508aad1d"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/world_test.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/world_test.go.txt",
+      "action": "copy-reference",
+      "sha256": "451f1436a61408b55a15350b3e852bcd1119be47addd3404c2752c4b88a720fa"
+    },
+    {
+      "source": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/runner_test.go",
+      "archive": "library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/runner_test.go.txt",
+      "action": "copy-reference",
+      "sha256": "8a2505c8e15745b6a337160bb8461d9f1e425e5187d690cf2e11723118408a63"
+    }
+  ],
+  "baseline_reference_records": 255,
+  "baseline_consumer_files": 52,
+  "consumers": [
+    {
+      "path": "library/architecture/docs/service/backlog/legacy-architecture-retirement.md",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 1
+    },
+    {
+      "path": "library/common-workflow/architecture/design/plateau-map/variability-map-create.skill/templates/web-service-common-variability-map/agent/id-map.tsv",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 6
+    },
+    {
+      "path": "library/go/architecture/agent/DECISIONS.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 5
+    },
+    {
+      "path": "library/go/architecture/agent/INVARIANTS.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 4
+    },
+    {
+      "path": "library/go/architecture/agent/README.md",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/agent/check.sh",
+      "treatment": "remove-retired-cache-from-expected-skill-list",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/feature/feature-model.md",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 13
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 4
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 7
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--repo-gw009-001.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/plateau-cached-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 5
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 7
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 4
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 7
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-integrated-service/plateau-integrated-service.skill/plateau-integrated-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/plateau-persistent-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 7
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 11
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 4
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 7
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--repo-persistent-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-repository.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 3
+    },
+    {
+      "path": "library/go/architecture/registry/cmd-service-main-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 3
+    },
+    {
+      "path": "library/go/architecture/registry/internal-config-config-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/registry/internal-domain-services-service-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 4
+    },
+    {
+      "path": "library/go/architecture/registry/repo-root.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md",
+      "treatment": "removed-original-preserved-in-archive",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md",
+      "treatment": "removed-original-preserved-in-archive",
+      "references": 9
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-ports.skill/adr/shared-prerequisite-not-common-baseline.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 3
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-kafka-producer.skill/solution-go-kafka-producer.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/interfaces/{store-port}.go.create.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/services/{service}.go.extend.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/infrastructure/{store}/Package.create.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/adr/postgres-via-pgx.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 1
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 3
+    },
+    {
+      "path": "library/go/architecture/variability-map.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "references": 2
+    },
+    {
+      "path": "skills/design/library-layout.skill/library-layout.skill.md",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 1
+    },
+    {
+      "path": "test/ai-skills.yaml",
+      "treatment": "retain-ancestor-selection-or-history; no direct cache dependency",
+      "references": 1
+    }
+  ],
+  "repaired_consumers": [
+    {
+      "path": "library/go/architecture/agent/DECISIONS.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "29dbb194be56d13312f59f5f433493b00cdaeeb8f988c60b20edb4184d03b7fb"
+    },
+    {
+      "path": "library/go/architecture/agent/INVARIANTS.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "48f48b7713485e7cc17d0995ce54b6039b7d7a676189843097be91d70240f4f7"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "604e50bb6a5c091e20dbd9700393da3d55d91c27fc81d802c355e0f4c24c2736"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "10be9c60ec616fef41967ea400998d5f09f85a5dafc34ca4e7faf29cfb115773"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "bc3cc7bbb791f26a0fd4ec2efc39a9c4f53c8d16ed217342b8eca40ee1abfebb"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "e9c252ffac1f569d4b2cb8132ce4ff8b7ae4378dcae4baadffd48feae9c2365a"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "baf7aa39fbc5062fd801a6576527941268a19cd492d9ccc9c4bfce8374cc6e75"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "c86859ccac069c05b0f70addf9e9579960feff84e2145186f7fd7810fa0bdb43"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "652ca52d7fb6af7d775fcabf5d094de4ae7db1bd41319dc38f5978fe9293b2c3"
+    },
+    {
+      "path": "library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--repo-gw009-001.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "72aa11bdb435dd66f4abb71bd70369d15776d7770b0de21001d7dd66dc6e5528"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/plateau-cached-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "072b75b4ad405e16c51b4eec94adb189a2b546da808847fccb9f965c2b6985e2"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "fe364f09bb337d998c561846321ef69be0dd4fbaf56358f609d46c413663b4bf"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "99943a455fbcbc24a76a94b9363301f5414b4cf1a899192c73bfe8db16029e3b"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "22bc10302c9e192b3cfaa153d38b6dc8b87fe8dffd5dcdf876495e03e6cfaf9e"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "07100a9f9bed43153c2057a8652685b2c05cdbe12c348a9ddfd0cf84b19b6759"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "2435960a9e8456a0fb125eaeacefaabd8d8503a69f9d7c754dd81e503119ae3a"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "e321610e8a2ba9813ac4ef6bfd1918dbf1b5ad1f0f69f8ca65dfd7137f118373"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "cab04aca7f06193176010bf03a9eb4df7f29321fc88c1bdf56011916b8a8afff"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-integrated-service/plateau-integrated-service.skill/plateau-integrated-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "26b70cdbef9f457a35d30210e9d1f16ae541f14f476c0a20bdf26ab8c7f2d6f7"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/plateau-persistent-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "201f1484c1d22c3109ec44263e0ca50544920498e21cc7629b357730e2fce137"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-cmd-service-main.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "6cdf9590797f202a9526b751af5e568d52003a31028449bc1ef618c766484ed3"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-config-config.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "6e9eb78a7b8a7d39658b0894dd2c07b2a6ebf8aeaefb59c13e55c33e668dfafd"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-reputation-cache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "589f01168817b35537619d6e8b3b767e7e7ddff3783fbeecbb955c2b4534caa9"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-services-linkcheck.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "df8ec5fe59ea50d85202081a7696ff0c572ae1caa16d505ee229d4f2add5d61c"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-infrastructure-reputationcache-store.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "719ff59cdc5a3777e355ea1d2f843bc56fc5d3be341b7c7498c4d7addae90d8b"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-domain-interfaces.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "aff228cc9496b986f5842e657be938c1b5438a5fddc0546223aed7f6fd4d78d0"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-reputationcache.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "866d28c45dda7f6175787bbf0ed9b83c043548438980ea04b3961e4374eea445"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--repo-persistent-service.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "d71c4e02e88140ad54af6c0e5c16cb8895ce1ecbccae827e21f66abd6c3ac417"
+    },
+    {
+      "path": "library/go/architecture/plateau/plateau-repository.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "b28f4e13507ea2264c37091136a012a9336a172b93547eb14676a2061b9bfdd6"
+    },
+    {
+      "path": "library/go/architecture/registry/cmd-service-main-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "b34e6e2cb513dd0a2daa44d470932a395308aeef49317b558627b4ff43ea2a99"
+    },
+    {
+      "path": "library/go/architecture/registry/internal-config-config-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "2d020cfb56b49e98898e481ddbcf8484241338dbb6107e311fec02d1d28d1e1a"
+    },
+    {
+      "path": "library/go/architecture/registry/internal-domain-services-service-go.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "5d937e286f346b684068f6439245d3bec78ef968185f08e8884f0445f55bce70"
+    },
+    {
+      "path": "library/go/architecture/registry/repo-root.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "bbbdd64d193ca880325ba7f6677de6563661336e5f86701bc3dc259aae44deea"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "6ee8ebdbe403e72e3e37e473f6424819c842904908b508a9b31c0ec4784c625a"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-ports.skill/adr/shared-prerequisite-not-common-baseline.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "4e525c291558d0c89dd8a91a87cea9a3cb6767099abc23079a1ca9c8a83f80c4"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "d7f1c530298580c7cc909394758933dd929cd06c271f5120795fe43295808221"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-go-kafka-producer.skill/solution-go-kafka-producer.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "977ab9d5ee39f7576df2cf15154b66315c147af7d266082f54fbd5f5bc155738"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/interfaces/{store-port}.go.create.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "6f28e900cab270b2f830f4f7af1db90a1daf15d5271126e35bbd5fc7d8dd9ec2"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/services/{service}.go.extend.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "a340b30225f4df419b3014910bd85c4d304054c3111d55edfac16932ee07eacc"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/infrastructure/{store}/Package.create.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "ab0067472a1a364b7913c0601f140faf0cd639819bdf0e1fa9e9da460e6865a2"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/adr/postgres-via-pgx.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "ce9dc421a8ed9ae81cd6ed6f8093e4bd4f5c13a693a1065899473eb9277f405a"
+    },
+    {
+      "path": "library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "a97cceb735dd1865ad620832f030cff3acb917b707987963e323364ae110858d"
+    },
+    {
+      "path": "library/go/architecture/variability-map.md",
+      "treatment": "repair-and-mark-retired-cache",
+      "before_sha256": "47c5734a15f6ad7d73fd705bf777c8275ff3fad32f4d015bb650b23c166ae6e6"
+    },
+    {
+      "path": "library/go/architecture/agent/check.sh",
+      "treatment": "remove-retired-cache-from-expected-skill-list"
+    }
+  ],
+  "scope_limit": 150,
+  "future_owners": [
+    "cache-storage-delivery.md",
+    "cache-data-delivery.md"
+  ]
+}

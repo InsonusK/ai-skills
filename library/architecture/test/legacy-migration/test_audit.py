@@ -30,6 +30,14 @@ class InventorySafety(unittest.TestCase):
         self.rejected(lambda m: m['files'][0].update(classification='delete-now'))
         self.rejected(lambda m: m['units'].append(dict(m['units'][0])))
 
+    def test_retained_cache_sources_are_history(self):
+        prefix = 'library/architecture/docs/service/reference/cache/'
+        for path in ('go/solution/solution-cached-db.skill.md.txt',
+                     'go/solution/adr/business-named-port-not-generic-cache.md.txt',
+                     'go/example/internal/domain/services/linkcheck.go.txt', 'manifest.json'):
+            self.assertEqual(audit.source_role(prefix + path), 'history-or-audit-tooling')
+        self.assertEqual(audit.source_role('library/go/architecture/solutions/other.skill/adr/choice.md'), 'active-decision')
+
     def test_unproved_removal_rejected(self):
         self.rejected(lambda m: m['units'][0].update(retirement_ready=True))
 

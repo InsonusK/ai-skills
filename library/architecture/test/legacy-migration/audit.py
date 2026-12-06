@@ -124,6 +124,8 @@ def classify(path, name=None):
 
 
 def source_role(path):
+    if path.startswith('library/architecture/docs/service/reference/cache/'):
+        return 'history-or-audit-tooling'
     if path.endswith(('ai-skills.yaml', 'ai-skills.yml')):
         return 'sync-selection'
     if path.startswith('.validation/') or '/adr/superseded/' in path or '/agent/' in path or '/test/' in path:

@@ -68,3 +68,5 @@ Have the repository-structure solution create the empty `internal/domain/interfa
 
 - Contradicts the Feature Model's own stated baseline (`feature/feature-model.md`: "No `internal/domain/interfaces/` exists at this baseline"), which was itself confirmed against the concrete baseline-structure test this catalog's Feature Model stage requires.
 - `plateau-http-service` and `plateau-dual-api-service` (this build's first two plateaus) would ship a permanently-empty package with nothing in the catalog ever depending on it existing — dead structure in the two plateaus most likely to be used as a genuinely minimal starting point.
+
+Cache source cutover (2026-12-05): `solution-cached-db` is retired from the selectable catalog; its original files and ADR are preserved as reference in `library/architecture/docs/service/reference/cache/`. Historical decisions above retain their original meaning.

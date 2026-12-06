@@ -22,7 +22,10 @@ registry:
   - "[[library/go/architecture/registry/internal-api-http-server-go.md|internal-api-http-server-go]]"
   - "[[library/go/architecture/registry/internal-api-grpc-server-go.md|internal-api-grpc-server-go]]"
   - "[[library/go/architecture/registry/docs-integration-api-contract.md|docs-integration-api-contract]]"
+updated: 20261205
 ---
+
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 A Go web-service with no database dependency for its core logic, a real domain layer, structured logging, the full godog/coverage/mutation conformance gate, two inbound entry points (HTTP and gRPC), an outbound call to an external reputation service, a Redis-backed cache in front of that lookup, and a PostgreSQL-backed durable record of every check — readable back out over both transports, and confirmed to survive a full process restart.

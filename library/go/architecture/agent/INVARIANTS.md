@@ -136,3 +136,5 @@ The catalog follows `api-develop` and `api-develop-in-go`. Those two skills own 
 ### Ground truth, added to §8
 
 Every plateau example passes `make test-and-report`; one with a proto contract lists the `generated` kind and passes it. Each binary was started with `HTTP_API_DOCS_ENABLED=true HTTP_BASE_PATH=/prefix` and answered `/openapi.json`, `/swagger/`, and a Swagger UI asset. `check.sh` §10 holds the mechanical part: no statement of the previous layout or wire form, and in every example the contract folder, the docs switch, the operations scenario, and — with a proto contract — `buf.yaml`, `buf.lock`, the `tool` lines, and the `generated` kind.
+
+Cache source cutover (2026-12-05): `solution-cached-db` is retired from the selectable catalog; its original files and ADR are preserved as reference in `library/architecture/docs/service/reference/cache/`. Historical decisions above retain their original meaning.

@@ -1,6 +1,13 @@
 {
   "first_path_id": 2400,
   "paths": [
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Guid/IHasGuid.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Logging/LogEvents.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/ICommand.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/INotificationEvent.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/IQuery.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Repositories/IReadRepository.cs",
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Repositories/IRepository.cs",
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Results/ConflictResult.cs",
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Shared.csproj",
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Timestamps/ICommandWithTimestamp.cs",
@@ -393,13 +400,6 @@
     "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/Implementation/{Module}.Interfaces.csproj.extend.md",
     "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/Implementation/{Module}.Interfaces.csproj.extend/Soft{ValueObject}.cs.create.md",
     "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/adr/response-dto-uses-soft-value-objects.md",
-    "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/adr/soft-and-strict-value-object-split.md",
-    "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/solution-soft-value-objects.skill.md",
-    "library/dotnet/architecture/solutions/solution-transactional-outbox.skill/Implementation/App.Infrastructure.csproj.extend.md",
-    "library/dotnet/architecture/solutions/solution-transactional-outbox.skill/solution-transactional-outbox.skill.md",
-    "library/dotnet/architecture/solutions/solution-unit-of-work.skill/Implementation/App.Host.csproj.extend.md",
-    "library/dotnet/architecture/solutions/solution-unit-of-work.skill/Implementation/App.Host.csproj.extend/PipelineRegistration.cs.extend.md",
-    "library/dotnet/architecture/solutions/solution-unit-of-work.skill/Implementation/App.Host.csproj.extend/RepositoryRegistration.cs.extend.md",
-    "library/dotnet/architecture/solutions/solution-unit-of-work.skill/Implementation/App.Infrastructure.csproj.extend.md"
+    "library/dotnet/architecture/solutions/solution-soft-value-objects.skill/adr/soft-and-strict-value-object-split.md"
   ]
 }

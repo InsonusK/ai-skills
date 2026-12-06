@@ -1,6 +1,13 @@
 {
   "first_path_id": 2000,
   "paths": [
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Repository.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Struct.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/solution-{Solution}.skill.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/Class.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/functions.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/init.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/solution-{Solution}.skill.template.md",
     "library/common-workflow/architecture/design/solution-create.skill/templates/typescript/solution-{Solution}.skill.template/Implementation Templates/Class.template.md",
     "library/common-workflow/architecture/design/solution-create.skill/templates/typescript/solution-{Solution}.skill.template/Implementation Templates/Index.template.md",
     "library/common-workflow/architecture/design/solution-create.skill/templates/typescript/solution-{Solution}.skill.template/Implementation Templates/Module.template.md",
@@ -393,13 +400,6 @@
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Concurrency/IHasVersions.cs",
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Concurrency/IVersioned.cs",
     "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Exceptions/DomainException.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Guid/IGuidResolver.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Guid/IHasGuid.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Logging/LogEvents.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/ICommand.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/INotificationEvent.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/MediatR/IQuery.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Repositories/IReadRepository.cs",
-    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Repositories/IRepository.cs"
+    "library/dotnet/architecture/plateau/plateau-offline-sync-service/plateau-offline-sync-service.skill/examples/src/Shared/Guid/IGuidResolver.cs"
   ]
 }

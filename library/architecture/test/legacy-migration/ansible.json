@@ -2,7 +2,7 @@
   "root": "library/ansible/architecture",
   "row_columns": {"units": ["global unit id", "path id", "kind", "policy id", "owned files", "incoming references", "consumer path ids", "retirement ready"], "files": ["path id", "global unit id", "sha256", "classification id"]},
   "units": [
-    [326, 1791, "skill", 0, 15, 87, [0, 1, 2, 3429], false]
+    [326, 1791, "skill", 0, 15, 87, [0, 1, 2, 3428], false]
   ],
   "files": [
     [1777, 326, "eb89e5f6ba89bef03c496911e2040910a9dca0389e1013d580a24332a9c66942", 3],
