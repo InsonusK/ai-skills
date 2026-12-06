@@ -49,8 +49,18 @@ def verify():
         table = baseline_json(name)
         assert table['first_path_id'] == len(paths)
         paths.extend(table['paths'])
-    units = [u for name in index['shards'] for u in baseline_json(name)['units']
-             if paths[u[1]] == old + '/solution-cached-db.skill.md']
+    baseline_units = [u for name in index['shards'] for u in baseline_json(name)['units']]
+    units = [u for u in baseline_units if paths[u[1]] == old + '/solution-cached-db.skill.md']
+    current_dir = ROOT / snapshot_root
+    current_index = json.loads((current_dir / 'inventory.json').read_text())
+    current_paths = [p for name in current_index['path_tables']
+                     for p in json.loads((current_dir / name).read_text())['paths']]
+    assert current_paths[:len(paths)] == paths, 'Baseline path IDs changed'
+    current_units = {current_paths[u[1]]: u[0] for name in current_index['shards']
+                     for u in json.loads((current_dir / name).read_text())['units']}
+    expected_units = {paths[u[1]]: u[0] for u in baseline_units
+                      if paths[u[1]] != old + '/solution-cached-db.skill.md'}
+    assert current_units == expected_units, 'Surviving owner IDs changed or unrelated owner removed'
     assert len(units) == 1
     unit = units[0]
     assert unit[4] == len(moved) and unit[5] == manifest['baseline_reference_records']

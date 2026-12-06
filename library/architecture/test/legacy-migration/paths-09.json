@@ -1,13 +1,6 @@
 {
   "first_path_id": 3200,
   "paths": [
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-api-grpc.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-api-http.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-docs-integration-api.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-docs-integration-client.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-domain-interfaces.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-domain-services.skill.md",
-    "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--package-infrastructure-reputationclient.skill.md",
     "library/go/architecture/plateau/plateau-integrated-service/structure/plateau-integrated-service--repo-integrated-service.skill.md",
     "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/.gitignore",
     "library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/examples/Makefile",
@@ -104,6 +97,14 @@
     "library/go/architecture/registry/internal-infrastructure-store-store-go.md",
     "library/go/architecture/registry/internal-infrastructure-store.md",
     "library/go/architecture/registry/repo-root.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/cmd/{service}/main.go.extend.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/interfaces/{cache-port}.go.create.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/services/{service}.go.extend.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/adr/business-named-port-not-generic-cache.md",
+    "library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md",
     "library/go/architecture/solutions/solution-external-integration.skill/Implementation/Repository.extend.md",
     "library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md",
     "library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/api/grpc/server.go.extend.md",
@@ -231,6 +232,13 @@
     "test/check-adr-conformance.py",
     "test/mermaid/scope.txt",
     "test/treeview-migration/STATUS.md",
-    "validation-config.yaml"
+    "validation-config.yaml",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/adr/business-named-port-not-generic-cache.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt",
+    "library/architecture/docs/service/reference/cache/manifest.json"
   ]
 }

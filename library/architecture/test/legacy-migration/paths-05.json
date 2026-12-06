@@ -208,13 +208,6 @@
     "library/architecture/docs/service/catalog.json",
     "library/architecture/docs/service/decisions.md",
     "library/architecture/docs/service/feature-map.md",
-    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt",
-    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt",
-    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt",
-    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt",
-    "library/architecture/docs/service/reference/cache/go/solution/adr/business-named-port-not-generic-cache.md.txt",
-    "library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt",
-    "library/architecture/docs/service/reference/cache/manifest.json",
     "library/architecture/docs/service/vp-dependencies.md",
     "library/architecture/implementation/service/dotnet/base-plateau-in-dotnet.skill/base-plateau-in-dotnet.skill.md",
     "library/architecture/implementation/service/dotnet/vp-grpc-api-in-dotnet.skill/vp-grpc-api-in-dotnet.skill.md",
@@ -400,6 +393,13 @@
     "library/common-workflow/architecture/design/solution-create.skill/templates/dotnet/solution-{Solution}.skill.template/Implementation Templates/Repository.template.md",
     "library/common-workflow/architecture/design/solution-create.skill/templates/dotnet/solution-{Solution}.skill.template/solution-{Solution}.skill.template.md",
     "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Functions.template.md",
-    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Package.template.md"
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Package.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Repository.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/Implementation Templates/Struct.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/go/solution-{Solution}.skill.template/solution-{Solution}.skill.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/Class.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/functions.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/Implementation Templates/init.template.md",
+    "library/common-workflow/architecture/design/solution-create.skill/templates/python/solution-{Solution}.skill.template/solution-{Solution}.skill.template.md"
   ]
 }
