@@ -1,6 +1,115 @@
 # wp-legacy-migration — review record
 
-## Текущий этап — защита от одновременного изменения записей
+## Выполнение принятого разбора — кеширование
+
+Владелец принял #370 и попросил выполнять уже разобранные группы до новых обзоров. Исходный коммит `7e8fcbc34eefe7f9bd4148b00e22936ad9a754e6`; рабочее дерево/ветка `wp-legacy-migration-cache-retirement`, PR в `wp-legacy-migration`. Разбор версий записей принят; его отдельная реализация или удаление источников ещё не выполнены.
+
+Первая группа исполнения — принятое кеширование (#361/#362). Перенос в справочник не объявляет готовый cache-VP: варианты и текущая готовность остаются прежними. Новые текущие правила не создаются; правки старых скилов ограничены исправлением ссылок и обозначением выведенного cache-вклада, без модернизации их алгоритмов/формата. Для размещения/ссылок применены `library-layout` и `skill-design` с `skill-content`/`skill-tags`.
+
+| Группа файлов | Действие | Причина |
+|---|---|---|
+| Восемь файлов `solution-cached-db.skill` | Перенос без изменения байтов в `docs/service/reference/cache/go/solution/`, расширение `.txt` | Сохранить исходные требования/ADR/шаблоны без регистрации прежнего скилла |
+| Восемь cache-фрагментов представительного Go-примера | Копии `.txt` в `docs/service/reference/cache/go/example/` | Сохранить поведение и границы прежних тестов; это не отдельный запускаемый проект |
+| Точные потребители прежнего имени/пути, перечисленные ниже | Исправить ссылки; cache-инструкции зависимых шаблонов пометить как исторические | Не оставить обязательную ссылку на удалённый скилл; прочие обязанности этих источников ещё не разобраны |
+| `docs/service/reference/cache/README.md`, `manifest.json` | Новые постоянные справочник и карта происхождения/хешей | Точки входа для двух будущих cache-задач, полная судьба исходных файлов и потребителей |
+| `test/legacy-migration/check_cache_retirement.py` | Новая механическая проверка | Проверить сохранность 16 файлов, удаление восьми прежних путей, отсутствие живых ссылок и неизменность примеров |
+| Принятый cache-разбор, anchor, журнал, очередь, retirement и две cache-карточки | Обновление результата и ссылок | Отделить выполненный перенос источника от будущей разработки cache-VP |
+| Снимки инвентаризации | Перегенерация штатным `audit.py --write` | Учесть удалённый скилл, смену ссылок и хешей; не менять политики остальных источников |
+
+Дополнение к проверкам: `audit.py` распознаёт постоянные снимки кеширования как историю, включая прежний ADR; `test_audit.py` проверяет это, чтобы снимок не выдавался за действующее решение. Старый Go `agent/check.sh` перестаёт ожидать уже выведенный `cached-db`. Эти три файла входят в тот же бюджет.
+
+Точные исходники и получатели архива:
+
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/cmd/{service}/main.go.extend.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/config/config.go.extend.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/interfaces/{cache-port}.go.create.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/services/{service}.go.extend.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md` → `library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/adr/business-named-port-not-generic-cache.md` → `library/architecture/docs/service/reference/cache/go/solution/adr/business-named-port-not-generic-cache.md.txt` (move).
+- `library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md` → `library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt` (move).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/interfaces/reputation_cache.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/interfaces/reputation_cache.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/interfaces/reputation.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/interfaces/reputation.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/linkcheck.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/services/linkcheck.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/infrastructure/reputationcache/store.go` → `library/architecture/docs/service/reference/cache/go/example/internal/infrastructure/reputationcache/store.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/features/check.feature` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/services/features/check.feature.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/check_steps_test.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/check_steps_test.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/world_test.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/world_test.go.txt` (copy-reference).
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/examples/internal/domain/services/test/runner_test.go` → `library/architecture/docs/service/reference/cache/go/example/internal/domain/services/test/runner_test.go.txt` (copy-reference).
+
+Точный список потребителей для исправления/пояснения:
+
+- `library/go/architecture/agent/DECISIONS.md`.
+- `library/go/architecture/agent/INVARIANTS.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-cmd-service-main.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-config-config.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-reputation-cache.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-services-linkcheck.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-infrastructure-reputationcache-store.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-domain-interfaces.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-reputationcache.skill.md`.
+- `library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--repo-gw009-001.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/plateau-cached-service.skill/plateau-cached-service.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-cmd-service-main.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-config-config.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-services-linkcheck.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-infrastructure-reputationcache-store.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-domain-interfaces.skill.md`.
+- `library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-infrastructure-reputationcache.skill.md`.
+- `library/go/architecture/plateau/plateau-integrated-service/plateau-integrated-service.skill/plateau-integrated-service.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/plateau-persistent-service.skill/plateau-persistent-service.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-cmd-service-main.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-config-config.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-reputation-cache.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-services-linkcheck.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-infrastructure-reputationcache-store.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-domain-interfaces.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-reputationcache.skill.md`.
+- `library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--repo-persistent-service.skill.md`.
+- `library/go/architecture/plateau/plateau-repository.md`.
+- `library/go/architecture/registry/cmd-service-main-go.md`.
+- `library/go/architecture/registry/internal-config-config-go.md`.
+- `library/go/architecture/registry/internal-domain-services-service-go.md`.
+- `library/go/architecture/registry/repo-root.md`.
+- `library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md`.
+- `library/go/architecture/solutions/solution-go-domain-ports.skill/adr/shared-prerequisite-not-common-baseline.md`.
+- `library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md`.
+- `library/go/architecture/solutions/solution-go-kafka-producer.skill/solution-go-kafka-producer.skill.md`.
+- `library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/interfaces/{store-port}.go.create.md`.
+- `library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/services/{service}.go.extend.md`.
+- `library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/infrastructure/{store}/Package.create.md`.
+- `library/go/architecture/solutions/solution-persistent-db.skill/adr/postgres-via-pgx.md`.
+- `library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md`.
+- `library/go/architecture/variability-map.md`.
+
+Ссылки через каталог-предок и общие selections отдельно фиксируются в manifest: они не требуют замены на выдуманный cache-VP. История не переписывает прежние решения как нынешние. Полный бюджет: 8 удалений + 16 файлов справочника + перечисленные потребители + 11 документов/проверок + штатные JSON-снимки, меньше 150 путей; фактический diff проверяется перед PR.
+
+Проверки: хеши и охват архива; ссылки/потребители; свежесть снимков и регрессии аудитора; backlog/model/link-direction; `aism sync` с проверкой отсутствия прежней идентичности; прежние 11 Go-сценариев на заглушках (не тест Redis); отдельное независимое чтение. Остальные части plateau/решений и старые .NET/Python источники не удаляются этой группой.
+
+### Решения исполнения кеширования
+
+- D25 (поручение владельца): сначала выполнять уже принятые cache/logging/concurrency-группы, затем продолжать новые обзоры; не дожидаться разбора всего каталога.
+- D26: `solution-cached-db` выведен как самостоятельный скилл, 8 исходников и 8 фрагментов примера сохранены побайтно в постоянном справочнике. Текстовый снимок `.txt` не регистрирует скилл; это проверено импортом.
+- D27: 43 прямых потребителя получают исправленные ссылки и явный исторический статус cache-вклада; Go-проверка больше не ожидает выведенный скилл. История сохраняет прежние решения. Связи `created_by` не выдают архивный файл за действующий скилл.
+- D28: оставшиеся составные plateau/копии кода и другие обязанности частично затронутых решений пока не удалены; их отдельный разбор ещё нужен. Две существующие cache-задачи владеют полезными требованиями, .NET-планом и Go-исходниками. Новый VP/выпуск не выбран, готовность не изменена.
+
+### Упаковка инвентаризации
+
+Вывод одного источника не перенумеровывает чужие стеки: manifest справочника сохраняет прежние path/owner-слоты, новые справочные потребители добавляются в конец таблицы путей. Исторический path-слот не является активным исходником или действующим ADR. Новый regression проверяет стабильность после удаления owner, scoped checker сравнивает реальные baseline IDs; round-trip отдельно проверяет действующие files/units. Это исправление механики доказательств, текущая архитектура не меняется. Независимый дополнительный проход подтвердил все прежние path ID, оставшиеся owner ID, точное декодирование действующих файлов/владельцев/политик/потребителей, fingerprint и отсутствие выведенного скилла среди активных записей; 11 регрессий и scoped checker прошли.
+
+### Проверки исполнения кеширования — 2026-12-06
+
+- Проверены 16 хешей и происхождение в исходном коммите, удаление 8 прежних путей, точный набор 52 файлов-потребителей и 255 исходных ссылок. Состав потребителей сверяется с принятым baseline-снимком, а собственные ссылки восстанавливаются из архивных исходников.
+- Инвентарь обновлён штатно: 3251 оставшийся файл, 679 скилов, 17580 локальных ссылок. Справочник проверяется отдельно и не объявляется новой архитектурной реализацией; его ADR/снимки классифицируются как история. Все 11 регрессий аудитора прошли.
+- Backlog, модель, направление ссылок, прежняя Go-проверка и `git diff --check` прошли. Текущие реализации/готовность VP, приложения и старые .NET/Python/Angular/Ansible источники не меняются.
+- Пример кеширования: `go test -count=1 -mod=readonly ./internal/domain/services/test` прошёл; это прежние 11 сценариев на успешных заглушках, не Redis round-trip и не проверка политики отказа/TTL.
+- После locked Mermaid setup полный `bash test/test.sh` прошёл, включая импорт 816 скилов в две цели. Дополнительно инструментом создан управляемый старый скилл в обеих тестовых целях; штатный sync удалил его как orphan, оставив 816 в каждой. Снимки `.txt` не зарегистрированы как скиллы.
+- Независимая проверка выявила предупреждение внутри YAML в 9 документах, недостаточную сверку списка потребителей в новом checker и устаревшую фразу в cache-разборе. Все три причины исправлены. Завершающий независимый проход подтвердил происхождение материалов, точный набор потребителей и отказ checker при подмене файла; повторно прошли ссылки, свежесть, 11 регрессий, импорт, Go-сценарии и diff. Оставшихся замечаний нет.
+
+Фактический объём после стабилизации идентификаторов — 87 путей, считая перенос как удаление плюс добавление; лимит 150 соблюдён. История и справочные копии сохранены, а не нормализованы как новые решения. [PR #371](https://github.com/InsonusK/ai-skills/pull/371) опубликован в `wp-legacy-migration`: первая проверка публикации обнаружила скрытые большие patches двух JSON-снимков. Идентификаторы стабилизированы по справочнику происхождения: все 3432 прежних path ID и 719 оставшихся owner ID совпадают с baseline. Повторная проверка GitHub прошла после push: все 79 записей файлов доступны полностью, включая 8 точных переносов; additions/deletions каждого patch совпадают, скрытых и усечённых patches нет. Временные локальные планы, пробные программы и журналы исполнения удалены после сохранения результатов; постоянный справочник и проверки остаются. WP открыт; перенос реестра событий и обработка остальных принятых источников остаются следующими группами исполнения.
+
+## Принятый разбор — защита от одновременного изменения записей
 
 Исходный коммит: `3f0f62525c1177208a14402534e376e89a5dfbff` в `wp-legacy-migration`, после принятия #363 и #369. Ветка и рабочее дерево: `wp-legacy-migration-concurrency-review`; целевая ветка PR — `wp-legacy-migration`.
 
@@ -28,7 +137,7 @@
 
 2026-12-05: текущие примеры на отдельном PostgreSQL 18 прошли: Go — три пакета; .NET — 62 + 16 + 85 тестов; Python — 46 тестов. Начальный Python-запуск выявил неподходящий параметр локального DSN (`sslmode`), повтор с адресом для asyncpg успешен, исходники не менялись. Проба точного старого кодировщика: Base64 без кавычек принимается, выданное шаблоном значение в кавычках — нет, пустая карта принимается; это проверка шаблона, не реального HTTP-сервиса. Подробные команды и ограничения — в [разборе](reviews/concurrency.md).
 
-Механические проверки прошли: 3 старых / 7 текущих скилов, 15 строк сравнения, все ссылки; инвентаризация свежая (3259 файлов / 680 скилов / 17667 ссылок), все девять регрессий аудитора, backlog, модель, направление библиотечных ссылок и diff. Новых исходных зависимостей разбор не добавляет. Независимый проверяющий повторил ссылки всех шести документов, охват таблиц, поиск по трём каталогам, числа потребителей, свежесть инвентаризации, девять регрессий и diff. Результаты runtime сверены с журналами, повторно проверяющим не запускались. Исправлены два замечания: верхний статус принятого логирования и пример изменения TimeLog вместо создания, не входившего в старый scope. Оставшихся замечаний нет. [PR #370](https://github.com/InsonusK/ai-skills/pull/370) опубликован в `wp-legacy-migration`: все шесть файлов показаны полностью, число строк каждого patch совпадает с заявленными добавлениями/удалениями. Отдельная временная БД остановлена и удалена; пробная программа, промежуточный инвентарь и локальные журналы удалены после сохранения результатов здесь и в разборе. Разбор ожидает принятия; WP остаётся открыт.
+Механические проверки прошли: 3 старых / 7 текущих скилов, 15 строк сравнения, все ссылки; инвентаризация свежая (3259 файлов / 680 скилов / 17667 ссылок), все девять регрессий аудитора, backlog, модель, направление библиотечных ссылок и diff. Новых исходных зависимостей разбор не добавляет. Независимый проверяющий повторил ссылки всех шести документов, охват таблиц, поиск по трём каталогам, числа потребителей, свежесть инвентаризации, девять регрессий и diff. Результаты runtime сверены с журналами, повторно проверяющим не запускались. Исправлены два замечания: верхний статус принятого логирования и пример изменения TimeLog вместо создания, не входившего в старый scope. Оставшихся замечаний нет. [PR #370](https://github.com/InsonusK/ai-skills/pull/370) опубликован в `wp-legacy-migration`: все шесть файлов показаны полностью, число строк каждого patch совпадает с заявленными добавлениями/удалениями. Отдельная временная БД остановлена и удалена; пробная программа, промежуточный инвентарь и локальные журналы удалены после сохранения результатов здесь и в разборе. Владелец принял разбор через #370; исполнение выводов отдельно, WP остаётся открыт.
 
 ## Current method — architectural directions across stacks
 
@@ -181,7 +290,8 @@ All artifacts above belong to stage 1. Later stages are proposed in the anchor; 
 | Preparation format — logging correction | [Review PR #365](https://github.com/InsonusK/ai-skills/pull/365) into #363 head | `ab248101b965b64119d2dc92324fd87d39978821` | Four format-correction paths; 4 old/10 current skill entries and 12 original comparison rows | Owner merged #365; registry findings revised in the next correction |
 | O2 registry governance correction | [Review PR #366](https://github.com/InsonusK/ai-skills/pull/366) into #363 head | `3771d9c644093ee62db88b4632aea316e219a41e` | Four documentation paths, 13 delta rows, five legacy named event IDs preserved | Owner merged #366; registry requirement retained |
 | Русский язык и понятность | [PR #369](https://github.com/InsonusK/ai-skills/pull/369) в ветку #363 | `5301a9923733cf1a9606779bd54c0be9ef5cf32b` | Четыре документа: шаблон, текущий разбор, ссылка на русский заголовок и журнал | Владелец принял и влил #369; затем #363 |
-| Защита от одновременного изменения — Go, Python, .NET | [PR #370](https://github.com/InsonusK/ai-skills/pull/370) в `wp-legacy-migration` | Не влит | Шесть документов, 3 старых / 7 текущих скилов, 15 сравнений; исходники не меняются | Проверено и независимо прочитано; предложено к принятию |
+| Защита от одновременного изменения — Go, Python, .NET | [PR #370](https://github.com/InsonusK/ai-skills/pull/370) в `wp-legacy-migration` | `7e8fcbc34eefe7f9bd4148b00e22936ad9a754e6` | Шесть документов, 3 старых / 7 текущих скилов, 15 сравнений; исходники не меняются | Владелец принял и влил #370; исполнение выводов отдельно |
+| Исполнение кеширования — постоянный справочник | [PR #371](https://github.com/InsonusK/ai-skills/pull/371) в `wp-legacy-migration` | Не влит | 79 файлов / 87 путей с двойным учётом переносов; 8 исходников и 8 фрагментов сохранены | Выполнено и проверено; ожидает принятия владельцем |
 
 ## Review correction — 2026-12-03
 

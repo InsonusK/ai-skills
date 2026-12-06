@@ -4,6 +4,8 @@ tags:
   - stack/go
 ---
 
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
+
 # library/go/architecture Plateau Repository
 
 Maintained per [[library/common-workflow/architecture/design/plateau-map/plateau-map-create.skill/plateau-map-create.skill.md|plateau-map-create]] as a derived, checkable view over [[library/go/architecture/variability-map.md|variability-map.md]] — the map is the source of truth for every VP fact (constraints, realizations, variants); this file only re-presents the map plateau-oriented.

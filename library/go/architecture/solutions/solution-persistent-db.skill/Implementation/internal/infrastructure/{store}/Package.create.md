@@ -8,6 +8,8 @@ tags:
   - element/internal-infrastructure-store
 ---
 
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
+
 # Goals
 - Implement the domain's persistence port using PostgreSQL, via `pgx`.
 
@@ -41,7 +43,7 @@ internal/infrastructure/{store}/
 
 # What Does NOT Belong Here
 - Business logic — belongs to `internal/domain/services`.
-- An ephemeral/best-effort lookup with no durability requirement — belongs to [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s adapter instead.
+- An ephemeral/best-effort lookup with no durability requirement — belongs to [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]]'s adapter instead.
 
 # Allowed Dependencies
 - `internal/domain/interfaces` (the port this package implements)

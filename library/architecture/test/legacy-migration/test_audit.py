@@ -30,6 +30,14 @@ class InventorySafety(unittest.TestCase):
         self.rejected(lambda m: m['files'][0].update(classification='delete-now'))
         self.rejected(lambda m: m['units'].append(dict(m['units'][0])))
 
+    def test_retained_cache_sources_are_history(self):
+        prefix = 'library/architecture/docs/service/reference/cache/'
+        for path in ('go/solution/solution-cached-db.skill.md.txt',
+                     'go/solution/adr/business-named-port-not-generic-cache.md.txt',
+                     'go/example/internal/domain/services/linkcheck.go.txt', 'manifest.json'):
+            self.assertEqual(audit.source_role(prefix + path), 'history-or-audit-tooling')
+        self.assertEqual(audit.source_role('library/go/architecture/solutions/other.skill/adr/choice.md'), 'active-decision')
+
     def test_unproved_removal_rejected(self):
         self.rejected(lambda m: m['units'][0].update(retirement_ready=True))
 
@@ -47,6 +55,33 @@ class InventorySafety(unittest.TestCase):
         self.assertIn('library/architecture/implementation/service/spec/vp-grpc-api.skill/vp-grpc-api.skill.md', candidates)
         self.assertIn('library/architecture/implementation/service/go/vp-grpc-api-in-go.skill/vp-grpc-api-in-go.skill.md', candidates)
         self.assertTrue(all('/implementation/service/' in path for path in candidates))
+
+    def test_retirement_keeps_unrelated_snapshot_ids(self):
+        # Removing a source keeps its path/owner slots; new archival consumers
+        # do not shift unrelated roots (and make huge unrelated published diffs).
+        before = deepcopy(self.model)
+        removed = before['files'][0]
+        owner = removed['owner']
+        own_files = [f for f in before['files'] if f['owner'] == owner]
+        consumers = next(u['consumers'] for u in before['units'] if u['id'] == owner)
+        anchor_paths = {f['path'] for f in own_files} | set(consumers)
+        anchor_order = {owner}
+        with patch.object(audit, 'snapshot_anchors', return_value=(anchor_paths, anchor_order)):
+            first = audit.snapshots(before)
+            after = deepcopy(before)
+            after['files'] = [f for f in after['files'] if f['owner'] != owner]
+            after['units'] = [u for u in after['units'] if u['id'] != owner]
+            after['units'][-1]['consumers'].append('library/architecture/docs/service/reference/probe/source.txt')
+            second = audit.snapshots(after)
+        def ids(data):
+            index = json.loads(data['inventory.json'])
+            paths = [p for name in index['path_tables'] for p in json.loads(data[name])['paths']]
+            units = {paths[u[1]]: u[0] for name in index['shards'] for u in json.loads(data[name])['units']}
+            return {p: i for i, p in enumerate(paths)}, units
+        old_paths, old_units = ids(first)
+        new_paths, new_units = ids(second)
+        self.assertTrue(all(new_paths[p] == i for p, i in old_paths.items()))
+        self.assertTrue(all(old_units[p] == i for p, i in new_units.items()))
 
     def test_snapshot_tables_preserve_all_ownership_and_consumers(self):
         snapshots = {name: json.loads(text) for name, text in audit.snapshots(self.model).items()}

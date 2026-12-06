@@ -13,11 +13,14 @@ tags:
 creates:
   - "internal/domain/interfaces/"
 extends:
-depends_on:
+depends_on: []
 built_on_plateau:
 adr:
   - adr/shared-prerequisite-not-common-baseline.md
+updated: 20261206
 ---
+
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 - Give the first solution that needs an outbound port a package to declare it in, without that solution — or any sibling solution needing a port of its own — re-deciding the package's own doc comment, name, or place in the tree.

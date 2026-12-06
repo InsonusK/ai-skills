@@ -9,15 +9,17 @@ version: 20260928120000
 tags:
   - skill/template/package
   - plateau/plateau-gw009-001
-created_by:
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
+created_by: []
+updated: 20261206
 ---
+
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 Implement the domain's `ReputationCache` port using Redis.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md|internal/infrastructure/reputationcache]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt|internal/infrastructure/reputationcache (archived source)]]
 
 # Core Principles
 Translates `redis.Nil` into the port's `ok=false` return — never lets a `go-redis` type escape this package.
@@ -55,10 +57,10 @@ MUST:
 - Never import a sibling `internal/infrastructure/*` package from here.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md#MUST|internal/infrastructure/reputationcache]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt|internal/infrastructure/reputationcache (archived source)]]
 
 # Check list
 - [ ] No `redis.Nil` or `*redis.Client` type appears outside this package.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/Package.create.md|internal/infrastructure/reputationcache]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt|internal/infrastructure/reputationcache (archived source)]]

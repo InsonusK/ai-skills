@@ -12,7 +12,7 @@ tags:
 
 # Problem
 
-This catalog needs one concrete, demonstrated realization of "durable system-of-record storage" for Go — both a database engine and a Go access pattern — the same way [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] demonstrates caching concretely via Redis. Leaving either choice unstated would leave the adapter's own Implementation file with nothing real to show.
+This catalog needs one concrete, demonstrated realization of "durable system-of-record storage" for Go — both a database engine and a Go access pattern — the same way [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] demonstrates caching concretely via Redis. Leaving either choice unstated would leave the adapter's own Implementation file with nothing real to show.
 
 # Selected variant
 
@@ -68,3 +68,5 @@ Use `modernc.org/sqlite` (a pure-Go, CGO-free SQLite driver) so the runnable exa
 ### Costs
 
 - Diverges from what a real multi-instance, horizontally-scaled web-service would actually run in production (SQLite's single-writer model does not fit a service meant to run more than one replica), so the catalog's own example would model a shape most consumers would have to redesign immediately.
+
+Cache source cutover (2026-12-05): `solution-cached-db` is retired from the selectable catalog; its original files and ADR are preserved as reference in `library/architecture/docs/service/reference/cache/`. Historical decisions above retain their original meaning.

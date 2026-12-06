@@ -232,6 +232,13 @@
     "test/check-adr-conformance.py",
     "test/mermaid/scope.txt",
     "test/treeview-migration/STATUS.md",
-    "validation-config.yaml"
+    "validation-config.yaml",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/Package.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/adr/business-named-port-not-generic-cache.md.txt",
+    "library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt",
+    "library/architecture/docs/service/reference/cache/manifest.json"
   ]
 }

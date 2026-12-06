@@ -24,7 +24,10 @@ depends_on:
 built_on_plateau:
 adr:
   - adr/postgres-via-pgx.md
+updated: 20261205
 ---
+
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 - Let the domain durably store and reload data across restarts through a narrow, business-named outbound port — demonstrated backed by PostgreSQL.
@@ -35,7 +38,7 @@ adr:
 - The durably-stored data is readable back out through every applied inbound transport (HTTP; gRPC when `solution-grpc-api` is applied), not only writable — see this solution's own `internal/api/*/server.go.extend.md` files.
 
 # Core Principles
-- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`) — same reasoning as [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s own ADR, applied here.
+- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`) — same reasoning as [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]]'s own ADR, applied here.
 - Independent of `solution-cached-db` — this catalog's `CachedDb` and `PersistentDb` VPs carry no constraint between them; a module may have either, neither, or both.
 
 # Boundaries

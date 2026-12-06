@@ -9,6 +9,8 @@ tags:
   - element/internal-domain-services-service-go
 ---
 
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
+
 # Implementation changes
 ```go
 type {Service} struct {
@@ -38,7 +40,7 @@ This catalog's own runnable examples record every `Check` call in `LinkHistory` 
 # Rule changes
 
 ## MUST
-- Add the persistence port as an additional `New{Service}` constructor parameter, appended to whatever an earlier-applied solution already added (see [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/services/{service}.go.extend.md#MUST|solution-cached-db's own equivalent rule]]) — never a second constructor function.
+- Add the persistence port as an additional `New{Service}` constructor parameter, appended to whatever an earlier-applied solution already added (see [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|solution-cached-db's own equivalent rule (archived source)]]) — never a second constructor function.
 - A `Record` failure must fail the request (unlike a cache-write failure) — the caller asked for a durable record; silently dropping it is a correctness bug, not a degraded optimization.
   - Risk: swallowing a `Record` error the same way a cache `Set` error is swallowed silently loses data the caller believes was saved.
   - Fix: return the `Record` error from `{Method}` unchanged (wrapped), never ignored.

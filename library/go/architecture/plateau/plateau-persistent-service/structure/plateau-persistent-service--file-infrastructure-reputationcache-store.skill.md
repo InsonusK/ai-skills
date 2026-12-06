@@ -9,15 +9,17 @@ version: 20260917040000
 tags:
   - skill/template/file
   - plateau/plateau-persistent-service
-created_by:
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
+created_by: []
+updated: 20261206
 ---
+
+**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 Implement `ReputationCache` using Redis, translating `redis.Nil` into a plain miss.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md|store.go]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt|store.go (archived source)]]
 
 # Core Principles
 - Apply ONE plateau template per file.
@@ -85,7 +87,7 @@ func cacheKey(url string) string { return "reputation:" + url }
 Verified against this plateau's own `examples/internal/infrastructure/reputationcache/store.go`, against a real Redis instance (not mocked): 3 HTTP requests for the same URL produced exactly one call to the (throwaway, test-only) fake reputation server, confirmed both by that server's own call log and by `redis-cli get` returning the cached JSON value; a gRPC request for the same URL immediately afterward hit the cache too (same domain-service instance, same cache), confirming the cache is shared across transports.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md|store.go]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt|store.go (archived source)]]
 
 # Rules
 MUST:
@@ -94,18 +96,18 @@ MUST:
 - Namespace every key with a fixed prefix.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md#MUST|store.go]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt|store.go (archived source)]]
 
 # Check list
 - [ ] `Get` never returns `redis.Nil` as its `error` value.
 - [ ] Every key goes through `cacheKey`.
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md|store.go]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt|store.go (archived source)]]
 
 # Unittest TestCases
 - [ ] WHEN the key is absent THEN `Get` returns `(_, false, nil)`
 - [ ] WHEN `Set` then `Get` round-trips a value THEN the returned value equals what was set
 
 __Applied solutions:__
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/infrastructure/{cache}/store.go.create.md|store.go]]
+- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/infrastructure/{cache}/store.go.create.md.txt|store.go (archived source)]]

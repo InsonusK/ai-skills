@@ -38,7 +38,7 @@ Exact destinations and retirement timing depend on the inventory. Common foundat
 
 ## Resumed audit — stage 1
 
-The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. The owner merged stage 1 in PR #355, including #356/#357; the later clarification in the anchor governs focused execution. Each group resolves its own source preservation, consumer and cutover consequences before dependent changes.
+The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. At stage 1 no old source was moved or removed; subsequent execution is recorded below. The package and this task remain open. The owner merged stage 1 in PR #355, including #356/#357; the later clarification in the anchor governs focused execution. Each group resolves its own source preservation, consumer and cutover consequences before dependent changes.
 
 ## Authoring review before migration
 
@@ -52,4 +52,10 @@ The accepted [application-logging review](../../../test/legacy-migration/reviews
 
 The owner accepted logging preparation through #363/#369, including #366's named event-registry requirement. Required registry transfer before source deletion remains pending; accepting the comparison does not deliver it.
 
-The next [cross-stack concurrency preparation](../../../test/legacy-migration/reviews/concurrency.md) compares ordinary row versions with the old .NET checks of several related records and ETag/If-Match templates. This card retains those useful requirements and their limitations until a scoped project/API consumer justifies a current-skill extension or separate capability. The comparison proposes no old-runtime repair, source removal or new VP release. The remaining identity/persistence responsibilities of partially reviewed skills still need their own direction reviews.
+The accepted [cross-stack concurrency preparation](../../../test/legacy-migration/reviews/concurrency.md) compares ordinary row versions with the old .NET checks of several related records and ETag/If-Match templates. This card retains those useful requirements and their limitations until a scoped project/API consumer justifies a current-skill extension or separate capability. The comparison proposes no old-runtime repair, source removal or new VP release. The remaining identity/persistence responsibilities of partially reviewed skills still need their own direction reviews.
+
+## Выполнение уже принятых групп
+
+После принятия #370 владелец поручил выполнять разобранные группы до новых обзоров. Первая группа переносит восемь файлов самостоятельного Go-скилла кеширования в [постоянный справочник](../reference/cache/README.md) без изменения байтов. Восемь фрагментов примера сохранены отдельно; прямые ссылки исправлены, cache-вклад в затронутых старых инструкциях помечен как исторический. .NET остаётся источником запланированных идей, Python не имеет старого cache-аналога.
+
+Удаление всех копий из составных plateau этой группой не обосновано: другие их обязанности ещё не разобраны. Справочник принадлежит двум существующим cache-задачам до использования или явного отклонения наработок. Реестр событий логирования и сохранённые требования нескольких версий/HTTP-условий остаются отдельными незавершёнными действиями; WP не закрыт.
