@@ -12,7 +12,7 @@ tags:
 created_by:
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
+updated: 20261207
 ---
 
 # Goal
@@ -21,7 +21,6 @@ Give the domain a package to declare what it needs from the outside world, witho
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]] - [[library/go/architecture/solutions/solution-go-domain-ports.skill/Implementation/internal/domain/interfaces/Package.create.md|internal/domain/interfaces]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/interfaces/{port}.go.create.md|reputation.go]]
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/interfaces/{cache-port}.go.create.md|reputation_cache.go]]
 
 # Core Principles
 Declares interfaces (and the value types/sentinel errors they use) only — never an implementation.
@@ -37,14 +36,14 @@ internal/
 ```
 internal/domain/interfaces/
   reputation.go        ← ReputationChecker port, see plateau-cached-service--file-domain-interfaces-reputation.skill.md
-  reputation_cache.go  ← ReputationCache port, see plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md
+  reputation_cache.go  ← ReputationCache port, see internal/domain/interfaces/reputation_cache.go
 ```
 
 ## Directory and file skills
 | Directory\|file | Description | Pattern skill |
 | --------------- | ----------- | -------------- |
 | reputation.go | `ReputationChecker` port + `Reputation` value type + `ErrUnavailable` | [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation.skill.md]] |
-| reputation_cache.go | `ReputationCache` port | [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md]] |
+| reputation_cache.go | `ReputationCache` port | `internal/domain/interfaces/reputation_cache.go` |
 
 # What Does NOT Belong Here
 - Any concrete type from an infrastructure library — belongs to the adapter package that implements the port.

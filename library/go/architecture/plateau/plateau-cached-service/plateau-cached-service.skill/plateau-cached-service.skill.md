@@ -11,8 +11,7 @@ tags:
   - stack/go
 parent_plateaus:
   - "[[library/go/architecture/plateau/plateau-integrated-service/plateau-integrated-service.skill/plateau-integrated-service.skill.md|plateau-integrated-service]]"
-created_by:
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
+created_by: []
 standalone: true
 registry:
   - "[[library/go/architecture/registry/cmd-service-main-go.md|cmd-service-main-go]]"
@@ -20,6 +19,7 @@ registry:
   - "[[library/go/architecture/registry/repo-root.md|repo-root]]"
   - "[[library/go/architecture/registry/internal-domain-services-service-go.md|internal-domain-services-service-go]]"
   - "[[library/go/architecture/registry/docs-integration-api-contract.md|docs-integration-api-contract]]"
+updated: 20261207
 ---
 
 # Goal
@@ -33,7 +33,7 @@ A Go web-service with no database, a real domain layer, structured logging, the 
 - `internal/domain/interfaces` holds every outbound port (`ReputationChecker`, `ReputationCache`) — the domain never depends on an `internal/infrastructure/*` type or a third-party client type directly.
 - Validation happens before the external call — an invalid URL never reaches the reputation service or the cache.
 - Every field a port adds to the domain result must reach every inbound adapter present on the plateau.
-- The cache port (`ReputationCache`) is narrow and business-named, exactly like `ReputationChecker` — never a generic `Cache` interface (see [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s own ADR).
+- The cache port (`ReputationCache`) is narrow and business-named, exactly like `ReputationChecker` — never a generic `Cache` interface.
 - A cache-store failure (Redis unreachable, a malformed cached value) degrades to computing the value normally — it never fails a request that would otherwise have succeeded.
 - The cache is shared by construction: one domain-service instance, one cache field, every inbound adapter (HTTP, gRPC) benefits identically — there is no separate "HTTP cache" and "gRPC cache."
 
@@ -102,9 +102,9 @@ Verified for real: 3 HTTP requests for the same URL produced exactly one call to
 # Structure
 See `structure/` — this plateau's own copy of every file:
 - [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-domain-interfaces.skill.md|package-domain-interfaces]] (extended: `reputation_cache.go`)
-- [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-interfaces-reputation-cache.skill.md|file-domain-interfaces-reputation-cache]] (new)
-- [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--package-infrastructure-reputationcache.skill.md|package-infrastructure-reputationcache]] (new)
-- [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-infrastructure-reputationcache-store.skill.md|file-infrastructure-reputationcache-store]] (new)
+- `file-domain-interfaces-reputation-cache` (new)
+- `package-infrastructure-reputationcache` (new)
+- `file-infrastructure-reputationcache-store` (new)
 - [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-domain-services-linkcheck.skill.md|file-domain-services-linkcheck]] (extended: cache-aside wrapping + 2 new godog scenarios)
 - [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-cmd-service-main.skill.md|file-cmd-service-main]] (extended: dial the Redis cache)
 - [[library/go/architecture/plateau/plateau-cached-service/structure/plateau-cached-service--file-config-config.skill.md|file-config-config]] (extended: `RedisHost`/`RedisPort`/`RedisPassword`/`RedisDB`)

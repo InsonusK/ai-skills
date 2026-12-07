@@ -16,8 +16,8 @@
     "procedure-to-migrate",
     "retained-reference"
   ],
-  "reference_count": 17667,
-  "reference_sha256": "b26ce67b657ff3019951b5f08e77cd32eb36408b6e66d880fc3b7d2348809044",
+  "reference_count": 17358,
+  "reference_sha256": "eed75105f95f942a54233e88f092d9b8dd54e1456a6b9a858ee43e10eb4987ea",
   "reference_storage": "Rebuilt and fingerprinted in full; --consumers exports expanded references. This index does not store individual references.",
   "shards": [
     "angular-01.json",

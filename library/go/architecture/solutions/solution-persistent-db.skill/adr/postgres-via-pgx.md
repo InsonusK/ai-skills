@@ -12,7 +12,7 @@ tags:
 
 # Problem
 
-This catalog needs one concrete, demonstrated realization of "durable system-of-record storage" for Go — both a database engine and a Go access pattern — the same way [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] demonstrates caching concretely via Redis. Leaving either choice unstated would leave the adapter's own Implementation file with nothing real to show.
+This catalog needs one concrete, demonstrated realization of "durable system-of-record storage" for Go — both a database engine and a Go access pattern — the same way [solution-cached-db](https://github.com/InsonusK/ai-skills/blob/7e8fcbc34eefe7f9bd4148b00e22936ad9a754e6/library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md) demonstrates caching concretely via Redis. Leaving either choice unstated would leave the adapter's own Implementation file with nothing real to show.
 
 # Selected variant
 

@@ -40,3 +40,5 @@ Composition, key/expiry defaults and stale-data behavior remain unresolved. Stab
 ## Reviewed legacy input
 
 The [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) compares all three stacks and preserves Go's old cache-aside hit/miss flow, optional-cache failure policy and representative scenarios as future-design input. The .NET cache variants were only planned; Python has no old cache counterpart. Go's old topology is not directly compatible with current layer/attach rules; cache failures and expiration lack executable coverage. Evaluate those behaviors and composition alternatives here, separately from cache-store realization. This reference neither selects an attachment API nor marks the planned VP delivered.
+
+Полезные требования и идеи Go/.NET извлечены в [draft-наработки кеширования](../../../draft/service/cache/data.md). Материал описывает поведение, границы текущего подхода, ограничения прежнего решения и открытые вопросы без зависимости от старых скилов. Реализация VP сейчас не выполняется. При будущей работе использовать либо явно отклонить эти идеи, а затем убрать ненужный draft.

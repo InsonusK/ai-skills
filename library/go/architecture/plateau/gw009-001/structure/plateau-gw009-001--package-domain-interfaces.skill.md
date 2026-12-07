@@ -13,8 +13,8 @@ created_by:
   - "[[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]"
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
   - "[[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]]"
+updated: 20261207
 ---
 
 # Goal
@@ -23,7 +23,6 @@ Give the domain a package to declare what it needs from the outside world, witho
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]] - [[library/go/architecture/solutions/solution-go-domain-ports.skill/Implementation/internal/domain/interfaces/Package.create.md|internal/domain/interfaces]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/interfaces/{port}.go.create.md|reputation.go]]
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/domain/interfaces/{cache-port}.go.create.md|reputation_cache.go]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/interfaces/{store-port}.go.create.md|link_history.go]]
 
 # Core Principles
@@ -40,7 +39,7 @@ internal/
 ```
 internal/domain/interfaces/
   reputation.go        ← ReputationChecker port, see plateau-gw009-001--file-domain-interfaces-reputation.skill.md
-  reputation_cache.go  ← ReputationCache port, see plateau-gw009-001--file-domain-interfaces-reputation-cache.skill.md
+  reputation_cache.go  ← ReputationCache port, see internal/domain/interfaces/reputation_cache.go
   task.go              ← Task value, see plateau-gw009-001--file-domain-interfaces-task.skill.md
   link_history.go       ← LinkHistory port, see plateau-gw009-001--file-domain-interfaces-link-history.skill.md
 ```
@@ -49,7 +48,7 @@ internal/domain/interfaces/
 | Directory\|file | Description | Pattern skill |
 | --------------- | ----------- | -------------- |
 | reputation.go | `ReputationChecker` port + `Reputation` value type + `ErrUnavailable` | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-reputation.skill.md]] |
-| reputation_cache.go | `ReputationCache` port | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-reputation-cache.skill.md]] |
+| reputation_cache.go | `ReputationCache` port | `internal/domain/interfaces/reputation_cache.go` |
 | task.go | `Task` — follow-up work a data port enqueues with its write | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-task.skill.md]] |
 | link_history.go | `LinkHistory` port (`Record` takes `tasks ...Task`) + `LinkHistoryEntry` value type | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--file-domain-interfaces-link-history.skill.md]] |
 

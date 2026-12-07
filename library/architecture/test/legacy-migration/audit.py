@@ -124,6 +124,8 @@ def classify(path, name=None):
 
 
 def source_role(path):
+    if path.startswith('library/architecture/draft/'):
+        return 'draft-design-input'
     if path.endswith(('ai-skills.yaml', 'ai-skills.yml')):
         return 'sync-selection'
     if path.startswith('.validation/') or '/adr/superseded/' in path or '/agent/' in path or '/test/' in path:
@@ -314,6 +316,18 @@ def rows_json(value):
     return '{\n' + ',\n'.join('  '+json.dumps(k)+': '+('[\n'+',\n'.join('    '+json.dumps(row,ensure_ascii=False,sort_keys=True) for row in v)+'\n  ]' if isinstance(v,list) else json.dumps(v,ensure_ascii=False)) for k,v in value.items()) + '\n}\n'
 
 
+def snapshot_anchors():
+    # The transfer receipt retains numeric slots, not copies of old instructions.
+    paths, owners = set(), set()
+    for path in sorted((HERE / 'transfers').glob('*.json')):
+        record = json.loads(path.read_text())
+        removed = [a for a in record['assets'] if a['action'].startswith('delete')]
+        paths.update(a['source'] for a in removed)
+        owners.update(a['owner'] for a in removed)
+        paths.update(c['path'] for c in record['consumers'])
+    return paths, owners
+
+
 def snapshots(model):
     all_paths = {f['path'] for f in model['files']}
     policies = []
@@ -325,9 +339,15 @@ def snapshots(model):
         policy = {key: unit[key] for key in policy_keys}
         if policy not in policies:
             policies.append(policy)
-    paths = sorted(all_paths)
+    historical_paths, retired_owners = snapshot_anchors()
+    all_paths.update(historical_paths)
+    all_paths.update(retired_owners)
+    # Reference-only consumers are appended after the original catalog paths.
+    prefix = ('library/architecture/draft/', 'library/architecture/docs/service/reference/')
+    paths = sorted(all_paths, key=lambda p: (p.startswith(prefix), p))
     path_ids = {path: i for i, path in enumerate(paths)}
-    unit_ids = {unit['id']: i for i, unit in enumerate(model['units'])}
+    owners = retired_owners | {unit['id'] for unit in model['units']}
+    unit_ids = {owner: i for i, owner in enumerate(sorted(owners))}
     classes = model['classifications']
     # Keep every generated file within GitHub's displayed diff limits.
     chunk_size = 400

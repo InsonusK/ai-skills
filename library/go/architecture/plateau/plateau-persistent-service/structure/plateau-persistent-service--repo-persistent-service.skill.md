@@ -15,6 +15,7 @@ created_by:
   - "[[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]]"
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
+updated: 20261207
 ---
 
 # Structure
@@ -59,7 +60,7 @@ internal/
     grpc/                         ← package tier, see plateau-persistent-service--package-api-grpc.skill.md
   infrastructure/
     reputationclient/             ← package tier, see plateau-persistent-service--package-infrastructure-reputationclient.skill.md
-    reputationcache/              ← package tier, see plateau-persistent-service--package-infrastructure-reputationcache.skill.md
+    reputationcache/              ← package tier, see internal/infrastructure/reputationcache/
     linkstore/                    ← package tier, see plateau-persistent-service--package-infrastructure-linkstore.skill.md
 tools/
   testing/kinds/generated.sh      ← the generated test kind, copied unchanged from api-develop-in-go
@@ -86,7 +87,7 @@ __Applied solutions:__
 | docs/integration/client/reputation | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-docs-integration-client.skill.md]] | The consumed reputation contract |
 | internal/api/grpc | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-api-grpc.skill.md]] | Inbound gRPC adapter |
 | internal/infrastructure/reputationclient | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-reputationclient.skill.md]] | Outbound gRPC-client adapter |
-| internal/infrastructure/reputationcache | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-reputationcache.skill.md]] | Outbound Redis-backed cache adapter |
+| internal/infrastructure/reputationcache | `internal/infrastructure/reputationcache/` | Outbound Redis-backed cache adapter |
 | internal/infrastructure/linkstore | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--package-infrastructure-linkstore.skill.md]] | Outbound PostgreSQL-backed history adapter |
 
 # Rules

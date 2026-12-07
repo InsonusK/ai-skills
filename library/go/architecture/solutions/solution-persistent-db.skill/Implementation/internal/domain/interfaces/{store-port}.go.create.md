@@ -46,7 +46,7 @@ This catalog's own runnable examples concretize this as `LinkHistory` recording/
 ## MUST
 - Name the port and its record type for the business concept stored, never generically (`Repository`, `Record[T]`).
   - Risk: a generic repository port invites every future persisted concept to share one interface shaped around the first concept's needs, coupling unrelated data through a shared abstraction.
-  - Fix: one narrow port per durably-stored concept, matching [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s own ADR reasoning.
+  - Fix: one narrow port per durably-stored concept.
 
 # Check list
 - [ ] The port has no method beyond what the domain service in this solution's own `{service}.go.extend.md` actually calls.
