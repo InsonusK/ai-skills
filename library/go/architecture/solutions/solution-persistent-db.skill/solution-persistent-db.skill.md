@@ -24,10 +24,8 @@ depends_on:
 built_on_plateau:
 adr:
   - adr/postgres-via-pgx.md
-updated: 20261205
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 - Let the domain durably store and reload data across restarts through a narrow, business-named outbound port — demonstrated backed by PostgreSQL.
@@ -38,8 +36,8 @@ updated: 20261205
 - The durably-stored data is readable back out through every applied inbound transport (HTTP; gRPC when `solution-grpc-api` is applied), not only writable — see this solution's own `internal/api/*/server.go.extend.md` files.
 
 # Core Principles
-- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`) — same reasoning as [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]]'s own ADR, applied here.
-- Independent of `solution-cached-db` — this catalog's `CachedDb` and `PersistentDb` VPs carry no constraint between them; a module may have either, neither, or both.
+- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`).
+- Independent of optional caching — this catalog's `CachedDb` and `PersistentDb` VPs carry no constraint between them; a module may have either, neither, or both.
 
 # Boundaries
 - Schema migration tooling is out of scope for this solution itself — its own adapter creates its table with `CREATE TABLE IF NOT EXISTS` on construction, adequate only for this catalog's own runnable examples. A team wanting versioned, migration-managed schema instead applies [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] on top — recorded directly in `variability-map.md`'s VP-C001 row, not a separate Variation Point, and not a `depends_on` requirement of this solution.

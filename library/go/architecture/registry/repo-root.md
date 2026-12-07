@@ -7,8 +7,6 @@ tags:
   - element/repo-root
 ---
 
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
-
 # Element
 `repo-root`
 

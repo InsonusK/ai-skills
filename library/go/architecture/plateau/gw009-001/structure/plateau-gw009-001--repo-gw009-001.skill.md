@@ -17,10 +17,8 @@ created_by:
   - "[[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]]"
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
-updated: 20261205
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Structure
 
@@ -67,7 +65,7 @@ internal/
   taskbox/                        ← pre-release copy of the taskbox-go library (+ pgstore/, features/, test/); no structure skill — replaced by the module dependency at taskbox-go v0.1.0
   infrastructure/
     reputationclient/             ← package tier, see plateau-gw009-001--package-infrastructure-reputationclient.skill.md
-    reputationcache/              ← package tier, see plateau-gw009-001--package-infrastructure-reputationcache.skill.md
+    reputationcache/              ← package tier, see internal/infrastructure/reputationcache/
     linkstore/                    ← package tier, see plateau-gw009-001--package-infrastructure-linkstore.skill.md (+ migrations/)
 tools/
   testing/kinds/generated.sh      ← the generated test kind, copied unchanged from api-develop-in-go
@@ -98,7 +96,7 @@ __Applied solutions:__
 | docs/integration/client/reputation | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-docs-integration-client.skill.md]] | The consumed reputation contract |
 | internal/api/grpc | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-api-grpc.skill.md]] | Inbound gRPC adapter |
 | internal/infrastructure/reputationclient | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-reputationclient.skill.md]] | Outbound gRPC-client adapter |
-| internal/infrastructure/reputationcache | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-reputationcache.skill.md]] | Outbound Redis-backed cache adapter |
+| internal/infrastructure/reputationcache | `internal/infrastructure/reputationcache/` | Outbound Redis-backed cache adapter |
 | internal/infrastructure/linkstore | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-infrastructure-linkstore.skill.md]] | Outbound PostgreSQL-backed history adapter |
 | cmd/migrate | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-cmd-migrate.skill.md]] | One-shot migration job (Job mode) |
 | internal/api/tasks | [[library/go/architecture/plateau/gw009-001/structure/plateau-gw009-001--package-api-tasks.skill.md]] | Inbound TaskBox handler adapter |

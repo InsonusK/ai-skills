@@ -13,10 +13,8 @@ created_by:
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
   - "[[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]]"
-updated: 20261206
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 Give the domain a package to declare what it needs from the outside world, without knowing which infrastructure provides it. Created empty by `solution-go-domain-ports`; `solution-external-integration` was the first solution to add a port to it, `solution-cached-db` the second, `solution-persistent-db` the third.
@@ -24,7 +22,6 @@ Give the domain a package to declare what it needs from the outside world, witho
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]] - [[library/go/architecture/solutions/solution-go-domain-ports.skill/Implementation/internal/domain/interfaces/Package.create.md|internal/domain/interfaces]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/interfaces/{port}.go.create.md|reputation.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/interfaces/{cache-port}.go.create.md.txt|reputation_cache.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/internal/domain/interfaces/{store-port}.go.create.md|link_history.go]]
 
 # Core Principles
@@ -41,7 +38,7 @@ internal/
 ```
 internal/domain/interfaces/
   reputation.go        ← ReputationChecker port, see plateau-persistent-service--file-domain-interfaces-reputation.skill.md
-  reputation_cache.go  ← ReputationCache port, see plateau-persistent-service--file-domain-interfaces-reputation-cache.skill.md
+  reputation_cache.go  ← ReputationCache port, see internal/domain/interfaces/reputation_cache.go
   link_history.go       ← LinkHistory port, see plateau-persistent-service--file-domain-interfaces-link-history.skill.md
 ```
 
@@ -49,7 +46,7 @@ internal/domain/interfaces/
 | Directory\|file | Description | Pattern skill |
 | --------------- | ----------- | -------------- |
 | reputation.go | `ReputationChecker` port + `Reputation` value type + `ErrUnavailable` | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-reputation.skill.md]] |
-| reputation_cache.go | `ReputationCache` port | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-reputation-cache.skill.md]] |
+| reputation_cache.go | `ReputationCache` port | `internal/domain/interfaces/reputation_cache.go` |
 | link_history.go | `LinkHistory` port + `LinkHistoryEntry` value type | [[library/go/architecture/plateau/plateau-persistent-service/structure/plateau-persistent-service--file-domain-interfaces-link-history.skill.md]] |
 
 # What Does NOT Belong Here

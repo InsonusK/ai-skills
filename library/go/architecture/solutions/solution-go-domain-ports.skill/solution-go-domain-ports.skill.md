@@ -17,23 +17,21 @@ depends_on: []
 built_on_plateau:
 adr:
   - adr/shared-prerequisite-not-common-baseline.md
-updated: 20261206
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 - Give the first solution that needs an outbound port a package to declare it in, without that solution — or any sibling solution needing a port of its own — re-deciding the package's own doc comment, name, or place in the tree.
 
 # Capabilities
-- Every outbound-port-needing solution (`solution-external-integration`, `solution-cached-db`, `solution-persistent-db`, and any future one) shares one `internal/domain/interfaces` package instead of each risking a double-create if a plateau composes more than one of them.
+- Every outbound-port-needing solution (`solution-external-integration`, `solution-persistent-db`, and any future one) shares one `internal/domain/interfaces` package instead of each risking a double-create if a plateau composes more than one of them.
 
 # Core Principles
 - This package declares interfaces only — no implementation, no reference to any concrete infrastructure technology.
 - Every interface here is named for what the domain needs, never for the technology that will implement it.
 
 # Boundaries
-- This solution creates the package itself but declares no interface in it — the first solution applied on top (`solution-external-integration`, `solution-cached-db`, or `solution-persistent-db`) adds its own port as a new file in this package.
+- This solution creates the package itself but declares no interface in it — the first solution applied on top (`solution-external-integration`, or `solution-persistent-db`) adds its own port as a new file in this package.
 
 # Adr
 - [[library/go/architecture/solutions/solution-go-domain-ports.skill/adr/shared-prerequisite-not-common-baseline.md|Shared prerequisite, not part of the common baseline]]
