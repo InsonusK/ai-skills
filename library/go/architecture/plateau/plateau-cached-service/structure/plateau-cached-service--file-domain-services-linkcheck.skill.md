@@ -14,10 +14,8 @@ created_by:
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
 registry:
   - "[[library/go/architecture/registry/internal-domain-services-service-go.md|internal-domain-services-service-go]]"
-updated: 20261206
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 Validate and normalize a URL, check the reputation cache first, and only call the external reputation service on a miss — populating the cache afterward.
@@ -25,7 +23,6 @@ Validate and normalize a URL, check the reputation cache first, and only call th
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md|solution-go-domain-logic]] - [[library/go/architecture/solutions/solution-go-domain-logic.skill/Implementation/internal/domain/services/{service}.go.create.md|{service}.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/services/{service}.go.extend.md|{service}.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|{service}.go (archived source)]]
 
 # Core Principles
 - Apply ONE plateau template per file.
@@ -106,7 +103,6 @@ Verified against this plateau's own `examples/internal/domain/services/linkcheck
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md|solution-go-domain-logic]] - [[library/go/architecture/solutions/solution-go-domain-logic.skill/Implementation/internal/domain/services/{service}.go.create.md|{service}.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/services/{service}.go.extend.md|{service}.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|{service}.go (archived source)]]
 
 # Rules
 MUST:
@@ -118,7 +114,6 @@ MUST:
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-domain-logic.skill/solution-go-domain-logic.skill.md|solution-go-domain-logic]] - [[library/go/architecture/solutions/solution-go-domain-logic.skill/Implementation/internal/domain/services/{service}.go.create.md#MUST|{service}.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/services/{service}.go.extend.md#MUST|{service}.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|{service}.go (archived source)]]
 
 # Check list
 - [ ] An invalid URL never reaches either the cache or the reputation service.
@@ -126,7 +121,6 @@ __Applied solutions:__
 - [ ] A cache read/write error never fails a request that would otherwise have succeeded.
 
 __Applied solutions:__
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|{service}.go (archived source)]]
 
 # Unittest TestCases
 - [ ] WHEN given a well-formed URL and the reputation service reports it flagged THEN the result carries `Flagged: true` and the reason
@@ -138,4 +132,3 @@ __Applied solutions:__
 
 __Applied solutions:__
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/domain/services/{service}.go.extend.md|{service}.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/internal/domain/services/{service}.go.extend.md.txt|{service}.go (archived source)]]

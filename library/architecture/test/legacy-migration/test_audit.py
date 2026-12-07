@@ -30,12 +30,8 @@ class InventorySafety(unittest.TestCase):
         self.rejected(lambda m: m['files'][0].update(classification='delete-now'))
         self.rejected(lambda m: m['units'].append(dict(m['units'][0])))
 
-    def test_retained_cache_sources_are_history(self):
-        prefix = 'library/architecture/docs/service/reference/cache/'
-        for path in ('go/solution/solution-cached-db.skill.md.txt',
-                     'go/solution/adr/business-named-port-not-generic-cache.md.txt',
-                     'go/example/internal/domain/services/linkcheck.go.txt', 'manifest.json'):
-            self.assertEqual(audit.source_role(prefix + path), 'history-or-audit-tooling')
+    def test_drafts_are_design_input(self):
+        self.assertEqual(audit.source_role('library/architecture/draft/service/cache/storage.md'), 'draft-design-input')
         self.assertEqual(audit.source_role('library/go/architecture/solutions/other.skill/adr/choice.md'), 'active-decision')
 
     def test_unproved_removal_rejected(self):
@@ -80,7 +76,8 @@ class InventorySafety(unittest.TestCase):
             return {p: i for i, p in enumerate(paths)}, units
         old_paths, old_units = ids(first)
         new_paths, new_units = ids(second)
-        self.assertTrue(all(new_paths[p] == i for p, i in old_paths.items()))
+        self.assertTrue(all(new_paths[p] == i for p, i in old_paths.items()
+                            if not p.startswith(('library/architecture/draft/', 'library/architecture/docs/service/reference/'))))
         self.assertTrue(all(old_units[p] == i for p, i in new_units.items()))
 
     def test_snapshot_tables_preserve_all_ownership_and_consumers(self):

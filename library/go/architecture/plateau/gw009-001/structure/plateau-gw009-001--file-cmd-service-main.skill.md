@@ -19,10 +19,8 @@ created_by:
   - "[[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]]"
   - "[[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]"
 source: cmd/{service}/main.go
-updated: 20261206
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 # Goal
 Compose the service: config, logging, reputation client, cache, one PostgreSQL pool shared by the history store and TaskBox, the task handlers, and the HTTP/gRPC servers and TaskBox worker in one errgroup.
@@ -33,7 +31,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt|cmd/{service}/main.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] - [[library/go/architecture/solutions/solution-go-db-migrations.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]
@@ -53,7 +50,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt|cmd/{service}/main.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] - [[library/go/architecture/solutions/solution-go-db-migrations.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]
@@ -203,7 +199,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt|cmd/{service}/main.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] - [[library/go/architecture/solutions/solution-go-db-migrations.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]
@@ -224,7 +219,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt|cmd/{service}/main.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] - [[library/go/architecture/solutions/solution-go-db-migrations.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]
@@ -243,7 +237,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
-- [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]] - [[library/architecture/docs/service/reference/cache/go/solution/Implementation/cmd/{service}/main.go.extend.md.txt|cmd/{service}/main.go (archived source)]]
 - [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] - [[library/go/architecture/solutions/solution-persistent-db.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] - [[library/go/architecture/solutions/solution-go-db-migrations.skill/Implementation/cmd/{service}/main.go.extend.md|cmd/{service}/main.go]]
 - [[library/go/architecture/solutions/solution-taskbox-in-go.skill/solution-taskbox-in-go.skill.md|solution-taskbox-in-go]]

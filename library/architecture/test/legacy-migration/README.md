@@ -20,10 +20,10 @@ The `legacy-audit-v2` snapshot consists of [inventory.json](inventory.json), ord
 
 This is a stage-specific migration gate, outside the permanent repository runner: later approved migrations must deliberately update its baseline and policies. `bash test/test.sh` remains the repository acceptance suite. No additional npm/Python package is required for the audit itself.
 
-## Executed cache-source retirement
+## Cache ideas extracted into draft
 
-The [permanent cache reference](../../docs/service/reference/cache/README.md) preserves the eight retired Go source files and eight example extracts with original bytes and SHA-256 provenance. Its manifest records the 52 pre-cutover consumer files; it is not a new skill or runtime. The scoped checker above verifies the cutover, while the main inventory describes remaining legacy assets. Reference snapshots, including their old ADR, are classified as history rather than current decisions.
+The [cache draft](../../draft/service/cache/README.md) is self-contained design input for the two future tasks. The [transfer receipt](transfers/cache.json) maps every reviewed source to concrete sections, with source hashes and commit provenance; no raw copy of the old architecture is retained as the result.
 
-After this execution the inventory has 3251 remaining assets and 679 skill entry points; the retired source is covered separately by its manifest. `retirement_ready: false` applies to the remaining proposed units, not to an executed, separately accepted removal. At WP closure preserve the useful reference/provenance and rehome any permanent checks; execution-only logs and obsolete stage checks may be removed deliberately.
+The scoped checker verifies extraction coverage, deletion of the standalone source and nine cache-only descriptions, dependency repairs, absence of the abandoned raw archive and unchanged current VP/runtime contracts. The remaining mixed descriptions are explicitly pending. This does not claim the old Go catalog is gone.
 
-Snapshot IDs retain their original ordering across this retirement: retired path/owner slots are anchored by the permanent reference manifest, while new reference consumers append to the path tables. Unused historical path entries and gaps in owner IDs are provenance, not active source records. The scoped checker compares all 3432 original path IDs and 719 surviving owner IDs with the accepted baseline; the round-trip regression verifies actual asset/ownership coverage separately. This avoids renumbering unrelated stack shards and keeps the published diff reviewable.
+Snapshot numeric slots are anchored by the transfer receipt, not by archived instructions. Unused historical path entries and gaps in owner IDs are provenance rather than active source records. The round-trip test verifies actual assets and ownership independently. At WP closure preserve useful drafts/minimal provenance and remove execution-only records deliberately.

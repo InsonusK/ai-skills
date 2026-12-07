@@ -83,7 +83,7 @@ for s in go-repository-structure go-domain-ports go-domain-logic go-http-api go-
          go-messaging-infrastructure go-kafka-producer go-kafka-consumer go-transactional-outbox; do
   [ -d "$SOL/solution-$s.skill" ] || echo "    not yet: solution-$s" >> /tmp/go_cov.txt
 done
-if [ -s /tmp/go_cov.txt ]; then cat /tmp/go_cov.txt; else note "ok — remaining catalog solutions present (cached-db retired to reference)"; fi
+if [ -s /tmp/go_cov.txt ]; then cat /tmp/go_cov.txt; else note "ok — remaining catalog solutions present (cache source extracted to draft)"; fi
 
 section "8. Plateau skills — relative links resolve, forbidden headings, name triple"
 PLA="$CAT/plateau"

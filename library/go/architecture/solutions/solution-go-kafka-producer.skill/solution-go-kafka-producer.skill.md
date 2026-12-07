@@ -20,10 +20,8 @@ depends_on:
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
 built_on_plateau:
 adr:
-updated: 20261205
+updated: 20261207
 ---
-
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
 
 > Draft contract — no consumer yet. No plateau in this catalog's first build realizes VP-C006 (see
 > `library/go/architecture/variability-map.md`). Full authoring — including the AS IS/TO BE
@@ -34,7 +32,7 @@ updated: 20261205
 - Give the domain a business-named outbound port for publishing one kind of event directly to Kafka.
 
 # Core Principle
-- Same port/adapter shape as every other outbound solution in this catalog ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]], [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]]) — the port is named for the event published, never for Kafka itself.
+- Same port/adapter shape as every other outbound solution in this catalog ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]) — the port is named for the event published, never for Kafka itself.
 
 # Boundaries
 - Does not decide *whether* a given publication must instead go through [[library/go/architecture/solutions/solution-go-transactional-outbox.skill/solution-go-transactional-outbox.skill.md|solution-go-transactional-outbox]] — that determination (VP-C010's constraint: required once [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] is also present and the publication is triggered by the persisted change) is recorded in `library/go/architecture/variability-map.md`, not repeated here.

@@ -4,8 +4,6 @@ tags:
   - stack/go
 ---
 
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
-
 # library/go/architecture Plateau Repository
 
 Maintained per [[library/common-workflow/architecture/design/plateau-map/plateau-map-create.skill/plateau-map-create.skill.md|plateau-map-create]] as a derived, checkable view over [[library/go/architecture/variability-map.md|variability-map.md]] — the map is the source of truth for every VP fact (constraints, realizations, variants); this file only re-presents the map plateau-oriented.
@@ -48,7 +46,7 @@ Column legend — VP-C001 PersistentStore (common) · VP-C002 TransientStore (co
 | 1 | **GW001.000** http service | `true` | — | `solution-go-repository-structure`, `solution-go-domain-logic`, `solution-go-http-api`, `solution-go-app-logging`, `solution-conformance-testing-in-go` (none VP-realizing — this is the common baseline every other plateau builds on) |
 | 2 | **GW001.001** dual-API service | `true` | GW001.000 | VP1 `solution-grpc-api` |
 | 3 | **GW005.001** integrated service | `true` | GW001.001 | VP-C005 `solution-external-integration` |
-| 4 | **GW006.001** cached service | `true` | GW005.001 | VP-C002 `Redis` `solution-cached-db` |
+| 4 | **GW006.001** cached service | `true` | GW005.001 | VP-C002 `Redis` (source descriptions removed after extraction) |
 | 5 | **GW007.001** persistent service | `true` | GW006.001 | VP-C001 `PostgreSQL` `solution-persistent-db` |
 | 6 | **GW009.001** persistent service with TaskBox | `true` | GW007.001 | VP-C003 `solution-taskbox-in-go` (PostgreSQL store); `solution-go-db-migrations` (part of VP-C001 `PostgreSQL`, not a VP of its own) |
 
@@ -65,5 +63,5 @@ The Constraints in force are the common map's: VP-C003 `Yes` requires a store (V
 ## Combinations the family allows that no plateau covers yet
 
 - **Any VP-C006/VP-C010/VP-C007 combination** — Kafka publish, the outbox pattern, and Kafka consume — has no plateau at all. This was a deliberate scope decision for this build: the family's owner specified five plateaus (`base` → `+GrpcApi` → `+ExternalIntegration` → `+CachedDb` → `+PersistentDb`) and explicitly excluded the three Kafka-related options from this batch. A sixth-plateau (or branching) effort to realize `solution-go-messaging-infrastructure`/`solution-go-kafka-producer`/`solution-go-kafka-consumer`/`solution-go-transactional-outbox` past their current skeletons, and compose at least one plateau with VP-C006 or VP-C007 `Yes`, is future work, not an oversight.
-- **`VP1 ❌` combined with VP-C005 `Yes` or a store other than `None`** — a service with the external/cache/persistence capabilities but only the common HTTP API, no gRPC — is legal per the map (no Constraint ties VP1 to VP-C005/VP-C001/VP-C002) but has no dedicated plateau, because every plateau past `GW001.000` inherits VP1 `✅` from `GW001.001` onward. A team wanting persistence without gRPC would need a new lineage branch off `plateau-http-service` directly, or a plateau built by hand-picking `solution-external-integration`/`solution-cached-db`/`solution-persistent-db` without `solution-grpc-api` — `variability-map.md` permits this combination even though this build's linear plateau chain does not currently include it.
+- **`VP1 ❌` combined with VP-C005 `Yes` or a store other than `None`** — a service with the external/cache/persistence capabilities but only the common HTTP API, no gRPC — is legal per the map (no Constraint ties VP1 to VP-C005/VP-C001/VP-C002) but has no dedicated plateau, because every plateau past `GW001.000` inherits VP1 `✅` from `GW001.001` onward. A team wanting persistence without gRPC would need a new lineage branch off `plateau-http-service` directly, or a plateau built by hand-picking `solution-external-integration`/`solution-persistent-db` without `solution-grpc-api` — `variability-map.md` permits this combination even though this build's linear plateau chain does not currently include it.
 - **PersistentStore `PostgreSQL` without TransientStore `Redis`** — legal (VP-C001 and VP-C002 carry no Constraint between them), but this catalog's linear chain only ever composes them in the order `..., +CachedDb, +CachedDb+PersistentDb` — there is no plateau with `PersistentDb` alone, without `CachedDb`. The reference implementation `tmp/tg-bot-service` that seeded this catalog's build is noted (per `agent/DECISIONS.md`) as having a DB that is "cached AND persistent" simultaneously, which is exactly what `plateau-persistent-service` demonstrates — but a `PersistentDb`-only plateau (no cache in front of the reputation lookup) is equally legal per the map and simply hasn't been built.

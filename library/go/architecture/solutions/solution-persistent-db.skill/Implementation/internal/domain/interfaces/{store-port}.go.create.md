@@ -9,8 +9,6 @@ tags:
   - element/internal-domain-interfaces-store-port-go
 ---
 
-**Retired cache contribution.** The `solution-cached-db` instructions and their copies below are historical reference, not an available solution for new composition. Use the current Service catalog for new work; cache VP delivery remains planned. Other contributions in this legacy material await their own review.
-
 # Goals
 - Declare a narrow, business-named port for durably storing and reloading one kind of record — never a generic `Repository[T]`.
 
@@ -48,7 +46,7 @@ This catalog's own runnable examples concretize this as `LinkHistory` recording/
 ## MUST
 - Name the port and its record type for the business concept stored, never generically (`Repository`, `Record[T]`).
   - Risk: a generic repository port invites every future persisted concept to share one interface shaped around the first concept's needs, coupling unrelated data through a shared abstraction.
-  - Fix: one narrow port per durably-stored concept, matching [[library/architecture/docs/service/reference/cache/go/solution/solution-cached-db.skill.md.txt|solution-cached-db (archived source)]]'s own ADR reasoning.
+  - Fix: one narrow port per durably-stored concept.
 
 # Check list
 - [ ] The port has no method beyond what the domain service in this solution's own `{service}.go.extend.md` actually calls.

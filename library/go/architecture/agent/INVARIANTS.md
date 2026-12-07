@@ -47,7 +47,7 @@ tools/
   test_report/main.go             ← solution-conformance-testing-in-go
 ```
 
-- **No `internal/domain/interfaces/`** at baseline — created by `solution-go-domain-ports`, a shared prerequisite the first-applied of `solution-external-integration`/`solution-cached-db`/`solution-persistent-db` depends on (VP-C005/VP-C002/VP-C001).
+- **No `internal/domain/interfaces/`** at baseline — created by `solution-go-domain-ports`, a shared prerequisite the first-applied of `solution-external-integration`/`solution-persistent-db` depends on (VP-C005/VP-C001).
 - **No `internal/infrastructure/`, `internal/api/grpc/`, `buf.yaml`, `buf.gen.yaml`, `gen/`, `docs/integration/client/`** at baseline — each created by its own VP-realizing solution. `proto/` and `buf/` exist in no plateau: see [§9](#9-api-contracts-issue-206).
 - Every Go module dependency is pinned once in `go.mod` — no separate central-package-management solution exists for this stack (unlike the dotnet catalog); see `feature/feature-model.md`'s "Modeling choices" section.
 
@@ -71,7 +71,7 @@ tools/
 | VP-C006 AsyncOutboundApi | `solution-go-messaging-infrastructure` + `solution-go-kafka-producer` *(skeleton)* | — |
 | VP-C010 OutboxPattern | `solution-go-transactional-outbox` *(skeleton)* | requires VP-C006 AND VP-C001 ≠ None |
 | VP-C007 AsyncInboundApi | `solution-go-messaging-infrastructure` + `solution-go-kafka-consumer` *(skeleton)* | — |
-| VP-C002 TransientStore `Redis` | `solution-cached-db` (`depends_on` `solution-go-domain-ports`) | — |
+| VP-C002 TransientStore `Redis` | — (source descriptions removed after extraction) | — |
 | VP-C001 PersistentStore `PostgreSQL` | `solution-persistent-db` (`depends_on` `solution-go-domain-ports`), optionally + `solution-go-db-migrations` (`depends_on` `solution-persistent-db`; not composed by any of the 5 plateaus yet) | — |
 
 ## 4. Link & path conventions
@@ -136,5 +136,3 @@ The catalog follows `api-develop` and `api-develop-in-go`. Those two skills own 
 ### Ground truth, added to §8
 
 Every plateau example passes `make test-and-report`; one with a proto contract lists the `generated` kind and passes it. Each binary was started with `HTTP_API_DOCS_ENABLED=true HTTP_BASE_PATH=/prefix` and answered `/openapi.json`, `/swagger/`, and a Swagger UI asset. `check.sh` §10 holds the mechanical part: no statement of the previous layout or wire form, and in every example the contract folder, the docs switch, the operations scenario, and — with a proto contract — `buf.yaml`, `buf.lock`, the `tool` lines, and the `generated` kind.
-
-Cache source cutover (2026-12-05): `solution-cached-db` is retired from the selectable catalog; its original files and ADR are preserved as reference in `library/architecture/docs/service/reference/cache/`. Historical decisions above retain their original meaning.
