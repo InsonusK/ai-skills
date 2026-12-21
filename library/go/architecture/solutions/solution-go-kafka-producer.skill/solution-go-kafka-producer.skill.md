@@ -20,6 +20,7 @@ depends_on:
   - "[[library/go/architecture/solutions/solution-go-domain-ports.skill/solution-go-domain-ports.skill.md|solution-go-domain-ports]]"
 built_on_plateau:
 adr:
+updated: 20261207
 ---
 
 > Draft contract — no consumer yet. No plateau in this catalog's first build realizes VP-C006 (see
@@ -31,7 +32,7 @@ adr:
 - Give the domain a business-named outbound port for publishing one kind of event directly to Kafka.
 
 # Core Principle
-- Same port/adapter shape as every other outbound solution in this catalog ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]], [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]) — the port is named for the event published, never for Kafka itself.
+- Same port/adapter shape as every other outbound solution in this catalog ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]) — the port is named for the event published, never for Kafka itself.
 
 # Boundaries
 - Does not decide *whether* a given publication must instead go through [[library/go/architecture/solutions/solution-go-transactional-outbox.skill/solution-go-transactional-outbox.skill.md|solution-go-transactional-outbox]] — that determination (VP-C010's constraint: required once [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]] is also present and the publication is triggered by the persisted change) is recorded in `library/go/architecture/variability-map.md`, not repeated here.

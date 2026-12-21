@@ -41,7 +41,7 @@ internal/infrastructure/{store}/
 
 # What Does NOT Belong Here
 - Business logic — belongs to `internal/domain/services`.
-- An ephemeral/best-effort lookup with no durability requirement — belongs to [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s adapter instead.
+- An ephemeral/best-effort lookup with no durability requirement — outside this durable-storage adapter’s scope.
 
 # Allowed Dependencies
 - `internal/domain/interfaces` (the port this package implements)

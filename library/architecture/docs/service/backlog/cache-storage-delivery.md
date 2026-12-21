@@ -39,3 +39,5 @@ Cache guarantees, eviction/TTL, lifetime and whether one or several VPs own thes
 ## Reviewed legacy input
 
 The [cross-stack cache review](../../../test/legacy-migration/reviews/cache.md) preserves the old Go Redis adapter, typed port/miss contract, serialization/key prefix and integration example, plus .NET's planned typed-port/engine/loss-tolerance rationale, as future-design input. Python has no old cache counterpart in its architecture catalog. It records missing TTL policy, error-boundary inconsistencies and partial test coverage. Use or explicitly decline those inputs during this delivery; they are not a current cache implementation or a requirement to maintain the old runtime. External-result caching has a separate owner below.
+
+Полезные требования и идеи Go/.NET извлечены в [draft-наработки кеширования](../../../draft/service/cache/storage.md). Материал описывает поведение, границы текущего подхода, ограничения прежнего решения и открытые вопросы без зависимости от старых скилов. Реализация VP сейчас не выполняется. При будущей работе использовать либо явно отклонить эти идеи, а затем убрать ненужный draft.

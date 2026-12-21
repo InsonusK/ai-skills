@@ -13,9 +13,10 @@ tags:
 creates:
   - "internal/domain/services/"
 extends:
-depends_on:
+depends_on: []
 built_on_plateau:
 adr:
+updated: 20261207
 ---
 
 # Goal
@@ -32,7 +33,7 @@ adr:
 - Every exported method's first parameter is `context.Context`, even when this solution's own baseline has no use for it yet.
 
 # Boundaries
-- This solution's own illustrative service has no outbound port because nothing in the common baseline needs one. The moment a real capability needs infrastructure, that capability's own solution ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]], [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]], or [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]]) extends this service's constructor with the port it needs — this solution does not anticipate which one will come first.
+- This solution's own illustrative service has no outbound port because nothing in the common baseline needs one. The moment a real capability needs infrastructure, that capability's own solution ([[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]], or [[library/go/architecture/solutions/solution-persistent-db.skill/solution-persistent-db.skill.md|solution-persistent-db]]) extends this service's constructor with the port it needs — this solution does not anticipate which one will come first.
 
 # Template Skill Mutations
 FILES:

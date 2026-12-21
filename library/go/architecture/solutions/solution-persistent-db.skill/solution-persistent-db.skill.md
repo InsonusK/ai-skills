@@ -24,6 +24,7 @@ depends_on:
 built_on_plateau:
 adr:
   - adr/postgres-via-pgx.md
+updated: 20261207
 ---
 
 # Goal
@@ -35,8 +36,8 @@ adr:
 - The durably-stored data is readable back out through every applied inbound transport (HTTP; gRPC when `solution-grpc-api` is applied), not only writable — see this solution's own `internal/api/*/server.go.extend.md` files.
 
 # Core Principles
-- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`) — same reasoning as [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]'s own ADR, applied here.
-- Independent of `solution-cached-db` — this catalog's `CachedDb` and `PersistentDb` VPs carry no constraint between them; a module may have either, neither, or both.
+- The port is named for the business record it stores (e.g. `LinkHistory`), never generically (`Repository<T>`).
+- Independent of optional caching — this catalog's `CachedDb` and `PersistentDb` VPs carry no constraint between them; a module may have either, neither, or both.
 
 # Boundaries
 - Schema migration tooling is out of scope for this solution itself — its own adapter creates its table with `CREATE TABLE IF NOT EXISTS` on construction, adequate only for this catalog's own runnable examples. A team wanting versioned, migration-managed schema instead applies [[library/go/architecture/solutions/solution-go-db-migrations.skill/solution-go-db-migrations.skill.md|solution-go-db-migrations]] on top — recorded directly in `variability-map.md`'s VP-C001 row, not a separate Variation Point, and not a `depends_on` requirement of this solution.

@@ -15,9 +15,9 @@ created_by:
   - "[[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]]"
   - "[[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]]"
   - "[[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]]"
-  - "[[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]]"
 registry:
   - "[[library/go/architecture/registry/internal-config-config-go.md|internal-config-config-go]]"
+updated: 20261207
 ---
 
 # Goal
@@ -29,7 +29,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 
 # Core Principles
 - Apply ONE plateau template per file.
@@ -114,7 +113,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 
 # Rules
 MUST:
@@ -135,7 +133,6 @@ __Applied solutions:__
 - [[library/go/architecture/solutions/solution-go-http-api.skill/solution-go-http-api.skill.md|solution-go-http-api]] - [[library/go/architecture/solutions/solution-go-http-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-grpc-api.skill/solution-grpc-api.skill.md|solution-grpc-api]] - [[library/go/architecture/solutions/solution-grpc-api.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 - [[library/go/architecture/solutions/solution-external-integration.skill/solution-external-integration.skill.md|solution-external-integration]] - [[library/go/architecture/solutions/solution-external-integration.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
-- [[library/go/architecture/solutions/solution-cached-db.skill/solution-cached-db.skill.md|solution-cached-db]] - [[library/go/architecture/solutions/solution-cached-db.skill/Implementation/internal/config/config.go.extend.md|internal/config/config.go]]
 
 # Unittest TestCases
 - [ ] WHEN a required variable is unset THEN `Load` returns a non-nil error naming that variable

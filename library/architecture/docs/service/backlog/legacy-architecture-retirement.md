@@ -38,7 +38,7 @@ Exact destinations and retirement timing depend on the inventory. Common foundat
 
 ## Resumed audit — stage 1
 
-The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. No old source has been moved or removed; the package and this task remain open. The owner merged stage 1 in PR #355, including #356/#357; the later clarification in the anchor governs focused execution. Each group resolves its own source preservation, consumer and cutover consequences before dependent changes.
+The start gate is satisfied on develop. The [migration anchor](../../legacy-architecture.md) refreshes closed PR #326 on the independent wp-legacy-migration package branch and includes all six architecture roots plus the coordinated development-source inventory. The [stage record and manifest](../../../test/legacy-migration/STATUS.md) identify evidence and remaining decisions. At stage 1 no old source was moved or removed; subsequent execution is recorded below. The package and this task remain open. The owner merged stage 1 in PR #355, including #356/#357; the later clarification in the anchor governs focused execution. Each group resolves its own source preservation, consumer and cutover consequences before dependent changes.
 
 ## Authoring review before migration
 
@@ -52,4 +52,12 @@ The accepted [application-logging review](../../../test/legacy-migration/reviews
 
 The owner accepted logging preparation through #363/#369, including #366's named event-registry requirement. Required registry transfer before source deletion remains pending; accepting the comparison does not deliver it.
 
-The next [cross-stack concurrency preparation](../../../test/legacy-migration/reviews/concurrency.md) compares ordinary row versions with the old .NET checks of several related records and ETag/If-Match templates. This card retains those useful requirements and their limitations until a scoped project/API consumer justifies a current-skill extension or separate capability. The comparison proposes no old-runtime repair, source removal or new VP release. The remaining identity/persistence responsibilities of partially reviewed skills still need their own direction reviews.
+The accepted [cross-stack concurrency preparation](../../../test/legacy-migration/reviews/concurrency.md) compares ordinary row versions with the old .NET checks of several related records and ETag/If-Match templates. This card retains those useful requirements and their limitations until a scoped project/API consumer justifies a current-skill extension or separate capability. The comparison proposes no old-runtime repair, source removal or new VP release. The remaining identity/persistence responsibilities of partially reviewed skills still need their own direction reviews.
+
+## Выполнение уже принятых групп
+
+Цель, подтверждённая владельцем 2026-12-07: извлечь из прежних архитектурных описаний все полезные идеи в новый подход, затем удалить старые описания из `library`. Для ещё не реализованных VP сохранять самостоятельные наработки в `library/architecture/draft/`, не тратя сейчас время на реализацию. Сырые архивы и массовые пометки `retired` не являются выполнением переноса.
+
+Первая группа — [кеширование](../../../draft/service/cache/README.md): полезное из Go и плана .NET передано двум существующим cache-задачам. Удаляются восемь файлов самостоятельного Go-решения и девять чисто cache-описаний в structure трёх plateau. Все они имеют получателей в draft. Необработанные смешанные описания и копии кода ещё существуют; их остаток перечислен в карте переноса. Всё `go/architecture` этим шагом не удалено.
+
+Временный архивный вариант #371 исправляется отдельным review-PR; 16 сырых снимков удаляются, массовые предупреждения снимаются, зависимости/ссылки исправляются по факту удаления. Текущие реализации и готовность VP сохраняются. Далее — перенос реестра событий и остальные уже рассмотренные группы, затем следующие ограниченные сравнения. Полное удаление прежних каталогов остаётся результатом WP после обработки всех их полезных наработок.

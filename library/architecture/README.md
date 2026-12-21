@@ -50,3 +50,7 @@ See [open questions](docs/service/vp-map.md#open-questions).
 ## Backlog
 
 Use the [Service task queue](docs/service/backlog/README.md#queue). Each item has a card with origin/context, scope, start condition, expected result and validation. The queue includes auditing library/common-workflow/architecture and the old library/{stack}/architecture catalogs before any retirement.
+
+## Наработки для будущих возможностей
+
+[Draft](draft/README.md) содержит полезные идеи, извлечённые из старых архитектурных описаний для ещё не реализованных VP. Это вход для будущих задач, без реализации и изменения готовности текущего каталога.

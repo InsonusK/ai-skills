@@ -232,6 +232,7 @@
     "test/check-adr-conformance.py",
     "test/mermaid/scope.txt",
     "test/treeview-migration/STATUS.md",
-    "validation-config.yaml"
+    "validation-config.yaml",
+    "library/architecture/draft/service/cache/README.md"
   ]
 }
