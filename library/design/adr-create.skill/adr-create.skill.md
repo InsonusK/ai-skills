@@ -2,10 +2,11 @@
 name: adr-create
 description: Record architecture decisions beside their owning skill and archive superseded decisions without leaving historical rules in the active contract
 whenToUse: when recording or replacing an architecture decision in a skill, including preserving alternatives and archiving a fully superseded ADR
-updated: 20261128
+updated: 20261221
 adr:
   - adr/selected-marker-inside-section.md
   - adr/archive-superseded-decisions.md
+  - adr/plain-language-in-adrs.md
 tags:
   - skill/architecture/design
   - stack
@@ -62,6 +63,12 @@ Describe every variant with `Description`, `Benefits`, and `Costs` subsections.
 - Risk: an unevenly described variant cannot be compared against the others.
 - Fix: give each variant all three subsections.
 
+### Write for a skimming reader
+Write every section of the ADR in short, active-voice sentences that each carry one thought and name the concrete actor and action instead of abstract nouns. Decision recorded in [plain-language-in-adrs](./adr/plain-language-in-adrs.md).
+- Violation: "The workflow needs separate evidence for completeness, delegation and approval." — three abstract nouns, no actor, passive voice; the reader cannot tell what was actually missing.
+- Risk: the problem and the decision cannot be grasped in one pass, so the ADR is skimmed over or misread and the decision is revisited on wrong grounds.
+- Fix: split sentences that merge cause, effect and exception — one sentence, one thought; replace abstract terms with the concrete fact ("the agent invented this itself" instead of "an unsupported choice"); write "Confirm X" instead of "X requires confirmation"; check that each paragraph is clear after a five-second skim.
+
 ### Register and link active ADRs
 List each accepted ADR in the owning skill's `adr:` property and link it from the skill body, keeping superseded records out of both active locations.
 - Violation: a superseded ADR remains in `adr:` or a working rule links both the current decision and its contradictory predecessor.
@@ -98,8 +105,8 @@ Remove every `hint`, `example`, and `code example` block from the final ADR file
 
 ## SHOULD
 
-### Bullet lists for Benefits and Costs
-Prefer bullet lists for `Benefits` and `Costs`.
+### Bullet lists for enumerations
+Prefer bullet lists for `Benefits` and `Costs`, and for any enumeration of three or more items instead of a prose enumeration.
 
 ### One decision per file
 Write one ADR per decision instead of mixing several decisions into one file.
@@ -113,6 +120,7 @@ Write one ADR per decision instead of mixing several decisions into one file.
 - [ ] `# Selected variant` explicitly names and links to a variant listed in `# Searched variants`.
 - [ ] The selected variant appears in `# Searched variants` and is clearly marked as selected.
 - [ ] Every variant has `Description`, `Benefits`, and `Costs` subsections.
+- [ ] Every section reads in one pass: one thought per sentence, concrete terms, active voice, enumerations of three or more items as bullet lists.
 - [ ] All `hint`, `example`, and `code example` blocks are removed from the final ADR file.
 - [ ] Check [active registration](#register-and-link-active-adrs) and [status](#mark-decision-status).
 - [ ] For a replacement, check [archive preservation](#archive-a-fully-superseded-decision) and [reference repair](#repair-history-references).
